@@ -1,0 +1,26 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'events_provider.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+String _$eventsHash() => r'ffc62022a542c14991f49a46b69d568764d5e833';
+
+/// See also [Events].
+@ProviderFor(Events)
+final eventsProvider =
+    AutoDisposeNotifierProvider<Events, List<SharedEvent>>.internal(
+      Events.new,
+      name: r'eventsProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$eventsHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+typedef _$Events = AutoDisposeNotifier<List<SharedEvent>>;
+// ignore_for_file: type=lint
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
