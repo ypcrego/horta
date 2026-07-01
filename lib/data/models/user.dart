@@ -1,7 +1,4 @@
-enum UserRole {
-  volunteer,
-  coordinator,
-}
+enum UserRole { volunteer, coordinator }
 
 class User {
   final String id;

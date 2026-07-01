@@ -20,11 +20,11 @@ class AppColors {
   static const Color lightInputBackground = Color(0xFFFFFFFF);
   static const Color lightSwitchBackground = Color(0xFFD4CFC7);
   static const Color lightRing = Color(0xFF4A7C59);
-  
+
   static const Color lightSuccess = Color(0xFF4A7C59);
   static const Color lightWarning = Color(0xFFF59E0B);
   static const Color lightInfo = Color(0xFF3B82F6);
-  
+
   // Charts
   static const Color chart1 = Color(0xFF4A7C59);
   static const Color chart2 = Color(0xFF8B7355);

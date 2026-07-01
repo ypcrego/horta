@@ -1,8 +1,4 @@
-enum PlantType {
-  seed,
-  seedling,
-  insumo,
-}
+enum PlantType { seed, seedling, insumo }
 
 class Plant {
   final String id;

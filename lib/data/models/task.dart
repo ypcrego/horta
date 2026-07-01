@@ -1,10 +1,4 @@
-enum TaskStatus {
-  todo,
-  inProgress,
-  done,
-  blockedProgress,
-  missingMaterial,
-}
+enum TaskStatus { todo, inProgress, done, blockedProgress, missingMaterial }
 
 enum TaskPriority { low, medium, high }
 

@@ -25,7 +25,7 @@ class Events extends _$Events {
   void deleteEvent(String id) {
     state = state.where((e) => e.id != id).toList();
   }
-  
+
   void toggleAttendance(String eventId, String userName) {
     state = [
       for (final e in state)

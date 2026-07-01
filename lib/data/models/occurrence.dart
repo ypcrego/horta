@@ -1,12 +1,4 @@
-enum OccurrenceType {
-  praga,
-  doenca,
-  dano,
-  clima,
-  manutencao,
-  faltaAgua,
-  outro,
-}
+enum OccurrenceType { praga, doenca, dano, clima, manutencao, faltaAgua, outro }
 
 enum Severity { low, medium, high }
 

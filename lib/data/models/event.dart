@@ -1,11 +1,4 @@
-enum EventType {
-  plantio,
-  colheita,
-  manutencao,
-  educacao,
-  reuniao,
-  visita,
-}
+enum EventType { plantio, colheita, manutencao, educacao, reuniao, visita }
 
 class SharedEvent {
   final String id;

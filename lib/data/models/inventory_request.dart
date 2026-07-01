@@ -1,9 +1,4 @@
-enum ReqStatus {
-  pending,
-  approved,
-  denied,
-  returned,
-}
+enum ReqStatus { pending, approved, denied, returned }
 
 class SharedInventoryRequest {
   final String id;

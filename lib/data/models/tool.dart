@@ -1,8 +1,4 @@
-enum ToolStatus {
-  available,
-  inUse,
-  maintenance,
-}
+enum ToolStatus { available, inUse, maintenance }
 
 class Tool {
   final String id;

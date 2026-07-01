@@ -12,8 +12,10 @@ class SeedData {
       type: OccurrenceType.praga,
       plot: "6",
       severity: Severity.high,
-      description: "Infestação de pulgões nas folhas do tomate. Colônias visíveis na parte inferior das folhas.",
-      action: "Aplicação de calda de alho diluída. Retornar em 3 dias para verificar.",
+      description:
+          "Infestação de pulgões nas folhas do tomate. Colônias visíveis na parte inferior das folhas.",
+      action:
+          "Aplicação de calda de alho diluída. Retornar em 3 dias para verificar.",
       author: "João Silva",
       date: "Hoje, 08:00",
       resolved: false,
@@ -23,8 +25,10 @@ class SeedData {
       type: OccurrenceType.faltaAgua,
       plot: "1",
       severity: Severity.medium,
-      description: "Solo muito seco. Plântulas de alface com sinais de murcha leve pela manhã.",
-      action: "Aumento da frequência de irrigação para 2x por dia por esta semana.",
+      description:
+          "Solo muito seco. Plântulas de alface com sinais de murcha leve pela manhã.",
+      action:
+          "Aumento da frequência de irrigação para 2x por dia por esta semana.",
       author: "João Silva",
       date: "Ontem, 07:30",
       resolved: true,
@@ -34,7 +38,8 @@ class SeedData {
       type: OccurrenceType.doenca,
       plot: "3",
       severity: Severity.medium,
-      description: "Manchas amarelas nas folhas do tomateiro. Possível requeima ou alternária.",
+      description:
+          "Manchas amarelas nas folhas do tomateiro. Possível requeima ou alternária.",
       action: "",
       author: "Ana Lima",
       date: "09/06, 09:15",
