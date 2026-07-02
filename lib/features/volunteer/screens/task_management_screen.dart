@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../shared/widgets/empty_state.dart';
@@ -285,7 +285,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                         const SizedBox(width: 8),
                         StatusChip(
                           label: _getTaskPriorityLabel(task.priority),
-                          color: _getTaskPriorityColor(task.priority),
+                          color: _getTaskPriorityColor(context, task.priority),
                         ),
                       ],
                     ),
@@ -463,14 +463,15 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
     }
   }
 
-  Color _getTaskPriorityColor(TaskPriority priority) {
+  Color _getTaskPriorityColor(BuildContext context, TaskPriority priority) {
+    final colors = Theme.of(context).extension<AppColorsExtension>()!;
     switch (priority) {
       case TaskPriority.high:
-        return AppColors.lightDestructive;
+        return Theme.of(context).colorScheme.error;
       case TaskPriority.medium:
-        return AppColors.lightWarning;
+        return colors.warning ?? Colors.orange;
       case TaskPriority.low:
-        return AppColors.lightSuccess;
+        return colors.success ?? Colors.green;
     }
   }
 }

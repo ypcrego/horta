@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../data/models/occurrence.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../shared/widgets/empty_state.dart';
@@ -263,17 +263,17 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                 margin: const EdgeInsets.only(bottom: 16),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.lightDestructive.withValues(alpha: 0.1),
+                  color: theme.colorScheme.error.withValues(alpha: 0.1),
                   border: Border.all(
-                    color: AppColors.lightDestructive.withValues(alpha: 0.3),
+                    color: theme.colorScheme.error.withValues(alpha: 0.3),
                   ),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.warning,
-                      color: AppColors.lightDestructive,
+                      color: theme.colorScheme.error,
                       size: 20,
                     ),
                     const SizedBox(width: 12),
@@ -281,7 +281,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                       child: Text(
                         '$activePestCount canteiro(s) com ocorrência ativa — indicado em vermelho no mapa',
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: AppColors.lightDestructive,
+                          color: theme.colorScheme.error,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -732,16 +732,16 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.warning,
                         size: 16,
-                        color: AppColors.lightDestructive,
+                        color: theme.colorScheme.error,
                       ),
                       const SizedBox(width: 6),
                       Text(
                         'Ocorrências ativas (${occs.length})',
                         style: theme.textTheme.titleSmall?.copyWith(
-                          color: AppColors.lightDestructive,
+                          color: theme.colorScheme.error,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -762,10 +762,10 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                         : () => setState(() => _actionCompleted = true),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _actionCompleted
-                          ? AppColors.lightSuccess
+                          ? (theme.extension<AppColorsExtension>()?.success ?? Colors.green)
                           : theme.colorScheme.primary,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: AppColors.lightSuccess,
+                      disabledBackgroundColor: (theme.extension<AppColorsExtension>()?.success ?? Colors.green),
                       disabledForegroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -792,16 +792,16 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
   }
 
   Widget _buildOccurrenceCard(ThemeData theme, SharedOccurrence occ) {
-    final severityBg = _getSeverityBg(occ.severity);
-    final severityText = _getSeverityText(occ.severity);
+    final severityBg = _getSeverityBg(theme, occ.severity);
+    final severityText = _getSeverityText(theme, occ.severity);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.lightDestructive.withValues(alpha: 0.05),
+        color: theme.colorScheme.error.withValues(alpha: 0.05),
         border: Border.all(
-          color: AppColors.lightDestructive.withValues(alpha: 0.2),
+          color: theme.colorScheme.error.withValues(alpha: 0.2),
         ),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -911,25 +911,25 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
     }
   }
 
-  Color _getSeverityBg(Severity severity) {
+  Color _getSeverityBg(ThemeData theme, Severity severity) {
     switch (severity) {
       case Severity.high:
-        return AppColors.lightDestructive.withValues(alpha: 0.15);
+        return theme.colorScheme.error.withValues(alpha: 0.15);
       case Severity.medium:
-        return AppColors.lightWarning.withValues(alpha: 0.15);
+        return (theme.extension<AppColorsExtension>()?.warning ?? Colors.orange).withValues(alpha: 0.15);
       case Severity.low:
-        return AppColors.lightSuccess.withValues(alpha: 0.15);
+        return (theme.extension<AppColorsExtension>()?.success ?? Colors.green).withValues(alpha: 0.15);
     }
   }
 
-  Color _getSeverityText(Severity severity) {
+  Color _getSeverityText(ThemeData theme, Severity severity) {
     switch (severity) {
       case Severity.high:
-        return AppColors.lightDestructive;
+        return theme.colorScheme.error;
       case Severity.medium:
-        return AppColors.lightWarning;
+        return (theme.extension<AppColorsExtension>()?.warning ?? Colors.orange);
       case Severity.low:
-        return AppColors.lightSuccess;
+        return (theme.extension<AppColorsExtension>()?.success ?? Colors.green);
     }
   }
 

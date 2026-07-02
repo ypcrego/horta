@@ -76,12 +76,12 @@ class FormModal extends StatelessWidget {
                   FilledButton(
                     onPressed: isSaving ? null : onSave,
                     child: isSaving
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: Theme.of(context).colorScheme.onPrimary,
                             ),
                           )
                         : Text(saveText),

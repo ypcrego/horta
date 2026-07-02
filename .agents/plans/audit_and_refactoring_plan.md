@@ -149,7 +149,7 @@ Replace **all** `LucideIcons.*` references with equivalent `Icons.*` from Materi
 
 ---
 
-#### P1.3 — Fix dark-mode-breaking hardcoded colors
+#### [x] P1.3 — Fix dark-mode-breaking hardcoded colors
 
 Replace all `AppColors.light*` references used in theme-agnostic contexts with proper `Theme.of(context).colorScheme` or `AppColorsExtension` lookups. Critical for:
 - `task_management_screen.dart` (3 instances)
