@@ -13,6 +13,8 @@ import '../../features/volunteer/screens/diary_screen.dart';
 import '../../features/volunteer/screens/forum_screen.dart';
 import '../../features/volunteer/screens/calendar_screen.dart';
 import '../../features/volunteer/screens/profile_screen.dart';
+import '../../features/coordinator/shell/coordinator_shell.dart';
+import '../../features/coordinator/screens/overview_screen.dart';
 import '../../data/providers/auth_provider.dart';
 
 part 'app_router.g.dart';
@@ -37,6 +39,10 @@ GoRouter appRouter(AppRouterRef ref) {
 
       if (state.matchedLocation == '/volunteer') {
         return '/volunteer/dashboard';
+      }
+      
+      if (state.matchedLocation == '/coordinator') {
+        return '/coordinator/overview';
       }
 
       return null;
@@ -106,9 +112,71 @@ GoRouter appRouter(AppRouterRef ref) {
       ),
       GoRoute(
         path: '/coordinator',
-        builder: (context, state) => const Scaffold(
-          body: Center(child: Text('Coordinator Shell Placeholder')),
-        ),
+        redirect: (context, state) => '/coordinator/overview',
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return CoordinatorShell(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/coordinator/overview',
+                builder: (context, state) => const CoordinatorOverviewScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/coordinator/tasks',
+                builder: (context, state) => const Scaffold(body: Center(child: Text('Tasks Screen Placeholder'))),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/coordinator/events',
+                builder: (context, state) => const Scaffold(body: Center(child: Text('Events Screen Placeholder'))),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/coordinator/forum',
+                builder: (context, state) => const Scaffold(body: Center(child: Text('Forum Screen Placeholder'))),
+              ),
+            ],
+          ),
+        ],
+      ),
+      // Additional Coordinator routes outside the bottom nav tabs, accessible via "Mais"
+      GoRoute(
+        path: '/coordinator/inventory',
+        builder: (context, state) => const Scaffold(body: Center(child: Text('Inventory Screen Placeholder'))),
+      ),
+      GoRoute(
+        path: '/coordinator/recurring',
+        builder: (context, state) => const Scaffold(body: Center(child: Text('Recurring Screen Placeholder'))),
+      ),
+      GoRoute(
+        path: '/coordinator/volunteers',
+        builder: (context, state) => const Scaffold(body: Center(child: Text('Volunteers Screen Placeholder'))),
+      ),
+      GoRoute(
+        path: '/coordinator/botanical',
+        builder: (context, state) => const Scaffold(body: Center(child: Text('Botanical Screen Placeholder'))),
+      ),
+      GoRoute(
+        path: '/coordinator/notifications',
+        builder: (context, state) => const Scaffold(body: Center(child: Text('Notifications Screen Placeholder'))),
+      ),
+      GoRoute(
+        path: '/coordinator/users',
+        builder: (context, state) => const Scaffold(body: Center(child: Text('Users Screen Placeholder'))),
       ),
     ],
   );
