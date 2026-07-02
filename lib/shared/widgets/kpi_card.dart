@@ -30,7 +30,7 @@ class KpiCard extends StatelessWidget {
         side: BorderSide(color: colorScheme.outlineVariant),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -76,11 +76,15 @@ class KpiCard extends StatelessWidget {
                     color: isTrendPositive ? Colors.green : colorScheme.error,
                   ),
                   const SizedBox(width: 4),
-                  Text(
-                    trendValue!,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: isTrendPositive ? Colors.green : colorScheme.error,
-                      fontWeight: FontWeight.w600,
+                  Expanded(
+                    child: Text(
+                      trendValue!,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: isTrendPositive ? Colors.green : colorScheme.error,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],

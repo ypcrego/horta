@@ -47,7 +47,7 @@ class AppColors {
   static const Color darkAccentForeground = Color(0xFFF4F5F1);
   static const Color darkDestructive = Color(0xFFEF4444);
   static const Color darkDestructiveForeground = Color(0xFFFFFFFF);
-  static const Color darkBorder = Color(0xFF35402D);
+  static const Color darkBorder = Color(0xFF4C5B42);
   static const Color darkInput = Color(0xFF35402D);
   static const Color darkInputBackground = Color(0xFF151812);
   static const Color darkSwitchBackground = Color(0xFF35402D);

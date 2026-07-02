@@ -17,6 +17,7 @@ import '../../features/coordinator/shell/coordinator_shell.dart';
 import '../../features/coordinator/screens/overview_screen.dart';
 import '../../features/coordinator/screens/tasks_screen.dart';
 import '../../features/coordinator/screens/events_screen.dart';
+import '../../features/coordinator/screens/inventory_screen.dart';
 import '../../data/providers/auth_provider.dart';
 
 part 'app_router.g.dart';
@@ -158,7 +159,7 @@ GoRouter appRouter(AppRouterRef ref) {
       // Additional Coordinator routes outside the bottom nav tabs, accessible via "Mais"
       GoRoute(
         path: '/coordinator/inventory',
-        builder: (context, state) => const Scaffold(body: Center(child: Text('Inventory Screen Placeholder'))),
+        builder: (context, state) => const CoordinatorInventoryScreen(),
       ),
       GoRoute(
         path: '/coordinator/recurring',

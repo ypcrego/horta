@@ -303,22 +303,29 @@ flutter build ios --no-codesign  # (on macOS)
 
 ---
 
-## 5. Coordinator Events Screen Plan
+## 5. Coordinator Events Screen Plan (Completed)
 
-**Goal**: Implement `events_screen.dart` to allow the coordinator to manage events and activities using a modern, mobile-friendly interface.
+*(Plan approved and implemented)*
+
+---
+
+## 6. Coordinator Inventory Screen Plan
+
+**Goal**: Implement `inventory_screen.dart` to allow the coordinator to manage inventory, track requests, and monitor stock levels using a mobile-first UI with tabs.
 
 ### Proposed Changes
 
-#### [NEW] `lib/features/coordinator/screens/events_screen.dart`
+#### [NEW] [inventory_screen.dart](file:///c:/Users/neope/horta/lib/features/coordinator/screens/inventory_screen.dart)
 - **Mobile-First Interactions**:
-  - Implement a scrollable calendar view (custom grid) to select days and view events.
-  - Show event details in an expandable card or bottom sheet.
-  - Implement CRUD forms for events inside a `showModalBottomSheet`.
+  - Implement a 3-tab layout for: Stock, Requests, and History.
+  - **Stock Tab**: Grid of summary cards (Total/Alerts by category), search/filter controls, and a list of items with quick + / - adjustment buttons. Include a `showModalBottomSheet` for adding/editing items.
+  - **Requests Tab**: List of pending/approved/denied requests from volunteers, with action buttons to approve or deny.
+  - **History Tab**: List of past actions (withdrawals, returns, additions).
 - **State Management**:
-  - Use `ConsumerWidget` and `eventsProvider` for all operations.
+  - Use `ConsumerWidget` with existing `inventoryItemsProvider` and `inventoryRequestsProvider`.
 - **UI/UX Polish**:
-  - Incorporate Material 3 design elements, semantic colors for event types, and responsive layouts.
+  - Material 3 cards, badges for status (OK, Low, Maintenance), and custom icons for categories.
 
-#### [MODIFY] [app_router.dart](file:///C:/Users/neope/horta/lib/core/router/app_router.dart)
-- Replace the placeholder route for `/coordinator/events` with the newly created `CoordinatorEventsScreen`.
+#### [MODIFY] [app_router.dart](file:///c:/Users/neope/horta/lib/core/router/app_router.dart)
+- Replace the placeholder route for `/coordinator/inventory` with the newly created `CoordinatorInventoryScreen`.
 
