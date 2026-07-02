@@ -4,8 +4,39 @@ import '../models/task.dart';
 import '../models/inventory_request.dart';
 import '../models/tool.dart';
 import '../models/plant.dart';
+import '../models/diary_entry.dart';
 
 class SeedData {
+  static const List<DiaryEntry> initialDiaryEntries = [
+    DiaryEntry(
+      id: "d1",
+      plotNumber: "3",
+      activity: ActivityType.irrigacao,
+      observations:
+          "Irrigação completa. Solo levemente seco. Uso de mangueira por 20 min.",
+      author: "João Silva",
+      date: "Hoje, 07:45",
+    ),
+    DiaryEntry(
+      id: "d2",
+      plotNumber: "5",
+      activity: ActivityType.colheita,
+      observations:
+          "Colheita de brócolis. Aprox. 2kg. Encaminhado para distribuição.",
+      author: "João Silva",
+      date: "Ontem, 08:30",
+    ),
+    DiaryEntry(
+      id: "d3",
+      plotNumber: "7",
+      activity: ActivityType.poda,
+      observations:
+          "Poda das ervas aromáticas — manjericão e hortelã. Material descartado.",
+      author: "João Silva",
+      date: "08/06, 09:00",
+    ),
+  ];
+
   static const List<SharedOccurrence> initialOccurrences = [
     SharedOccurrence(
       id: "o1",

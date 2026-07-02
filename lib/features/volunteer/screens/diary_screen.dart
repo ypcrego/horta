@@ -1,13 +1,707 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import '../../../data/models/diary_entry.dart';
+import '../../../data/models/occurrence.dart';
+import '../../../data/providers/diary_provider.dart';
+import '../../../data/providers/occurrences_provider.dart';
+import '../../../shared/widgets/status_badge.dart';
+import '../../../shared/widgets/confirm_dialog.dart';
+import '../../../shared/widgets/form_modal.dart';
 
-class DiaryScreen extends StatelessWidget {
+class DiaryScreen extends ConsumerStatefulWidget {
   const DiaryScreen({super.key});
 
   @override
+  ConsumerState<DiaryScreen> createState() => _DiaryScreenState();
+}
+
+class _DiaryScreenState extends ConsumerState<DiaryScreen> {
+  // Diary state
+  String _diarySearch = "";
+  
+  // Occurrences state
+  String _occSearch = "";
+  OccurrenceType? _occFilterType;
+  bool _occShowResolved = false;
+
+  void _showAddDiaryModal() {
+    _showDiaryModal(null);
+  }
+
+  void _showEditDiaryModal(DiaryEntry entry) {
+    _showDiaryModal(entry);
+  }
+
+  void _showDiaryModal(DiaryEntry? entry) {
+    String plotNumber = entry?.plotNumber ?? '1';
+    ActivityType activity = entry?.activity ?? ActivityType.irrigacao;
+    String observations = entry?.observations ?? '';
+    String productionVolume = entry?.productionVolume ?? '';
+    
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return FormModal(
+              title: entry == null ? 'Novo Registro' : 'Editar Registro',
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DropdownButtonFormField<String>(
+                          decoration: const InputDecoration(labelText: 'Canteiro', border: OutlineInputBorder()),
+                          initialValue: plotNumber,
+                          items: List.generate(12, (i) => (i+1).toString()).followedBy(['Geral', 'Depósito'])
+                            .map((p) => DropdownMenuItem(value: p, child: Text(p))).toList(),
+                          onChanged: (v) { if (v != null) setModalState(() => plotNumber = v); },
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: DropdownButtonFormField<ActivityType>(
+                          decoration: const InputDecoration(labelText: 'Atividade', border: OutlineInputBorder()),
+                          initialValue: activity,
+                          items: ActivityType.values.map((a) {
+                            return DropdownMenuItem(
+                              value: a,
+                              child: Text(_getActivityLabel(a)),
+                            );
+                          }).toList(),
+                          onChanged: (v) { if (v != null) setModalState(() => activity = v); },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  if (activity == ActivityType.colheita) ...[
+                    TextFormField(
+                      decoration: const InputDecoration(labelText: 'Volume colhido (kg)', border: OutlineInputBorder()),
+                      initialValue: productionVolume,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      onChanged: (v) => productionVolume = v,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  TextFormField(
+                    decoration: const InputDecoration(labelText: 'Observações', border: OutlineInputBorder()),
+                    initialValue: observations,
+                    maxLines: 3,
+                    onChanged: (v) => observations = v,
+                  ),
+                ],
+              ),
+              onSave: () {
+                if (observations.trim().isEmpty) return;
+                final newEntry = DiaryEntry(
+                  id: entry?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+                  plotNumber: plotNumber,
+                  activity: activity,
+                  observations: observations,
+                  productionVolume: productionVolume.isEmpty ? null : productionVolume,
+                  author: entry?.author ?? 'João Silva', // Mock user
+                  date: entry?.date ?? 'Agora',
+                );
+                
+                if (entry == null) {
+                  ref.read(diaryEntriesProvider.notifier).add(newEntry);
+                } else {
+                  ref.read(diaryEntriesProvider.notifier).updateEntry(newEntry);
+                }
+                Navigator.of(context).pop();
+              },
+            );
+          }
+        );
+      }
+    );
+  }
+
+  void _deleteDiary(String id) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => const ConfirmDialog(
+        title: 'Excluir registro',
+        content: 'Tem certeza que deseja excluir este registro do diário?',
+        confirmText: 'Excluir',
+        isDestructive: true,
+      )
+    );
+    if (confirm == true) {
+      ref.read(diaryEntriesProvider.notifier).deleteEntry(id);
+    }
+  }
+
+  void _showAddOccModal() {
+    _showOccModal(null);
+  }
+
+  void _showEditOccModal(SharedOccurrence occ) {
+    _showOccModal(occ);
+  }
+
+  void _showOccModal(SharedOccurrence? occ) {
+    OccurrenceType type = occ?.type ?? OccurrenceType.praga;
+    String plot = occ?.plot ?? '1';
+    Severity severity = occ?.severity ?? Severity.medium;
+    String description = occ?.description ?? '';
+    String action = occ?.action ?? '';
+    
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return FormModal(
+              title: occ == null ? 'Registrar Ocorrência' : 'Editar Ocorrência',
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DropdownButtonFormField<OccurrenceType>(
+                          decoration: const InputDecoration(labelText: 'Tipo', border: OutlineInputBorder()),
+                          initialValue: type,
+                          items: OccurrenceType.values.map((t) {
+                            return DropdownMenuItem(value: t, child: Text(_getOccLabel(t)));
+                          }).toList(),
+                          onChanged: (v) { if (v != null) setModalState(() => type = v); },
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: DropdownButtonFormField<Severity>(
+                          decoration: const InputDecoration(labelText: 'Gravidade', border: OutlineInputBorder()),
+                          initialValue: severity,
+                          items: const [
+                            DropdownMenuItem(value: Severity.low, child: Text('Baixa')),
+                            DropdownMenuItem(value: Severity.medium, child: Text('Média')),
+                            DropdownMenuItem(value: Severity.high, child: Text('Alta')),
+                          ],
+                          onChanged: (v) { if (v != null) setModalState(() => severity = v); },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  DropdownButtonFormField<String>(
+                    decoration: const InputDecoration(labelText: 'Canteiro', border: OutlineInputBorder()),
+                    initialValue: plot,
+                    items: List.generate(12, (i) => (i+1).toString()).followedBy(['Geral', 'Depósito'])
+                      .map((p) => DropdownMenuItem(value: p, child: Text(p))).toList(),
+                    onChanged: (v) { if (v != null) setModalState(() => plot = v); },
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    decoration: const InputDecoration(labelText: 'Descrição', border: OutlineInputBorder()),
+                    initialValue: description,
+                    maxLines: 2,
+                    onChanged: (v) => description = v,
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    decoration: const InputDecoration(labelText: 'Ação Tomada', border: OutlineInputBorder()),
+                    initialValue: action,
+                    maxLines: 2,
+                    onChanged: (v) => action = v,
+                  ),
+                ],
+              ),
+              onSave: () {
+                if (description.trim().isEmpty) return;
+                final newOcc = SharedOccurrence(
+                  id: occ?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+                  type: type,
+                  plot: plot,
+                  severity: severity,
+                  description: description,
+                  action: action,
+                  author: occ?.author ?? 'João Silva', // Mock
+                  date: occ?.date ?? 'Agora',
+                  resolved: occ?.resolved ?? false,
+                );
+                
+                if (occ == null) {
+                  ref.read(occurrencesProvider.notifier).add(newOcc);
+                } else {
+                  ref.read(occurrencesProvider.notifier).updateOccurrence(newOcc);
+                }
+                Navigator.of(context).pop();
+              },
+            );
+          }
+        );
+      }
+    );
+  }
+
+  void _deleteOcc(String id) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => const ConfirmDialog(
+        title: 'Excluir ocorrência',
+        content: 'Tem certeza que deseja excluir esta ocorrência?',
+        confirmText: 'Excluir',
+        isDestructive: true,
+      )
+    );
+    if (confirm == true) {
+      ref.read(occurrencesProvider.notifier).deleteOccurrence(id);
+    }
+  }
+
+  void _toggleOccResolved(String id) {
+    final occ = ref.read(occurrencesProvider).firstWhere((o) => o.id == id);
+    ref.read(occurrencesProvider.notifier).updateOccurrence(occ.copyWith(resolved: !occ.resolved));
+  }
+
+  String _getActivityLabel(ActivityType a) {
+    switch (a) {
+      case ActivityType.irrigacao: return 'Irrigação';
+      case ActivityType.colheita: return 'Colheita';
+      case ActivityType.plantio: return 'Plantio';
+      case ActivityType.adubacao: return 'Adubação';
+      case ActivityType.poda: return 'Poda';
+      case ActivityType.monitoramento: return 'Monitoramento';
+      case ActivityType.limpeza: return 'Limpeza';
+      case ActivityType.outro: return 'Outro';
+    }
+  }
+
+  IconData _getActivityIcon(ActivityType a) {
+    switch (a) {
+      case ActivityType.irrigacao: return LucideIcons.droplets;
+      case ActivityType.colheita:
+      case ActivityType.plantio:
+      case ActivityType.adubacao: return LucideIcons.leaf;
+      case ActivityType.poda: return LucideIcons.scissors;
+      case ActivityType.monitoramento: return LucideIcons.bug;
+      case ActivityType.limpeza: return LucideIcons.wind;
+      case ActivityType.outro: return LucideIcons.bookOpen;
+    }
+  }
+
+  Color _getActivityColor(ActivityType a) {
+    switch (a) {
+      case ActivityType.irrigacao: return Colors.blue;
+      case ActivityType.colheita: return Colors.amber;
+      case ActivityType.plantio: return Colors.green[600]!;
+      case ActivityType.adubacao: return Colors.green[500]!;
+      case ActivityType.poda: return Colors.orange;
+      case ActivityType.monitoramento: return Colors.red;
+      case ActivityType.limpeza: return Colors.grey;
+      case ActivityType.outro: return Colors.purple;
+    }
+  }
+
+  String _getOccLabel(OccurrenceType t) {
+    switch (t) {
+      case OccurrenceType.praga: return 'Praga';
+      case OccurrenceType.doenca: return 'Doença';
+      case OccurrenceType.dano: return 'Dano físico';
+      case OccurrenceType.clima: return 'Clima adverso';
+      case OccurrenceType.manutencao: return 'Necessita manutenção';
+      case OccurrenceType.faltaAgua: return 'Falta de água';
+      case OccurrenceType.outro: return 'Outro';
+    }
+  }
+
+  IconData _getOccIcon(OccurrenceType t) {
+    switch (t) {
+      case OccurrenceType.praga: return LucideIcons.bug;
+      case OccurrenceType.doenca: return LucideIcons.alertTriangle;
+      case OccurrenceType.dano:
+      case OccurrenceType.manutencao: return LucideIcons.wrench;
+      case OccurrenceType.clima: return LucideIcons.wind;
+      case OccurrenceType.faltaAgua: return LucideIcons.droplets;
+      case OccurrenceType.outro: return LucideIcons.alertCircle;
+    }
+  }
+  
+  Color _getOccColor(OccurrenceType t) {
+    switch (t) {
+      case OccurrenceType.praga: return Colors.red;
+      case OccurrenceType.doenca: return Colors.orange;
+      case OccurrenceType.dano: return Colors.amber;
+      case OccurrenceType.clima: return Colors.blue;
+      case OccurrenceType.manutencao: return Colors.grey;
+      case OccurrenceType.faltaAgua: return Colors.cyan;
+      case OccurrenceType.outro: return Colors.purple;
+    }
+  }
+
+  String _getSeverityLabel(Severity s) {
+    switch (s) {
+      case Severity.low: return 'Baixa';
+      case Severity.medium: return 'Média';
+      case Severity.high: return 'Alta';
+    }
+  }
+  
+  Color _getSeverityColor(Severity s) {
+    switch (s) {
+      case Severity.low: return Colors.green;
+      case Severity.medium: return Colors.amber;
+      case Severity.high: return Colors.red;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Diário Agrícola')),
-      body: const Center(child: Text('Diário Placeholder')),
+    final theme = Theme.of(context);
+    final allEntries = ref.watch(diaryEntriesProvider);
+    final allOccs = ref.watch(occurrencesProvider);
+    
+    final unresolvedCount = allOccs.where((o) => !o.resolved).length;
+    
+    final filteredEntries = allEntries.where((e) {
+      if (_diarySearch.isEmpty) return true;
+      final q = _diarySearch.toLowerCase();
+      return e.observations.toLowerCase().contains(q) || e.plotNumber.contains(q);
+    }).toList();
+
+    final filteredOccs = allOccs.where((o) {
+      if (_occShowResolved != o.resolved) return false;
+      if (_occFilterType != null && o.type != _occFilterType) return false;
+      if (_occSearch.isEmpty) return true;
+      final q = _occSearch.toLowerCase();
+      return o.description.toLowerCase().contains(q) || o.plot.contains(q);
+    }).toList();
+
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Diário Agrícola'),
+          bottom: TabBar(
+            tabs: [
+              const Tab(
+                icon: Icon(LucideIcons.bookOpen, size: 20),
+                text: 'Registro de Atividades',
+              ),
+              Tab(
+                icon: const Icon(LucideIcons.alertTriangle, size: 20),
+                text: 'Ocorrências${unresolvedCount > 0 ? ' ($unresolvedCount)' : ''}',
+              ),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            _buildDiaryTab(filteredEntries, theme),
+            _buildOccurrencesTab(filteredOccs, unresolvedCount, theme),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDiaryTab(List<DiaryEntry> entries, ThemeData theme) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  decoration: const InputDecoration(
+                    hintText: 'Buscar registros...',
+                    prefixIcon: Icon(LucideIcons.search),
+                    border: OutlineInputBorder(),
+                    contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                  ),
+                  onChanged: (v) => setState(() => _diarySearch = v),
+                ),
+              ),
+              const SizedBox(width: 8),
+              FilledButton.icon(
+                onPressed: _showAddDiaryModal,
+                icon: const Icon(LucideIcons.plus, size: 18),
+                label: const Text('Registrar'),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: entries.isEmpty
+            ? const Center(child: Text('Nenhum registro encontrado.'))
+            : ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                itemCount: entries.length,
+                separatorBuilder: (context, index) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  final e = entries[index];
+                  return Card(
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(color: theme.colorScheme.outlineVariant),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: _getActivityColor(e.activity).withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Icon(_getActivityIcon(e.activity), color: _getActivityColor(e.activity), size: 20),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text.rich(
+                                        TextSpan(
+                                          children: [
+                                            TextSpan(text: _getActivityLabel(e.activity), style: const TextStyle(fontWeight: FontWeight.bold)),
+                                            TextSpan(text: ' — Canteiro ${e.plotNumber}', style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(LucideIcons.pencil, size: 18),
+                                          padding: EdgeInsets.zero,
+                                          constraints: const BoxConstraints(),
+                                          onPressed: () => _showEditDiaryModal(e),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        IconButton(
+                                          icon: const Icon(LucideIcons.trash2, size: 18, color: Colors.red),
+                                          padding: EdgeInsets.zero,
+                                          constraints: const BoxConstraints(),
+                                          onPressed: () => _deleteDiary(e.id),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                if (e.productionVolume != null) ...[
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'Volume colhido: ${e.productionVolume} kg',
+                                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.amber, fontSize: 13),
+                                  ),
+                                ],
+                                const SizedBox(height: 8),
+                                Text(e.observations, style: theme.textTheme.bodyMedium),
+                                const SizedBox(height: 12),
+                                Text('${e.author} · ${e.date}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildOccurrencesTab(List<SharedOccurrence> occs, int unresolvedCount, ThemeData theme) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      decoration: const InputDecoration(
+                        hintText: 'Buscar...',
+                        prefixIcon: Icon(LucideIcons.search),
+                        border: OutlineInputBorder(),
+                        contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                      ),
+                      onChanged: (v) => setState(() => _occSearch = v),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.icon(
+                    onPressed: _showAddOccModal,
+                    icon: const Icon(LucideIcons.plus, size: 18),
+                    label: const Text('Registrar'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: DropdownButtonFormField<OccurrenceType?>(
+                      decoration: const InputDecoration(border: OutlineInputBorder(), contentPadding: EdgeInsets.symmetric(horizontal: 12)),
+                      initialValue: _occFilterType,
+                      items: [
+                        const DropdownMenuItem(value: null, child: Text('Todas')),
+                        ...OccurrenceType.values.map((t) => DropdownMenuItem(value: t, child: Text(_getOccLabel(t))))
+                      ],
+                      onChanged: (v) => setState(() => _occFilterType = v),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  SegmentedButton<bool>(
+                    segments: [
+                      ButtonSegment(value: false, label: Text('Abertas ($unresolvedCount)')),
+                      const ButtonSegment(value: true, label: Text('Resolvidas')),
+                    ],
+                    selected: {_occShowResolved},
+                    onSelectionChanged: (set) => setState(() => _occShowResolved = set.first),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: occs.isEmpty
+            ? Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(LucideIcons.alertTriangle, size: 48, color: theme.colorScheme.onSurfaceVariant),
+                    const SizedBox(height: 16),
+                    Text(
+                      _occShowResolved ? 'Nenhuma ocorrência resolvida' : 'Nenhuma ocorrência em aberto',
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    if (!_occShowResolved)
+                      const Text('Tudo parece bem! Registre se notar algo.', style: TextStyle(color: Colors.grey)),
+                  ],
+                ),
+              )
+            : ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                itemCount: occs.length,
+                separatorBuilder: (context, index) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  final o = occs[index];
+                  final isHighAlert = o.severity == Severity.high && !o.resolved;
+                  return Card(
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(color: isHighAlert ? Colors.red.withValues(alpha: 0.5) : theme.colorScheme.outlineVariant),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    StatusBadge(
+                                      label: _getOccLabel(o.type),
+                                      icon: _getOccIcon(o.type),
+                                      color: _getOccColor(o.type),
+                                    ),
+                                    StatusBadge(
+                                      label: 'Gravidade: ${_getSeverityLabel(o.severity)}',
+                                      color: _getSeverityColor(o.severity),
+                                    ),
+                                    Chip(
+                                      label: Text('Canteiro ${o.plot}', style: const TextStyle(fontSize: 12)),
+                                      padding: EdgeInsets.zero,
+                                      visualDensity: VisualDensity.compact,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (!o.resolved) ...[
+                                IconButton(
+                                  icon: const Icon(LucideIcons.pencil, size: 18),
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  onPressed: () => _showEditOccModal(o),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              IconButton(
+                                icon: const Icon(LucideIcons.trash2, size: 18, color: Colors.red),
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(),
+                                onPressed: () => _deleteOcc(o.id),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(o.description, style: theme.textTheme.bodyMedium),
+                          if (o.action.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: theme.colorScheme.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Ação tomada:', style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
+                                  const SizedBox(height: 4),
+                                  Text(o.action, style: theme.textTheme.bodyMedium),
+                                ],
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('${o.author} · ${o.date}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                              ElevatedButton(
+                                onPressed: () => _toggleOccResolved(o.id),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: o.resolved ? theme.colorScheme.surfaceContainerHighest : Colors.green[100],
+                                  foregroundColor: o.resolved ? theme.colorScheme.onSurface : Colors.green[800],
+                                  elevation: 0,
+                                ),
+                                child: Text(o.resolved ? 'Reabrir' : '✓ Marcar como resolvida'),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+        ),
+      ],
     );
   }
 }
+
