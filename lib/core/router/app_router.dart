@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -155,9 +155,7 @@ GoRouter appRouter(AppRouterRef ref) {
             routes: [
               GoRoute(
                 path: '/coordinator/forum',
-                builder: (context, state) => const Scaffold(
-                  body: Center(child: Text('Forum Screen Placeholder')),
-                ),
+                builder: (context, state) => const ForumScreen(),
               ),
             ],
           ),
