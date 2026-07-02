@@ -140,7 +140,7 @@ Replace **all** `LucideIcons.*` references with equivalent `Icons.*` from Materi
 
 ---
 
-#### P1.2 — Consolidate duplicated `EmptyState` widgets
+#### [x] P1.2 — Consolidate duplicated `EmptyState` widgets
 
 1. **Delete** [core/widgets/empty_state.dart](file:///c:/Users/neope/horta/lib/core/widgets/empty_state.dart) (the one importing `lucide_icons`)
 2. **Enhance** [shared/widgets/empty_state.dart](file:///c:/Users/neope/horta/lib/shared/widgets/empty_state.dart) to support both `action: Widget` and `actionText: String` APIs

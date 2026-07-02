@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/status_chip.dart';
+import '../../../shared/widgets/empty_state.dart';
 import '../../../data/models/task.dart';
 import '../../../data/providers/auth_provider.dart';
 import '../../../data/providers/tasks_provider.dart';
@@ -159,7 +160,15 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
           ),
           Expanded(
             child: filtered.isEmpty
-                ? _buildEmptyState(theme)
+                ? EmptyState(
+                    icon: Icons.check_circle_outline,
+                    title: _activeFilter == 'done'
+                        ? 'Nenhuma tarefa concluída ainda'
+                        : 'Nenhuma tarefa pendente!',
+                    description: _activeFilter == 'all'
+                        ? 'O coordenador ainda não atribuiu tarefas a você.'
+                        : 'Tente outro filtro.',
+                  )
                 : ListView.builder(
                     padding: const EdgeInsets.all(16),
                     itemCount: filtered.length,
@@ -232,38 +241,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
     );
   }
 
-  Widget _buildEmptyState(ThemeData theme) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            Icons.check_circle_outline,
-            size: 48,
-            color: AppColors.lightSuccess,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            _activeFilter == 'done'
-                ? 'Nenhuma tarefa concluída ainda'
-                : 'Nenhuma tarefa pendente!',
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            _activeFilter == 'all'
-                ? 'O coordenador ainda não atribuiu tarefas a você.'
-                : 'Tente outro filtro.',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   Widget _buildTaskCard(BuildContext context, SharedTask task) {
     final theme = Theme.of(context);

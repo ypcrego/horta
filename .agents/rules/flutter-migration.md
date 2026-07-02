@@ -1,5 +1,6 @@
 ---
 trigger: always_on
+description: Use these constraints when migrating web components to Flutter, defining app architecture, or making UI/UX decisions in the Horta project.
 ---
 
 # Global Agent Rules: Horta Comunitária Migration

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/empty_state.dart';
+import '../../../shared/widgets/empty_state.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../data/models/tool.dart';

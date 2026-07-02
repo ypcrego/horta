@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/occurrence.dart';
 import '../../../data/providers/occurrences_provider.dart';
+import '../../../shared/widgets/empty_state.dart';
 
 enum PlotStatus { healthy, needsWater, pestIssue, readyHarvest }
 
@@ -472,7 +473,12 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                       theme,
                       plotOccurrences(_selectedPlot!.number),
                     )
-                  : _buildEmptyState(theme),
+                  : const EmptyState(
+                      icon: Icons.info_outline,
+                      title: 'Toque em um canteiro',
+                      description:
+                          'Selecione um canteiro para ver detalhes, ocorrências ativas e registrar atividades.',
+                    ),
             ),
             const SizedBox(height: 32),
           ],
@@ -860,44 +866,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
     );
   }
 
-  Widget _buildEmptyState(ThemeData theme) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.lightInfo.withValues(alpha: 0.1),
-        border: Border.all(color: AppColors.lightInfo.withValues(alpha: 0.3)),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.info_outline, color: AppColors.lightInfo, size: 24),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Toque em um canteiro',
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: AppColors.lightInfo,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Selecione um canteiro para ver detalhes, ocorrências ativas e registrar atividades.',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: AppColors.lightInfo,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
 
   String _getStatusLabel(PlotStatus status) {
     switch (status) {

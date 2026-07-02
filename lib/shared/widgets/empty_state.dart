@@ -6,14 +6,16 @@ class EmptyState extends StatelessWidget {
   final String? description;
   final String? actionText;
   final VoidCallback? onActionPressed;
+  final Widget? action;
 
   const EmptyState({
     super.key,
-    required this.icon,
+    this.icon = Icons.inbox,
     required this.title,
     this.description,
     this.actionText,
     this.onActionPressed,
+    this.action,
   });
 
   @override
@@ -48,7 +50,10 @@ class EmptyState extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ],
-          if (actionText != null && onActionPressed != null) ...[
+          if (action != null) ...[
+            const SizedBox(height: 24),
+            action!,
+          ] else if (actionText != null && onActionPressed != null) ...[
             const SizedBox(height: 24),
             FilledButton(onPressed: onActionPressed, child: Text(actionText!)),
           ],
