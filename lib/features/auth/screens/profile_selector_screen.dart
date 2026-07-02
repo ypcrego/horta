@@ -103,15 +103,13 @@ class ProfileSelectorScreen extends ConsumerWidget {
                   LayoutBuilder(
                     builder: (context, constraints) {
                       if (constraints.maxWidth > 600) {
-                        return IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Expanded(child: _buildVolunteerCard(context)),
-                              const SizedBox(width: 20),
-                              Expanded(child: _buildCoordinatorCard(context)),
-                            ],
-                          ),
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: _buildVolunteerCard(context)),
+                            const SizedBox(width: 20),
+                            Expanded(child: _buildCoordinatorCard(context)),
+                          ],
                         );
                       }
                       return Column(
