@@ -103,13 +103,15 @@ class ProfileSelectorScreen extends ConsumerWidget {
                   LayoutBuilder(
                     builder: (context, constraints) {
                       if (constraints.maxWidth > 600) {
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(child: _buildVolunteerCard(context)),
-                            const SizedBox(width: 20),
-                            Expanded(child: _buildCoordinatorCard(context)),
-                          ],
+                        return IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(child: _buildVolunteerCard(context)),
+                              const SizedBox(width: 20),
+                              Expanded(child: _buildCoordinatorCard(context)),
+                            ],
+                          ),
                         );
                       }
                       return Column(
@@ -314,7 +316,6 @@ class _ProfileCard extends StatelessWidget {
                 ),
               ),
             ),
-            const Spacer(),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,

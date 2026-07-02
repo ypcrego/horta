@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../data/models/user.dart';
@@ -20,7 +19,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _error;
   bool _loading = false;
 
-  final _mockUsers = [
+  final _mockUsers = const [
     User(
       id: '1',
       name: 'João Silva',
@@ -265,7 +264,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               decoration: BoxDecoration(
                                 color: theme.colorScheme.errorContainer,
                                 borderRadius: BorderRadius.circular(12),
-                                border: BorderSide(
+                                border: Border.all(
                                   color: theme.colorScheme.error.withValues(
                                     alpha: 0.3,
                                   ),
