@@ -309,23 +309,32 @@ flutter build ios --no-codesign  # (on macOS)
 
 ---
 
-## 6. Coordinator Inventory Screen Plan
+## 6. Coordinator Inventory Screen Plan (Completed)
 
-**Goal**: Implement `inventory_screen.dart` to allow the coordinator to manage inventory, track requests, and monitor stock levels using a mobile-first UI with tabs.
+*(Plan approved and implemented)*
+
+---
+
+## 7. Coordinator Volunteers Screen Plan
+
+**Goal**: Implement `volunteers_screen.dart` to allow the coordinator to view and manage volunteer profiles, track their hours, and monitor their recent activity.
 
 ### Proposed Changes
 
-#### [NEW] [inventory_screen.dart](file:///c:/Users/neope/horta/lib/features/coordinator/screens/inventory_screen.dart)
-- **Mobile-First Interactions**:
-  - Implement a 3-tab layout for: Stock, Requests, and History.
-  - **Stock Tab**: Grid of summary cards (Total/Alerts by category), search/filter controls, and a list of items with quick + / - adjustment buttons. Include a `showModalBottomSheet` for adding/editing items.
-  - **Requests Tab**: List of pending/approved/denied requests from volunteers, with action buttons to approve or deny.
-  - **History Tab**: List of past actions (withdrawals, returns, additions).
+#### [NEW] [volunteers_screen.dart](file:///c:/Users/neope/horta/lib/features/coordinator/screens/volunteers_screen.dart)
+- **UI/UX Components**:
+  - Summary row (Total Volunteers, Total Hours, Events, Tasks).
+  - Search and Filter toolbar (sort by Total Hours, Month Hours, Events, Name).
+  - Volunteer cards displaying avatar, name, role, contact info, total hours, month progress bar, and badges.
+  - Expandable section for "Recent Activity".
+  - Floating Action Button or Action row for adding new volunteers.
+  - Modals/Dialogs for Add/Edit Volunteer and Delete confirmation.
 - **State Management**:
-  - Use `ConsumerWidget` with existing `inventoryItemsProvider` and `inventoryRequestsProvider`.
-- **UI/UX Polish**:
-  - Material 3 cards, badges for status (OK, Low, Maintenance), and custom icons for categories.
+  - Since we don't have a dedicated `volunteers_provider.dart` yet, I will create a basic mock list inside the state or a dedicated Riverpod provider `volunteers_provider.dart` initialized with mock data if preferred.
 
 #### [MODIFY] [app_router.dart](file:///c:/Users/neope/horta/lib/core/router/app_router.dart)
-- Replace the placeholder route for `/coordinator/inventory` with the newly created `CoordinatorInventoryScreen`.
+- Replace the placeholder route for `/coordinator/volunteers` with the newly created `CoordinatorVolunteersScreen`.
+
+#### [NEW] `lib/data/providers/volunteers_provider.dart` (Optional but recommended)
+- Provide a `List<Volunteer>` mock data similar to the React state.
 

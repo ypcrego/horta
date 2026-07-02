@@ -214,6 +214,7 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                           decoration: BoxDecoration(
                             color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
                             borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: theme.colorScheme.outlineVariant),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,

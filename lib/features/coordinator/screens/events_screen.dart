@@ -228,7 +228,9 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                               borderRadius: BorderRadius.circular(8),
                               border: isToday
                                   ? Border.all(color: theme.colorScheme.primary)
-                                  : null,
+                                  : dayEvents.isNotEmpty
+                                      ? Border.all(color: theme.colorScheme.outlineVariant)
+                                      : null,
                             ),
                             padding: const EdgeInsets.all(2),
                             child: Column(

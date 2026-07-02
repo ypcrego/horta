@@ -552,11 +552,13 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                   Icon(titleIcon, color: titleIconColor, size: 20),
                   const SizedBox(width: 8),
                 ],
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
