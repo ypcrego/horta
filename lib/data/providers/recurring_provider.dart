@@ -14,7 +14,7 @@ class RecurringNotifier extends Notifier<List<RecurringActivity>> {
   void updateActivity(RecurringActivity updatedActivity) {
     state = [
       for (final activity in state)
-        if (activity.id == updatedActivity.id) updatedActivity else activity
+        if (activity.id == updatedActivity.id) updatedActivity else activity,
     ];
   }
 
@@ -28,14 +28,15 @@ class RecurringNotifier extends Notifier<List<RecurringActivity>> {
         if (activity.id == id)
           activity.copyWith(active: !activity.active)
         else
-          activity
+          activity,
     ];
   }
 }
 
-final recurringProvider = NotifierProvider<RecurringNotifier, List<RecurringActivity>>(() {
-  return RecurringNotifier();
-});
+final recurringProvider =
+    NotifierProvider<RecurringNotifier, List<RecurringActivity>>(() {
+      return RecurringNotifier();
+    });
 
 const _initialActivities = [
   RecurringActivity(
@@ -43,7 +44,14 @@ const _initialActivities = [
     title: 'Irrigação dos canteiros 1-4',
     category: ActivityCategory.irrigacao,
     frequency: Frequency.diaria,
-    weekdays: [Weekday.seg, Weekday.ter, Weekday.qua, Weekday.qui, Weekday.sex, Weekday.sab],
+    weekdays: [
+      Weekday.seg,
+      Weekday.ter,
+      Weekday.qua,
+      Weekday.qui,
+      Weekday.sex,
+      Weekday.sab,
+    ],
     time: '07:00',
     duration: '45 min',
     volunteer: 'Ana Lima',
@@ -58,7 +66,14 @@ const _initialActivities = [
     title: 'Irrigação dos canteiros 5-8',
     category: ActivityCategory.irrigacao,
     frequency: Frequency.diaria,
-    weekdays: [Weekday.seg, Weekday.ter, Weekday.qua, Weekday.qui, Weekday.sex, Weekday.sab],
+    weekdays: [
+      Weekday.seg,
+      Weekday.ter,
+      Weekday.qua,
+      Weekday.qui,
+      Weekday.sex,
+      Weekday.sab,
+    ],
     time: '07:45',
     duration: '45 min',
     volunteer: 'Carlos Santos',

@@ -37,11 +37,18 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
     final highSeverityOcc = activeOccurrences
         .where((o) => o.severity == Severity.high)
         .toList();
-    final pestOcc = activeOccurrences.where((o) => o.type == OccurrenceType.praga || o.type == OccurrenceType.doenca).toList();
+    final pestOcc = activeOccurrences
+        .where(
+          (o) =>
+              o.type == OccurrenceType.praga || o.type == OccurrenceType.doenca,
+        )
+        .toList();
 
     final now = DateTime(2026, 6, 10);
-    final upcomingEvents = events.where((e) => DateTime.parse(e.date).isAfter(now)).toList()
-      ..sort((a, b) => DateTime.parse(a.date).compareTo(DateTime.parse(b.date)));
+    final upcomingEvents =
+        events.where((e) => DateTime.parse(e.date).isAfter(now)).toList()..sort(
+          (a, b) => DateTime.parse(a.date).compareTo(DateTime.parse(b.date)),
+        );
     final nextEvent = upcomingEvents.isNotEmpty ? upcomingEvents.first : null;
 
     final recentActivity = [
@@ -125,7 +132,9 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
             // KPI Grid 1
             LayoutBuilder(
               builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 800 ? 4 : (constraints.maxWidth > 600 ? 3 : 2);
+                final crossAxisCount = constraints.maxWidth > 800
+                    ? 4
+                    : (constraints.maxWidth > 600 ? 3 : 2);
                 final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
                 return GridView.count(
                   crossAxisCount: crossAxisCount,
@@ -177,7 +186,9 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
             // KPI Grid 2
             LayoutBuilder(
               builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 800 ? 4 : (constraints.maxWidth > 600 ? 3 : 2);
+                final crossAxisCount = constraints.maxWidth > 800
+                    ? 4
+                    : (constraints.maxWidth > 600 ? 3 : 2);
                 final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
                 return GridView.count(
                   crossAxisCount: crossAxisCount,
@@ -199,7 +210,9 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                       icon: LucideIcons.clock,
                       iconColor: Colors.orange,
                       value: nextEvent != null
-                          ? DateFormat('dd/MM').format(DateTime.parse(nextEvent.date))
+                          ? DateFormat(
+                              'dd/MM',
+                            ).format(DateTime.parse(nextEvent.date))
                           : '—',
                       title: 'Próximo Evento',
                       trendValue:
@@ -752,13 +765,20 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
 
   String _getOccurrenceTypeLabel(OccurrenceType type) {
     switch (type) {
-      case OccurrenceType.praga: return 'Praga';
-      case OccurrenceType.doenca: return 'Doença';
-      case OccurrenceType.dano: return 'Dano físico';
-      case OccurrenceType.clima: return 'Clima adverso';
-      case OccurrenceType.manutencao: return 'Manutenção';
-      case OccurrenceType.faltaAgua: return 'Falta de água';
-      case OccurrenceType.outro: return 'Outro';
+      case OccurrenceType.praga:
+        return 'Praga';
+      case OccurrenceType.doenca:
+        return 'Doença';
+      case OccurrenceType.dano:
+        return 'Dano físico';
+      case OccurrenceType.clima:
+        return 'Clima adverso';
+      case OccurrenceType.manutencao:
+        return 'Manutenção';
+      case OccurrenceType.faltaAgua:
+        return 'Falta de água';
+      case OccurrenceType.outro:
+        return 'Outro';
     }
   }
 

@@ -11,10 +11,12 @@ class CoordinatorVolunteersScreen extends ConsumerStatefulWidget {
   const CoordinatorVolunteersScreen({super.key});
 
   @override
-  ConsumerState<CoordinatorVolunteersScreen> createState() => _CoordinatorVolunteersScreenState();
+  ConsumerState<CoordinatorVolunteersScreen> createState() =>
+      _CoordinatorVolunteersScreenState();
 }
 
-class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunteersScreen> {
+class _CoordinatorVolunteersScreenState
+    extends ConsumerState<CoordinatorVolunteersScreen> {
   String _search = '';
   _SortKey _sortKey = _SortKey.totalHours;
   bool _sortAsc = false;
@@ -28,7 +30,8 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
     final sortedVolunteers = volunteers.where((v) {
       if (_search.isEmpty) return true;
       final q = _search.toLowerCase();
-      return v.name.toLowerCase().contains(q) || v.role.toLowerCase().contains(q);
+      return v.name.toLowerCase().contains(q) ||
+          v.role.toLowerCase().contains(q);
     }).toList();
 
     sortedVolunteers.sort((a, b) {
@@ -55,9 +58,7 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
     final totalTasks = volunteers.fold<int>(0, (sum, v) => sum + v.tasks);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Voluntários'),
-      ),
+      appBar: AppBar(title: const Text('Voluntários')),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -72,18 +73,34 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                     clipBehavior: Clip.none,
                     child: Row(
                       children: [
-                        _buildSummaryCard(theme, 'Voluntários', volunteers.length.toString()),
+                        _buildSummaryCard(
+                          theme,
+                          'Voluntários',
+                          volunteers.length.toString(),
+                        ),
                         const SizedBox(width: 12),
-                        _buildSummaryCard(theme, 'Horas totais', totalHours.toString()),
+                        _buildSummaryCard(
+                          theme,
+                          'Horas totais',
+                          totalHours.toString(),
+                        ),
                         const SizedBox(width: 12),
-                        _buildSummaryCard(theme, 'Participações', totalEvents.toString()),
+                        _buildSummaryCard(
+                          theme,
+                          'Participações',
+                          totalEvents.toString(),
+                        ),
                         const SizedBox(width: 12),
-                        _buildSummaryCard(theme, 'Tarefas', totalTasks.toString()),
+                        _buildSummaryCard(
+                          theme,
+                          'Tarefas',
+                          totalTasks.toString(),
+                        ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Controls
                   Row(
                     children: [
@@ -92,8 +109,14 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                           decoration: const InputDecoration(
                             prefixIcon: Icon(LucideIcons.search, size: 18),
                             hintText: 'Buscar voluntário...',
-                            contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(8),
+                              ),
+                            ),
                           ),
                           onChanged: (val) => setState(() => _search = val),
                         ),
@@ -101,7 +124,10 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                       const SizedBox(width: 12),
                       FilledButton.icon(
                         icon: const Icon(LucideIcons.plus, size: 16),
-                        label: const Text('Adicionar', style: TextStyle(fontSize: 12)),
+                        label: const Text(
+                          'Adicionar',
+                          style: TextStyle(fontSize: 12),
+                        ),
                         onPressed: () => _openForm(),
                       ),
                     ],
@@ -111,9 +137,16 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        const Text('Ordenar: ', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                        const Text(
+                          'Ordenar: ',
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
                         const SizedBox(width: 8),
-                        _buildSortBtn(_SortKey.totalHours, 'Total horas', theme),
+                        _buildSortBtn(
+                          _SortKey.totalHours,
+                          'Total horas',
+                          theme,
+                        ),
                         const SizedBox(width: 8),
                         _buildSortBtn(_SortKey.monthHours, 'Este mês', theme),
                         const SizedBox(width: 8),
@@ -127,27 +160,27 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
               ),
             ),
           ),
-          
+
           if (sortedVolunteers.isEmpty)
             const SliverFillRemaining(
               child: Center(
-                child: Text('Nenhum voluntário encontrado', style: TextStyle(color: Colors.grey)),
+                child: Text(
+                  'Nenhum voluntário encontrado',
+                  style: TextStyle(color: Colors.grey),
+                ),
               ),
             )
           else
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final vol = sortedVolunteers[index];
-                    return _buildVolunteerCard(vol, index, theme);
-                  },
-                  childCount: sortedVolunteers.length,
-                ),
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  final vol = sortedVolunteers[index];
+                  return _buildVolunteerCard(vol, index, theme);
+                }, childCount: sortedVolunteers.length),
               ),
             ),
-            
+
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),
@@ -168,9 +201,21 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
           padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 12.0),
           child: Column(
             children: [
-              Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(label, style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             ],
           ),
         ),
@@ -195,7 +240,9 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: isActive ? theme.colorScheme.primary : theme.colorScheme.surfaceContainerHighest,
+          color: isActive
+              ? theme.colorScheme.primary
+              : theme.colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
@@ -204,7 +251,9 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
               label,
               style: TextStyle(
                 fontSize: 12,
-                color: isActive ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
+                color: isActive
+                    ? theme.colorScheme.onPrimary
+                    : theme.colorScheme.onSurface,
               ),
             ),
             if (isActive) ...[
@@ -214,7 +263,7 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                 size: 14,
                 color: theme.colorScheme.onPrimary,
               ),
-            ]
+            ],
           ],
         ),
       ),
@@ -222,12 +271,23 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
   }
 
   Widget _buildVolunteerCard(Volunteer vol, int rank, ThemeData theme) {
-    final initials = vol.name.split(' ').map((n) => n.isNotEmpty ? n[0] : '').join().take(2).toUpperCase();
-    final medal = rank == 0 ? '🥇' : (rank == 1 ? '🥈' : (rank == 2 ? '🥉' : ''));
+    final initials = vol.name
+        .split(' ')
+        .map((n) => n.isNotEmpty ? n[0] : '')
+        .join()
+        .take(2)
+        .toUpperCase();
+    final medal = rank == 0
+        ? '🥇'
+        : (rank == 1 ? '🥈' : (rank == 2 ? '🥉' : ''));
     final isExpanded = _expandedId == vol.id;
-    
-    final progress = vol.monthTarget > 0 ? (vol.monthHours / vol.monthTarget).clamp(0.0, 1.0) : 0.0;
-    final progressColor = progress >= 1.0 ? Colors.green : (progress >= 0.6 ? Colors.orange : Colors.red);
+
+    final progress = vol.monthTarget > 0
+        ? (vol.monthHours / vol.monthTarget).clamp(0.0, 1.0)
+        : 0.0;
+    final progressColor = progress >= 1.0
+        ? Colors.green
+        : (progress >= 0.6 ? Colors.orange : Colors.red);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -251,18 +311,26 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                       radius: 24,
                       backgroundColor: theme.colorScheme.primary,
                       foregroundColor: theme.colorScheme.onPrimary,
-                      child: Text(initials, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      child: Text(
+                        initials,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
-                    if (medal.isNotEmpty && _sortKey == _SortKey.totalHours && !_sortAsc)
+                    if (medal.isNotEmpty &&
+                        _sortKey == _SortKey.totalHours &&
+                        !_sortAsc)
                       Positioned(
                         top: -4,
                         right: -4,
-                        child: Text(medal, style: const TextStyle(fontSize: 16)),
+                        child: Text(
+                          medal,
+                          style: const TextStyle(fontSize: 16),
+                        ),
                       ),
                   ],
                 ),
                 const SizedBox(width: 16),
-                
+
                 // Info
                 Expanded(
                   child: Column(
@@ -275,16 +343,28 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(vol.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                Text(
+                                  vol.name,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
                                 const SizedBox(height: 2),
                                 Text(
                                   '${vol.role} • desde ${vol.joinDate}',
-                                  style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
                                 ),
                                 if (vol.email.isNotEmpty)
                                   Text(
                                     vol.email,
-                                    style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant),
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
                                   ),
                               ],
                             ),
@@ -295,9 +375,15 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               PopupMenuButton<String>(
-                                icon: const Icon(LucideIcons.moreVertical, size: 20),
+                                icon: const Icon(
+                                  LucideIcons.moreVertical,
+                                  size: 20,
+                                ),
                                 padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                constraints: const BoxConstraints(
+                                  minWidth: 32,
+                                  minHeight: 32,
+                                ),
                                 onSelected: (value) {
                                   if (value == 'edit') {
                                     _openForm(vol);
@@ -320,17 +406,32 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                                     value: 'delete',
                                     child: Row(
                                       children: [
-                                        Icon(LucideIcons.trash2, size: 16, color: Colors.red),
+                                        Icon(
+                                          LucideIcons.trash2,
+                                          size: 16,
+                                          color: Colors.red,
+                                        ),
                                         SizedBox(width: 12),
-                                        Text('Remover', style: TextStyle(color: Colors.red)),
+                                        Text(
+                                          'Remover',
+                                          style: TextStyle(color: Colors.red),
+                                        ),
                                       ],
                                     ),
                                   ),
                                 ],
                               ),
                               IconButton(
-                                icon: Icon(isExpanded ? LucideIcons.chevronUp : LucideIcons.chevronDown, size: 20),
-                                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                icon: Icon(
+                                  isExpanded
+                                      ? LucideIcons.chevronUp
+                                      : LucideIcons.chevronDown,
+                                  size: 20,
+                                ),
+                                constraints: const BoxConstraints(
+                                  minWidth: 32,
+                                  minHeight: 32,
+                                ),
                                 padding: EdgeInsets.zero,
                                 onPressed: () {
                                   setState(() {
@@ -339,51 +440,84 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                                 },
                               ),
                             ],
-                          )
+                          ),
                         ],
                       ),
-                      
+
                       const SizedBox(height: 16),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Horas totais', style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
-                          Text('${vol.totalHours}h', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                          Text(
+                            'Horas totais',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          Text(
+                            '${vol.totalHours}h',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 4),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Participação este mês', style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
-                          Text('${vol.monthHours}h / ${vol.monthTarget}h', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                          Text(
+                            'Participação este mês',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          Text(
+                            '${vol.monthHours}h / ${vol.monthTarget}h',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 4),
                       LinearProgressIndicator(
                         value: progress,
                         color: progressColor,
-                        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                        backgroundColor:
+                            theme.colorScheme.surfaceContainerHighest,
                         minHeight: 8,
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      
+
                       const SizedBox(height: 12),
                       Wrap(
                         spacing: 12,
                         children: [
-                          _buildMiniStat(LucideIcons.calendar, '${vol.events} eventos'),
-                          _buildMiniStat(LucideIcons.trophy, '${vol.tasks} tarefas'),
+                          _buildMiniStat(
+                            LucideIcons.calendar,
+                            '${vol.events} eventos',
+                          ),
+                          _buildMiniStat(
+                            LucideIcons.trophy,
+                            '${vol.tasks} tarefas',
+                          ),
                           _buildMiniStat(LucideIcons.clock, vol.lastPresence),
                         ],
                       ),
-                      
+
                       if (vol.badges.isNotEmpty) ...[
                         const SizedBox(height: 12),
                         Wrap(
                           spacing: 6,
                           runSpacing: 6,
-                          children: vol.badges.map((b) => _buildBadge(b)).toList(),
+                          children: vol.badges
+                              .map((b) => _buildBadge(b))
+                              .toList(),
                         ),
                       ],
                     ],
@@ -392,12 +526,16 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
               ],
             ),
           ),
-          
+
           if (isExpanded)
             Container(
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                border: Border(top: BorderSide(color: theme.colorScheme.outlineVariant)),
+                color: theme.colorScheme.surfaceContainerHighest.withValues(
+                  alpha: 0.3,
+                ),
+                border: Border(
+                  top: BorderSide(color: theme.colorScheme.outlineVariant),
+                ),
               ),
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -405,25 +543,54 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
                 children: [
                   Row(
                     children: [
-                      Icon(LucideIcons.trendingUp, size: 16, color: theme.colorScheme.onSurfaceVariant),
+                      Icon(
+                        LucideIcons.trendingUp,
+                        size: 16,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                       const SizedBox(width: 8),
-                      const Text('Atividade Recente', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                      const Text(
+                        'Atividade Recente',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
                   if (vol.recentActivity.isEmpty)
-                    const Text('Nenhuma atividade registrada ainda.', style: TextStyle(fontSize: 14, color: Colors.grey))
+                    const Text(
+                      'Nenhuma atividade registrada ainda.',
+                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                    )
                   else
-                    ...vol.recentActivity.map((a) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(width: 45, child: Text(a.date, style: const TextStyle(fontSize: 12, color: Colors.grey))),
-                          Expanded(child: Text(a.action, style: const TextStyle(fontSize: 14))),
-                        ],
+                    ...vol.recentActivity.map(
+                      (a) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 45,
+                              child: Text(
+                                a.date,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                a.action,
+                                style: const TextStyle(fontSize: 14),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    )),
+                    ),
                 ],
               ),
             ),
@@ -455,7 +622,14 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
         children: [
           Text(badge.icon, style: const TextStyle(fontSize: 12)),
           const SizedBox(width: 4),
-          Text(badge.label, style: TextStyle(fontSize: 12, color: badge.textColor, fontWeight: FontWeight.bold)),
+          Text(
+            badge.label,
+            style: TextStyle(
+              fontSize: 12,
+              color: badge.textColor,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ],
       ),
     );
@@ -485,7 +659,9 @@ class _CoordinatorVolunteersScreenState extends ConsumerState<CoordinatorVolunte
       builder: (context) => AlertDialog(
         icon: const Icon(LucideIcons.trash2, color: Colors.red, size: 32),
         title: const Text('Remover voluntário?'),
-        content: const Text('O histórico de participação também será removido. Esta ação não pode ser desfeita.'),
+        content: const Text(
+          'O histórico de participação também será removido. Esta ação não pode ser desfeita.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -531,10 +707,15 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
     _roleCtrl = TextEditingController(text: v?.role ?? '');
     _emailCtrl = TextEditingController(text: v?.email ?? '');
     _phoneCtrl = TextEditingController(text: v?.phone ?? '');
-    _monthTargetCtrl = TextEditingController(text: (v?.monthTarget ?? 20).toString());
-    
-    final currentMonthYear = '${DateTime.now().month.toString().padLeft(2, '0')}/${DateTime.now().year}';
-    _joinDateCtrl = TextEditingController(text: v?.joinDate ?? currentMonthYear);
+    _monthTargetCtrl = TextEditingController(
+      text: (v?.monthTarget ?? 20).toString(),
+    );
+
+    final currentMonthYear =
+        '${DateTime.now().month.toString().padLeft(2, '0')}/${DateTime.now().year}';
+    _joinDateCtrl = TextEditingController(
+      text: v?.joinDate ?? currentMonthYear,
+    );
   }
 
   @override
@@ -550,32 +731,34 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
 
   void _submit() {
     if (_nameCtrl.text.trim().isEmpty) return;
-    
+
     final target = int.tryParse(_monthTargetCtrl.text) ?? 20;
-    
-    final volunteer = widget.initialVolunteer?.copyWith(
-      name: _nameCtrl.text.trim(),
-      role: _roleCtrl.text.trim(),
-      email: _emailCtrl.text.trim(),
-      phone: _phoneCtrl.text.trim(),
-      monthTarget: target,
-      joinDate: _joinDateCtrl.text.trim(),
-    ) ?? Volunteer(
-      id: 'vol_${DateTime.now().millisecondsSinceEpoch}',
-      name: _nameCtrl.text.trim(),
-      role: _roleCtrl.text.trim(),
-      email: _emailCtrl.text.trim(),
-      phone: _phoneCtrl.text.trim(),
-      totalHours: 0,
-      monthHours: 0,
-      monthTarget: target,
-      lastPresence: '—',
-      events: 0,
-      tasks: 0,
-      joinDate: _joinDateCtrl.text.trim(),
-      badges: [],
-      recentActivity: [],
-    );
+
+    final volunteer =
+        widget.initialVolunteer?.copyWith(
+          name: _nameCtrl.text.trim(),
+          role: _roleCtrl.text.trim(),
+          email: _emailCtrl.text.trim(),
+          phone: _phoneCtrl.text.trim(),
+          monthTarget: target,
+          joinDate: _joinDateCtrl.text.trim(),
+        ) ??
+        Volunteer(
+          id: 'vol_${DateTime.now().millisecondsSinceEpoch}',
+          name: _nameCtrl.text.trim(),
+          role: _roleCtrl.text.trim(),
+          email: _emailCtrl.text.trim(),
+          phone: _phoneCtrl.text.trim(),
+          totalHours: 0,
+          monthHours: 0,
+          monthTarget: target,
+          lastPresence: '—',
+          events: 0,
+          tasks: 0,
+          joinDate: _joinDateCtrl.text.trim(),
+          badges: [],
+          recentActivity: [],
+        );
 
     widget.onSave(volunteer);
     Navigator.pop(context);
@@ -585,7 +768,7 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    
+
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: Container(
@@ -602,8 +785,12 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  widget.initialVolunteer != null ? 'Editar Voluntário' : 'Novo Voluntário',
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  widget.initialVolunteer != null
+                      ? 'Editar Voluntário'
+                      : 'Novo Voluntário',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 IconButton(
                   icon: const Icon(LucideIcons.x),
@@ -614,12 +801,18 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
             const SizedBox(height: 16),
             TextField(
               controller: _nameCtrl,
-              decoration: const InputDecoration(labelText: 'Nome completo *', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'Nome completo *',
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _roleCtrl,
-              decoration: const InputDecoration(labelText: 'Função / Especialidade', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                labelText: 'Função / Especialidade',
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 16),
             Row(
@@ -628,7 +821,10 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
                   child: TextField(
                     controller: _emailCtrl,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(labelText: 'E-mail', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'E-mail',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -636,7 +832,10 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
                   child: TextField(
                     controller: _phoneCtrl,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(labelText: 'Telefone', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'Telefone',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
                 ),
               ],
@@ -648,14 +847,20 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
                   child: TextField(
                     controller: _monthTargetCtrl,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Meta mensal (horas)', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'Meta mensal (horas)',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: TextField(
                     controller: _joinDateCtrl,
-                    decoration: const InputDecoration(labelText: 'Data de entrada', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(
+                      labelText: 'Data de entrada',
+                      border: OutlineInputBorder(),
+                    ),
                   ),
                 ),
               ],
@@ -666,7 +871,9 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
-                    style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
                     child: const Text('Cancelar'),
                   ),
                 ),
@@ -674,7 +881,9 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
                 Expanded(
                   child: FilledButton(
                     onPressed: _submit,
-                    style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
                     child: const Text('Salvar'),
                   ),
                 ),

@@ -21,10 +21,7 @@ class VolunteerActivity {
   final String date;
   final String action;
 
-  const VolunteerActivity({
-    required this.date,
-    required this.action,
-  });
+  const VolunteerActivity({required this.date, required this.action});
 }
 
 class Volunteer {
@@ -110,14 +107,38 @@ final _initialVolunteers = [
     tasks: 67,
     joinDate: 'Mar 2025',
     badges: [
-      VolunteerBadge(label: '50 tarefas', icon: '✅', backgroundColor: Color(0xFFDCFCE7), textColor: Color(0xFF15803D)),
-      VolunteerBadge(label: '1 ano ativo', icon: '🌱', backgroundColor: Color(0xFFCCFBF1), textColor: Color(0xFF0F766E)),
-      VolunteerBadge(label: 'Plantadora Expert', icon: '🌿', backgroundColor: Color(0xFFD1FAE5), textColor: Color(0xFF047857)),
+      VolunteerBadge(
+        label: '50 tarefas',
+        icon: '✅',
+        backgroundColor: Color(0xFFDCFCE7),
+        textColor: Color(0xFF15803D),
+      ),
+      VolunteerBadge(
+        label: '1 ano ativo',
+        icon: '🌱',
+        backgroundColor: Color(0xFFCCFBF1),
+        textColor: Color(0xFF0F766E),
+      ),
+      VolunteerBadge(
+        label: 'Plantadora Expert',
+        icon: '🌿',
+        backgroundColor: Color(0xFFD1FAE5),
+        textColor: Color(0xFF047857),
+      ),
     ],
     recentActivity: [
-      VolunteerActivity(date: '10/06', action: 'Concluiu irrigação do Canteiro 3'),
-      VolunteerActivity(date: '07/06', action: 'Participou do Mutirão de Plantio'),
-      VolunteerActivity(date: '05/06', action: 'Registrou pragas no Canteiro 6'),
+      VolunteerActivity(
+        date: '10/06',
+        action: 'Concluiu irrigação do Canteiro 3',
+      ),
+      VolunteerActivity(
+        date: '07/06',
+        action: 'Participou do Mutirão de Plantio',
+      ),
+      VolunteerActivity(
+        date: '05/06',
+        action: 'Registrou pragas no Canteiro 6',
+      ),
     ],
   ),
   const Volunteer(
@@ -134,12 +155,28 @@ final _initialVolunteers = [
     tasks: 51,
     joinDate: 'Jun 2025',
     badges: [
-      VolunteerBadge(label: '25 colheitas', icon: '🌾', backgroundColor: Color(0xFFFEF3C7), textColor: Color(0xFFB45309)),
-      VolunteerBadge(label: '10 mutirões', icon: '👥', backgroundColor: Color(0xFFDBEAFE), textColor: Color(0xFF1D4ED8)),
+      VolunteerBadge(
+        label: '25 colheitas',
+        icon: '🌾',
+        backgroundColor: Color(0xFFFEF3C7),
+        textColor: Color(0xFFB45309),
+      ),
+      VolunteerBadge(
+        label: '10 mutirões',
+        icon: '👥',
+        backgroundColor: Color(0xFFDBEAFE),
+        textColor: Color(0xFF1D4ED8),
+      ),
     ],
     recentActivity: [
-      VolunteerActivity(date: '09/06', action: 'Colheita de tomates cereja — Canteiro 3'),
-      VolunteerActivity(date: '07/06', action: 'Aplicou adubo orgânico — Canteiro 5'),
+      VolunteerActivity(
+        date: '09/06',
+        action: 'Colheita de tomates cereja — Canteiro 3',
+      ),
+      VolunteerActivity(
+        date: '07/06',
+        action: 'Aplicou adubo orgânico — Canteiro 5',
+      ),
     ],
   ),
   const Volunteer(
@@ -156,11 +193,22 @@ final _initialVolunteers = [
     tasks: 38,
     joinDate: 'Ago 2025',
     badges: [
-      VolunteerBadge(label: 'Educadora', icon: '📚', backgroundColor: Color(0xFFF3E8FF), textColor: Color(0xFF7E22CE)),
+      VolunteerBadge(
+        label: 'Educadora',
+        icon: '📚',
+        backgroundColor: Color(0xFFF3E8FF),
+        textColor: Color(0xFF7E22CE),
+      ),
     ],
     recentActivity: [
-      VolunteerActivity(date: '08/06', action: 'Adicionou registro no Diário Agrícola'),
-      VolunteerActivity(date: '05/06', action: 'Limpou as ferramentas do depósito'),
+      VolunteerActivity(
+        date: '08/06',
+        action: 'Adicionou registro no Diário Agrícola',
+      ),
+      VolunteerActivity(
+        date: '05/06',
+        action: 'Limpou as ferramentas do depósito',
+      ),
     ],
   ),
   const Volunteer(
@@ -177,11 +225,22 @@ final _initialVolunteers = [
     tasks: 30,
     joinDate: 'Out 2025',
     badges: [
-      VolunteerBadge(label: 'Iniciante', icon: '🌱', backgroundColor: Color(0xFFF1F5F9), textColor: Color(0xFF334155)),
+      VolunteerBadge(
+        label: 'Iniciante',
+        icon: '🌱',
+        backgroundColor: Color(0xFFF1F5F9),
+        textColor: Color(0xFF334155),
+      ),
     ],
     recentActivity: [
-      VolunteerActivity(date: '10/06', action: 'Confirmou presença no Mutirão de 14/06'),
-      VolunteerActivity(date: '09/06', action: 'Transplante de mudas de alface — Canteiro 2'),
+      VolunteerActivity(
+        date: '10/06',
+        action: 'Confirmou presença no Mutirão de 14/06',
+      ),
+      VolunteerActivity(
+        date: '09/06',
+        action: 'Transplante de mudas de alface — Canteiro 2',
+      ),
     ],
   ),
   const Volunteer(
@@ -199,8 +258,14 @@ final _initialVolunteers = [
     joinDate: 'Jan 2026',
     badges: [],
     recentActivity: [
-      VolunteerActivity(date: '06/06', action: 'Preparou canteiro para novas mudas'),
-      VolunteerActivity(date: '03/06', action: 'Participou do Mutirão de Plantio'),
+      VolunteerActivity(
+        date: '06/06',
+        action: 'Preparou canteiro para novas mudas',
+      ),
+      VolunteerActivity(
+        date: '03/06',
+        action: 'Participou do Mutirão de Plantio',
+      ),
     ],
   ),
 ];
@@ -219,7 +284,7 @@ class Volunteers extends _$Volunteers {
   void updateVolunteer(Volunteer v) {
     state = [
       for (final curr in state)
-        if (curr.id == v.id) v else curr
+        if (curr.id == v.id) v else curr,
     ];
   }
 

@@ -22,6 +22,7 @@ import '../../features/coordinator/screens/volunteers_screen.dart';
 import '../../features/coordinator/screens/botanical_screen.dart';
 import '../../features/coordinator/screens/recurring_screen.dart';
 import '../../features/coordinator/screens/notifications_screen.dart';
+import '../../features/coordinator/screens/users_screen.dart';
 import '../../data/providers/auth_provider.dart';
 
 part 'app_router.g.dart';
@@ -47,7 +48,7 @@ GoRouter appRouter(AppRouterRef ref) {
       if (state.matchedLocation == '/volunteer') {
         return '/volunteer/dashboard';
       }
-      
+
       if (state.matchedLocation == '/coordinator') {
         return '/coordinator/overview';
       }
@@ -154,7 +155,9 @@ GoRouter appRouter(AppRouterRef ref) {
             routes: [
               GoRoute(
                 path: '/coordinator/forum',
-                builder: (context, state) => const Scaffold(body: Center(child: Text('Forum Screen Placeholder'))),
+                builder: (context, state) => const Scaffold(
+                  body: Center(child: Text('Forum Screen Placeholder')),
+                ),
               ),
             ],
           ),
@@ -183,7 +186,7 @@ GoRouter appRouter(AppRouterRef ref) {
       ),
       GoRoute(
         path: '/coordinator/users',
-        builder: (context, state) => const Scaffold(body: Center(child: Text('Users Screen Placeholder'))),
+        builder: (context, state) => const CoordinatorUsersScreen(),
       ),
     ],
   );

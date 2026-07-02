@@ -1,6 +1,13 @@
 enum NotificationLevel { urgent, warning, info }
 
-enum NotificationCategory { inventory, task, event, volunteer, botanical, occurrence }
+enum NotificationCategory {
+  inventory,
+  task,
+  event,
+  volunteer,
+  botanical,
+  occurrence,
+}
 
 class StaticNotification {
   final String id;

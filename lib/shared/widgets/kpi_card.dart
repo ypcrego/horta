@@ -80,7 +80,9 @@ class KpiCard extends StatelessWidget {
                     child: Text(
                       trendValue!,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: isTrendPositive ? Colors.green : colorScheme.error,
+                        color: isTrendPositive
+                            ? Colors.green
+                            : colorScheme.error,
                         fontWeight: FontWeight.w600,
                       ),
                       maxLines: 1,

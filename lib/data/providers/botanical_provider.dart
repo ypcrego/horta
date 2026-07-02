@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/plot_cycle.dart';
 
-final botanicalProvider = NotifierProvider<BotanicalNotifier, List<PlotCycle>>(() {
-  return BotanicalNotifier();
-});
+final botanicalProvider = NotifierProvider<BotanicalNotifier, List<PlotCycle>>(
+  () {
+    return BotanicalNotifier();
+  },
+);
 
 class BotanicalNotifier extends Notifier<List<PlotCycle>> {
   @override

@@ -13,14 +13,16 @@ class CoordinatorInventoryScreen extends ConsumerStatefulWidget {
   const CoordinatorInventoryScreen({super.key});
 
   @override
-  ConsumerState<CoordinatorInventoryScreen> createState() => _CoordinatorInventoryScreenState();
+  ConsumerState<CoordinatorInventoryScreen> createState() =>
+      _CoordinatorInventoryScreenState();
 }
 
-class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventoryScreen> {
+class _CoordinatorInventoryScreenState
+    extends ConsumerState<CoordinatorInventoryScreen> {
   // Local filter states
   String _search = '';
   String _filterCategory = 'Todos'; // Ferramentas, Sementes, Mudas, Insumos
-  String _filterStatus = 'Todos';   // OK, Baixo, Manutenção
+  String _filterStatus = 'Todos'; // OK, Baixo, Manutenção
 
   @override
   Widget build(BuildContext context) {
@@ -55,32 +57,44 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
 
     // Combine Tools and Plants into a generic structure for the list
     final List<Map<String, dynamic>> allItems = [
-      ...tools.map((t) => {
-            'id': t.id,
-            'name': t.name,
-            'category': 'Ferramentas',
-            'quantity': t.quantity,
-            'location': t.location,
-            'status': t.status == ToolStatus.maintenance ? 'Manutenção' : (t.quantity < 5 ? 'Baixo' : 'OK'),
-            'type': 'tool',
-            'raw': t,
-          }),
-      ...plants.map((p) => {
-            'id': p.id,
-            'name': p.name,
-            'category': p.type == PlantType.seed ? 'Sementes' : (p.type == PlantType.seedling ? 'Mudas' : 'Insumos'),
-            'quantity': p.quantity,
-            'location': p.location,
-            'status': p.quantity < 10 ? 'Baixo' : 'OK',
-            'type': 'plant',
-            'raw': p,
-          }),
+      ...tools.map(
+        (t) => {
+          'id': t.id,
+          'name': t.name,
+          'category': 'Ferramentas',
+          'quantity': t.quantity,
+          'location': t.location,
+          'status': t.status == ToolStatus.maintenance
+              ? 'Manutenção'
+              : (t.quantity < 5 ? 'Baixo' : 'OK'),
+          'type': 'tool',
+          'raw': t,
+        },
+      ),
+      ...plants.map(
+        (p) => {
+          'id': p.id,
+          'name': p.name,
+          'category': p.type == PlantType.seed
+              ? 'Sementes'
+              : (p.type == PlantType.seedling ? 'Mudas' : 'Insumos'),
+          'quantity': p.quantity,
+          'location': p.location,
+          'status': p.quantity < 10 ? 'Baixo' : 'OK',
+          'type': 'plant',
+          'raw': p,
+        },
+      ),
     ];
 
     final filtered = allItems.where((i) {
-      if (_filterCategory != 'Todos' && i['category'] != _filterCategory) return false;
-      if (_filterStatus != 'Todos' && i['status'] != _filterStatus) return false;
-      if (_search.isNotEmpty && !i['name'].toString().toLowerCase().contains(_search.toLowerCase())) return false;
+      if (_filterCategory != 'Todos' && i['category'] != _filterCategory)
+        return false;
+      if (_filterStatus != 'Todos' && i['status'] != _filterStatus)
+        return false;
+      if (_search.isNotEmpty &&
+          !i['name'].toString().toLowerCase().contains(_search.toLowerCase()))
+        return false;
       return true;
     }).toList();
 
@@ -93,13 +107,33 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
           clipBehavior: Clip.none,
           child: Row(
             children: [
-              _buildSummaryCard('Ferramentas', LucideIcons.wrench, tools.length, tools.where((t) => t.status == ToolStatus.maintenance).length),
+              _buildSummaryCard(
+                'Ferramentas',
+                LucideIcons.wrench,
+                tools.length,
+                tools.where((t) => t.status == ToolStatus.maintenance).length,
+              ),
               const SizedBox(width: 12),
-              _buildSummaryCard('Sementes', LucideIcons.leaf, plants.where((p) => p.type == PlantType.seed).length, 0),
+              _buildSummaryCard(
+                'Sementes',
+                LucideIcons.leaf,
+                plants.where((p) => p.type == PlantType.seed).length,
+                0,
+              ),
               const SizedBox(width: 12),
-              _buildSummaryCard('Mudas', LucideIcons.sprout, plants.where((p) => p.type == PlantType.seedling).length, 0),
+              _buildSummaryCard(
+                'Mudas',
+                LucideIcons.sprout,
+                plants.where((p) => p.type == PlantType.seedling).length,
+                0,
+              ),
               const SizedBox(width: 12),
-              _buildSummaryCard('Insumos', LucideIcons.flaskConical, plants.where((p) => p.type == PlantType.insumo).length, 0),
+              _buildSummaryCard(
+                'Insumos',
+                LucideIcons.flaskConical,
+                plants.where((p) => p.type == PlantType.insumo).length,
+                0,
+              ),
             ],
           ),
         ),
@@ -115,7 +149,9 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                     prefixIcon: Icon(LucideIcons.search, size: 18),
                     hintText: 'Buscar...',
                     contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
                   ),
                   onChanged: (val) => setState(() => _search = val),
                 ),
@@ -130,7 +166,10 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                   },
                   dropdownMenuEntries: const [
                     DropdownMenuEntry(value: 'Todos', label: 'Todas'),
-                    DropdownMenuEntry(value: 'Ferramentas', label: 'Ferramentas'),
+                    DropdownMenuEntry(
+                      value: 'Ferramentas',
+                      label: 'Ferramentas',
+                    ),
                     DropdownMenuEntry(value: 'Sementes', label: 'Sementes'),
                     DropdownMenuEntry(value: 'Mudas', label: 'Mudas'),
                     DropdownMenuEntry(value: 'Insumos', label: 'Insumos'),
@@ -138,7 +177,9 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                   expandedInsets: EdgeInsets.zero,
                   inputDecorationTheme: const InputDecorationTheme(
                     contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
                   ),
                 ),
               ),
@@ -159,7 +200,9 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                   expandedInsets: EdgeInsets.zero,
                   inputDecorationTheme: const InputDecorationTheme(
                     contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
                   ),
                 ),
               ),
@@ -167,7 +210,9 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
               FilledButton.icon(
                 icon: const Icon(LucideIcons.plus, size: 16),
                 label: const Text('Novo Item', style: TextStyle(fontSize: 12)),
-                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                ),
                 onPressed: () => _openItemForm(),
               ),
             ],
@@ -176,7 +221,10 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
         const SizedBox(height: 16),
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 8.0,
+            ),
             itemCount: filtered.length,
             itemBuilder: (context, index) {
               final item = filtered[index];
@@ -198,13 +246,29 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(item['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                              Text(
+                                item['name'],
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                ),
+                              ),
                               const SizedBox(height: 4),
-                              Text('${item['category']} • ${item['location']}', style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurfaceVariant)),
+                              Text(
+                                '${item['category']} • ${item['location']}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
                               const SizedBox(height: 8),
                               StatusBadge(
                                 label: item['status'],
-                                color: item['status'] == 'OK' ? Colors.green : (item['status'] == 'Baixo' ? Colors.red : Colors.orange),
+                                color: item['status'] == 'OK'
+                                    ? Colors.green
+                                    : (item['status'] == 'Baixo'
+                                          ? Colors.red
+                                          : Colors.orange),
                               ),
                             ],
                           ),
@@ -212,9 +276,12 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                         const SizedBox(width: 8),
                         Container(
                           decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+                            color: theme.colorScheme.surfaceContainerHighest
+                                .withValues(alpha: 0.3),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: theme.colorScheme.outlineVariant),
+                            border: Border.all(
+                              color: theme.colorScheme.outlineVariant,
+                            ),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -222,34 +289,71 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                               IconButton(
                                 icon: const Icon(LucideIcons.minus, size: 16),
                                 padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                constraints: const BoxConstraints(
+                                  minWidth: 32,
+                                  minHeight: 32,
+                                ),
                                 onPressed: () {
                                   if (item['quantity'] > 0) {
                                     if (item['type'] == 'tool') {
                                       final tool = item['raw'] as Tool;
-                                      ref.read(toolsProvider.notifier).updateTool(tool.copyWith(quantity: tool.quantity - 1));
+                                      ref
+                                          .read(toolsProvider.notifier)
+                                          .updateTool(
+                                            tool.copyWith(
+                                              quantity: tool.quantity - 1,
+                                            ),
+                                          );
                                     } else {
                                       final plant = item['raw'] as Plant;
-                                      ref.read(plantsProvider.notifier).updatePlant(plant.copyWith(quantity: plant.quantity - 1));
+                                      ref
+                                          .read(plantsProvider.notifier)
+                                          .updatePlant(
+                                            plant.copyWith(
+                                              quantity: plant.quantity - 1,
+                                            ),
+                                          );
                                     }
                                   }
                                 },
                               ),
                               SizedBox(
                                 width: 28,
-                                child: Text('${item['quantity']}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
+                                child: Text(
+                                  '${item['quantity']}',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
                               IconButton(
                                 icon: const Icon(LucideIcons.plus, size: 16),
                                 padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                constraints: const BoxConstraints(
+                                  minWidth: 32,
+                                  minHeight: 32,
+                                ),
                                 onPressed: () {
                                   if (item['type'] == 'tool') {
                                     final tool = item['raw'] as Tool;
-                                    ref.read(toolsProvider.notifier).updateTool(tool.copyWith(quantity: tool.quantity + 1));
+                                    ref
+                                        .read(toolsProvider.notifier)
+                                        .updateTool(
+                                          tool.copyWith(
+                                            quantity: tool.quantity + 1,
+                                          ),
+                                        );
                                   } else {
                                     final plant = item['raw'] as Plant;
-                                    ref.read(plantsProvider.notifier).updatePlant(plant.copyWith(quantity: plant.quantity + 1));
+                                    ref
+                                        .read(plantsProvider.notifier)
+                                        .updatePlant(
+                                          plant.copyWith(
+                                            quantity: plant.quantity + 1,
+                                          ),
+                                        );
                                   }
                                 },
                               ),
@@ -257,7 +361,11 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Icon(LucideIcons.chevronRight, size: 20, color: Colors.grey),
+                        const Icon(
+                          LucideIcons.chevronRight,
+                          size: 20,
+                          color: Colors.grey,
+                        ),
                       ],
                     ),
                   ),
@@ -292,16 +400,42 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                   if (alerts > 0) ...[
                     const Spacer(),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                      decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(4)),
-                      child: Text('$alerts', style: const TextStyle(color: Colors.red, fontSize: 10, fontWeight: FontWeight.bold)),
-                    )
-                  ]
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.red.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        '$alerts',
+                        style: const TextStyle(
+                          color: Colors.red,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 8),
-              Text('$count', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-              Text(title, style: TextStyle(fontSize: 10, color: theme.colorScheme.onSurfaceVariant), overflow: TextOverflow.ellipsis),
+              Text(
+                '$count',
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 10,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),
@@ -315,7 +449,10 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
 
     if (requests.isEmpty) {
       return Center(
-        child: Text('Nenhuma solicitação encontrada.', style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
+        child: Text(
+          'Nenhuma solicitação encontrada.',
+          style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+        ),
       );
     }
 
@@ -329,10 +466,22 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
         Color statusColor;
         String statusLabel;
         switch (req.status) {
-          case ReqStatus.pending: statusColor = Colors.orange; statusLabel = 'Pendente'; break;
-          case ReqStatus.approved: statusColor = Colors.green; statusLabel = 'Aprovado'; break;
-          case ReqStatus.denied: statusColor = Colors.red; statusLabel = 'Negado'; break;
-          case ReqStatus.returned: statusColor = Colors.grey; statusLabel = 'Devolvido'; break;
+          case ReqStatus.pending:
+            statusColor = Colors.orange;
+            statusLabel = 'Pendente';
+            break;
+          case ReqStatus.approved:
+            statusColor = Colors.green;
+            statusLabel = 'Aprovado';
+            break;
+          case ReqStatus.denied:
+            statusColor = Colors.red;
+            statusLabel = 'Negado';
+            break;
+          case ReqStatus.returned:
+            statusColor = Colors.grey;
+            statusLabel = 'Devolvido';
+            break;
         }
 
         return Card(
@@ -349,20 +498,38 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(req.volunteer, style: const TextStyle(fontWeight: FontWeight.bold)),
+                    Text(
+                      req.volunteer,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                     StatusBadge(label: statusLabel, color: statusColor),
                   ],
                 ),
                 const SizedBox(height: 8),
-                Text('${req.qty}x ${req.toolName}', style: theme.textTheme.titleMedium),
+                Text(
+                  '${req.qty}x ${req.toolName}',
+                  style: theme.textTheme.titleMedium,
+                ),
                 const SizedBox(height: 4),
-                Text('Motivo: ${req.reason}', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                Text(
+                  'Motivo: ${req.reason}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(LucideIcons.calendar, size: 14, color: Colors.grey),
+                    const Icon(
+                      LucideIcons.calendar,
+                      size: 14,
+                      color: Colors.grey,
+                    ),
                     const SizedBox(width: 4),
-                    Text('Solicitado: ${req.requestedAt}', style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                    Text(
+                      'Solicitado: ${req.requestedAt}',
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
                   ],
                 ),
                 if (isPending) ...[
@@ -372,20 +539,31 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
                     children: [
                       TextButton(
                         onPressed: () {
-                          ref.read(inventoryRequestsProvider.notifier).updateRequest(req.copyWith(status: ReqStatus.denied));
+                          ref
+                              .read(inventoryRequestsProvider.notifier)
+                              .updateRequest(
+                                req.copyWith(status: ReqStatus.denied),
+                              );
                         },
-                        child: const Text('Negar', style: TextStyle(color: Colors.red)),
+                        child: const Text(
+                          'Negar',
+                          style: TextStyle(color: Colors.red),
+                        ),
                       ),
                       const SizedBox(width: 8),
                       FilledButton(
                         onPressed: () {
-                          ref.read(inventoryRequestsProvider.notifier).updateRequest(req.copyWith(status: ReqStatus.approved));
+                          ref
+                              .read(inventoryRequestsProvider.notifier)
+                              .updateRequest(
+                                req.copyWith(status: ReqStatus.approved),
+                              );
                         },
                         child: const Text('Aprovar'),
                       ),
                     ],
                   ),
-                ]
+                ],
               ],
             ),
           ),
@@ -397,12 +575,48 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
   Widget _buildHistoryTab(BuildContext context) {
     // Hardcoded mock history to match React exactly
     final history = [
-      {'action': 'retirada', 'item': 'Muda de rúcula', 'volunteer': 'Maria Souza', 'qty': 10, 'date': 'Ontem, 14:22'},
-      {'action': 'retirada', 'item': 'Calda bordalesa', 'volunteer': 'Pedro Costa', 'qty': 1, 'date': 'Ontem, 16:05'},
-      {'action': 'devolução', 'item': 'Regador 10L', 'volunteer': 'João Ferreira', 'qty': 2, 'date': '10/06, 17:00'},
-      {'action': 'baixa', 'item': 'Semente de cenoura', 'volunteer': 'Sistema', 'qty': 3, 'date': '08/06, 10:00'},
-      {'action': 'manutenção', 'item': 'Tesoura de poda', 'volunteer': 'Ana Lima', 'qty': 1, 'date': '07/06, 08:30'},
-      {'action': 'cadastro', 'item': 'Muda de brócolis', 'volunteer': 'Sistema', 'qty': 20, 'date': '05/06, 09:00'},
+      {
+        'action': 'retirada',
+        'item': 'Muda de rúcula',
+        'volunteer': 'Maria Souza',
+        'qty': 10,
+        'date': 'Ontem, 14:22',
+      },
+      {
+        'action': 'retirada',
+        'item': 'Calda bordalesa',
+        'volunteer': 'Pedro Costa',
+        'qty': 1,
+        'date': 'Ontem, 16:05',
+      },
+      {
+        'action': 'devolução',
+        'item': 'Regador 10L',
+        'volunteer': 'João Ferreira',
+        'qty': 2,
+        'date': '10/06, 17:00',
+      },
+      {
+        'action': 'baixa',
+        'item': 'Semente de cenoura',
+        'volunteer': 'Sistema',
+        'qty': 3,
+        'date': '08/06, 10:00',
+      },
+      {
+        'action': 'manutenção',
+        'item': 'Tesoura de poda',
+        'volunteer': 'Ana Lima',
+        'qty': 1,
+        'date': '07/06, 08:30',
+      },
+      {
+        'action': 'cadastro',
+        'item': 'Muda de brócolis',
+        'volunteer': 'Sistema',
+        'qty': 20,
+        'date': '05/06, 09:00',
+      },
     ];
 
     return ListView.builder(
@@ -414,13 +628,25 @@ class _CoordinatorInventoryScreenState extends ConsumerState<CoordinatorInventor
         final isDevolucao = h['action'] == 'devolução';
         final isBaixa = h['action'] == 'baixa';
         final isManutencao = h['action'] == 'manutenção';
-        
+
         IconData icon = LucideIcons.plus;
         Color color = Colors.purple;
-        if (isRetirada) { icon = LucideIcons.chevronRight; color = Colors.blue; }
-        if (isDevolucao) { icon = LucideIcons.check; color = Colors.green; }
-        if (isBaixa) { icon = LucideIcons.minus; color = Colors.red; }
-        if (isManutencao) { icon = LucideIcons.wrench; color = Colors.orange; }
+        if (isRetirada) {
+          icon = LucideIcons.chevronRight;
+          color = Colors.blue;
+        }
+        if (isDevolucao) {
+          icon = LucideIcons.check;
+          color = Colors.green;
+        }
+        if (isBaixa) {
+          icon = LucideIcons.minus;
+          color = Colors.red;
+        }
+        if (isManutencao) {
+          icon = LucideIcons.wrench;
+          color = Colors.orange;
+        }
 
         return ListTile(
           leading: CircleAvatar(
@@ -510,15 +736,17 @@ class _ItemFormModalState extends State<_ItemFormModal> {
   late TextEditingController _quantityController;
   String _category = 'Ferramentas';
   ToolStatus _toolStatus = ToolStatus.available;
-  
+
   @override
   void initState() {
     super.initState();
     final item = widget.initialItem;
     _nameController = TextEditingController(text: item?['name'] ?? '');
     _locationController = TextEditingController(text: item?['location'] ?? '');
-    _quantityController = TextEditingController(text: (item?['quantity'] ?? 1).toString());
-    
+    _quantityController = TextEditingController(
+      text: (item?['quantity'] ?? 1).toString(),
+    );
+
     if (item != null) {
       _category = item['category'];
       if (item['type'] == 'tool') {
@@ -539,27 +767,31 @@ class _ItemFormModalState extends State<_ItemFormModal> {
     if (_nameController.text.trim().isEmpty) return;
     final qty = int.tryParse(_quantityController.text) ?? 1;
     final isTool = _category == 'Ferramentas';
-    
+
     final formData = {
-      'id': widget.initialItem?['id'] ?? 'item_${DateTime.now().millisecondsSinceEpoch}',
+      'id':
+          widget.initialItem?['id'] ??
+          'item_${DateTime.now().millisecondsSinceEpoch}',
       'name': _nameController.text.trim(),
       'location': _locationController.text.trim(),
       'quantity': qty,
       'category': _category,
     };
-    
+
     if (isTool) {
       formData['status'] = _toolStatus;
     } else {
-      formData['type'] = _category == 'Sementes' ? PlantType.seed : (_category == 'Mudas' ? PlantType.seedling : PlantType.insumo);
+      formData['type'] = _category == 'Sementes'
+          ? PlantType.seed
+          : (_category == 'Mudas' ? PlantType.seedling : PlantType.insumo);
       formData['unit'] = 'unidades';
       formData['season'] = 'Ano todo';
     }
-    
+
     widget.onSave(formData, isTool);
     Navigator.pop(context);
   }
-  
+
   void _confirmDelete() {
     showDialog(
       context: context,
@@ -567,13 +799,19 @@ class _ItemFormModalState extends State<_ItemFormModal> {
         title: const Text('Excluir item?'),
         content: const Text('Tem certeza de que deseja excluir este item?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () {
               Navigator.pop(context); // Close dialog
               if (widget.onDelete != null && widget.initialItem != null) {
-                widget.onDelete!(widget.initialItem!['id'], widget.initialItem!['type'] == 'tool');
+                widget.onDelete!(
+                  widget.initialItem!['id'],
+                  widget.initialItem!['type'] == 'tool',
+                );
               }
               Navigator.pop(this.context); // Close bottom sheet
             },
@@ -588,7 +826,7 @@ class _ItemFormModalState extends State<_ItemFormModal> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    
+
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: Container(
@@ -606,7 +844,9 @@ class _ItemFormModalState extends State<_ItemFormModal> {
               children: [
                 Text(
                   widget.initialItem != null ? 'Editar Item' : 'Novo Item',
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 IconButton(
                   icon: const Icon(LucideIcons.x),
@@ -619,7 +859,9 @@ class _ItemFormModalState extends State<_ItemFormModal> {
               controller: _nameController,
               decoration: const InputDecoration(
                 labelText: 'Nome *',
-                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -634,14 +876,19 @@ class _ItemFormModalState extends State<_ItemFormModal> {
                       if (val != null) setState(() => _category = val);
                     },
                     dropdownMenuEntries: const [
-                      DropdownMenuEntry(value: 'Ferramentas', label: 'Ferramentas'),
+                      DropdownMenuEntry(
+                        value: 'Ferramentas',
+                        label: 'Ferramentas',
+                      ),
                       DropdownMenuEntry(value: 'Sementes', label: 'Sementes'),
                       DropdownMenuEntry(value: 'Mudas', label: 'Mudas'),
                       DropdownMenuEntry(value: 'Insumos', label: 'Insumos'),
                     ],
                     expandedInsets: EdgeInsets.zero,
                     inputDecorationTheme: const InputDecorationTheme(
-                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                      ),
                     ),
                   ),
                 ),
@@ -652,7 +899,9 @@ class _ItemFormModalState extends State<_ItemFormModal> {
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
                       labelText: 'Qtd.',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                      ),
                     ),
                   ),
                 ),
@@ -668,12 +917,17 @@ class _ItemFormModalState extends State<_ItemFormModal> {
                 },
                 dropdownMenuEntries: const [
                   DropdownMenuEntry(value: ToolStatus.available, label: 'OK'),
-                  DropdownMenuEntry(value: ToolStatus.maintenance, label: 'Manutenção'),
+                  DropdownMenuEntry(
+                    value: ToolStatus.maintenance,
+                    label: 'Manutenção',
+                  ),
                   DropdownMenuEntry(value: ToolStatus.inUse, label: 'Em Uso'),
                 ],
                 expandedInsets: EdgeInsets.zero,
                 inputDecorationTheme: const InputDecorationTheme(
-                  border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
                 ),
               ),
             ],
@@ -682,7 +936,9 @@ class _ItemFormModalState extends State<_ItemFormModal> {
               controller: _locationController,
               decoration: const InputDecoration(
                 labelText: 'Local',
-                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -694,7 +950,9 @@ class _ItemFormModalState extends State<_ItemFormModal> {
                       foregroundColor: Colors.red,
                       side: const BorderSide(color: Colors.red),
                       padding: const EdgeInsets.all(16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     onPressed: _confirmDelete,
                     child: const Icon(LucideIcons.trash2, size: 20),
@@ -706,7 +964,9 @@ class _ItemFormModalState extends State<_ItemFormModal> {
                     onPressed: _submit,
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     child: const Text('Salvar'),
                   ),

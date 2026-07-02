@@ -11,13 +11,15 @@ class CoordinatorTasksScreen extends ConsumerStatefulWidget {
   const CoordinatorTasksScreen({super.key});
 
   @override
-  ConsumerState<CoordinatorTasksScreen> createState() => _CoordinatorTasksScreenState();
+  ConsumerState<CoordinatorTasksScreen> createState() =>
+      _CoordinatorTasksScreenState();
 }
 
-class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen> {
+class _CoordinatorTasksScreenState
+    extends ConsumerState<CoordinatorTasksScreen> {
   String _searchQuery = '';
   String _selectedVolunteer = 'Todos';
-  
+
   static const _volunteers = [
     'Todos',
     'Ana Lima',
@@ -25,22 +27,31 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
     'Maria Souza',
     'Pedro Costa',
     'João Ferreira',
-    'João Silva'
+    'João Silva',
   ];
 
   @override
   Widget build(BuildContext context) {
     final tasks = ref.watch(tasksProvider);
-    
+
     final filteredTasks = tasks.where((t) {
-      final matchesSearch = t.title.toLowerCase().contains(_searchQuery.toLowerCase());
-      final matchesVolunteer = _selectedVolunteer == 'Todos' || t.volunteer == _selectedVolunteer;
+      final matchesSearch = t.title.toLowerCase().contains(
+        _searchQuery.toLowerCase(),
+      );
+      final matchesVolunteer =
+          _selectedVolunteer == 'Todos' || t.volunteer == _selectedVolunteer;
       return matchesSearch && matchesVolunteer;
     }).toList();
-    
-    final todoTasks = filteredTasks.where((t) => t.status == TaskStatus.todo).toList();
-    final inProgressTasks = filteredTasks.where((t) => t.status == TaskStatus.inProgress).toList();
-    final doneTasks = filteredTasks.where((t) => t.status == TaskStatus.done).toList();
+
+    final todoTasks = filteredTasks
+        .where((t) => t.status == TaskStatus.todo)
+        .toList();
+    final inProgressTasks = filteredTasks
+        .where((t) => t.status == TaskStatus.inProgress)
+        .toList();
+    final doneTasks = filteredTasks
+        .where((t) => t.status == TaskStatus.done)
+        .toList();
 
     return DefaultTabController(
       length: 3,
@@ -58,7 +69,10 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 8.0,
+                  ),
                   child: Row(
                     children: [
                       Expanded(
@@ -67,12 +81,15 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
                           decoration: InputDecoration(
                             hintText: 'Buscar tarefa...',
                             prefixIcon: const Icon(Icons.search),
-                            contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 0,
+                            ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          onChanged: (val) => setState(() => _searchQuery = val),
+                          onChanged: (val) =>
+                              setState(() => _searchQuery = val),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -80,7 +97,10 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
                         flex: 1,
                         child: DropdownButtonFormField<String>(
                           decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 0,
+                            ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -88,10 +108,19 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
                           isExpanded: true,
                           initialValue: _selectedVolunteer,
                           items: _volunteers
-                              .map((v) => DropdownMenuItem(value: v, child: Text(v, overflow: TextOverflow.ellipsis)))
+                              .map(
+                                (v) => DropdownMenuItem(
+                                  value: v,
+                                  child: Text(
+                                    v,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              )
                               .toList(),
                           onChanged: (val) {
-                            if (val != null) setState(() => _selectedVolunteer = val);
+                            if (val != null)
+                              setState(() => _selectedVolunteer = val);
                           },
                         ),
                       ),
@@ -116,7 +145,9 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
               onEdit: (task) => _showTaskForm(context, task),
               onDelete: (task) => _confirmDelete(context, task),
               onStatusChange: (task, newStatus) {
-                ref.read(tasksProvider.notifier).updateTask(task.copyWith(status: newStatus));
+                ref
+                    .read(tasksProvider.notifier)
+                    .updateTask(task.copyWith(status: newStatus));
               },
             ),
             _TaskListTab(
@@ -124,7 +155,9 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
               onEdit: (task) => _showTaskForm(context, task),
               onDelete: (task) => _confirmDelete(context, task),
               onStatusChange: (task, newStatus) {
-                ref.read(tasksProvider.notifier).updateTask(task.copyWith(status: newStatus));
+                ref
+                    .read(tasksProvider.notifier)
+                    .updateTask(task.copyWith(status: newStatus));
               },
             ),
             _TaskListTab(
@@ -132,7 +165,9 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
               onEdit: (task) => _showTaskForm(context, task),
               onDelete: (task) => _confirmDelete(context, task),
               onStatusChange: (task, newStatus) {
-                ref.read(tasksProvider.notifier).updateTask(task.copyWith(status: newStatus));
+                ref
+                    .read(tasksProvider.notifier)
+                    .updateTask(task.copyWith(status: newStatus));
               },
             ),
           ],
@@ -140,7 +175,7 @@ class _CoordinatorTasksScreenState extends ConsumerState<CoordinatorTasksScreen>
       ),
     );
   }
-  
+
   void _confirmDelete(BuildContext context, SharedTask task) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -187,7 +222,8 @@ class _TaskListTab extends StatefulWidget {
   State<_TaskListTab> createState() => _TaskListTabState();
 }
 
-class _TaskListTabState extends State<_TaskListTab> with AutomaticKeepAliveClientMixin {
+class _TaskListTabState extends State<_TaskListTab>
+    with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -234,46 +270,50 @@ class _TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     Widget? background;
     Widget? secondaryBackground;
-    
+
     if (task.status == TaskStatus.todo) {
       background = _buildSwipeBackground(
-        color: Colors.amber.shade600, 
-        icon: Icons.arrow_forward, 
-        label: 'Iniciar', 
-        alignment: Alignment.centerLeft
+        color: Colors.amber.shade600,
+        icon: Icons.arrow_forward,
+        label: 'Iniciar',
+        alignment: Alignment.centerLeft,
       );
       secondaryBackground = _buildSwipeBackground(
-        color: Colors.green.shade600, 
-        icon: Icons.check, 
-        label: 'Concluir', 
-        alignment: Alignment.centerRight
+        color: Colors.green.shade600,
+        icon: Icons.check,
+        label: 'Concluir',
+        alignment: Alignment.centerRight,
       );
     } else if (task.status == TaskStatus.inProgress) {
       background = _buildSwipeBackground(
-        color: Colors.grey.shade600, 
-        icon: Icons.arrow_back, 
-        label: 'A Fazer', 
-        alignment: Alignment.centerLeft
+        color: Colors.grey.shade600,
+        icon: Icons.arrow_back,
+        label: 'A Fazer',
+        alignment: Alignment.centerLeft,
       );
       secondaryBackground = _buildSwipeBackground(
-        color: Colors.green.shade600, 
-        icon: Icons.check, 
-        label: 'Concluir', 
-        alignment: Alignment.centerRight
+        color: Colors.green.shade600,
+        icon: Icons.check,
+        label: 'Concluir',
+        alignment: Alignment.centerRight,
       );
     } else if (task.status == TaskStatus.done) {
       background = _buildSwipeBackground(
-        color: Colors.amber.shade600, 
-        icon: Icons.arrow_back, 
-        label: 'Andamento', 
-        alignment: Alignment.centerLeft
+        color: Colors.amber.shade600,
+        icon: Icons.arrow_back,
+        label: 'Andamento',
+        alignment: Alignment.centerLeft,
       );
     }
 
-    final initials = task.volunteer.split(' ').map((e) => e.isNotEmpty ? e[0] : '').take(2).join();
+    final initials = task.volunteer
+        .split(' ')
+        .map((e) => e.isNotEmpty ? e[0] : '')
+        .take(2)
+        .join();
 
     return Dismissible(
       key: ValueKey('task_${task.id}_${task.status}'),
@@ -338,7 +378,7 @@ class _TaskCard extends StatelessWidget {
                 if (task.description.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(
-                    task.description, 
+                    task.description,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -355,7 +395,10 @@ class _TaskCard extends StatelessWidget {
                       foregroundColor: theme.colorScheme.onPrimaryContainer,
                       child: Text(
                         initials,
-                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -378,20 +421,32 @@ class _TaskCard extends StatelessWidget {
                     Row(
                       children: [
                         if (task.plot.isNotEmpty) ...[
-                          Icon(Icons.map_outlined, size: 14, color: theme.colorScheme.primary),
+                          Icon(
+                            Icons.map_outlined,
+                            size: 14,
+                            color: theme.colorScheme.primary,
+                          ),
                           const SizedBox(width: 4),
                           Text(
-                            task.plot, 
-                            style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                            task.plot,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                           const SizedBox(width: 16),
                         ],
                         if (task.dueDate.isNotEmpty) ...[
-                          Icon(Icons.calendar_today_outlined, size: 14, color: theme.colorScheme.primary),
+                          Icon(
+                            Icons.calendar_today_outlined,
+                            size: 14,
+                            color: theme.colorScheme.primary,
+                          ),
                           const SizedBox(width: 4),
                           Text(
-                            task.dueDate, 
-                            style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
+                            task.dueDate,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ],
                       ],
@@ -399,21 +454,29 @@ class _TaskCard extends StatelessWidget {
                     Row(
                       children: [
                         IconButton(
-                          icon: Icon(Icons.edit_outlined, size: 18, color: theme.colorScheme.primary),
+                          icon: Icon(
+                            Icons.edit_outlined,
+                            size: 18,
+                            color: theme.colorScheme.primary,
+                          ),
                           onPressed: onEdit,
                           constraints: const BoxConstraints(),
                           padding: const EdgeInsets.all(4),
                           visualDensity: VisualDensity.compact,
                         ),
                         IconButton(
-                          icon: Icon(Icons.delete_outline, size: 18, color: theme.colorScheme.error),
+                          icon: Icon(
+                            Icons.delete_outline,
+                            size: 18,
+                            color: theme.colorScheme.error,
+                          ),
                           onPressed: onDelete,
                           constraints: const BoxConstraints(),
                           padding: const EdgeInsets.all(4),
                           visualDensity: VisualDensity.compact,
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ],
@@ -446,7 +509,10 @@ class _TaskCard extends StatelessWidget {
           if (isLeft) const SizedBox(width: 8),
           Text(
             label,
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           if (!isLeft) const SizedBox(width: 8),
           if (!isLeft) Icon(icon, color: Colors.white),
@@ -478,7 +544,7 @@ class _TaskForm extends ConsumerStatefulWidget {
 
 class _TaskFormState extends ConsumerState<_TaskForm> {
   final _formKey = GlobalKey<FormState>();
-  
+
   late String _title;
   late String _volunteer;
   late String _plot;
@@ -493,7 +559,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     'Maria Souza',
     'Pedro Costa',
     'João Ferreira',
-    'João Silva'
+    'João Silva',
   ];
 
   @override
@@ -511,7 +577,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   void _save() {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-      
+
       final newTask = SharedTask(
         id: widget.task?.id ?? DateTime.now().toIso8601String(),
         title: _title,
@@ -551,8 +617,13 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
               const SizedBox(height: 16),
               TextFormField(
                 initialValue: _title,
-                decoration: const InputDecoration(labelText: 'Título *', border: OutlineInputBorder()),
-                validator: (val) => val == null || val.trim().isEmpty ? 'Campo obrigatório' : null,
+                decoration: const InputDecoration(
+                  labelText: 'Título *',
+                  border: OutlineInputBorder(),
+                ),
+                validator: (val) => val == null || val.trim().isEmpty
+                    ? 'Campo obrigatório'
+                    : null,
                 onSaved: (val) => _title = val!.trim(),
               ),
               const SizedBox(height: 16),
@@ -561,8 +632,18 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   Expanded(
                     child: DropdownButtonFormField<String>(
                       initialValue: _volunteer,
-                      decoration: const InputDecoration(labelText: 'Voluntário', border: OutlineInputBorder()),
-                      items: _volunteers.map((v) => DropdownMenuItem(value: v, child: Text(v, overflow: TextOverflow.ellipsis))).toList(),
+                      decoration: const InputDecoration(
+                        labelText: 'Voluntário',
+                        border: OutlineInputBorder(),
+                      ),
+                      items: _volunteers
+                          .map(
+                            (v) => DropdownMenuItem(
+                              value: v,
+                              child: Text(v, overflow: TextOverflow.ellipsis),
+                            ),
+                          )
+                          .toList(),
                       onChanged: (val) => setState(() => _volunteer = val!),
                     ),
                   ),
@@ -570,11 +651,23 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   Expanded(
                     child: DropdownButtonFormField<TaskPriority>(
                       initialValue: _priority,
-                      decoration: const InputDecoration(labelText: 'Prioridade', border: OutlineInputBorder()),
+                      decoration: const InputDecoration(
+                        labelText: 'Prioridade',
+                        border: OutlineInputBorder(),
+                      ),
                       items: const [
-                        DropdownMenuItem(value: TaskPriority.high, child: Text('Alta')),
-                        DropdownMenuItem(value: TaskPriority.medium, child: Text('Média')),
-                        DropdownMenuItem(value: TaskPriority.low, child: Text('Baixa')),
+                        DropdownMenuItem(
+                          value: TaskPriority.high,
+                          child: Text('Alta'),
+                        ),
+                        DropdownMenuItem(
+                          value: TaskPriority.medium,
+                          child: Text('Média'),
+                        ),
+                        DropdownMenuItem(
+                          value: TaskPriority.low,
+                          child: Text('Baixa'),
+                        ),
                       ],
                       onChanged: (val) => setState(() => _priority = val!),
                     ),
@@ -587,7 +680,10 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   Expanded(
                     child: TextFormField(
                       initialValue: _plot,
-                      decoration: const InputDecoration(labelText: 'Local / Canteiro', border: OutlineInputBorder()),
+                      decoration: const InputDecoration(
+                        labelText: 'Local / Canteiro',
+                        border: OutlineInputBorder(),
+                      ),
                       onSaved: (val) => _plot = val?.trim() ?? '',
                     ),
                   ),
@@ -595,7 +691,11 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   Expanded(
                     child: TextFormField(
                       initialValue: _dueDate,
-                      decoration: const InputDecoration(labelText: 'Data Limite', border: OutlineInputBorder(), hintText: 'Ex: 10/10/2023'),
+                      decoration: const InputDecoration(
+                        labelText: 'Data Limite',
+                        border: OutlineInputBorder(),
+                        hintText: 'Ex: 10/10/2023',
+                      ),
                       onSaved: (val) => _dueDate = val?.trim() ?? '',
                     ),
                   ),
@@ -605,11 +705,23 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                 const SizedBox(height: 16),
                 DropdownButtonFormField<TaskStatus>(
                   initialValue: _status,
-                  decoration: const InputDecoration(labelText: 'Status', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(
+                    labelText: 'Status',
+                    border: OutlineInputBorder(),
+                  ),
                   items: const [
-                    DropdownMenuItem(value: TaskStatus.todo, child: Text('A Fazer')),
-                    DropdownMenuItem(value: TaskStatus.inProgress, child: Text('Em Andamento')),
-                    DropdownMenuItem(value: TaskStatus.done, child: Text('Concluída')),
+                    DropdownMenuItem(
+                      value: TaskStatus.todo,
+                      child: Text('A Fazer'),
+                    ),
+                    DropdownMenuItem(
+                      value: TaskStatus.inProgress,
+                      child: Text('Em Andamento'),
+                    ),
+                    DropdownMenuItem(
+                      value: TaskStatus.done,
+                      child: Text('Concluída'),
+                    ),
                   ],
                   onChanged: (val) => setState(() => _status = val!),
                 ),
@@ -617,7 +729,10 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
               const SizedBox(height: 16),
               TextFormField(
                 initialValue: _description,
-                decoration: const InputDecoration(labelText: 'Observações', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Observações',
+                  border: OutlineInputBorder(),
+                ),
                 maxLines: 3,
                 onSaved: (val) => _description = val?.trim() ?? '',
               ),
@@ -634,7 +749,9 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   Expanded(
                     child: FilledButton(
                       onPressed: _save,
-                      child: Text(widget.task == null ? 'Criar Tarefa' : 'Salvar'),
+                      child: Text(
+                        widget.task == null ? 'Criar Tarefa' : 'Salvar',
+                      ),
                     ),
                   ),
                 ],

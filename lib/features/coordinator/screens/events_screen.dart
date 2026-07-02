@@ -15,7 +15,8 @@ class CoordinatorEventsScreen extends ConsumerStatefulWidget {
       _CoordinatorEventsScreenState();
 }
 
-class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScreen> {
+class _CoordinatorEventsScreenState
+    extends ConsumerState<CoordinatorEventsScreen> {
   // We use June 2026 as the mock "today" to match React data
   final DateTime _today = DateTime(2026, 6, 10);
   late DateTime _viewDate;
@@ -106,7 +107,7 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
     // Group events for the current month
     final int year = _viewDate.year;
     final int month = _viewDate.month;
-    final int firstDayWeekday = DateTime(year, month, 1).weekday; 
+    final int firstDayWeekday = DateTime(year, month, 1).weekday;
     // In Dart, Monday is 1, Sunday is 7. We want Sunday to be 0 for the grid.
     final int firstDayOffset = firstDayWeekday == 7 ? 0 : firstDayWeekday;
     final int daysInMonth = DateTime(year, month + 1, 0).day;
@@ -119,10 +120,11 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
       }
     }
 
-    final upcomingEvents = events
-        .where((e) => DateTime.parse(e.date).compareTo(_today) >= 0)
-        .toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    final upcomingEvents =
+        events
+            .where((e) => DateTime.parse(e.date).compareTo(_today) >= 0)
+            .toList()
+          ..sort((a, b) => a.date.compareTo(b.date));
 
     // Resolve selected event to get latest data
     final resolvedSelected = _selectedEvent != null
@@ -159,9 +161,12 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          DateFormat.yMMMM('pt_BR').format(_viewDate).capitalize(),
-                          style: theme.textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                          DateFormat.yMMMM(
+                            'pt_BR',
+                          ).format(_viewDate).capitalize(),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Row(
                           children: [
@@ -182,7 +187,7 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                               },
                             ),
                           ],
-                        )
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -191,11 +196,11 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                       physics: const NeverScrollableScrollPhysics(),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 7,
-                        childAspectRatio: 0.75,
-                        crossAxisSpacing: 4,
-                        mainAxisSpacing: 4,
-                      ),
+                            crossAxisCount: 7,
+                            childAspectRatio: 0.75,
+                            crossAxisSpacing: 4,
+                            mainAxisSpacing: 4,
+                          ),
                       itemCount: firstDayOffset + daysInMonth,
                       itemBuilder: (context, index) {
                         if (index < firstDayOffset) {
@@ -203,7 +208,8 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                         }
                         final day = index - firstDayOffset + 1;
                         final dayEvents = eventsByDay[day] ?? [];
-                        final isToday = year == _today.year &&
+                        final isToday =
+                            year == _today.year &&
                             month == _today.month &&
                             day == _today.day;
 
@@ -220,17 +226,19 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                             decoration: BoxDecoration(
                               color: isToday
                                   ? theme.colorScheme.primaryContainer
-                                      .withValues(alpha: 0.5)
+                                        .withValues(alpha: 0.5)
                                   : dayEvents.isNotEmpty
-                                      ? theme.colorScheme.surfaceContainerHighest
-                                          .withValues(alpha: 0.3)
-                                      : null,
+                                  ? theme.colorScheme.surfaceContainerHighest
+                                        .withValues(alpha: 0.3)
+                                  : null,
                               borderRadius: BorderRadius.circular(8),
                               border: isToday
                                   ? Border.all(color: theme.colorScheme.primary)
                                   : dayEvents.isNotEmpty
-                                      ? Border.all(color: theme.colorScheme.outlineVariant)
-                                      : null,
+                                  ? Border.all(
+                                      color: theme.colorScheme.outlineVariant,
+                                    )
+                                  : null,
                             ),
                             padding: const EdgeInsets.all(2),
                             child: Column(
@@ -258,7 +266,8 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                                               '+${dayEvents.length - 2}',
                                               style: TextStyle(
                                                 fontSize: 8,
-                                                color: theme.colorScheme
+                                                color: theme
+                                                    .colorScheme
                                                     .onSurfaceVariant,
                                               ),
                                               textAlign: TextAlign.center,
@@ -267,18 +276,24 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                                           return const SizedBox();
                                         }
                                         final ev = dayEvents[evIdx];
-                                        final conf =
-                                            _getEventTypeConfig(ev.type);
+                                        final conf = _getEventTypeConfig(
+                                          ev.type,
+                                        );
                                         return Container(
-                                          margin:
-                                              const EdgeInsets.only(bottom: 2),
+                                          margin: const EdgeInsets.only(
+                                            bottom: 2,
+                                          ),
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 2, vertical: 1),
+                                            horizontal: 2,
+                                            vertical: 1,
+                                          ),
                                           decoration: BoxDecoration(
-                                            color: conf.color
-                                                .withValues(alpha: 0.2),
-                                            borderRadius:
-                                                BorderRadius.circular(4),
+                                            color: conf.color.withValues(
+                                              alpha: 0.2,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
                                           ),
                                           child: Text(
                                             ev.title,
@@ -322,8 +337,12 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           StatusBadge(
-                            label: _getEventTypeConfig(resolvedSelected.type).label,
-                            color: _getEventTypeConfig(resolvedSelected.type).color,
+                            label: _getEventTypeConfig(
+                              resolvedSelected.type,
+                            ).label,
+                            color: _getEventTypeConfig(
+                              resolvedSelected.type,
+                            ).color,
                           ),
                           Row(
                             children: [
@@ -335,7 +354,8 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                               ),
                               IconButton(
                                 icon: const Icon(LucideIcons.trash2, size: 20),
-                                onPressed: () => _confirmDelete(resolvedSelected),
+                                onPressed: () =>
+                                    _confirmDelete(resolvedSelected),
                                 color: theme.colorScheme.error,
                               ),
                               IconButton(
@@ -361,7 +381,8 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                       const SizedBox(height: 12),
                       _DetailRow(
                         icon: LucideIcons.clock,
-                        text: '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.date))} às ${resolvedSelected.time}',
+                        text:
+                            '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.date))} às ${resolvedSelected.time}',
                       ),
                       const SizedBox(height: 8),
                       _DetailRow(
@@ -378,9 +399,10 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                       LinearProgressIndicator(
                         value: resolvedSelected.capacity > 0
                             ? resolvedSelected.confirmed /
-                                resolvedSelected.capacity
+                                  resolvedSelected.capacity
                             : 0,
-                        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                        backgroundColor:
+                            theme.colorScheme.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       if (resolvedSelected.description.isNotEmpty) ...[
@@ -391,7 +413,7 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
-                      ]
+                      ],
                     ],
                   ),
                 ),
@@ -404,8 +426,9 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
               children: [
                 Text(
                   'Próximos Eventos',
-                  style: theme.textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -425,8 +448,7 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: upcomingEvents.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: 8),
+                separatorBuilder: (context, index) => const SizedBox(height: 8),
                 itemBuilder: (context, index) {
                   final e = upcomingEvents[index];
                   final isSelected = resolvedSelected?.id == e.id;
@@ -443,15 +465,17 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                     child: Container(
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? theme.colorScheme.primaryContainer
-                                .withValues(alpha: 0.3)
+                            ? theme.colorScheme.primaryContainer.withValues(
+                                alpha: 0.3,
+                              )
                             : theme.colorScheme.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(12),
                         border: isSelected
                             ? Border.all(color: theme.colorScheme.primary)
                             : Border.all(
                                 color: theme.colorScheme.outlineVariant
-                                    .withValues(alpha: 0.5)),
+                                    .withValues(alpha: 0.5),
+                              ),
                       ),
                       padding: const EdgeInsets.all(12),
                       child: Row(
@@ -467,7 +491,10 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  DateFormat('MMM', 'pt_BR').format(date).toUpperCase(),
+                                  DateFormat(
+                                    'MMM',
+                                    'pt_BR',
+                                  ).format(date).toUpperCase(),
                                   style: TextStyle(
                                     color: theme.colorScheme.onPrimary,
                                     fontSize: 10,
@@ -493,7 +520,8 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                                 Text(
                                   e.title,
                                   style: const TextStyle(
-                                      fontWeight: FontWeight.bold),
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -511,10 +539,13 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                                   children: [
                                     Container(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 6, vertical: 2),
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
                                       decoration: BoxDecoration(
-                                        color: typeConf.color
-                                            .withValues(alpha: 0.1),
+                                        color: typeConf.color.withValues(
+                                          alpha: 0.1,
+                                        ),
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Text(
@@ -529,11 +560,13 @@ class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScree
                                     const SizedBox(width: 8),
                                     Text(
                                       '${e.confirmed}/${e.capacity} vagas',
-                                      style: theme.textTheme.bodySmall?.copyWith(
-                                        fontSize: 10,
-                                        color:
-                                            theme.colorScheme.onSurfaceVariant,
-                                      ),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            fontSize: 10,
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -582,7 +615,11 @@ class _DetailRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        Icon(
+          icon,
+          size: 16,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
@@ -623,10 +660,12 @@ class _EventFormModalState extends State<_EventFormModal> {
     final ev = widget.initialEvent;
     _titleController = TextEditingController(text: ev?.title ?? '');
     _locationController = TextEditingController(text: ev?.location ?? '');
-    _capacityController = TextEditingController(text: (ev?.capacity ?? 15).toString());
+    _capacityController = TextEditingController(
+      text: (ev?.capacity ?? 15).toString(),
+    );
     _descriptionController = TextEditingController(text: ev?.description ?? '');
     _date = ev != null ? DateTime.parse(ev.date) : DateTime(2026, 6, 10);
-    
+
     if (ev != null) {
       final parts = ev.time.split(':');
       _time = TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
@@ -647,12 +686,15 @@ class _EventFormModalState extends State<_EventFormModal> {
 
   void _submit() {
     if (_titleController.text.trim().isEmpty) return;
-    
+
     final newEvent = SharedEvent(
-      id: widget.initialEvent?.id ?? 'evt_${DateTime.now().millisecondsSinceEpoch}',
+      id:
+          widget.initialEvent?.id ??
+          'evt_${DateTime.now().millisecondsSinceEpoch}',
       title: _titleController.text.trim(),
       date: DateFormat('yyyy-MM-dd').format(_date),
-      time: '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}',
+      time:
+          '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}',
       location: _locationController.text.trim(),
       capacity: int.tryParse(_capacityController.text) ?? 15,
       confirmed: widget.initialEvent?.confirmed ?? 0,
@@ -660,7 +702,7 @@ class _EventFormModalState extends State<_EventFormModal> {
       type: _type,
       description: _descriptionController.text.trim(),
     );
-    
+
     widget.onSave(newEvent);
   }
 
@@ -668,7 +710,7 @@ class _EventFormModalState extends State<_EventFormModal> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    
+
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: Container(
@@ -685,8 +727,12 @@ class _EventFormModalState extends State<_EventFormModal> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  widget.initialEvent != null ? 'Editar Evento' : 'Novo Evento / Mutirão',
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  widget.initialEvent != null
+                      ? 'Editar Evento'
+                      : 'Novo Evento / Mutirão',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 IconButton(
                   icon: const Icon(LucideIcons.x),
@@ -699,7 +745,9 @@ class _EventFormModalState extends State<_EventFormModal> {
               controller: _titleController,
               decoration: const InputDecoration(
                 labelText: 'Nome do evento *',
-                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -723,7 +771,9 @@ class _EventFormModalState extends State<_EventFormModal> {
                     child: InputDecorator(
                       decoration: const InputDecoration(
                         labelText: 'Data *',
-                        border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(12)),
+                        ),
                       ),
                       child: Text(DateFormat('dd/MM/yyyy').format(_date)),
                     ),
@@ -746,7 +796,9 @@ class _EventFormModalState extends State<_EventFormModal> {
                     child: InputDecorator(
                       decoration: const InputDecoration(
                         labelText: 'Horário',
-                        border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(12)),
+                        ),
                       ),
                       child: Text(_time.format(context)),
                     ),
@@ -764,7 +816,9 @@ class _EventFormModalState extends State<_EventFormModal> {
                     decoration: const InputDecoration(
                       labelText: 'Local',
                       hintText: 'Ex: Canteiros 1-4',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                      ),
                     ),
                   ),
                 ),
@@ -775,7 +829,9 @@ class _EventFormModalState extends State<_EventFormModal> {
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
                       labelText: 'Vagas',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                      ),
                     ),
                   ),
                 ),
@@ -787,7 +843,9 @@ class _EventFormModalState extends State<_EventFormModal> {
               label: const Text('Tipo'),
               expandedInsets: EdgeInsets.zero,
               inputDecorationTheme: const InputDecorationTheme(
-                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
               ),
               onSelected: (val) {
                 if (val != null) setState(() => _type = val);
@@ -804,7 +862,9 @@ class _EventFormModalState extends State<_EventFormModal> {
               decoration: const InputDecoration(
                 labelText: 'Descrição',
                 hintText: 'Detalhes do evento...',
-                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -823,13 +883,19 @@ class _EventFormModalState extends State<_EventFormModal> {
                     onPressed: _submit,
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                    child: Text(widget.initialEvent != null ? 'Salvar alterações' : 'Criar Evento'),
+                    child: Text(
+                      widget.initialEvent != null
+                          ? 'Salvar alterações'
+                          : 'Criar Evento',
+                    ),
                   ),
                 ),
               ],
-            )
+            ),
           ],
         ),
       ),

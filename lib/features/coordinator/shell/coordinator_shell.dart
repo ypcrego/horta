@@ -108,10 +108,7 @@ class CoordinatorShell extends StatelessWidget {
             selectedIcon: Icon(Icons.forum),
             label: 'Chat',
           ),
-          NavigationDestination(
-            icon: Icon(Icons.menu),
-            label: 'Mais',
-          ),
+          NavigationDestination(icon: Icon(Icons.menu), label: 'Mais'),
         ],
       ),
     );

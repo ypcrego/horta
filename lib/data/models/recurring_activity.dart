@@ -4,7 +4,14 @@ enum Frequency { diaria, semanal, quinzenal, mensal }
 
 enum Weekday { dom, seg, ter, qua, qui, sex, sab }
 
-enum ActivityCategory { irrigacao, limpeza, adubacao, monitoramento, manutencao, colheita }
+enum ActivityCategory {
+  irrigacao,
+  limpeza,
+  adubacao,
+  monitoramento,
+  manutencao,
+  colheita,
+}
 
 @immutable
 class RecurringActivity {
@@ -73,37 +80,37 @@ class RecurringActivity {
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-  
+
     return other is RecurringActivity &&
-      other.id == id &&
-      other.title == title &&
-      other.category == category &&
-      other.frequency == frequency &&
-      listEquals(other.weekdays, weekdays) &&
-      other.time == time &&
-      other.duration == duration &&
-      other.volunteer == volunteer &&
-      other.location == location &&
-      other.active == active &&
-      other.nextOccurrence == nextOccurrence &&
-      other.lastDone == lastDone &&
-      other.notes == notes;
+        other.id == id &&
+        other.title == title &&
+        other.category == category &&
+        other.frequency == frequency &&
+        listEquals(other.weekdays, weekdays) &&
+        other.time == time &&
+        other.duration == duration &&
+        other.volunteer == volunteer &&
+        other.location == location &&
+        other.active == active &&
+        other.nextOccurrence == nextOccurrence &&
+        other.lastDone == lastDone &&
+        other.notes == notes;
   }
 
   @override
   int get hashCode {
     return id.hashCode ^
-      title.hashCode ^
-      category.hashCode ^
-      frequency.hashCode ^
-      weekdays.hashCode ^
-      time.hashCode ^
-      duration.hashCode ^
-      volunteer.hashCode ^
-      location.hashCode ^
-      active.hashCode ^
-      nextOccurrence.hashCode ^
-      lastDone.hashCode ^
-      notes.hashCode;
+        title.hashCode ^
+        category.hashCode ^
+        frequency.hashCode ^
+        weekdays.hashCode ^
+        time.hashCode ^
+        duration.hashCode ^
+        volunteer.hashCode ^
+        location.hashCode ^
+        active.hashCode ^
+        nextOccurrence.hashCode ^
+        lastDone.hashCode ^
+        notes.hashCode;
   }
 }

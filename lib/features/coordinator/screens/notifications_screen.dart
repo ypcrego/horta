@@ -11,20 +11,24 @@ class CoordinatorNotificationsScreen extends ConsumerStatefulWidget {
   const CoordinatorNotificationsScreen({super.key});
 
   @override
-  ConsumerState<CoordinatorNotificationsScreen> createState() => _CoordinatorNotificationsScreenState();
+  ConsumerState<CoordinatorNotificationsScreen> createState() =>
+      _CoordinatorNotificationsScreenState();
 }
 
-class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNotificationsScreen> {
+class _CoordinatorNotificationsScreenState
+    extends ConsumerState<CoordinatorNotificationsScreen> {
   bool _showResolved = false;
   NotificationLevel? _filterLevel;
 
   void _resolveAll() {
     ref.read(notificationsProvider.notifier).resolveAll();
-    
+
     final occurrences = ref.read(occurrencesProvider);
     for (final o in occurrences) {
       if (!o.resolved) {
-        ref.read(occurrencesProvider.notifier).updateOccurrence(o.copyWith(resolved: true));
+        ref
+            .read(occurrencesProvider.notifier)
+            .updateOccurrence(o.copyWith(resolved: true));
       }
     }
   }
@@ -33,7 +37,7 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    
+
     final occurrences = ref.watch(occurrencesProvider);
     final staticNotifs = ref.watch(notificationsProvider);
 
@@ -41,15 +45,18 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
     final occurrenceNotifs = occurrences.map((o) {
       final level = o.severity == Severity.high
           ? NotificationLevel.urgent
-          : (o.severity == Severity.medium ? NotificationLevel.warning : NotificationLevel.info);
-      
+          : (o.severity == Severity.medium
+                ? NotificationLevel.warning
+                : NotificationLevel.info);
+
       final typeLabel = _getOccurrenceTypeLabel(o.type);
 
       return _UnifiedNotification(
         id: 'occ-${o.id}',
         level: level,
         title: '$typeLabel — Canteiro ${o.plot}',
-        description: '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
+        description:
+            '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
         time: 'Reportado por ${o.author} · ${o.date}',
         categoryLabel: 'Ocorrência do voluntário',
         categoryIcon: LucideIcons.bug,
@@ -82,12 +89,20 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
       return true;
     }).toList();
 
-    final urgentCount = allNotifs.where((n) => !n.resolved && n.level == NotificationLevel.urgent).length;
-    final warningCount = allNotifs.where((n) => !n.resolved && n.level == NotificationLevel.warning).length;
-    final infoCount = allNotifs.where((n) => !n.resolved && n.level == NotificationLevel.info).length;
+    final urgentCount = allNotifs
+        .where((n) => !n.resolved && n.level == NotificationLevel.urgent)
+        .length;
+    final warningCount = allNotifs
+        .where((n) => !n.resolved && n.level == NotificationLevel.warning)
+        .length;
+    final infoCount = allNotifs
+        .where((n) => !n.resolved && n.level == NotificationLevel.info)
+        .length;
     final unresolvedCount = urgentCount + warningCount + infoCount;
 
-    final unresolvedOccurrencesCount = occurrences.where((o) => !o.resolved).length;
+    final unresolvedOccurrencesCount = occurrences
+        .where((o) => !o.resolved)
+        .length;
 
     return Scaffold(
       body: CustomScrollView(
@@ -99,50 +114,67 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
                 // Summary Cards
                 Row(
                   children: [
-                    Expanded(child: _SummaryCard(
-                      level: NotificationLevel.urgent,
-                      count: urgentCount,
-                      icon: LucideIcons.alertTriangle,
-                      label: 'Urgente',
-                      color: Colors.red,
-                      isSelected: _filterLevel == NotificationLevel.urgent,
-                      onTap: () => setState(() {
-                        _filterLevel = _filterLevel == NotificationLevel.urgent ? null : NotificationLevel.urgent;
-                      }),
-                    )),
+                    Expanded(
+                      child: _SummaryCard(
+                        level: NotificationLevel.urgent,
+                        count: urgentCount,
+                        icon: LucideIcons.alertTriangle,
+                        label: 'Urgente',
+                        color: Colors.red,
+                        isSelected: _filterLevel == NotificationLevel.urgent,
+                        onTap: () => setState(() {
+                          _filterLevel =
+                              _filterLevel == NotificationLevel.urgent
+                              ? null
+                              : NotificationLevel.urgent;
+                        }),
+                      ),
+                    ),
                     const SizedBox(width: 8),
-                    Expanded(child: _SummaryCard(
-                      level: NotificationLevel.warning,
-                      count: warningCount,
-                      icon: LucideIcons.alertTriangle,
-                      label: 'Atenção',
-                      color: Colors.amber,
-                      isSelected: _filterLevel == NotificationLevel.warning,
-                      onTap: () => setState(() {
-                        _filterLevel = _filterLevel == NotificationLevel.warning ? null : NotificationLevel.warning;
-                      }),
-                    )),
+                    Expanded(
+                      child: _SummaryCard(
+                        level: NotificationLevel.warning,
+                        count: warningCount,
+                        icon: LucideIcons.alertTriangle,
+                        label: 'Atenção',
+                        color: Colors.amber,
+                        isSelected: _filterLevel == NotificationLevel.warning,
+                        onTap: () => setState(() {
+                          _filterLevel =
+                              _filterLevel == NotificationLevel.warning
+                              ? null
+                              : NotificationLevel.warning;
+                        }),
+                      ),
+                    ),
                     const SizedBox(width: 8),
-                    Expanded(child: _SummaryCard(
-                      level: NotificationLevel.info,
-                      count: infoCount,
-                      icon: LucideIcons.info,
-                      label: 'Informativo',
-                      color: Colors.blue,
-                      isSelected: _filterLevel == NotificationLevel.info,
-                      onTap: () => setState(() {
-                        _filterLevel = _filterLevel == NotificationLevel.info ? null : NotificationLevel.info;
-                      }),
-                    )),
+                    Expanded(
+                      child: _SummaryCard(
+                        level: NotificationLevel.info,
+                        count: infoCount,
+                        icon: LucideIcons.info,
+                        label: 'Informativo',
+                        color: Colors.blue,
+                        isSelected: _filterLevel == NotificationLevel.info,
+                        onTap: () => setState(() {
+                          _filterLevel = _filterLevel == NotificationLevel.info
+                              ? null
+                              : NotificationLevel.info;
+                        }),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 16),
-                
+
                 // Occurrence banner
                 if (unresolvedOccurrencesCount > 0)
                   Container(
                     margin: const EdgeInsets.only(bottom: 16),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.red.withOpacity(0.1),
                       border: Border.all(color: Colors.red.withOpacity(0.3)),
@@ -150,14 +182,29 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
                     ),
                     child: Row(
                       children: [
-                        const Icon(LucideIcons.bug, color: Colors.red, size: 20),
+                        const Icon(
+                          LucideIcons.bug,
+                          color: Colors.red,
+                          size: 20,
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text.rich(
                             TextSpan(
                               children: [
-                                TextSpan(text: '$unresolvedOccurrencesCount ocorrência(s)', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.red)),
-                                const TextSpan(text: ' reportada(s) por voluntários aguardam sua atenção.', style: TextStyle(color: Colors.red)),
+                                TextSpan(
+                                  text:
+                                      '$unresolvedOccurrencesCount ocorrência(s)',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.red,
+                                  ),
+                                ),
+                                const TextSpan(
+                                  text:
+                                      ' reportada(s) por voluntários aguardam sua atenção.',
+                                  style: TextStyle(color: Colors.red),
+                                ),
                               ],
                             ),
                           ),
@@ -165,7 +212,7 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
                       ],
                     ),
                   ),
-                
+
                 // Controls
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
@@ -210,7 +257,7 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
               ]),
             ),
           ),
-          
+
           // List
           if (filtered.isEmpty)
             SliverFillRemaining(
@@ -219,11 +266,25 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(LucideIcons.checkCircle2, size: 48, color: Colors.green),
+                    const Icon(
+                      LucideIcons.checkCircle2,
+                      size: 48,
+                      color: Colors.green,
+                    ),
                     const SizedBox(height: 12),
-                    Text('Tudo em ordem!', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(
+                      'Tudo em ordem!',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text('Nenhuma notificação pendente nesta categoria.', style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant)),
+                    Text(
+                      'Nenhuma notificação pendente nesta categoria.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -232,34 +293,37 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final n = filtered[index];
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 12.0),
-                      child: _NotificationCard(
-                        notification: n,
-                        onResolve: () {
-                          if (n.isOccurrence) {
-                            ref.read(occurrencesProvider.notifier).updateOccurrence(n.originalOccurrence!.copyWith(resolved: true));
-                          } else {
-                            ref.read(notificationsProvider.notifier).resolve(n.id);
-                          }
-                        },
-                        onRemove: () {
-                          if (!n.isOccurrence) {
-                            ref.read(notificationsProvider.notifier).remove(n.id);
-                          }
-                        },
-                      ),
-                    );
-                  },
-                  childCount: filtered.length,
-                ),
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  final n = filtered[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12.0),
+                    child: _NotificationCard(
+                      notification: n,
+                      onResolve: () {
+                        if (n.isOccurrence) {
+                          ref
+                              .read(occurrencesProvider.notifier)
+                              .updateOccurrence(
+                                n.originalOccurrence!.copyWith(resolved: true),
+                              );
+                        } else {
+                          ref
+                              .read(notificationsProvider.notifier)
+                              .resolve(n.id);
+                        }
+                      },
+                      onRemove: () {
+                        if (!n.isOccurrence) {
+                          ref.read(notificationsProvider.notifier).remove(n.id);
+                        }
+                      },
+                    ),
+                  );
+                }, childCount: filtered.length),
               ),
             ),
-            
-           const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
+
+          const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
         ],
       ),
     );
@@ -267,35 +331,54 @@ class _CoordinatorNotificationsScreenState extends ConsumerState<CoordinatorNoti
 
   String _getOccurrenceTypeLabel(OccurrenceType type) {
     switch (type) {
-      case OccurrenceType.praga: return 'Praga detectada';
-      case OccurrenceType.doenca: return 'Doença identificada';
-      case OccurrenceType.dano: return 'Dano físico';
-      case OccurrenceType.clima: return 'Impacto climático';
-      case OccurrenceType.manutencao: return 'Necessita manutenção';
-      case OccurrenceType.faltaAgua: return 'Falta de água';
-      case OccurrenceType.outro: return 'Ocorrência';
+      case OccurrenceType.praga:
+        return 'Praga detectada';
+      case OccurrenceType.doenca:
+        return 'Doença identificada';
+      case OccurrenceType.dano:
+        return 'Dano físico';
+      case OccurrenceType.clima:
+        return 'Impacto climático';
+      case OccurrenceType.manutencao:
+        return 'Necessita manutenção';
+      case OccurrenceType.faltaAgua:
+        return 'Falta de água';
+      case OccurrenceType.outro:
+        return 'Ocorrência';
     }
   }
 
   String _getCategoryLabel(NotificationCategory category) {
     switch (category) {
-      case NotificationCategory.inventory: return 'inventory';
-      case NotificationCategory.task: return 'task';
-      case NotificationCategory.event: return 'event';
-      case NotificationCategory.volunteer: return 'volunteer';
-      case NotificationCategory.botanical: return 'botanical';
-      case NotificationCategory.occurrence: return 'occurrence';
+      case NotificationCategory.inventory:
+        return 'inventory';
+      case NotificationCategory.task:
+        return 'task';
+      case NotificationCategory.event:
+        return 'event';
+      case NotificationCategory.volunteer:
+        return 'volunteer';
+      case NotificationCategory.botanical:
+        return 'botanical';
+      case NotificationCategory.occurrence:
+        return 'occurrence';
     }
   }
 
   IconData _getCategoryIcon(NotificationCategory category) {
     switch (category) {
-      case NotificationCategory.inventory: return LucideIcons.package;
-      case NotificationCategory.task: return LucideIcons.checkSquare;
-      case NotificationCategory.event: return LucideIcons.calendarDays;
-      case NotificationCategory.volunteer: return LucideIcons.users;
-      case NotificationCategory.botanical: return LucideIcons.sprout;
-      case NotificationCategory.occurrence: return LucideIcons.bug;
+      case NotificationCategory.inventory:
+        return LucideIcons.package;
+      case NotificationCategory.task:
+        return LucideIcons.checkSquare;
+      case NotificationCategory.event:
+        return LucideIcons.calendarDays;
+      case NotificationCategory.volunteer:
+        return LucideIcons.users;
+      case NotificationCategory.botanical:
+        return LucideIcons.sprout;
+      case NotificationCategory.occurrence:
+        return LucideIcons.bug;
     }
   }
 }
@@ -351,7 +434,7 @@ class _SummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
@@ -360,16 +443,20 @@ class _SummaryCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? color.withOpacity(0.15) : colorScheme.surface,
           border: Border.all(
-            color: isSelected ? color.withOpacity(0.5) : colorScheme.outlineVariant,
+            color: isSelected
+                ? color.withOpacity(0.5)
+                : colorScheme.outlineVariant,
           ),
           borderRadius: BorderRadius.circular(12),
-          boxShadow: isSelected ? [] : [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
-          ],
+          boxShadow: isSelected
+              ? []
+              : [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -380,8 +467,10 @@ class _SummaryCard extends StatelessWidget {
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
-                    label, 
-                    style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                    label,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -424,19 +513,23 @@ class _FilterTab extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? theme.colorScheme.surface : Colors.transparent,
           borderRadius: BorderRadius.circular(8),
-          boxShadow: isSelected ? [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 2,
-              offset: const Offset(0, 1),
-            ),
-          ] : null,
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 2,
+                    offset: const Offset(0, 1),
+                  ),
+                ]
+              : null,
         ),
         child: Text(
           title,
           style: theme.textTheme.bodyMedium?.copyWith(
             fontWeight: FontWeight.w500,
-            color: isSelected ? theme.colorScheme.onSurface : theme.colorScheme.onSurfaceVariant,
+            color: isSelected
+                ? theme.colorScheme.onSurface
+                : theme.colorScheme.onSurfaceVariant,
           ),
         ),
       ),
@@ -458,11 +551,11 @@ class _NotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     Color levelColor;
     Color bgColor;
     String badgeLabel;
-    
+
     switch (notification.level) {
       case NotificationLevel.urgent:
         levelColor = Colors.red;
@@ -515,7 +608,9 @@ class _NotificationCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Icon(
-                      notification.level == NotificationLevel.info ? LucideIcons.info : LucideIcons.alertTriangle,
+                      notification.level == NotificationLevel.info
+                          ? LucideIcons.info
+                          : LucideIcons.alertTriangle,
                       color: levelColor,
                       size: 20,
                     ),
@@ -530,7 +625,9 @@ class _NotificationCard extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   notification.title,
-                                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                               if (!notification.resolved)
@@ -538,17 +635,35 @@ class _NotificationCard extends StatelessWidget {
                                   onTap: onResolve,
                                   borderRadius: BorderRadius.circular(8),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
                                     decoration: BoxDecoration(
-                                      color: theme.colorScheme.surface.withOpacity(0.5),
+                                      color: theme.colorScheme.surface
+                                          .withOpacity(0.5),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        Icon(LucideIcons.checkCircle2, size: 14, color: theme.colorScheme.onSurfaceVariant),
+                                        Icon(
+                                          LucideIcons.checkCircle2,
+                                          size: 14,
+                                          color: theme
+                                              .colorScheme
+                                              .onSurfaceVariant,
+                                        ),
                                         const SizedBox(width: 4),
-                                        Text('Resolver', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                                        Text(
+                                          'Resolver',
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                                color: theme
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -556,16 +671,34 @@ class _NotificationCard extends StatelessWidget {
                               else
                                 Row(
                                   children: [
-                                    const Icon(LucideIcons.checkCircle2, size: 14, color: Colors.green),
+                                    const Icon(
+                                      LucideIcons.checkCircle2,
+                                      size: 14,
+                                      color: Colors.green,
+                                    ),
                                     const SizedBox(width: 4),
-                                    Text('Resolvido', style: theme.textTheme.bodySmall?.copyWith(color: Colors.green)),
+                                    Text(
+                                      'Resolvido',
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(color: Colors.green),
+                                    ),
                                     if (!notification.isOccurrence)
                                       Padding(
-                                        padding: const EdgeInsets.only(left: 12.0),
+                                        padding: const EdgeInsets.only(
+                                          left: 12.0,
+                                        ),
                                         child: InkWell(
                                           onTap: onRemove,
-                                          borderRadius: BorderRadius.circular(16),
-                                          child: Icon(LucideIcons.x, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          child: Icon(
+                                            LucideIcons.x,
+                                            size: 18,
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
                                         ),
                                       ),
                                   ],
@@ -575,7 +708,9 @@ class _NotificationCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             notification.description,
-                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                           const SizedBox(height: 8),
                           Row(
@@ -587,25 +722,49 @@ class _NotificationCard extends StatelessWidget {
                                   spacing: 4,
                                   runSpacing: 4,
                                   children: [
-                                    Icon(notification.categoryIcon, size: 12, color: theme.colorScheme.onSurfaceVariant),
+                                    Icon(
+                                      notification.categoryIcon,
+                                      size: 12,
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
                                     Text(
                                       notification.categoryLabel,
-                                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, fontSize: 11),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                            fontSize: 11,
+                                          ),
                                     ),
                                     Text(
                                       '·',
-                                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
                                     ),
                                     Text(
                                       notification.time,
-                                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, fontSize: 11),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                            fontSize: 11,
+                                          ),
                                     ),
                                   ],
                                 ),
                               ),
                               const SizedBox(width: 8),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
                                   color: levelColor.withOpacity(0.15),
                                   borderRadius: BorderRadius.circular(4),

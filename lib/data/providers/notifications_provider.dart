@@ -16,7 +16,8 @@ const _initialStaticNotifications = [
     id: 's2',
     level: NotificationLevel.urgent,
     title: 'Tarefa vencida: Poda das árvores frutíferas',
-    description: 'Responsável: João Ferreira. Data limite era 08/06/2026. Não iniciada.',
+    description:
+        'Responsável: João Ferreira. Data limite era 08/06/2026. Não iniciada.',
     time: '2h atrás',
     category: NotificationCategory.task,
   ),
@@ -32,7 +33,8 @@ const _initialStaticNotifications = [
     id: 's4',
     level: NotificationLevel.warning,
     title: 'Estoque baixo: Sementes de tomate',
-    description: '3 pacotes restantes (mínimo: 4). Repor antes do próximo ciclo.',
+    description:
+        '3 pacotes restantes (mínimo: 4). Repor antes do próximo ciclo.',
     time: '5h atrás',
     category: NotificationCategory.inventory,
   ),
@@ -40,7 +42,8 @@ const _initialStaticNotifications = [
     id: 's5',
     level: NotificationLevel.info,
     title: 'João Ferreira completou 40 horas voluntárias',
-    description: 'Marco importante atingido! Considere reconhecer a contribuição.',
+    description:
+        'Marco importante atingido! Considere reconhecer a contribuição.',
     time: '1 dia atrás',
     category: NotificationCategory.volunteer,
   ),
@@ -48,7 +51,8 @@ const _initialStaticNotifications = [
     id: 's6',
     level: NotificationLevel.info,
     title: 'Relatório mensal disponível',
-    description: 'Dados de maio consolidados: 70kg colhidos, 35 voluntários ativos.',
+    description:
+        'Dados de maio consolidados: 70kg colhidos, 35 voluntários ativos.',
     time: '2 dias atrás',
     category: NotificationCategory.botanical,
   ),
@@ -73,8 +77,6 @@ class Notifications extends _$Notifications {
   }
 
   void resolveAll() {
-    state = [
-      for (final n in state) n.copyWith(resolved: true),
-    ];
+    state = [for (final n in state) n.copyWith(resolved: true)];
   }
 }
