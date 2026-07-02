@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import '../../../data/providers/forum_provider.dart';
 import '../../../data/models/forum_message.dart';
 
@@ -211,7 +210,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                           child: Row(
                             children: [
                               Icon(
-                                LucideIcons.messageCircle,
+                                Icons.chat_bubble_outline,
                                 size: 18,
                                 color: colorScheme.onSurfaceVariant,
                               ),
@@ -272,12 +271,12 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        icon: const Icon(LucideIcons.image, size: 20),
+                        icon: const Icon(Icons.image, size: 20),
                         color: colorScheme.onSurfaceVariant,
                         onPressed: () {},
                       ),
                       IconButton(
-                        icon: const Icon(LucideIcons.paperclip, size: 20),
+                        icon: const Icon(Icons.attach_file, size: 20),
                         color: colorScheme.onSurfaceVariant,
                         onPressed: () {},
                       ),
@@ -295,7 +294,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                 shape: BoxShape.circle,
               ),
               child: IconButton(
-                icon: const Icon(LucideIcons.send, size: 20),
+                icon: const Icon(Icons.send, size: 20),
                 color: colorScheme.onPrimary,
                 onPressed: _sendMessage,
               ),

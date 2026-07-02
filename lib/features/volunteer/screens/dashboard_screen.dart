@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/status_chip.dart';
@@ -73,7 +71,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                LucideIcons.sprout,
+                Icons.grass,
                 color: theme.colorScheme.onPrimary,
                 size: 20,
               ),
@@ -106,12 +104,12 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             icon: Badge(
               isLabelVisible: highSeverityOcc.isNotEmpty,
               backgroundColor: theme.colorScheme.error,
-              child: const Icon(LucideIcons.bell),
+              child: const Icon(Icons.notifications),
             ),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(LucideIcons.user),
+            icon: const Icon(Icons.person),
             onPressed: () => context.go('/volunteer/profile'),
           ),
           const SizedBox(width: 8),
@@ -235,7 +233,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
         Row(
           children: [
             Icon(
-              LucideIcons.alertTriangle,
+              Icons.warning,
               size: 20,
               color: theme.colorScheme.error,
             ),
@@ -255,7 +253,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
               (o) => _buildAlertCard(
                 context: context,
                 occurrence: o,
-                icon: LucideIcons.alertTriangle,
+                icon: Icons.warning,
                 color: theme.colorScheme.error,
                 bgColor: isDark
                     ? theme.colorScheme.error.withValues(alpha: 0.1)
@@ -272,7 +270,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
               (o) => _buildAlertCard(
                 context: context,
                 occurrence: o,
-                icon: LucideIcons.clock,
+                icon: Icons.access_time,
                 color: AppColors.lightWarning,
                 bgColor: isDark
                     ? AppColors.lightWarning.withValues(alpha: 0.1)
@@ -335,7 +333,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                 ),
               ),
               Icon(
-                LucideIcons.chevronRight,
+                Icons.chevron_right,
                 size: 16,
                 color: color.withValues(alpha: 0.7),
               ),
@@ -358,7 +356,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             Row(
               children: [
                 Icon(
-                  LucideIcons.listTodo,
+                  Icons.checklist,
                   size: 20,
                   color: theme.colorScheme.primary,
                 ),
@@ -377,7 +375,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                 children: [
                   Text('Ver todas'),
                   SizedBox(width: 4),
-                  Icon(LucideIcons.chevronRight, size: 16),
+                  Icon(Icons.chevron_right, size: 16),
                 ],
               ),
             ),
@@ -390,7 +388,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   const Icon(
-                    LucideIcons.checkCircle2,
+                    Icons.check_circle_outline,
                     size: 40,
                     color: AppColors.lightSuccess,
                   ),
@@ -457,7 +455,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                         ),
                         const SizedBox(width: 8),
                         Icon(
-                          LucideIcons.chevronRight,
+                          Icons.chevron_right,
                           size: 16,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -492,7 +490,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             Row(
               children: [
                 Icon(
-                  LucideIcons.calendar,
+                  Icons.calendar_today,
                   size: 20,
                   color: theme.colorScheme.primary,
                 ),
@@ -511,7 +509,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                 children: [
                   Text('Ver agenda'),
                   SizedBox(width: 4),
-                  Icon(LucideIcons.chevronRight, size: 16),
+                  Icon(Icons.chevron_right, size: 16),
                 ],
               ),
             ),
@@ -633,13 +631,13 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                     ),
                     if (isConfirmed)
                       const Icon(
-                        LucideIcons.checkCircle2,
+                        Icons.check_circle_outline,
                         size: 20,
                         color: AppColors.lightSuccess,
                       )
                     else
                       Icon(
-                        LucideIcons.chevronRight,
+                        Icons.chevron_right,
                         size: 16,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -670,7 +668,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             Expanded(
               child: _buildActionCard(
                 context,
-                LucideIcons.mapPin,
+                Icons.location_on,
                 'Mapa dos Canteiros',
                 'Ver status e registrar',
                 () => context.go('/volunteer/map'),
@@ -680,7 +678,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             Expanded(
               child: _buildActionCard(
                 context,
-                LucideIcons.package,
+                Icons.inventory_2,
                 'Inventário',
                 'Solicitar ferramentas',
                 () => context.go('/volunteer/inventory'),
@@ -694,7 +692,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             Expanded(
               child: _buildActionCard(
                 context,
-                LucideIcons.bookOpen,
+                Icons.menu_book,
                 'Diário Agrícola',
                 'Registrar atividades',
                 () => context.go('/volunteer/diary'),
@@ -704,7 +702,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             Expanded(
               child: _buildActionCard(
                 context,
-                LucideIcons.messageSquare,
+                Icons.chat,
                 'Fórum',
                 'Conversar com a equipe',
                 () => context.go('/volunteer/forum'),

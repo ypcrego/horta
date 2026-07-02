@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../data/models/occurrence.dart';
 import '../../../data/models/static_notification.dart';
 import '../../../data/providers/notifications_provider.dart';
@@ -59,7 +57,7 @@ class _CoordinatorNotificationsScreenState
             '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
         time: 'Reportado por ${o.author} · ${o.date}',
         categoryLabel: 'Ocorrência do voluntário',
-        categoryIcon: LucideIcons.bug,
+        categoryIcon: Icons.bug_report,
         resolved: o.resolved,
         isOccurrence: true,
         originalOccurrence: o,
@@ -118,7 +116,7 @@ class _CoordinatorNotificationsScreenState
                       child: _SummaryCard(
                         level: NotificationLevel.urgent,
                         count: urgentCount,
-                        icon: LucideIcons.alertTriangle,
+                        icon: Icons.warning,
                         label: 'Urgente',
                         color: Colors.red,
                         isSelected: _filterLevel == NotificationLevel.urgent,
@@ -135,7 +133,7 @@ class _CoordinatorNotificationsScreenState
                       child: _SummaryCard(
                         level: NotificationLevel.warning,
                         count: warningCount,
-                        icon: LucideIcons.alertTriangle,
+                        icon: Icons.warning,
                         label: 'Atenção',
                         color: Colors.amber,
                         isSelected: _filterLevel == NotificationLevel.warning,
@@ -152,7 +150,7 @@ class _CoordinatorNotificationsScreenState
                       child: _SummaryCard(
                         level: NotificationLevel.info,
                         count: infoCount,
-                        icon: LucideIcons.info,
+                        icon: Icons.info_outline,
                         label: 'Informativo',
                         color: Colors.blue,
                         isSelected: _filterLevel == NotificationLevel.info,
@@ -183,7 +181,7 @@ class _CoordinatorNotificationsScreenState
                     child: Row(
                       children: [
                         const Icon(
-                          LucideIcons.bug,
+                          Icons.bug_report,
                           color: Colors.red,
                           size: 20,
                         ),
@@ -245,7 +243,7 @@ class _CoordinatorNotificationsScreenState
                     if (!_showResolved && unresolvedCount > 0)
                       TextButton.icon(
                         onPressed: _resolveAll,
-                        icon: const Icon(LucideIcons.checkCircle2, size: 16),
+                        icon: const Icon(Icons.check_circle_outline, size: 16),
                         label: const Text('Resolver todos'),
                         style: TextButton.styleFrom(
                           foregroundColor: colorScheme.onSurfaceVariant,
@@ -267,7 +265,7 @@ class _CoordinatorNotificationsScreenState
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(
-                      LucideIcons.checkCircle2,
+                      Icons.check_circle_outline,
                       size: 48,
                       color: Colors.green,
                     ),
@@ -368,17 +366,17 @@ class _CoordinatorNotificationsScreenState
   IconData _getCategoryIcon(NotificationCategory category) {
     switch (category) {
       case NotificationCategory.inventory:
-        return LucideIcons.package;
+        return Icons.inventory_2;
       case NotificationCategory.task:
-        return LucideIcons.checkSquare;
+        return Icons.check_box;
       case NotificationCategory.event:
-        return LucideIcons.calendarDays;
+        return Icons.calendar_month;
       case NotificationCategory.volunteer:
-        return LucideIcons.users;
+        return Icons.group;
       case NotificationCategory.botanical:
-        return LucideIcons.sprout;
+        return Icons.grass;
       case NotificationCategory.occurrence:
-        return LucideIcons.bug;
+        return Icons.bug_report;
     }
   }
 }
@@ -609,8 +607,8 @@ class _NotificationCard extends StatelessWidget {
                   children: [
                     Icon(
                       notification.level == NotificationLevel.info
-                          ? LucideIcons.info
-                          : LucideIcons.alertTriangle,
+                          ? Icons.info_outline
+                          : Icons.warning,
                       color: levelColor,
                       size: 20,
                     ),
@@ -648,7 +646,7 @@ class _NotificationCard extends StatelessWidget {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(
-                                          LucideIcons.checkCircle2,
+                                          Icons.check_circle_outline,
                                           size: 14,
                                           color: theme
                                               .colorScheme
@@ -672,7 +670,7 @@ class _NotificationCard extends StatelessWidget {
                                 Row(
                                   children: [
                                     const Icon(
-                                      LucideIcons.checkCircle2,
+                                      Icons.check_circle_outline,
                                       size: 14,
                                       color: Colors.green,
                                     ),
@@ -693,7 +691,7 @@ class _NotificationCard extends StatelessWidget {
                                             16,
                                           ),
                                           child: Icon(
-                                            LucideIcons.x,
+                                            Icons.close,
                                             size: 18,
                                             color: theme
                                                 .colorScheme

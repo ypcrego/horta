@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../data/models/tool.dart';
 import '../../../data/models/plant.dart';
 import '../../../data/models/inventory_request.dart';
@@ -112,28 +110,28 @@ class _CoordinatorInventoryScreenState
             children: [
               _buildSummaryCard(
                 'Ferramentas',
-                LucideIcons.wrench,
+                Icons.build,
                 tools.length,
                 tools.where((t) => t.status == ToolStatus.maintenance).length,
               ),
               const SizedBox(width: 12),
               _buildSummaryCard(
                 'Sementes',
-                LucideIcons.leaf,
+                Icons.eco,
                 plants.where((p) => p.type == PlantType.seed).length,
                 0,
               ),
               const SizedBox(width: 12),
               _buildSummaryCard(
                 'Mudas',
-                LucideIcons.sprout,
+                Icons.grass,
                 plants.where((p) => p.type == PlantType.seedling).length,
                 0,
               ),
               const SizedBox(width: 12),
               _buildSummaryCard(
                 'Insumos',
-                LucideIcons.flaskConical,
+                Icons.science,
                 plants.where((p) => p.type == PlantType.insumo).length,
                 0,
               ),
@@ -149,7 +147,7 @@ class _CoordinatorInventoryScreenState
                 flex: 2,
                 child: TextField(
                   decoration: const InputDecoration(
-                    prefixIcon: Icon(LucideIcons.search, size: 18),
+                    prefixIcon: Icon(Icons.search, size: 18),
                     hintText: 'Buscar...',
                     contentPadding: EdgeInsets.symmetric(horizontal: 12),
                     border: OutlineInputBorder(
@@ -211,7 +209,7 @@ class _CoordinatorInventoryScreenState
               ),
               const SizedBox(width: 8),
               FilledButton.icon(
-                icon: const Icon(LucideIcons.plus, size: 16),
+                icon: const Icon(Icons.add, size: 16),
                 label: const Text('Novo Item', style: TextStyle(fontSize: 12)),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -290,7 +288,7 @@ class _CoordinatorInventoryScreenState
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               IconButton(
-                                icon: const Icon(LucideIcons.minus, size: 16),
+                                icon: const Icon(Icons.remove, size: 16),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(
                                   minWidth: 32,
@@ -332,7 +330,7 @@ class _CoordinatorInventoryScreenState
                                 ),
                               ),
                               IconButton(
-                                icon: const Icon(LucideIcons.plus, size: 16),
+                                icon: const Icon(Icons.add, size: 16),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(
                                   minWidth: 32,
@@ -365,7 +363,7 @@ class _CoordinatorInventoryScreenState
                         ),
                         const SizedBox(width: 8),
                         const Icon(
-                          LucideIcons.chevronRight,
+                          Icons.chevron_right,
                           size: 20,
                           color: Colors.grey,
                         ),
@@ -524,7 +522,7 @@ class _CoordinatorInventoryScreenState
                 Row(
                   children: [
                     const Icon(
-                      LucideIcons.calendar,
+                      Icons.calendar_today,
                       size: 14,
                       color: Colors.grey,
                     ),
@@ -632,22 +630,22 @@ class _CoordinatorInventoryScreenState
         final isBaixa = h['action'] == 'baixa';
         final isManutencao = h['action'] == 'manutenção';
 
-        IconData icon = LucideIcons.plus;
+        IconData icon = Icons.add;
         Color color = Colors.purple;
         if (isRetirada) {
-          icon = LucideIcons.chevronRight;
+          icon = Icons.chevron_right;
           color = Colors.blue;
         }
         if (isDevolucao) {
-          icon = LucideIcons.check;
+          icon = Icons.check;
           color = Colors.green;
         }
         if (isBaixa) {
-          icon = LucideIcons.minus;
+          icon = Icons.remove;
           color = Colors.red;
         }
         if (isManutencao) {
-          icon = LucideIcons.wrench;
+          icon = Icons.build;
           color = Colors.orange;
         }
 
@@ -852,7 +850,7 @@ class _ItemFormModalState extends State<_ItemFormModal> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(LucideIcons.x),
+                  icon: const Icon(Icons.close),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -958,7 +956,7 @@ class _ItemFormModalState extends State<_ItemFormModal> {
                       ),
                     ),
                     onPressed: _confirmDelete,
-                    child: const Icon(LucideIcons.trash2, size: 20),
+                    child: const Icon(Icons.delete_outline, size: 20),
                   ),
                   const SizedBox(width: 12),
                 ],

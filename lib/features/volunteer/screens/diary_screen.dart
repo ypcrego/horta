@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import '../../../data/models/diary_entry.dart';
 import '../../../data/models/occurrence.dart';
 import '../../../data/providers/diary_provider.dart';
@@ -357,19 +356,19 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   IconData _getActivityIcon(ActivityType a) {
     switch (a) {
       case ActivityType.irrigacao:
-        return LucideIcons.droplets;
+        return Icons.opacity;
       case ActivityType.colheita:
       case ActivityType.plantio:
       case ActivityType.adubacao:
-        return LucideIcons.leaf;
+        return Icons.eco;
       case ActivityType.poda:
-        return LucideIcons.scissors;
+        return Icons.content_cut;
       case ActivityType.monitoramento:
-        return LucideIcons.bug;
+        return Icons.bug_report;
       case ActivityType.limpeza:
-        return LucideIcons.wind;
+        return Icons.air;
       case ActivityType.outro:
-        return LucideIcons.bookOpen;
+        return Icons.menu_book;
     }
   }
 
@@ -416,18 +415,18 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   IconData _getOccIcon(OccurrenceType t) {
     switch (t) {
       case OccurrenceType.praga:
-        return LucideIcons.bug;
+        return Icons.bug_report;
       case OccurrenceType.doenca:
-        return LucideIcons.alertTriangle;
+        return Icons.warning;
       case OccurrenceType.dano:
       case OccurrenceType.manutencao:
-        return LucideIcons.wrench;
+        return Icons.build;
       case OccurrenceType.clima:
-        return LucideIcons.wind;
+        return Icons.air;
       case OccurrenceType.faltaAgua:
-        return LucideIcons.droplets;
+        return Icons.opacity;
       case OccurrenceType.outro:
-        return LucideIcons.alertCircle;
+        return Icons.error_outline;
     }
   }
 
@@ -503,11 +502,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
           bottom: TabBar(
             tabs: [
               const Tab(
-                icon: Icon(LucideIcons.bookOpen, size: 20),
+                icon: Icon(Icons.menu_book, size: 20),
                 text: 'Registro de Atividades',
               ),
               Tab(
-                icon: const Icon(LucideIcons.alertTriangle, size: 20),
+                icon: const Icon(Icons.warning, size: 20),
                 text:
                     'Ocorrências${unresolvedCount > 0 ? ' ($unresolvedCount)' : ''}',
               ),
@@ -535,7 +534,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                 child: TextField(
                   decoration: const InputDecoration(
                     hintText: 'Buscar registros...',
-                    prefixIcon: Icon(LucideIcons.search),
+                    prefixIcon: Icon(Icons.search),
                     border: OutlineInputBorder(),
                     contentPadding: EdgeInsets.symmetric(
                       vertical: 0,
@@ -548,7 +547,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
               const SizedBox(width: 8),
               FilledButton.icon(
                 onPressed: _showAddDiaryModal,
-                icon: const Icon(LucideIcons.plus, size: 18),
+                icon: const Icon(Icons.add, size: 18),
                 label: const Text('Registrar'),
               ),
             ],
@@ -633,7 +632,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                         children: [
                                           IconButton(
                                             icon: const Icon(
-                                              LucideIcons.pencil,
+                                              Icons.edit,
                                               size: 18,
                                             ),
                                             padding: EdgeInsets.zero,
@@ -644,7 +643,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                           const SizedBox(width: 8),
                                           IconButton(
                                             icon: const Icon(
-                                              LucideIcons.trash2,
+                                              Icons.delete_outline,
                                               size: 18,
                                               color: Colors.red,
                                             ),
@@ -710,7 +709,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                     child: TextField(
                       decoration: const InputDecoration(
                         hintText: 'Buscar...',
-                        prefixIcon: Icon(LucideIcons.search),
+                        prefixIcon: Icon(Icons.search),
                         border: OutlineInputBorder(),
                         contentPadding: EdgeInsets.symmetric(
                           vertical: 0,
@@ -723,7 +722,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                   const SizedBox(width: 8),
                   FilledButton.icon(
                     onPressed: _showAddOccModal,
-                    icon: const Icon(LucideIcons.plus, size: 18),
+                    icon: const Icon(Icons.add, size: 18),
                     label: const Text('Registrar'),
                   ),
                 ],
@@ -781,7 +780,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        LucideIcons.alertTriangle,
+                        Icons.warning,
                         size: 48,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -859,7 +858,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                 if (!o.resolved) ...[
                                   IconButton(
                                     icon: const Icon(
-                                      LucideIcons.pencil,
+                                      Icons.edit,
                                       size: 18,
                                     ),
                                     padding: EdgeInsets.zero,
@@ -870,7 +869,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                 ],
                                 IconButton(
                                   icon: const Icon(
-                                    LucideIcons.trash2,
+                                    Icons.delete_outline,
                                     size: 18,
                                     color: Colors.red,
                                   ),

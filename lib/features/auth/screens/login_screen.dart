@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../data/models/user.dart';
 import '../../../data/providers/auth_provider.dart';
 
@@ -129,7 +127,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ],
                         ),
                         child: Icon(
-                          LucideIcons.sprout,
+                          Icons.grass,
                           color: theme.colorScheme.onPrimary,
                           size: 32,
                         ),
@@ -180,7 +178,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             decoration: InputDecoration(
                               hintText: 'seu@email.com',
                               prefixIcon: const Icon(
-                                LucideIcons.mail,
+                                Icons.mail,
                                 size: 20,
                               ),
                               border: OutlineInputBorder(
@@ -218,14 +216,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             decoration: InputDecoration(
                               hintText: '••••••••',
                               prefixIcon: const Icon(
-                                LucideIcons.lock,
+                                Icons.lock,
                                 size: 20,
                               ),
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   _showPassword
-                                      ? LucideIcons.eyeOff
-                                      : LucideIcons.eye,
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
                                   size: 20,
                                 ),
                                 onPressed: () {
@@ -273,7 +271,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               child: Row(
                                 children: [
                                   Icon(
-                                    LucideIcons.alertCircle,
+                                    Icons.error_outline,
                                     color: theme.colorScheme.error,
                                     size: 16,
                                   ),

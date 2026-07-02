@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:intl/intl.dart';
 
 import '../../../data/models/task.dart';
@@ -96,7 +95,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
         centerTitle: false,
         actions: [
           IconButton(
-            icon: const Icon(LucideIcons.download),
+            icon: const Icon(Icons.file_download),
             onPressed: () {},
             tooltip: 'Exportar',
           ),
@@ -113,7 +112,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                   .take(2)
                   .map(
                     (o) => _buildAlert(
-                      icon: LucideIcons.bug,
+                      icon: Icons.bug_report,
                       message:
                           '${_getOccurrenceTypeLabel(o.type)} no Canteiro ${o.plot} — reportado por ${o.author}: ${o.description}',
                       color: Colors.red,
@@ -121,7 +120,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                   ),
             if (highSeverityOcc.isEmpty && activeOccurrences.isNotEmpty)
               _buildAlert(
-                icon: LucideIcons.alertTriangle,
+                icon: Icons.warning,
                 message:
                     '${activeOccurrences.length} ocorrência(s) ativa(s) registrada(s) pelos voluntários',
                 color: Colors.orange,
@@ -145,7 +144,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                   childAspectRatio: aspectRatio,
                   children: [
                     const KpiCard(
-                      icon: LucideIcons.users,
+                      icon: Icons.group,
                       iconColor: Colors.green,
                       value: '35',
                       title: 'Voluntários Ativos',
@@ -153,7 +152,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                       isTrendPositive: true,
                     ),
                     const KpiCard(
-                      icon: LucideIcons.trendingUp,
+                      icon: Icons.trending_up,
                       iconColor: Colors.blue,
                       value: '70 kg',
                       title: 'Colheita em Maio',
@@ -161,7 +160,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                       isTrendPositive: true,
                     ),
                     const KpiCard(
-                      icon: LucideIcons.package,
+                      icon: Icons.inventory_2,
                       iconColor: Colors.orange,
                       value: '85',
                       title: 'Itens em Estoque',
@@ -169,7 +168,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                       isTrendPositive: false,
                     ),
                     KpiCard(
-                      icon: LucideIcons.calendar,
+                      icon: Icons.calendar_today,
                       iconColor: Colors.purple,
                       value: upcomingEvents.length.toString(),
                       title: 'Eventos Agendados',
@@ -199,7 +198,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                   childAspectRatio: aspectRatio,
                   children: [
                     KpiCard(
-                      icon: LucideIcons.checkCircle2,
+                      icon: Icons.check_circle_outline,
                       iconColor: Colors.teal,
                       value: '$completionPct%',
                       title: 'Taxa de Conclusão',
@@ -207,7 +206,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                       isTrendPositive: true,
                     ),
                     KpiCard(
-                      icon: LucideIcons.clock,
+                      icon: Icons.access_time,
                       iconColor: Colors.orange,
                       value: nextEvent != null
                           ? DateFormat(
@@ -226,7 +225,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                       isTrendPositive: true,
                     ),
                     KpiCard(
-                      icon: LucideIcons.bug,
+                      icon: Icons.bug_report,
                       iconColor: Colors.red,
                       value: pestOcc.length.toString(),
                       title: 'Ocorrências Ativas',
@@ -236,7 +235,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
                       isTrendPositive: pestOcc.isEmpty,
                     ),
                     const KpiCard(
-                      icon: LucideIcons.leaf,
+                      icon: Icons.eco,
                       iconColor: Colors.teal,
                       value: '8',
                       title: 'Canteiros Ativos',
@@ -308,7 +307,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
             if (activeOccurrences.isNotEmpty)
               _buildSectionCard(
                 title: 'Ocorrências Ativas (${activeOccurrences.length})',
-                titleIcon: LucideIcons.bug,
+                titleIcon: Icons.bug_report,
                 titleIconColor: Colors.red,
                 child: Column(
                   children: [

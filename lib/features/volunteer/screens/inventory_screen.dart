@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/status_chip.dart';
@@ -95,7 +93,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(context),
-                        icon: const Icon(LucideIcons.x),
+                        icon: const Icon(Icons.close),
                       ),
                     ],
                   ),
@@ -118,7 +116,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(
-                            LucideIcons.wrench,
+                            Icons.build,
                             color: theme.colorScheme.primary,
                           ),
                         ),
@@ -318,7 +316,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   color: theme.colorScheme.errorContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(LucideIcons.x, color: theme.colorScheme.error),
+                child: Icon(Icons.close, color: theme.colorScheme.error),
               ),
               const SizedBox(height: 16),
               Text(
@@ -411,7 +409,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   controller: _searchController,
                   decoration: InputDecoration(
                     hintText: 'Buscar item...',
-                    prefixIcon: const Icon(LucideIcons.search, size: 20),
+                    prefixIcon: const Icon(Icons.search, size: 20),
                     filled: true,
                     fillColor: theme.colorScheme.surfaceContainerHighest,
                     border: OutlineInputBorder(
@@ -435,7 +433,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(LucideIcons.wrench, size: 16),
+                        Icon(Icons.build, size: 16),
                         SizedBox(width: 8),
                         Text('Ferramentas'),
                       ],
@@ -445,7 +443,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(LucideIcons.leaf, size: 16),
+                        Icon(Icons.eco, size: 16),
                         SizedBox(width: 8),
                         Text('Plantas'),
                       ],
@@ -455,7 +453,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(LucideIcons.package, size: 16),
+                        const Icon(Icons.inventory_2, size: 16),
                         const SizedBox(width: 8),
                         Text(
                           'Pedidos${pendingCount > 0 ? ' ($pendingCount)' : ''}',
@@ -486,7 +484,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
   Widget _buildToolsTab(List<Tool> tools, ThemeData theme) {
     if (tools.isEmpty) {
       return const EmptyState(
-        icon: LucideIcons.wrench,
+        icon: Icons.build,
         title: 'Nenhuma ferramenta',
         description: 'Não encontramos nenhuma ferramenta correspondente.',
       );
@@ -562,7 +560,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                       location: tool.location,
                       maxQty: tool.quantity,
                     ),
-                    icon: const Icon(LucideIcons.plus, size: 16),
+                    icon: const Icon(Icons.add, size: 16),
                     label: const Text('Solicitar'),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -597,7 +595,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
   Widget _buildPlantsTab(List<Plant> plants, ThemeData theme) {
     if (plants.isEmpty) {
       return const EmptyState(
-        icon: LucideIcons.leaf,
+        icon: Icons.eco,
         title: 'Nenhuma semente ou muda',
         description: 'Não encontramos nenhum item correspondente.',
       );
@@ -675,7 +673,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                       location: plant.location,
                       maxQty: plant.quantity,
                     ),
-                    icon: const Icon(LucideIcons.plus, size: 16),
+                    icon: const Icon(Icons.add, size: 16),
                     label: const Text('Solicitar'),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -695,7 +693,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
   ) {
     if (requests.isEmpty) {
       return const EmptyState(
-        icon: LucideIcons.package,
+        icon: Icons.inventory_2,
         title: 'Nenhuma solicitação ainda',
         description: 'Acesse Ferramentas ou Plantas para fazer um pedido.',
       );
@@ -795,7 +793,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             child: Row(
                               children: [
                                 Icon(
-                                  LucideIcons.clock,
+                                  Icons.access_time,
                                   size: 14,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
@@ -865,7 +863,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                         );
                                   },
                                   icon: const Icon(
-                                    LucideIcons.rotateCcw,
+                                    Icons.restore,
                                     size: 16,
                                   ),
                                   label: const Text('Registrar devolução'),
@@ -885,7 +883,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                               Row(
                                 children: [
                                   Icon(
-                                    LucideIcons.check,
+                                    Icons.check,
                                     size: 16,
                                     color: theme.colorScheme.primary,
                                   ),

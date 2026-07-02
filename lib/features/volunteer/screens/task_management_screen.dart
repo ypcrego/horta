@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/status_chip.dart';
@@ -76,7 +74,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
           ],
         ),
         leading: IconButton(
-          icon: const Icon(LucideIcons.arrowLeft),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             if (context.canPop()) {
               context.pop();
@@ -106,7 +104,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                   onChanged: (value) => setState(() => _searchQuery = value),
                   decoration: InputDecoration(
                     hintText: 'Buscar tarefa ou canteiro...',
-                    prefixIcon: const Icon(LucideIcons.search, size: 20),
+                    prefixIcon: const Icon(Icons.search, size: 20),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 12,
@@ -240,7 +238,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(
-            LucideIcons.checkCircle2,
+            Icons.check_circle_outline,
             size: 48,
             color: AppColors.lightSuccess,
           ),
@@ -332,7 +330,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                LucideIcons.mapPin,
+                                Icons.location_on,
                                 size: 14,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -350,7 +348,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                LucideIcons.calendar,
+                                Icons.calendar_today,
                                 size: 14,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -386,7 +384,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                         child: DropdownButton<TaskStatus>(
                           value: task.status,
                           isExpanded: true,
-                          icon: const Icon(LucideIcons.chevronDown, size: 16),
+                          icon: const Icon(Icons.expand_more, size: 16),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                             color: isDone
@@ -453,23 +451,23 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
     switch (status) {
       case TaskStatus.todo:
         return const Icon(
-          LucideIcons.alertCircle,
+          Icons.error_outline,
           size: 20,
           color: Colors.grey,
         );
       case TaskStatus.inProgress:
-        return const Icon(LucideIcons.clock, size: 20, color: Colors.amber);
+        return const Icon(Icons.access_time, size: 20, color: Colors.amber);
       case TaskStatus.done:
         return const Icon(
-          LucideIcons.checkCircle2,
+          Icons.check_circle_outline,
           size: 20,
           color: Colors.green,
         );
       case TaskStatus.blockedProgress:
-        return const Icon(LucideIcons.alertCircle, size: 20, color: Colors.red);
+        return const Icon(Icons.error_outline, size: 20, color: Colors.red);
       case TaskStatus.missingMaterial:
         return const Icon(
-          LucideIcons.alertCircle,
+          Icons.error_outline,
           size: 20,
           color: Colors.orange,
         );

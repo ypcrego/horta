@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../data/models/plot_cycle.dart';
 import '../../../data/providers/botanical_provider.dart';
 
@@ -61,7 +59,7 @@ class _CoordinatorBotanicalScreenState
                     alignment: Alignment.centerRight,
                     child: FilledButton.icon(
                       onPressed: () => _openForm(),
-                      icon: const Icon(LucideIcons.plus, size: 16),
+                      icon: const Icon(Icons.add, size: 16),
                       label: const Text('Novo Canteiro'),
                     ),
                   ),
@@ -342,13 +340,13 @@ class _CoordinatorBotanicalScreenState
                   Row(
                     children: [
                       IconButton(
-                        icon: const Icon(LucideIcons.pencil, size: 20),
+                        icon: const Icon(Icons.edit, size: 20),
                         onPressed: () => _openForm(cycle),
                         tooltip: 'Editar',
                       ),
                       IconButton(
                         icon: const Icon(
-                          LucideIcons.trash2,
+                          Icons.delete_outline,
                           size: 20,
                           color: Colors.red,
                         ),
@@ -401,7 +399,7 @@ class _CoordinatorBotanicalScreenState
                           const Padding(
                             padding: EdgeInsets.symmetric(horizontal: 4.0),
                             child: Icon(
-                              LucideIcons.chevronRight,
+                              Icons.chevron_right,
                               size: 14,
                               color: Colors.grey,
                             ),
@@ -601,7 +599,7 @@ class _CoordinatorBotanicalScreenState
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(LucideIcons.pencil, size: 16),
+                            icon: const Icon(Icons.edit, size: 16),
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(
                               minWidth: 32,
@@ -611,7 +609,7 @@ class _CoordinatorBotanicalScreenState
                           ),
                           IconButton(
                             icon: const Icon(
-                              LucideIcons.trash2,
+                              Icons.delete_outline,
                               size: 16,
                               color: Colors.red,
                             ),
@@ -657,7 +655,7 @@ class _CoordinatorBotanicalScreenState
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(LucideIcons.trash2, color: Colors.red, size: 32),
+        icon: const Icon(Icons.delete_outline, color: Colors.red, size: 32),
         title: const Text('Remover canteiro?'),
         content: const Text(
           'O ciclo botânico deste canteiro será excluído permanentemente.',
@@ -855,7 +853,7 @@ class _PlotFormModalState extends State<_PlotFormModal> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(LucideIcons.x),
+                    icon: const Icon(Icons.close),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],

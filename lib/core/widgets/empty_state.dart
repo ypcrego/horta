@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 class EmptyState extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -9,7 +7,7 @@ class EmptyState extends StatelessWidget {
 
   const EmptyState({
     super.key,
-    this.icon = LucideIcons.inbox,
+    this.icon = Icons.inbox,
     required this.title,
     this.description,
     this.action,

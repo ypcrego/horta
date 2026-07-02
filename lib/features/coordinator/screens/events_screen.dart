@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:intl/intl.dart';
 
 import '../../../data/models/event.dart';
@@ -73,7 +72,7 @@ class _CoordinatorEventsScreenState
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(LucideIcons.trash2, color: Colors.red),
+        icon: const Icon(Icons.delete_outline, color: Colors.red),
         title: const Text('Excluir evento?'),
         content: const Text('Esta ação não pode ser desfeita.'),
         actions: [
@@ -136,7 +135,7 @@ class _CoordinatorEventsScreenState
         title: const Text('Eventos e Mutirões'),
         actions: [
           IconButton(
-            icon: const Icon(LucideIcons.plus),
+            icon: const Icon(Icons.add),
             onPressed: () => _openEventForm(),
           ),
         ],
@@ -171,7 +170,7 @@ class _CoordinatorEventsScreenState
                         Row(
                           children: [
                             IconButton(
-                              icon: const Icon(LucideIcons.chevronLeft),
+                              icon: const Icon(Icons.chevron_left),
                               onPressed: () {
                                 setState(() {
                                   _viewDate = DateTime(year, month - 1, 1);
@@ -179,7 +178,7 @@ class _CoordinatorEventsScreenState
                               },
                             ),
                             IconButton(
-                              icon: const Icon(LucideIcons.chevronRight),
+                              icon: const Icon(Icons.chevron_right),
                               onPressed: () {
                                 setState(() {
                                   _viewDate = DateTime(year, month + 1, 1);
@@ -347,19 +346,19 @@ class _CoordinatorEventsScreenState
                           Row(
                             children: [
                               IconButton(
-                                icon: const Icon(LucideIcons.pencil, size: 20),
+                                icon: const Icon(Icons.edit, size: 20),
                                 onPressed: () =>
                                     _openEventForm(event: resolvedSelected),
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                               IconButton(
-                                icon: const Icon(LucideIcons.trash2, size: 20),
+                                icon: const Icon(Icons.delete_outline, size: 20),
                                 onPressed: () =>
                                     _confirmDelete(resolvedSelected),
                                 color: theme.colorScheme.error,
                               ),
                               IconButton(
-                                icon: const Icon(LucideIcons.x, size: 20),
+                                icon: const Icon(Icons.close, size: 20),
                                 onPressed: () {
                                   setState(() {
                                     _selectedEvent = null;
@@ -380,18 +379,18 @@ class _CoordinatorEventsScreenState
                       ),
                       const SizedBox(height: 12),
                       _DetailRow(
-                        icon: LucideIcons.clock,
+                        icon: Icons.access_time,
                         text:
                             '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.date))} às ${resolvedSelected.time}',
                       ),
                       const SizedBox(height: 8),
                       _DetailRow(
-                        icon: LucideIcons.mapPin,
+                        icon: Icons.location_on,
                         text: resolvedSelected.location,
                       ),
                       const SizedBox(height: 8),
                       _DetailRow(
-                        icon: LucideIcons.users,
+                        icon: Icons.group,
                         text:
                             '${resolvedSelected.confirmed} / ${resolvedSelected.capacity} confirmados',
                       ),
@@ -576,7 +575,7 @@ class _CoordinatorEventsScreenState
                           Column(
                             children: [
                               IconButton(
-                                icon: const Icon(LucideIcons.pencil, size: 18),
+                                icon: const Icon(Icons.edit, size: 18),
                                 onPressed: () => _openEventForm(event: e),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
@@ -584,7 +583,7 @@ class _CoordinatorEventsScreenState
                               ),
                               const SizedBox(height: 8),
                               IconButton(
-                                icon: const Icon(LucideIcons.trash2, size: 18),
+                                icon: const Icon(Icons.delete_outline, size: 18),
                                 onPressed: () => _confirmDelete(e),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
@@ -735,7 +734,7 @@ class _EventFormModalState extends State<_EventFormModal> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(LucideIcons.x),
+                  icon: const Icon(Icons.close),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import 'package:horta_app/data/providers/auth_provider.dart';
 import 'package:horta_app/data/providers/gamification_provider.dart';
 import 'package:horta_app/data/providers/tasks_provider.dart';
@@ -56,7 +54,7 @@ class ProfileScreen extends ConsumerWidget {
         ),
         centerTitle: false,
         leading: IconButton(
-          icon: const Icon(LucideIcons.arrowLeft),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => context.pop(),
         ),
       ),
@@ -197,7 +195,7 @@ class ProfileScreen extends ConsumerWidget {
                         Row(
                           children: [
                             Icon(
-                              LucideIcons.trendingUp,
+                              Icons.trending_up,
                               size: 20,
                               color: theme.colorScheme.primary,
                             ),
@@ -266,7 +264,7 @@ class ProfileScreen extends ConsumerWidget {
                           const Row(
                             children: [
                               Icon(
-                                LucideIcons.trophy,
+                                Icons.emoji_events,
                                 size: 20,
                                 color: Colors.amber,
                               ),
@@ -304,7 +302,7 @@ class ProfileScreen extends ConsumerWidget {
                         Row(
                           children: [
                             Icon(
-                              LucideIcons.calendar,
+                              Icons.calendar_today,
                               size: 20,
                               color: theme.colorScheme.primary,
                             ),
@@ -364,7 +362,7 @@ class ProfileScreen extends ConsumerWidget {
                           Row(
                             children: [
                               const Icon(
-                                LucideIcons.alertTriangle,
+                                Icons.warning,
                                 size: 20,
                                 color: Colors.amber,
                               ),
@@ -419,7 +417,7 @@ class ProfileScreen extends ConsumerWidget {
                       data: theme.copyWith(dividerColor: Colors.transparent),
                       child: ExpansionTile(
                         leading: Icon(
-                          LucideIcons.checkCircle2,
+                          Icons.check_circle_outline,
                           color: theme.colorScheme.primary,
                         ),
                         title: Text(
@@ -497,7 +495,7 @@ class ProfileScreen extends ConsumerWidget {
                         data: theme.copyWith(dividerColor: Colors.transparent),
                         child: ExpansionTile(
                           leading: const Icon(
-                            LucideIcons.clock,
+                            Icons.access_time,
                             color: Colors.grey,
                           ),
                           title: Text(
@@ -734,7 +732,7 @@ class _EventTile extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(LucideIcons.checkCircle2, color: Colors.green, size: 20),
+          const Icon(Icons.check_circle_outline, color: Colors.green, size: 20),
         ],
       ),
     );
@@ -763,7 +761,7 @@ class _OccurrenceTile extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Icon(
-              LucideIcons.alertTriangle,
+              Icons.warning,
               size: 16,
               color: isHigh ? Colors.red : Colors.amber,
             ),

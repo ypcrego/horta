@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/models/user.dart';
@@ -30,7 +29,7 @@ class ProfileSelectorScreen extends ConsumerWidget {
         actions: [
           TextButton.icon(
             onPressed: () => ref.read(authProvider.notifier).logout(),
-            icon: const Icon(LucideIcons.logOut, size: 16),
+            icon: const Icon(Icons.logout, size: 16),
             label: const Text('Sair'),
           ),
           const SizedBox(width: 8),
@@ -65,7 +64,7 @@ class ProfileSelectorScreen extends ConsumerWidget {
                           ],
                         ),
                         child: Icon(
-                          LucideIcons.sprout,
+                          Icons.grass,
                           color: theme.colorScheme.onPrimary,
                           size: 32,
                         ),
@@ -151,24 +150,24 @@ class ProfileSelectorScreen extends ConsumerWidget {
       buttonColor: theme.colorScheme.primary,
       features: const [
         _FeatureItem(
-          icon: LucideIcons.layoutDashboard,
+          icon: Icons.dashboard,
           label: 'Painel de atividades do dia',
         ),
         _FeatureItem(
-          icon: LucideIcons.checkSquare,
+          icon: Icons.check_box,
           label: 'Minhas tarefas (Kanban)',
         ),
         _FeatureItem(
-          icon: LucideIcons.map,
+          icon: Icons.map,
           label: 'Mapa interativo dos canteiros',
         ),
         _FeatureItem(
-          icon: LucideIcons.package,
+          icon: Icons.inventory_2,
           label: 'Consulta de inventário',
         ),
-        _FeatureItem(icon: LucideIcons.bookOpen, label: 'Diário agrícola'),
+        _FeatureItem(icon: Icons.menu_book, label: 'Diário agrícola'),
         _FeatureItem(
-          icon: LucideIcons.messageCircle,
+          icon: Icons.chat_bubble_outline,
           label: 'Fórum da comunidade',
         ),
       ],
@@ -186,31 +185,31 @@ class ProfileSelectorScreen extends ConsumerWidget {
       buttonColor: const Color(0xFF8B7355), // Coordinator secondary color
       features: const [
         _FeatureItem(
-          icon: LucideIcons.layoutDashboard,
+          icon: Icons.dashboard,
           label: 'Painel gerencial com KPIs',
         ),
         _FeatureItem(
-          icon: LucideIcons.checkSquare,
+          icon: Icons.check_box,
           label: 'Gestão de tarefas da equipe',
         ),
         _FeatureItem(
-          icon: LucideIcons.calendarDays,
+          icon: Icons.calendar_month,
           label: 'Calendário de eventos e mutirões',
         ),
         _FeatureItem(
-          icon: LucideIcons.package,
+          icon: Icons.inventory_2,
           label: 'Controle de inventário',
         ),
         _FeatureItem(
-          icon: LucideIcons.users,
+          icon: Icons.group,
           label: 'Histórico de voluntários',
         ),
         _FeatureItem(
-          icon: LucideIcons.sprout,
+          icon: Icons.grass,
           label: 'Fluxo botânico da horta',
         ),
-        _FeatureItem(icon: LucideIcons.repeat, label: 'Atividades recorrentes'),
-        _FeatureItem(icon: LucideIcons.bell, label: 'Central de notificações'),
+        _FeatureItem(icon: Icons.repeat, label: 'Atividades recorrentes'),
+        _FeatureItem(icon: Icons.notifications, label: 'Central de notificações'),
       ],
       onTap: () => _onSelect(context, UserRole.coordinator),
     );
@@ -275,7 +274,7 @@ class _ProfileCard extends StatelessWidget {
                   ),
                 ),
                 Icon(
-                  LucideIcons.chevronRight,
+                  Icons.chevron_right,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ],

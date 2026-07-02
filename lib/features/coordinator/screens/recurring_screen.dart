@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../data/models/recurring_activity.dart';
 import '../../../data/providers/recurring_provider.dart';
 
@@ -86,17 +84,17 @@ class _CoordinatorRecurringScreenState
   IconData _getCategoryIcon(ActivityCategory category) {
     switch (category) {
       case ActivityCategory.irrigacao:
-        return LucideIcons.droplets;
+        return Icons.opacity;
       case ActivityCategory.limpeza:
-        return LucideIcons.brush;
+        return Icons.brush;
       case ActivityCategory.adubacao:
-        return LucideIcons.leaf;
+        return Icons.eco;
       case ActivityCategory.monitoramento:
-        return LucideIcons.search;
+        return Icons.search;
       case ActivityCategory.manutencao:
-        return LucideIcons.wrench;
+        return Icons.build;
       case ActivityCategory.colheita:
-        return LucideIcons.wheat;
+        return Icons.agriculture;
     }
   }
 
@@ -191,7 +189,7 @@ class _CoordinatorRecurringScreenState
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                             IconButton(
-                              icon: const Icon(LucideIcons.x),
+                              icon: const Icon(Icons.close),
                               onPressed: () => Navigator.pop(context),
                             ),
                           ],
@@ -440,14 +438,14 @@ class _CoordinatorRecurringScreenState
                     Row(
                       children: [
                         IconButton(
-                          icon: const Icon(LucideIcons.pencil),
+                          icon: const Icon(Icons.edit),
                           onPressed: () {
                             Navigator.pop(context);
                             _showActivityForm(activity: activity);
                           },
                         ),
                         PopupMenuButton<String>(
-                          icon: const Icon(LucideIcons.moreVertical),
+                          icon: const Icon(Icons.more_vert),
                           onSelected: (value) {
                             if (value == 'delete') {
                               Navigator.pop(context);
@@ -488,7 +486,7 @@ class _CoordinatorRecurringScreenState
                               child: Row(
                                 children: [
                                   Icon(
-                                    LucideIcons.trash2,
+                                    Icons.delete_outline,
                                     color: Theme.of(context).colorScheme.error,
                                     size: 18,
                                   ),
@@ -508,7 +506,7 @@ class _CoordinatorRecurringScreenState
                         ),
                         const SizedBox(width: 8),
                         IconButton(
-                          icon: const Icon(LucideIcons.x),
+                          icon: const Icon(Icons.close),
                           onPressed: () => Navigator.pop(context),
                         ),
                       ],
@@ -680,7 +678,7 @@ class _CoordinatorRecurringScreenState
         title: const Text('Recorrentes'),
         actions: [
           IconButton(
-            icon: const Icon(LucideIcons.plus),
+            icon: const Icon(Icons.add),
             onPressed: () => _showActivityForm(),
           ),
         ],
@@ -845,8 +843,8 @@ class _CoordinatorRecurringScreenState
                                             const SizedBox(width: 8),
                                             Icon(
                                               activity.active
-                                                  ? LucideIcons.toggleRight
-                                                  : LucideIcons.toggleLeft,
+                                                  ? Icons.toggle_on
+                                                  : Icons.toggle_off,
                                               color: activity.active
                                                   ? Theme.of(
                                                       context,
@@ -898,18 +896,18 @@ class _CoordinatorRecurringScreenState
                                           runSpacing: 4,
                                           children: [
                                             _IconText(
-                                              icon: LucideIcons.clock,
+                                              icon: Icons.access_time,
                                               text:
                                                   '${activity.time} · ${activity.duration}',
                                             ),
                                             if (activity.volunteer.isNotEmpty)
                                               _IconText(
-                                                icon: LucideIcons.user,
+                                                icon: Icons.person,
                                                 text: activity.volunteer,
                                               ),
                                             if (activity.location.isNotEmpty)
                                               _IconText(
-                                                icon: LucideIcons.mapPin,
+                                                icon: Icons.location_on,
                                                 text: activity.location,
                                               ),
                                           ],
@@ -930,7 +928,7 @@ class _CoordinatorRecurringScreenState
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showActivityForm(),
-        icon: const Icon(LucideIcons.plus),
+        icon: const Icon(Icons.add),
         label: const Text('Nova Atividade'),
       ),
     );

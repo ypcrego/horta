@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../data/models/user_record.dart';
 import '../../../data/providers/users_provider.dart';
 
@@ -28,7 +26,7 @@ class _CoordinatorUsersScreenState
       SnackBar(
         content: Row(
           children: [
-            const Icon(LucideIcons.check, color: Colors.white, size: 16),
+            const Icon(Icons.check, color: Colors.white, size: 16),
             const SizedBox(width: 8),
             Text(message),
           ],
@@ -138,7 +136,7 @@ class _CoordinatorUsersScreenState
                             decoration: InputDecoration(
                               hintText: 'Buscar por nome ou e-mail...',
                               prefixIcon: const Icon(
-                                LucideIcons.search,
+                                Icons.search,
                                 size: 18,
                               ),
                               isDense: true,
@@ -194,7 +192,7 @@ class _CoordinatorUsersScreenState
                     ),
                     ElevatedButton.icon(
                       onPressed: () => setState(() => _showForm = true),
-                      icon: const Icon(LucideIcons.plus, size: 16),
+                      icon: const Icon(Icons.add, size: 16),
                       label: const Text('Novo Usuário'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: colorScheme.primary,
@@ -582,7 +580,7 @@ class _CreateUserFormState extends State<_CreateUserForm> {
               ),
               IconButton(
                 onPressed: widget.onClose,
-                icon: const Icon(LucideIcons.x, size: 18),
+                icon: const Icon(Icons.close, size: 18),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 color: colorScheme.onSurfaceVariant,
@@ -907,7 +905,7 @@ class _UserRow extends StatelessWidget {
               ),
               const SizedBox(width: 2),
               Icon(
-                LucideIcons.chevronDown,
+                Icons.expand_more,
                 size: 12,
                 color: config.color.withValues(alpha: 0.6),
               ),
@@ -927,7 +925,7 @@ class _UserRow extends StatelessWidget {
                   if (r == user.role) ...[
                     const Spacer(),
                     Icon(
-                      LucideIcons.check,
+                      Icons.check,
                       size: 16,
                       color: colorScheme.primary,
                     ),
@@ -1028,14 +1026,14 @@ class _UserRow extends StatelessWidget {
       return PopupMenuButton<String>(
         onOpened: () => setOpenMenuUserId(user.id),
         onCanceled: () => setOpenMenuUserId(null),
-        icon: const Icon(LucideIcons.moreVertical, size: 20),
+        icon: const Icon(Icons.more_vert, size: 20),
         itemBuilder: (context) => [
           PopupMenuItem(
             value: 'toggle',
             onTap: () => onToggleStatus(user.id),
             child: Row(
               children: [
-                const Icon(LucideIcons.edit2, size: 16),
+                const Icon(Icons.edit, size: 16),
                 const SizedBox(width: 8),
                 Text(
                   user.status == UserRecordStatus.active
@@ -1057,7 +1055,7 @@ class _UserRow extends StatelessWidget {
             },
             child: Row(
               children: [
-                Icon(LucideIcons.trash2, size: 16, color: colorScheme.error),
+                Icon(Icons.delete_outline, size: 16, color: colorScheme.error),
                 const SizedBox(width: 8),
                 Text(
                   'Remover usuário',
@@ -1115,7 +1113,7 @@ class _UserRow extends StatelessWidget {
                   Row(
                     children: [
                       Icon(
-                        LucideIcons.mail,
+                        Icons.mail,
                         size: 12,
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -1134,7 +1132,7 @@ class _UserRow extends StatelessWidget {
                   Row(
                     children: [
                       Icon(
-                        LucideIcons.phone,
+                        Icons.phone,
                         size: 12,
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -1272,7 +1270,7 @@ _RoleConfig _getRoleConfig(UserRecordRole role, BuildContext context) {
         'Acesso total: gerencia usuários, tarefas, eventos e relatórios.',
         isDark ? Colors.amber.shade300 : Colors.amber.shade700,
         isDark ? Colors.amber.shade900.withValues(alpha: 0.4) : Colors.amber.shade100,
-        LucideIcons.shield,
+        Icons.shield,
       );
     case UserRecordRole.volunteer:
       return _RoleConfig(
@@ -1280,7 +1278,7 @@ _RoleConfig _getRoleConfig(UserRecordRole role, BuildContext context) {
         'Acesso operacional: tarefas, mapa, inventário e diário.',
         isDark ? Colors.green.shade300 : Colors.green.shade700,
         isDark ? Colors.green.shade900.withValues(alpha: 0.4) : Colors.green.shade100,
-        LucideIcons.user,
+        Icons.person,
       );
 
   }

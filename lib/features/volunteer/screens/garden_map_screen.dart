@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/occurrence.dart';
 import '../../../data/providers/occurrences_provider.dart';
@@ -273,7 +271,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                 child: Row(
                   children: [
                     const Icon(
-                      LucideIcons.alertTriangle,
+                      Icons.warning,
                       color: AppColors.lightDestructive,
                       size: 20,
                     ),
@@ -354,7 +352,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                               color: colors.bg,
                                               child: const Center(
                                                 child: Icon(
-                                                  LucideIcons.image,
+                                                  Icons.image,
                                                   size: 20,
                                                   color: Colors.white70,
                                                 ),
@@ -369,7 +367,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               Icon(
-                                                LucideIcons.image,
+                                                Icons.image,
                                                 size: 20,
                                                 color: Colors.white70,
                                               ),
@@ -527,7 +525,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
-                                  LucideIcons.image,
+                                  Icons.image,
                                   size: 40,
                                   color: Colors.white60,
                                 ),
@@ -729,7 +727,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                   Row(
                     children: [
                       const Icon(
-                        LucideIcons.alertTriangle,
+                        Icons.warning,
                         size: 16,
                         color: AppColors.lightDestructive,
                       ),
@@ -771,7 +769,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                         ? const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(LucideIcons.check, size: 20),
+                              Icon(Icons.check, size: 20),
                               SizedBox(width: 8),
                               Text('Manutenção Registrada'),
                             ],
@@ -873,7 +871,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(LucideIcons.info, color: AppColors.lightInfo, size: 24),
+          const Icon(Icons.info_outline, color: AppColors.lightInfo, size: 24),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -972,7 +970,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
         return _StatusColors(
           bg: Colors.green.shade500,
           border: Colors.green.shade600,
-          icon: LucideIcons.checkCircle2,
+          icon: Icons.check_circle_outline,
           iconColor: Colors.green.shade400,
           badgeBg: Colors.green.shade100,
           badgeText: Colors.green.shade800,
@@ -981,7 +979,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
         return _StatusColors(
           bg: Colors.blue.shade400,
           border: Colors.blue.shade600,
-          icon: LucideIcons.droplet,
+          icon: Icons.water_drop,
           iconColor: Colors.blue.shade400,
           badgeBg: Colors.blue.shade100,
           badgeText: Colors.blue.shade800,
@@ -990,7 +988,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
         return _StatusColors(
           bg: Colors.red.shade400,
           border: Colors.red.shade600,
-          icon: LucideIcons.bug,
+          icon: Icons.bug_report,
           iconColor: Colors.red.shade400,
           badgeBg: Colors.red.shade100,
           badgeText: Colors.red.shade800,
@@ -999,7 +997,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
         return _StatusColors(
           bg: Colors.amber.shade400,
           border: Colors.amber.shade600,
-          icon: LucideIcons.leaf,
+          icon: Icons.eco,
           iconColor: Colors.amber.shade400,
           badgeBg: Colors.amber.shade100,
           badgeText: Colors.amber.shade800,

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-
 import '../../../data/providers/volunteers_provider.dart';
 
 
@@ -107,7 +105,7 @@ class _CoordinatorVolunteersScreenState
                       Expanded(
                         child: TextField(
                           decoration: const InputDecoration(
-                            prefixIcon: Icon(LucideIcons.search, size: 18),
+                            prefixIcon: Icon(Icons.search, size: 18),
                             hintText: 'Buscar voluntário...',
                             contentPadding: EdgeInsets.symmetric(
                               horizontal: 12,
@@ -123,7 +121,7 @@ class _CoordinatorVolunteersScreenState
                       ),
                       const SizedBox(width: 12),
                       FilledButton.icon(
-                        icon: const Icon(LucideIcons.plus, size: 16),
+                        icon: const Icon(Icons.add, size: 16),
                         label: const Text(
                           'Adicionar',
                           style: TextStyle(fontSize: 12),
@@ -259,7 +257,7 @@ class _CoordinatorVolunteersScreenState
             if (isActive) ...[
               const SizedBox(width: 4),
               Icon(
-                _sortAsc ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                _sortAsc ? Icons.expand_less : Icons.expand_more,
                 size: 14,
                 color: theme.colorScheme.onPrimary,
               ),
@@ -376,7 +374,7 @@ class _CoordinatorVolunteersScreenState
                             children: [
                               PopupMenuButton<String>(
                                 icon: const Icon(
-                                  LucideIcons.moreVertical,
+                                  Icons.more_vert,
                                   size: 20,
                                 ),
                                 padding: EdgeInsets.zero,
@@ -396,7 +394,7 @@ class _CoordinatorVolunteersScreenState
                                     value: 'edit',
                                     child: Row(
                                       children: [
-                                        Icon(LucideIcons.pencil, size: 16),
+                                        Icon(Icons.edit, size: 16),
                                         SizedBox(width: 12),
                                         Text('Editar'),
                                       ],
@@ -407,7 +405,7 @@ class _CoordinatorVolunteersScreenState
                                     child: Row(
                                       children: [
                                         Icon(
-                                          LucideIcons.trash2,
+                                          Icons.delete_outline,
                                           size: 16,
                                           color: Colors.red,
                                         ),
@@ -424,8 +422,8 @@ class _CoordinatorVolunteersScreenState
                               IconButton(
                                 icon: Icon(
                                   isExpanded
-                                      ? LucideIcons.chevronUp
-                                      : LucideIcons.chevronDown,
+                                      ? Icons.expand_less
+                                      : Icons.expand_more,
                                   size: 20,
                                 ),
                                 constraints: const BoxConstraints(
@@ -499,14 +497,14 @@ class _CoordinatorVolunteersScreenState
                         spacing: 12,
                         children: [
                           _buildMiniStat(
-                            LucideIcons.calendar,
+                            Icons.calendar_today,
                             '${vol.events} eventos',
                           ),
                           _buildMiniStat(
-                            LucideIcons.trophy,
+                            Icons.emoji_events,
                             '${vol.tasks} tarefas',
                           ),
-                          _buildMiniStat(LucideIcons.clock, vol.lastPresence),
+                          _buildMiniStat(Icons.access_time, vol.lastPresence),
                         ],
                       ),
 
@@ -544,7 +542,7 @@ class _CoordinatorVolunteersScreenState
                   Row(
                     children: [
                       Icon(
-                        LucideIcons.trendingUp,
+                        Icons.trending_up,
                         size: 16,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -657,7 +655,7 @@ class _CoordinatorVolunteersScreenState
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        icon: const Icon(LucideIcons.trash2, color: Colors.red, size: 32),
+        icon: const Icon(Icons.delete_outline, color: Colors.red, size: 32),
         title: const Text('Remover voluntário?'),
         content: const Text(
           'O histórico de participação também será removido. Esta ação não pode ser desfeita.',
@@ -793,7 +791,7 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(LucideIcons.x),
+                  icon: const Icon(Icons.close),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],

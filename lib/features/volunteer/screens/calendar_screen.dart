@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../data/models/event.dart';
 
@@ -322,21 +321,21 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             ),
             const SizedBox(height: 16),
             _buildDetailRow(
-              LucideIcons.clock,
+              Icons.access_time,
               '${event.date.split('-').reversed.join('/')} às ${event.time}',
               theme,
               colorScheme,
             ),
             const SizedBox(height: 8),
             _buildDetailRow(
-              LucideIcons.mapPin,
+              Icons.location_on,
               event.location,
               theme,
               colorScheme,
             ),
             const SizedBox(height: 8),
             _buildDetailRow(
-              LucideIcons.users,
+              Icons.group,
               '${event.confirmed} / ${event.capacity} confirmados',
               theme,
               colorScheme,
