@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class VolunteerShell extends StatelessWidget {
-  const VolunteerShell({
-    super.key,
-    required this.navigationShell,
-  });
+  const VolunteerShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
@@ -95,10 +92,7 @@ class VolunteerShell extends StatelessWidget {
             selectedIcon: Icon(Icons.inventory_2),
             label: 'Estoque',
           ),
-          NavigationDestination(
-            icon: Icon(Icons.menu),
-            label: 'Mais',
-          ),
+          NavigationDestination(icon: Icon(Icons.menu), label: 'Mais'),
         ],
       ),
     );

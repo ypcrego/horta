@@ -18,16 +18,10 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    Widget cardContent = Padding(
-      padding: padding,
-      child: child,
-    );
+    Widget cardContent = Padding(padding: padding, child: child);
 
     if (onTap != null) {
-      cardContent = InkWell(
-        onTap: onTap,
-        child: cardContent,
-      );
+      cardContent = InkWell(onTap: onTap, child: cardContent);
     }
 
     return Card(

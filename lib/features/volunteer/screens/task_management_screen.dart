@@ -28,13 +28,16 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
     final currentVolunteer = user?.name ?? 'João Silva';
 
     final tasks = ref.watch(tasksProvider);
-    final myTasks =
-        tasks.where((t) => t.volunteer == currentVolunteer).toList();
+    final myTasks = tasks
+        .where((t) => t.volunteer == currentVolunteer)
+        .toList();
 
     final filtered = myTasks.where((t) {
-      final matchesFilter = _activeFilter == 'all' ||
+      final matchesFilter =
+          _activeFilter == 'all' ||
           _taskStatusToString(t.status) == _activeFilter;
-      final matchesSearch = _searchQuery.isEmpty ||
+      final matchesSearch =
+          _searchQuery.isEmpty ||
           t.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           t.plot.toLowerCase().contains(_searchQuery.toLowerCase());
       return matchesFilter && matchesSearch;
@@ -43,13 +46,16 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
     final counts = {
       'all': myTasks.length,
       'todo': myTasks.where((t) => t.status == TaskStatus.todo).length,
-      'in_progress':
-          myTasks.where((t) => t.status == TaskStatus.inProgress).length,
+      'in_progress': myTasks
+          .where((t) => t.status == TaskStatus.inProgress)
+          .length,
       'done': myTasks.where((t) => t.status == TaskStatus.done).length,
-      'blocked_progress':
-          myTasks.where((t) => t.status == TaskStatus.blockedProgress).length,
-      'missing_material':
-          myTasks.where((t) => t.status == TaskStatus.missingMaterial).length,
+      'blocked_progress': myTasks
+          .where((t) => t.status == TaskStatus.blockedProgress)
+          .length,
+      'missing_material': myTasks
+          .where((t) => t.status == TaskStatus.missingMaterial)
+          .length,
     };
 
     final theme = Theme.of(context);
@@ -88,8 +94,9 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
               color: theme.colorScheme.surface,
               border: Border(
                 bottom: BorderSide(
-                  color:
-                      theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+                  color: theme.colorScheme.outlineVariant.withValues(
+                    alpha: 0.5,
+                  ),
                 ),
               ),
             ),
@@ -106,13 +113,15 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide:
-                          BorderSide(color: theme.colorScheme.outlineVariant),
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide:
-                          BorderSide(color: theme.colorScheme.outlineVariant),
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
                     ),
                   ),
                 ),
@@ -151,17 +160,16 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
             ),
           ),
           Expanded(
-            child:
-                filtered.isEmpty
-                    ? _buildEmptyState(theme)
-                    : ListView.builder(
-                        padding: const EdgeInsets.all(16),
-                        itemCount: filtered.length,
-                        itemBuilder: (context, index) {
-                          final task = filtered[index];
-                          return _buildTaskCard(context, task);
-                        },
-                      ),
+            child: filtered.isEmpty
+                ? _buildEmptyState(theme)
+                : ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: filtered.length,
+                    itemBuilder: (context, index) {
+                      final task = filtered[index];
+                      return _buildTaskCard(context, task);
+                    },
+                  ),
           ),
         ],
       ),
@@ -183,20 +191,18 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color:
-                  isSelected
-                      ? theme.colorScheme.onPrimary.withValues(alpha: 0.2)
-                      : theme.colorScheme.surface,
+              color: isSelected
+                  ? theme.colorScheme.onPrimary.withValues(alpha: 0.2)
+                  : theme.colorScheme.surface,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
               count.toString(),
               style: TextStyle(
                 fontSize: 10,
-                color:
-                    isSelected
-                        ? theme.colorScheme.onPrimary
-                        : theme.colorScheme.onSurfaceVariant,
+                color: isSelected
+                    ? theme.colorScheme.onPrimary
+                    : theme.colorScheme.onSurfaceVariant,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -213,10 +219,9 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
       ),
       selectedColor: theme.colorScheme.primary,
       labelStyle: TextStyle(
-        color:
-            isSelected
-                ? theme.colorScheme.onPrimary
-                : theme.colorScheme.onSurfaceVariant,
+        color: isSelected
+            ? theme.colorScheme.onPrimary
+            : theme.colorScheme.onSurfaceVariant,
         fontSize: 13,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
@@ -292,12 +297,12 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                             task.title,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w600,
-                              decoration:
-                                  isDone ? TextDecoration.lineThrough : null,
-                              color:
-                                  isDone
-                                      ? theme.colorScheme.onSurfaceVariant
-                                      : null,
+                              decoration: isDone
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                              color: isDone
+                                  ? theme.colorScheme.onSurfaceVariant
+                                  : null,
                             ),
                           ),
                         ),
@@ -363,19 +368,17 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                     const SizedBox(height: 16),
                     Container(
                       decoration: BoxDecoration(
-                        color:
-                            isDone
-                                ? theme.colorScheme.surfaceContainerHighest
-                                    .withValues(alpha: 0.5)
-                                : theme.colorScheme.surface,
+                        color: isDone
+                            ? theme.colorScheme.surfaceContainerHighest
+                                  .withValues(alpha: 0.5)
+                            : theme.colorScheme.surface,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color:
-                              isDone
-                                  ? theme.colorScheme.outlineVariant
-                                  : theme.colorScheme.primary.withValues(
-                                      alpha: 0.2,
-                                    ),
+                          color: isDone
+                              ? theme.colorScheme.outlineVariant
+                              : theme.colorScheme.primary.withValues(
+                                  alpha: 0.2,
+                                ),
                         ),
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -386,10 +389,9 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                           icon: const Icon(LucideIcons.chevronDown, size: 16),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
-                            color:
-                                isDone
-                                    ? theme.colorScheme.onSurfaceVariant
-                                    : theme.colorScheme.onSurface,
+                            color: isDone
+                                ? theme.colorScheme.onSurfaceVariant
+                                : theme.colorScheme.onSurface,
                           ),
                           onChanged: (TaskStatus? newValue) {
                             if (newValue != null && newValue != task.status) {
@@ -398,13 +400,12 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                                   .updateTask(task.copyWith(status: newValue));
                             }
                           },
-                          items:
-                              TaskStatus.values.map((status) {
-                                return DropdownMenuItem(
-                                  value: status,
-                                  child: Text(_getTaskStatusLabel(status)),
-                                );
-                              }).toList(),
+                          items: TaskStatus.values.map((status) {
+                            return DropdownMenuItem(
+                              value: status,
+                              child: Text(_getTaskStatusLabel(status)),
+                            );
+                          }).toList(),
                         ),
                       ),
                     ),

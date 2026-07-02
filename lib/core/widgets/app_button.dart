@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 enum AppButtonVariant { primary, outline, ghost, destructive }
+
 enum AppButtonSize { sm, regular, lg }
 
 class AppButton extends StatelessWidget {
@@ -80,10 +81,7 @@ class AppButton extends StatelessWidget {
       case AppButtonVariant.primary:
         return FilledButton(
           onPressed: isLoading ? null : onPressed,
-          style: FilledButton.styleFrom(
-            padding: padding,
-            shape: shape,
-          ),
+          style: FilledButton.styleFrom(padding: padding, shape: shape),
           child: content,
         );
       case AppButtonVariant.destructive:
@@ -110,10 +108,7 @@ class AppButton extends StatelessWidget {
       case AppButtonVariant.ghost:
         return TextButton(
           onPressed: isLoading ? null : onPressed,
-          style: TextButton.styleFrom(
-            padding: padding,
-            shape: shape,
-          ),
+          style: TextButton.styleFrom(padding: padding, shape: shape),
           child: content,
         );
     }

@@ -103,7 +103,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.secondaryContainer.withValues(alpha: 0.5),
+                      color: theme.colorScheme.secondaryContainer.withValues(
+                        alpha: 0.5,
+                      ),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -173,7 +175,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 12),
+                                  horizontal: 12,
+                                  vertical: 12,
+                                ),
                               ),
                             ),
                           ],
@@ -198,12 +202,16 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 });
                               },
                               decoration: InputDecoration(
-                                hintText: returnDate.isEmpty ? 'DD/MM/AAAA' : returnDate,
+                                hintText: returnDate.isEmpty
+                                    ? 'DD/MM/AAAA'
+                                    : returnDate,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 12),
+                                  horizontal: 12,
+                                  vertical: 12,
+                                ),
                               ),
                             ),
                           ],
@@ -231,8 +239,10 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 12,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -247,7 +257,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                               ? null
                               : () {
                                   final provider = ref.read(
-                                      inventoryRequestsProvider.notifier);
+                                    inventoryRequestsProvider.notifier,
+                                  );
                                   if (editRequest != null) {
                                     provider.updateRequest(
                                       editRequest.copyWith(
@@ -294,7 +305,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
       builder: (context) {
         final theme = Theme.of(context);
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -305,10 +318,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   color: theme.colorScheme.errorContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  LucideIcons.x,
-                  color: theme.colorScheme.error,
-                ),
+                child: Icon(LucideIcons.x, color: theme.colorScheme.error),
               ),
               const SizedBox(height: 16),
               Text(
@@ -384,8 +394,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
       return p.name.toLowerCase().contains(_searchQuery);
     }).toList();
 
-    final pendingCount =
-        allRequests.where((r) => r.status == ReqStatus.pending).length;
+    final pendingCount = allRequests
+        .where((r) => r.status == ReqStatus.pending)
+        .length;
 
     return Scaffold(
       appBar: AppBar(
@@ -489,14 +500,14 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
         final statusColor = tool.status == ToolStatus.available
             ? theme.colorScheme.primary
             : tool.status == ToolStatus.inUse
-                ? Colors.amber.shade700
-                : theme.colorScheme.error;
+            ? Colors.amber.shade700
+            : theme.colorScheme.error;
 
         final statusLabel = tool.status == ToolStatus.available
             ? 'Disponível'
             : tool.status == ToolStatus.inUse
-                ? 'Em uso'
-                : 'Manutenção';
+            ? 'Em uso'
+            : 'Manutenção';
 
         return AppCard(
           child: Padding(
@@ -518,10 +529,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          StatusChip(
-                            label: statusLabel,
-                            color: statusColor,
-                          ),
+                          StatusChip(label: statusLabel, color: statusColor),
                         ],
                       ),
                       const SizedBox(height: 4),
@@ -562,8 +570,10 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   )
                 else
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(8),
@@ -601,14 +611,14 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
         final typeColor = plant.type == PlantType.seed
             ? Colors.amber.shade700
             : plant.type == PlantType.seedling
-                ? theme.colorScheme.primary
-                : Colors.orange.shade700;
+            ? theme.colorScheme.primary
+            : Colors.orange.shade700;
 
         final typeLabel = plant.type == PlantType.seed
             ? 'Semente'
             : plant.type == PlantType.seedling
-                ? 'Muda'
-                : 'Insumo';
+            ? 'Muda'
+            : 'Insumo';
 
         return AppCard(
           child: Padding(
@@ -630,10 +640,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          StatusChip(
-                            label: typeLabel,
-                            color: typeColor,
-                          ),
+                          StatusChip(label: typeLabel, color: typeColor),
                           if (plant.quantity <= 3)
                             StatusChip(
                               label: 'Estoque baixo',
@@ -683,7 +690,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
   }
 
   Widget _buildRequestsTab(
-      List<SharedInventoryRequest> requests, ThemeData theme) {
+    List<SharedInventoryRequest> requests,
+    ThemeData theme,
+  ) {
     if (requests.isEmpty) {
       return const EmptyState(
         icon: LucideIcons.package,
@@ -693,10 +702,18 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
     }
 
     final groups = {
-      ReqStatus.pending: requests.where((r) => r.status == ReqStatus.pending).toList(),
-      ReqStatus.approved: requests.where((r) => r.status == ReqStatus.approved).toList(),
-      ReqStatus.denied: requests.where((r) => r.status == ReqStatus.denied).toList(),
-      ReqStatus.returned: requests.where((r) => r.status == ReqStatus.returned).toList(),
+      ReqStatus.pending: requests
+          .where((r) => r.status == ReqStatus.pending)
+          .toList(),
+      ReqStatus.approved: requests
+          .where((r) => r.status == ReqStatus.approved)
+          .toList(),
+      ReqStatus.denied: requests
+          .where((r) => r.status == ReqStatus.denied)
+          .toList(),
+      ReqStatus.returned: requests
+          .where((r) => r.status == ReqStatus.returned)
+          .toList(),
     };
 
     return ListView(
@@ -742,9 +759,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 children: [
                                   Text(
                                     req.toolName,
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.w600),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
@@ -756,10 +772,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 ],
                               ),
                             ),
-                            StatusChip(
-                              label: statusLabel,
-                              color: statusColor,
-                            ),
+                            StatusChip(label: statusLabel, color: statusColor),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -781,9 +794,11 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             padding: const EdgeInsets.only(top: 12.0),
                             child: Row(
                               children: [
-                                Icon(LucideIcons.clock,
-                                    size: 14,
-                                    color: theme.colorScheme.onSurfaceVariant),
+                                Icon(
+                                  LucideIcons.clock,
+                                  size: 14,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
                                 const SizedBox(width: 4),
                                 Text(
                                   'Devolução prevista: ${req.returnDate}',
@@ -809,7 +824,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                     editRequest: req,
                                   ),
                                   style: OutlinedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 12,
+                                    ),
                                   ),
                                   child: const Text('Editar'),
                                 ),
@@ -821,9 +838,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: theme.colorScheme.error,
                                     side: BorderSide(
-                                      color: theme.colorScheme.error.withValues(alpha: 0.5),
+                                      color: theme.colorScheme.error.withValues(
+                                        alpha: 0.5,
+                                      ),
                                     ),
-                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 12,
+                                    ),
                                   ),
                                   child: const Text('Cancelar'),
                                 ),
@@ -834,26 +855,40 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 child: ElevatedButton.icon(
                                   onPressed: () {
                                     ref
-                                        .read(inventoryRequestsProvider.notifier)
+                                        .read(
+                                          inventoryRequestsProvider.notifier,
+                                        )
                                         .updateRequest(
-                                          req.copyWith(status: ReqStatus.returned),
+                                          req.copyWith(
+                                            status: ReqStatus.returned,
+                                          ),
                                         );
                                   },
-                                  icon: const Icon(LucideIcons.rotateCcw, size: 16),
+                                  icon: const Icon(
+                                    LucideIcons.rotateCcw,
+                                    size: 16,
+                                  ),
                                   label: const Text('Registrar devolução'),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: theme.colorScheme.primaryContainer,
-                                    foregroundColor: theme.colorScheme.onPrimaryContainer,
+                                    backgroundColor:
+                                        theme.colorScheme.primaryContainer,
+                                    foregroundColor:
+                                        theme.colorScheme.onPrimaryContainer,
                                     elevation: 0,
-                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 12,
+                                    ),
                                   ),
                                 ),
                               ),
                             if (req.status == ReqStatus.returned)
                               Row(
                                 children: [
-                                  Icon(LucideIcons.check,
-                                      size: 16, color: theme.colorScheme.primary),
+                                  Icon(
+                                    LucideIcons.check,
+                                    size: 16,
+                                    color: theme.colorScheme.primary,
+                                  ),
                                   const SizedBox(width: 4),
                                   Text(
                                     'Devolvido com sucesso',

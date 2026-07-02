@@ -38,7 +38,9 @@ GamificationState gamification(GamificationRef ref, String userName) {
   final myTasks = tasks.where((t) => t.volunteer == userName).toList();
   final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).toList();
   final myOccurrences = occurrences.where((o) => o.author == userName).toList();
-  final myEvents = events.where((e) => e.confirmedVolunteers.contains(userName)).toList();
+  final myEvents = events
+      .where((e) => e.confirmedVolunteers.contains(userName))
+      .toList();
 
   final xp = doneTasks.length * 10;
   const anosDeVinculo = 3; // Harcoded as per original React implementation
@@ -59,16 +61,24 @@ GamificationState gamification(GamificationRef ref, String userName) {
 
   final badges = <GamificationBadge>[];
   if (doneTasks.length >= 5) {
-    badges.add(const GamificationBadge(label: '5 tarefas', color: BadgeColor.green));
+    badges.add(
+      const GamificationBadge(label: '5 tarefas', color: BadgeColor.green),
+    );
   }
   if (doneTasks.length >= 10) {
-    badges.add(const GamificationBadge(label: '10 tarefas', color: BadgeColor.amber));
+    badges.add(
+      const GamificationBadge(label: '10 tarefas', color: BadgeColor.amber),
+    );
   }
   if (myEvents.length >= 3) {
-    badges.add(const GamificationBadge(label: '3 mutirões', color: BadgeColor.blue));
+    badges.add(
+      const GamificationBadge(label: '3 mutirões', color: BadgeColor.blue),
+    );
   }
   if (myOccurrences.isNotEmpty) {
-    badges.add(const GamificationBadge(label: 'Vigilante', color: BadgeColor.purple));
+    badges.add(
+      const GamificationBadge(label: 'Vigilante', color: BadgeColor.purple),
+    );
   }
 
   return GamificationState(

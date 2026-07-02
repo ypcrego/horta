@@ -6,7 +6,7 @@ enum ActivityType {
   poda,
   monitoramento,
   limpeza,
-  outro
+  outro,
 }
 
 class DiaryEntry {
