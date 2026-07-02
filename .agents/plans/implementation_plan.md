@@ -294,3 +294,24 @@ flutter build ios --no-codesign  # (on macOS)
 
 > [!NOTE]
 > **5. Existing Flutter Code**: The current [main.dart](file:///c:/Users/neope/horta/lib/main.dart) is the default Flutter counter app. I will **replace it entirely** with the new app architecture. The existing `pubspec.yaml` and project structure will be preserved and extended.
+
+---
+
+## 4. Kanban Refactor Plan (Coordinator Tasks)
+
+**Goal**: Transform the current `CoordinatorTasksScreen` from a basic list into a beautiful, fluid mobile experience using native swipe gestures and modern card designs.
+
+### Proposed Changes
+
+#### [MODIFY] [tasks_screen.dart](file:///c:/Users/neope/horta/lib/features/coordinator/screens/tasks_screen.dart)
+- **Mobile-First Interactions (Swipe-to-Status)**:
+  - Implement the `Dismissible` widget for task cards.
+  - Swiping a card left or right will fluidly transition its status to the next/previous logical stage (e.g., Todo → In Progress → Done).
+  - Use clear, colorful background hints (e.g., green with a check icon when moving to "Done") during the swipe to provide immediate feedback.
+- **UI/UX Polish**:
+  - Remove the clunky "Iniciar" and "Concluir" action buttons from the cards.
+  - Redesign the `_TaskCard` with subtle elevations, rounded corners, and a cleaner layout.
+  - Add sleek avatars (`CircleAvatar`) for the assigned volunteers.
+  - Integrate beautiful priority badges (like `StatusBadge`).
+
+*(Plan approved by user — proceeding to implementation)*

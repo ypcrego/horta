@@ -125,14 +125,15 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
             // KPI Grid 1
             LayoutBuilder(
               builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
+                final crossAxisCount = constraints.maxWidth > 800 ? 4 : (constraints.maxWidth > 600 ? 3 : 2);
+                final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
                 return GridView.count(
                   crossAxisCount: crossAxisCount,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  childAspectRatio: 1.5,
+                  childAspectRatio: aspectRatio,
                   children: [
                     const KpiCard(
                       icon: LucideIcons.users,
@@ -176,14 +177,15 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
             // KPI Grid 2
             LayoutBuilder(
               builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
+                final crossAxisCount = constraints.maxWidth > 800 ? 4 : (constraints.maxWidth > 600 ? 3 : 2);
+                final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
                 return GridView.count(
                   crossAxisCount: crossAxisCount,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  childAspectRatio: 1.5,
+                  childAspectRatio: aspectRatio,
                   children: [
                     KpiCard(
                       icon: LucideIcons.checkCircle2,
