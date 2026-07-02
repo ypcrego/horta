@@ -315,26 +315,37 @@ flutter build ios --no-codesign  # (on macOS)
 
 ---
 
-## 7. Coordinator Volunteers Screen Plan
+## 7. Coordinator Volunteers Screen Plan (Completed)
 
-**Goal**: Implement `volunteers_screen.dart` to allow the coordinator to view and manage volunteer profiles, track their hours, and monitor their recent activity.
+*(Plan approved and implemented)*
+
+---
+
+## 8. Coordinator Botanical Screen Plan
+
+**Goal**: Implement `botanical_screen.dart` to visualize the botanical lifecycle of plots (canteiros), track stages (preparo, plantio, crescimento, colheita, pousio), and manage the cycles.
 
 ### Proposed Changes
 
-#### [NEW] [volunteers_screen.dart](file:///c:/Users/neope/horta/lib/features/coordinator/screens/volunteers_screen.dart)
+#### [NEW] `lib/features/coordinator/screens/botanical_screen.dart`
 - **UI/UX Components**:
-  - Summary row (Total Volunteers, Total Hours, Events, Tasks).
-  - Search and Filter toolbar (sort by Total Hours, Month Hours, Events, Name).
-  - Volunteer cards displaying avatar, name, role, contact info, total hours, month progress bar, and badges.
-  - Expandable section for "Recent Activity".
-  - Floating Action Button or Action row for adding new volunteers.
-  - Modals/Dialogs for Add/Edit Volunteer and Delete confirmation.
+  - Filter by stage pills using `status_badge.dart` or custom themed buttons.
+  - Grid layout with:
+    1. **Mini Map (Mapa dos Canteiros)**: Visual grid representing plots. Clicking highlights a plot.
+    2. **Detail Card (Detalhes do Canteiro)**: Detailed info of the selected plot, showing its current stage pipeline, progress bar, planted date, estimated harvest, volunteer responsible, and notes. Includes edit and delete buttons.
+    3. **List View (Ciclos)**: A scrollable list of all plots currently filtered, showing a condensed view.
+  - Floating Action Button (FAB) or prominent "Novo Canteiro" button for creating new plot cycles.
+  - Modal/Bottom Sheet for Add/Edit cycle with form fields (Canteiro, Planta, Estágio, Responsável, Data Plantio, Colheita Prevista, Progresso, Observações).
+  - Confirmation dialog for delete actions.
 - **State Management**:
-  - Since we don't have a dedicated `volunteers_provider.dart` yet, I will create a basic mock list inside the state or a dedicated Riverpod provider `volunteers_provider.dart` initialized with mock data if preferred.
+  - Use a new provider `botanical_provider.dart` to manage the list of `PlotCycle` models and their state.
 
 #### [MODIFY] [app_router.dart](file:///c:/Users/neope/horta/lib/core/router/app_router.dart)
-- Replace the placeholder route for `/coordinator/volunteers` with the newly created `CoordinatorVolunteersScreen`.
+- Replace the placeholder route for `/coordinator/botanical` with the newly created `CoordinatorBotanicalScreen`.
 
-#### [NEW] `lib/data/providers/volunteers_provider.dart` (Optional but recommended)
-- Provide a `List<Volunteer>` mock data similar to the React state.
+#### [NEW] `lib/data/models/plot_cycle.dart`
+- Data model representing a plot cycle with fields: `id`, `plot`, `plant`, `stage`, `plantedDate`, `estimatedHarvest`, `progress`, `volunteer`, `notes`.
+
+#### [NEW] `lib/data/providers/botanical_provider.dart`
+- Riverpod Notifier holding the `List<PlotCycle>` mock data based on the React initial cycles.
 
