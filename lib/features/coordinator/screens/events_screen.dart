@@ -1,0 +1,843 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:intl/intl.dart';
+
+import '../../../data/models/event.dart';
+import '../../../data/providers/events_provider.dart';
+import '../../../shared/widgets/status_badge.dart';
+
+class CoordinatorEventsScreen extends ConsumerStatefulWidget {
+  const CoordinatorEventsScreen({super.key});
+
+  @override
+  ConsumerState<CoordinatorEventsScreen> createState() =>
+      _CoordinatorEventsScreenState();
+}
+
+class _CoordinatorEventsScreenState extends ConsumerState<CoordinatorEventsScreen> {
+  // We use June 2026 as the mock "today" to match React data
+  final DateTime _today = DateTime(2026, 6, 10);
+  late DateTime _viewDate;
+  SharedEvent? _selectedEvent;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewDate = _today;
+  }
+
+  ({String label, Color color}) _getEventTypeConfig(EventType type) {
+    switch (type) {
+      case EventType.plantio:
+        return (label: 'Plantio', color: Colors.green);
+      case EventType.colheita:
+        return (label: 'Colheita', color: Colors.amber);
+      case EventType.manutencao:
+        return (label: 'Manutenção', color: Colors.blue);
+      case EventType.educacao:
+        return (label: 'Educação', color: Colors.purple);
+      case EventType.reuniao:
+        return (label: 'Reunião', color: Colors.blueGrey);
+      case EventType.visita:
+        return (label: 'Visita Guiada', color: Colors.cyan);
+    }
+  }
+
+  void _openEventForm({SharedEvent? event}) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => _EventFormModal(
+        initialEvent: event,
+        onSave: (formEvent) {
+          if (event != null) {
+            ref.read(eventsProvider.notifier).updateEvent(formEvent);
+            if (_selectedEvent?.id == event.id) {
+              setState(() {
+                _selectedEvent = formEvent;
+              });
+            }
+          } else {
+            ref.read(eventsProvider.notifier).add(formEvent);
+          }
+          Navigator.pop(context);
+        },
+      ),
+    );
+  }
+
+  void _confirmDelete(SharedEvent event) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(LucideIcons.trash2, color: Colors.red),
+        title: const Text('Excluir evento?'),
+        content: const Text('Esta ação não pode ser desfeita.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () {
+              ref.read(eventsProvider.notifier).deleteEvent(event.id);
+              if (_selectedEvent?.id == event.id) {
+                setState(() {
+                  _selectedEvent = null;
+                });
+              }
+              Navigator.pop(context);
+            },
+            child: const Text('Excluir'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final events = ref.watch(eventsProvider);
+    final theme = Theme.of(context);
+
+    // Group events for the current month
+    final int year = _viewDate.year;
+    final int month = _viewDate.month;
+    final int firstDayWeekday = DateTime(year, month, 1).weekday; 
+    // In Dart, Monday is 1, Sunday is 7. We want Sunday to be 0 for the grid.
+    final int firstDayOffset = firstDayWeekday == 7 ? 0 : firstDayWeekday;
+    final int daysInMonth = DateTime(year, month + 1, 0).day;
+
+    final eventsByDay = <int, List<SharedEvent>>{};
+    for (final e in events) {
+      final d = DateTime.parse(e.date);
+      if (d.year == year && d.month == month) {
+        eventsByDay.putIfAbsent(d.day, () => []).add(e);
+      }
+    }
+
+    final upcomingEvents = events
+        .where((e) => DateTime.parse(e.date).compareTo(_today) >= 0)
+        .toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+
+    // Resolve selected event to get latest data
+    final resolvedSelected = _selectedEvent != null
+        ? events.where((e) => e.id == _selectedEvent!.id).firstOrNull
+        : null;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Eventos e Mutirões'),
+        actions: [
+          IconButton(
+            icon: const Icon(LucideIcons.plus),
+            onPressed: () => _openEventForm(),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Calendar Card
+            Card(
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                side: BorderSide(color: theme.colorScheme.outlineVariant),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          DateFormat.yMMMM('pt_BR').format(_viewDate).capitalize(),
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        Row(
+                          children: [
+                            IconButton(
+                              icon: const Icon(LucideIcons.chevronLeft),
+                              onPressed: () {
+                                setState(() {
+                                  _viewDate = DateTime(year, month - 1, 1);
+                                });
+                              },
+                            ),
+                            IconButton(
+                              icon: const Icon(LucideIcons.chevronRight),
+                              onPressed: () {
+                                setState(() {
+                                  _viewDate = DateTime(year, month + 1, 1);
+                                });
+                              },
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 7,
+                        childAspectRatio: 0.75,
+                        crossAxisSpacing: 4,
+                        mainAxisSpacing: 4,
+                      ),
+                      itemCount: firstDayOffset + daysInMonth,
+                      itemBuilder: (context, index) {
+                        if (index < firstDayOffset) {
+                          return const SizedBox();
+                        }
+                        final day = index - firstDayOffset + 1;
+                        final dayEvents = eventsByDay[day] ?? [];
+                        final isToday = year == _today.year &&
+                            month == _today.month &&
+                            day == _today.day;
+
+                        return InkWell(
+                          onTap: dayEvents.isNotEmpty
+                              ? () {
+                                  setState(() {
+                                    _selectedEvent = dayEvents.first;
+                                  });
+                                }
+                              : null,
+                          borderRadius: BorderRadius.circular(8),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: isToday
+                                  ? theme.colorScheme.primaryContainer
+                                      .withValues(alpha: 0.5)
+                                  : dayEvents.isNotEmpty
+                                      ? theme.colorScheme.surfaceContainerHighest
+                                          .withValues(alpha: 0.3)
+                                      : null,
+                              borderRadius: BorderRadius.circular(8),
+                              border: isToday
+                                  ? Border.all(color: theme.colorScheme.primary)
+                                  : null,
+                            ),
+                            padding: const EdgeInsets.all(2),
+                            child: Column(
+                              children: [
+                                Text(
+                                  day.toString(),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    fontWeight: isToday
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
+                                    color: isToday
+                                        ? theme.colorScheme.primary
+                                        : null,
+                                  ),
+                                ),
+                                if (dayEvents.isNotEmpty)
+                                  Expanded(
+                                    child: ListView.builder(
+                                      padding: EdgeInsets.zero,
+                                      itemCount: dayEvents.length,
+                                      itemBuilder: (context, evIdx) {
+                                        if (evIdx > 1) {
+                                          if (evIdx == 2) {
+                                            return Text(
+                                              '+${dayEvents.length - 2}',
+                                              style: TextStyle(
+                                                fontSize: 8,
+                                                color: theme.colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
+                                              textAlign: TextAlign.center,
+                                            );
+                                          }
+                                          return const SizedBox();
+                                        }
+                                        final ev = dayEvents[evIdx];
+                                        final conf =
+                                            _getEventTypeConfig(ev.type);
+                                        return Container(
+                                          margin:
+                                              const EdgeInsets.only(bottom: 2),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 2, vertical: 1),
+                                          decoration: BoxDecoration(
+                                            color: conf.color
+                                                .withValues(alpha: 0.2),
+                                            borderRadius:
+                                                BorderRadius.circular(4),
+                                          ),
+                                          child: Text(
+                                            ev.title,
+                                            style: TextStyle(
+                                              fontSize: 8,
+                                              color: conf.color,
+                                              fontWeight: FontWeight.bold,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                            maxLines: 1,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            if (resolvedSelected != null) ...[
+              // Selected Event Details
+              Card(
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  side: BorderSide(color: theme.colorScheme.outlineVariant),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          StatusBadge(
+                            label: _getEventTypeConfig(resolvedSelected.type).label,
+                            color: _getEventTypeConfig(resolvedSelected.type).color,
+                          ),
+                          Row(
+                            children: [
+                              IconButton(
+                                icon: const Icon(LucideIcons.pencil, size: 20),
+                                onPressed: () =>
+                                    _openEventForm(event: resolvedSelected),
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                              IconButton(
+                                icon: const Icon(LucideIcons.trash2, size: 20),
+                                onPressed: () => _confirmDelete(resolvedSelected),
+                                color: theme.colorScheme.error,
+                              ),
+                              IconButton(
+                                icon: const Icon(LucideIcons.x, size: 20),
+                                onPressed: () {
+                                  setState(() {
+                                    _selectedEvent = null;
+                                  });
+                                },
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        resolvedSelected.title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      _DetailRow(
+                        icon: LucideIcons.clock,
+                        text: '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.date))} às ${resolvedSelected.time}',
+                      ),
+                      const SizedBox(height: 8),
+                      _DetailRow(
+                        icon: LucideIcons.mapPin,
+                        text: resolvedSelected.location,
+                      ),
+                      const SizedBox(height: 8),
+                      _DetailRow(
+                        icon: LucideIcons.users,
+                        text:
+                            '${resolvedSelected.confirmed} / ${resolvedSelected.capacity} confirmados',
+                      ),
+                      const SizedBox(height: 12),
+                      LinearProgressIndicator(
+                        value: resolvedSelected.capacity > 0
+                            ? resolvedSelected.confirmed /
+                                resolvedSelected.capacity
+                            : 0,
+                        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      if (resolvedSelected.description.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          resolvedSelected.description,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ]
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+            // Upcoming Events List
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Próximos Eventos',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            if (upcomingEvents.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(32.0),
+                child: Center(
+                  child: Text(
+                    'Nenhum evento futuro cadastrado.',
+                    style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ),
+              )
+            else
+              ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: upcomingEvents.length,
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 8),
+                itemBuilder: (context, index) {
+                  final e = upcomingEvents[index];
+                  final isSelected = resolvedSelected?.id == e.id;
+                  final date = DateTime.parse(e.date);
+                  final typeConf = _getEventTypeConfig(e.type);
+
+                  return InkWell(
+                    onTap: () {
+                      setState(() {
+                        _selectedEvent = e;
+                      });
+                    },
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? theme.colorScheme.primaryContainer
+                                .withValues(alpha: 0.3)
+                            : theme.colorScheme.surfaceContainerLowest,
+                        borderRadius: BorderRadius.circular(12),
+                        border: isSelected
+                            ? Border.all(color: theme.colorScheme.primary)
+                            : Border.all(
+                                color: theme.colorScheme.outlineVariant
+                                    .withValues(alpha: 0.5)),
+                      ),
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 56,
+                            height: 64,
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primary,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  DateFormat('MMM', 'pt_BR').format(date).toUpperCase(),
+                                  style: TextStyle(
+                                    color: theme.colorScheme.onPrimary,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                Text(
+                                  date.day.toString(),
+                                  style: TextStyle(
+                                    color: theme.colorScheme.onPrimary,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  e.title,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  '${e.time} · ${e.location}',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 8),
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: typeConf.color
+                                            .withValues(alpha: 0.1),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Text(
+                                        typeConf.label,
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          color: typeConf.color,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      '${e.confirmed}/${e.capacity} vagas',
+                                      style: theme.textTheme.bodySmall?.copyWith(
+                                        fontSize: 10,
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            children: [
+                              IconButton(
+                                icon: const Icon(LucideIcons.pencil, size: 18),
+                                onPressed: () => _openEventForm(event: e),
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(),
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                              const SizedBox(height: 8),
+                              IconButton(
+                                icon: const Icon(LucideIcons.trash2, size: 18),
+                                onPressed: () => _confirmDelete(e),
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(),
+                                color: theme.colorScheme.error,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailRow extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  const _DetailRow({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icon, size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontSize: 14,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _EventFormModal extends StatefulWidget {
+  final SharedEvent? initialEvent;
+  final void Function(SharedEvent) onSave;
+
+  const _EventFormModal({this.initialEvent, required this.onSave});
+
+  @override
+  State<_EventFormModal> createState() => _EventFormModalState();
+}
+
+class _EventFormModalState extends State<_EventFormModal> {
+  late TextEditingController _titleController;
+  late TextEditingController _locationController;
+  late TextEditingController _capacityController;
+  late TextEditingController _descriptionController;
+  late DateTime _date;
+  late TimeOfDay _time;
+  late EventType _type;
+
+  @override
+  void initState() {
+    super.initState();
+    final ev = widget.initialEvent;
+    _titleController = TextEditingController(text: ev?.title ?? '');
+    _locationController = TextEditingController(text: ev?.location ?? '');
+    _capacityController = TextEditingController(text: (ev?.capacity ?? 15).toString());
+    _descriptionController = TextEditingController(text: ev?.description ?? '');
+    _date = ev != null ? DateTime.parse(ev.date) : DateTime(2026, 6, 10);
+    
+    if (ev != null) {
+      final parts = ev.time.split(':');
+      _time = TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
+    } else {
+      _time = const TimeOfDay(hour: 9, minute: 0);
+    }
+    _type = ev?.type ?? EventType.plantio;
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _locationController.dispose();
+    _capacityController.dispose();
+    _descriptionController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_titleController.text.trim().isEmpty) return;
+    
+    final newEvent = SharedEvent(
+      id: widget.initialEvent?.id ?? 'evt_${DateTime.now().millisecondsSinceEpoch}',
+      title: _titleController.text.trim(),
+      date: DateFormat('yyyy-MM-dd').format(_date),
+      time: '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}',
+      location: _locationController.text.trim(),
+      capacity: int.tryParse(_capacityController.text) ?? 15,
+      confirmed: widget.initialEvent?.confirmed ?? 0,
+      confirmedVolunteers: widget.initialEvent?.confirmedVolunteers ?? [],
+      type: _type,
+      description: _descriptionController.text.trim(),
+    );
+    
+    widget.onSave(newEvent);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+    
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: Container(
+        padding: const EdgeInsets.all(24.0),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  widget.initialEvent != null ? 'Editar Evento' : 'Novo Evento / Mutirão',
+                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                IconButton(
+                  icon: const Icon(LucideIcons.x),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _titleController,
+              decoration: const InputDecoration(
+                labelText: 'Nome do evento *',
+                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: () async {
+                      final picked = await showDatePicker(
+                        context: context,
+                        initialDate: _date,
+                        firstDate: DateTime(2025),
+                        lastDate: DateTime(2030),
+                      );
+                      if (picked != null) {
+                        setState(() {
+                          _date = picked;
+                        });
+                      }
+                    },
+                    child: InputDecorator(
+                      decoration: const InputDecoration(
+                        labelText: 'Data *',
+                        border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                      ),
+                      child: Text(DateFormat('dd/MM/yyyy').format(_date)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: InkWell(
+                    onTap: () async {
+                      final picked = await showTimePicker(
+                        context: context,
+                        initialTime: _time,
+                      );
+                      if (picked != null) {
+                        setState(() {
+                          _time = picked;
+                        });
+                      }
+                    },
+                    child: InputDecorator(
+                      decoration: const InputDecoration(
+                        labelText: 'Horário',
+                        border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                      ),
+                      child: Text(_time.format(context)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    controller: _locationController,
+                    decoration: const InputDecoration(
+                      labelText: 'Local',
+                      hintText: 'Ex: Canteiros 1-4',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: TextField(
+                    controller: _capacityController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: 'Vagas',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            DropdownMenu<EventType>(
+              initialSelection: _type,
+              label: const Text('Tipo'),
+              expandedInsets: EdgeInsets.zero,
+              inputDecorationTheme: const InputDecorationTheme(
+                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+              ),
+              onSelected: (val) {
+                if (val != null) setState(() => _type = val);
+              },
+              dropdownMenuEntries: EventType.values.map((e) {
+                final label = e.name[0].toUpperCase() + e.name.substring(1);
+                return DropdownMenuEntry(value: e, label: label);
+              }).toList(),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _descriptionController,
+              maxLines: 3,
+              decoration: const InputDecoration(
+                labelText: 'Descrição',
+                hintText: 'Detalhes do evento...',
+                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Cancelar'),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  flex: 2,
+                  child: FilledButton(
+                    onPressed: _submit,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    child: Text(widget.initialEvent != null ? 'Salvar alterações' : 'Criar Evento'),
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+extension StringExtension on String {
+  String capitalize() {
+    if (isEmpty) return this;
+    return "${this[0].toUpperCase()}${substring(1)}";
+  }
+}

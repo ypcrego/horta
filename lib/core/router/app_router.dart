@@ -16,6 +16,7 @@ import '../../features/volunteer/screens/profile_screen.dart';
 import '../../features/coordinator/shell/coordinator_shell.dart';
 import '../../features/coordinator/screens/overview_screen.dart';
 import '../../features/coordinator/screens/tasks_screen.dart';
+import '../../features/coordinator/screens/events_screen.dart';
 import '../../data/providers/auth_provider.dart';
 
 part 'app_router.g.dart';
@@ -140,7 +141,7 @@ GoRouter appRouter(AppRouterRef ref) {
             routes: [
               GoRoute(
                 path: '/coordinator/events',
-                builder: (context, state) => const Scaffold(body: Center(child: Text('Events Screen Placeholder'))),
+                builder: (context, state) => const CoordinatorEventsScreen(),
               ),
             ],
           ),

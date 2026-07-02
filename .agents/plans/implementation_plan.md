@@ -297,21 +297,28 @@ flutter build ios --no-codesign  # (on macOS)
 
 ---
 
-## 4. Kanban Refactor Plan (Coordinator Tasks)
+## 4. Coordinator Tasks Screen Refactor (Completed)
 
-**Goal**: Transform the current `CoordinatorTasksScreen` from a basic list into a beautiful, fluid mobile experience using native swipe gestures and modern card designs.
+*(Plan approved and implemented)*
+
+---
+
+## 5. Coordinator Events Screen Plan
+
+**Goal**: Implement `events_screen.dart` to allow the coordinator to manage events and activities using a modern, mobile-friendly interface.
 
 ### Proposed Changes
 
-#### [MODIFY] [tasks_screen.dart](file:///c:/Users/neope/horta/lib/features/coordinator/screens/tasks_screen.dart)
-- **Mobile-First Interactions (Swipe-to-Status)**:
-  - Implement the `Dismissible` widget for task cards.
-  - Swiping a card left or right will fluidly transition its status to the next/previous logical stage (e.g., Todo → In Progress → Done).
-  - Use clear, colorful background hints (e.g., green with a check icon when moving to "Done") during the swipe to provide immediate feedback.
+#### [NEW] `lib/features/coordinator/screens/events_screen.dart`
+- **Mobile-First Interactions**:
+  - Implement a scrollable calendar view (custom grid) to select days and view events.
+  - Show event details in an expandable card or bottom sheet.
+  - Implement CRUD forms for events inside a `showModalBottomSheet`.
+- **State Management**:
+  - Use `ConsumerWidget` and `eventsProvider` for all operations.
 - **UI/UX Polish**:
-  - Remove the clunky "Iniciar" and "Concluir" action buttons from the cards.
-  - Redesign the `_TaskCard` with subtle elevations, rounded corners, and a cleaner layout.
-  - Add sleek avatars (`CircleAvatar`) for the assigned volunteers.
-  - Integrate beautiful priority badges (like `StatusBadge`).
+  - Incorporate Material 3 design elements, semantic colors for event types, and responsive layouts.
 
-*(Plan approved by user — proceeding to implementation)*
+#### [MODIFY] [app_router.dart](file:///C:/Users/neope/horta/lib/core/router/app_router.dart)
+- Replace the placeholder route for `/coordinator/events` with the newly created `CoordinatorEventsScreen`.
+

@@ -147,7 +147,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
   }
 
   String _getGreeting() {
-    final h = 8; // Simulated hour
+    const h = 8; // Simulated hour
     if (h < 12) return 'Bom dia';
     if (h < 18) return 'Boa tarde';
     return 'Boa noite';
@@ -390,7 +390,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             child: Center(
               child: Column(
                 children: [
-                  Icon(
+                  const Icon(
                     LucideIcons.checkCircle2,
                     size: 40,
                     color: AppColors.lightSuccess,
@@ -633,7 +633,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                       ),
                     ),
                     if (isConfirmed)
-                      Icon(
+                      const Icon(
                         LucideIcons.checkCircle2,
                         size: 20,
                         color: AppColors.lightSuccess,
