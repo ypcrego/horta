@@ -327,35 +327,39 @@ flutter build ios --no-codesign  # (on macOS)
 
 ---
 
-## 9. Coordinator Recurring Screen Plan
+## 9. Coordinator Recurring Screen Plan (Completed)
 
-**Goal**: Implement `recurring_screen.dart` to manage recurring activities such as watering, composting, and pruning.
+*(Plan approved and implemented)*
+
+---
+
+## 10. Coordinator Notifications Screen Plan
+
+**Goal**: Implement `notifications_screen.dart` to display alerts, occurrences, and system notifications for the coordinator.
 
 ### Proposed Changes
 
-#### [NEW] `lib/features/coordinator/screens/recurring_screen.dart`
+#### [NEW] `lib/features/coordinator/screens/notifications_screen.dart`
 - **UI/UX Components**:
-  - A scrollable list/grid of recurring activities.
-  - Each activity card should show:
-    - Title and Description
-    - Frequency (e.g., "Daily", "Weekly", "Monday/Wednesday/Friday")
-    - Next scheduled date/time
-    - Assignee (if any)
-    - Status (Active, Paused)
-  - Floating Action Button (FAB) or button to "Nova Atividade Recorrente".
-  - A bottom sheet or dialog to Add/Edit recurring activities.
-  - Form fields: Title, Description, Frequency (with day picker), Assignee, and Status toggle.
+  - Summary cards at the top for Urgente, Atenção, Informativo.
+  - A banner showing unresolved occurrences reported by volunteers.
+  - Filter toggle (Pendentes vs Resolvidos).
+  - A "Resolver todos" button.
+  - A list of notifications with color-coded borders (Red for urgent, Amber for warning, Blue for info).
+  - Each notification card will have: Title, description, category icon, time, status badge, and a "Resolver" button.
 - **State Management**:
-  - Use `recurring_provider.dart` to manage the list of `RecurringActivity` models.
+  - Combine static mock notifications (defined in a provider) with unresolved `occurrences` from `occurrences_provider.dart`.
+  - Allow resolving occurrences via `updateOccurrence`.
+
+#### [NEW] `lib/data/models/static_notification.dart`
+- Data model representing a system notification: `id`, `level` (urgent, warning, info), `title`, `description`, `time`, `category`, `resolved`.
+
+#### [NEW] `lib/data/providers/notifications_provider.dart`
+- Riverpod Notifier holding the mock list of `StaticNotification` items and logic to resolve/remove them.
 
 #### [MODIFY] `lib/core/router/app_router.dart`
-- Ensure route for `/coordinator/recurring` points to `CoordinatorRecurringScreen`.
+- Create route for `/coordinator/notifications` pointing to `CoordinatorNotificationsScreen`.
 
-#### [NEW] `lib/data/models/recurring_activity.dart`
-- Data model representing a recurring activity with fields: `id`, `title`, `description`, `frequency`, `nextDate`, `assignee`, `isActive`.
-
-#### [NEW] `lib/data/providers/recurring_provider.dart`
-- Riverpod Notifier holding the `List<RecurringActivity>` mock data.
 
 ### Proposed Changes
 

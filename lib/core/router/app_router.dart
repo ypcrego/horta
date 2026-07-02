@@ -21,6 +21,7 @@ import '../../features/coordinator/screens/inventory_screen.dart';
 import '../../features/coordinator/screens/volunteers_screen.dart';
 import '../../features/coordinator/screens/botanical_screen.dart';
 import '../../features/coordinator/screens/recurring_screen.dart';
+import '../../features/coordinator/screens/notifications_screen.dart';
 import '../../data/providers/auth_provider.dart';
 
 part 'app_router.g.dart';
@@ -178,7 +179,7 @@ GoRouter appRouter(AppRouterRef ref) {
       ),
       GoRoute(
         path: '/coordinator/notifications',
-        builder: (context, state) => const Scaffold(body: Center(child: Text('Notifications Screen Placeholder'))),
+        builder: (context, state) => const CoordinatorNotificationsScreen(),
       ),
       GoRoute(
         path: '/coordinator/users',
