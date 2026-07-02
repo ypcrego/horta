@@ -671,8 +671,9 @@ class _CoordinatorBotanicalScreenState
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () {
               ref.read(botanicalProvider.notifier).deleteCycle(id);
-              if (_selectedCycle?.id == id)
+              if (_selectedCycle?.id == id) {
                 setState(() => _selectedCycle = null);
+              }
               Navigator.pop(context);
             },
             child: const Text('Remover'),

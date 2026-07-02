@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../data/providers/volunteers_provider.dart';
-import '../../../shared/widgets/status_badge.dart';
+
 
 enum _SortKey { totalHours, monthHours, events, name }
 

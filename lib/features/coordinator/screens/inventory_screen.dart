@@ -88,13 +88,16 @@ class _CoordinatorInventoryScreenState
     ];
 
     final filtered = allItems.where((i) {
-      if (_filterCategory != 'Todos' && i['category'] != _filterCategory)
+      if (_filterCategory != 'Todos' && i['category'] != _filterCategory) {
         return false;
-      if (_filterStatus != 'Todos' && i['status'] != _filterStatus)
+      }
+      if (_filterStatus != 'Todos' && i['status'] != _filterStatus) {
         return false;
+      }
       if (_search.isNotEmpty &&
-          !i['name'].toString().toLowerCase().contains(_search.toLowerCase()))
+          !i['name'].toString().toLowerCase().contains(_search.toLowerCase())) {
         return false;
+      }
       return true;
     }).toList();
 

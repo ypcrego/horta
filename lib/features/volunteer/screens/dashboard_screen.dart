@@ -60,7 +60,6 @@ class VolunteerDashboardScreen extends ConsumerWidget {
         .toList();
 
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,

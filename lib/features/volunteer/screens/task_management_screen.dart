@@ -239,7 +239,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             LucideIcons.checkCircle2,
             size: 48,
             color: AppColors.lightSuccess,

@@ -272,7 +272,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(
+                    const Icon(
                       LucideIcons.alertTriangle,
                       color: AppColors.lightDestructive,
                       size: 20,
@@ -728,7 +728,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         LucideIcons.alertTriangle,
                         size: 16,
                         color: AppColors.lightDestructive,
@@ -873,7 +873,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(LucideIcons.info, color: AppColors.lightInfo, size: 24),
+          const Icon(LucideIcons.info, color: AppColors.lightInfo, size: 24),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

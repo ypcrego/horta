@@ -333,55 +333,43 @@ flutter build ios --no-codesign  # (on macOS)
 
 ---
 
-## 10. Coordinator Notifications Screen Plan
+## 10. Coordinator Notifications Screen Plan (Completed)
 
-**Goal**: Implement `notifications_screen.dart` to display alerts, occurrences, and system notifications for the coordinator.
+*(Plan approved and implemented)*
 
-### Proposed Changes
+---
 
-#### [NEW] `lib/features/coordinator/screens/notifications_screen.dart`
-- **UI/UX Components**:
-  - Summary cards at the top for Urgente, Atenção, Informativo.
-  - A banner showing unresolved occurrences reported by volunteers.
-  - Filter toggle (Pendentes vs Resolvidos).
-  - A "Resolver todos" button.
-  - A list of notifications with color-coded borders (Red for urgent, Amber for warning, Blue for info).
-  - Each notification card will have: Title, description, category icon, time, status badge, and a "Resolver" button.
-- **State Management**:
-  - Combine static mock notifications (defined in a provider) with unresolved `occurrences` from `occurrences_provider.dart`.
-  - Allow resolving occurrences via `updateOccurrence`.
+## 11. Coordinator Users Screen Plan (Completed)
 
-#### [NEW] `lib/data/models/static_notification.dart`
-- Data model representing a system notification: `id`, `level` (urgent, warning, info), `title`, `description`, `time`, `category`, `resolved`.
+*(Plan approved and implemented)*
 
-#### [NEW] `lib/data/providers/notifications_provider.dart`
-- Riverpod Notifier holding the mock list of `StaticNotification` items and logic to resolve/remove them.
+---
 
-#### [MODIFY] `lib/core/router/app_router.dart`
-- Create route for `/coordinator/notifications` pointing to `CoordinatorNotificationsScreen`.
+## 12. Phase 7: Polish & Testing Plan (Current)
 
+**Goal**: Ensure the app is stable, responsive, visually polished, and error-free across both Android and iOS before finalizing the migration, with a strong focus on mobile best practices.
 
-### Proposed Changes
+### Proposed Audits & Fixes
 
-#### [NEW] `lib/features/coordinator/screens/botanical_screen.dart`
-- **UI/UX Components**:
-  - Filter by stage pills using `status_badge.dart` or custom themed buttons.
-  - Grid layout with:
-    1. **Mini Map (Mapa dos Canteiros)**: Visual grid representing plots. Clicking highlights a plot.
-    2. **Detail Card (Detalhes do Canteiro)**: Detailed info of the selected plot, showing its current stage pipeline, progress bar, planted date, estimated harvest, volunteer responsible, and notes. Includes edit and delete buttons.
-    3. **List View (Ciclos)**: A scrollable list of all plots currently filtered, showing a condensed view.
-  - Floating Action Button (FAB) or prominent "Novo Canteiro" button for creating new plot cycles.
-  - Modal/Bottom Sheet for Add/Edit cycle with form fields (Canteiro, Planta, Estágio, Responsável, Data Plantio, Colheita Prevista, Progresso, Observações).
-  - Confirmation dialog for delete actions.
-- **State Management**:
-  - Use a new provider `botanical_provider.dart` to manage the list of `PlotCycle` models and their state.
+#### 1. Code Quality & Formatting
+- **Linting**: Resolve all 36 issues flagged by `flutter analyze` (e.g., unused imports, deprecated `.withOpacity()`, missing `const` modifiers, and control flow curly braces).
+- **Theme Strictness**: Scan the codebase to eliminate hardcoded colors or `TextStyle` instances. Ensure all styling relies on `Theme.of(context)` so dark mode functions flawlessly.
 
-#### [MODIFY] [app_router.dart](file:///c:/Users/neope/horta/lib/core/router/app_router.dart)
-- Replace the placeholder route for `/coordinator/botanical` with the newly created `CoordinatorBotanicalScreen`.
+#### 2. Performance Audit
+- Ensure all heavy lists use `ListView.builder` or `SliverList` instead of a static `ListView` or `Column`.
+- Audit animations (e.g., `Hero` transitions, `ExpansionTile`, bottom sheets) for 60fps smoothness and avoid heavy builds during transitions.
 
-#### [NEW] `lib/data/models/plot_cycle.dart`
-- Data model representing a plot cycle with fields: `id`, `plot`, `plant`, `stage`, `plantedDate`, `estimatedHarvest`, `progress`, `volunteer`, `notes`.
+#### 3. UI/UX & Mobile Best Practices (using ui-ux-pro-max)
+- **Tap Targets**: Verify all interactive elements (buttons, icons, list items) meet the mobile minimum 48x48 logical pixels.
+- **Touch Feedback**: Ensure `InkWell` or standard button widgets are used so the user receives a ripple effect when interacting.
+- **Navigation**: Validate native mobile navigation behaviors, such as back-button handling closing bottom sheets instead of popping the entire route.
+- **Responsiveness**: Fix any remaining `RenderFlex` overflow errors across screens (especially checking `CoordinatorOverviewScreen`, `CoordinatorTasksScreen`, and `VolunteerDashboardScreen`).
 
-#### [NEW] `lib/data/providers/botanical_provider.dart`
-- Riverpod Notifier holding the `List<PlotCycle>` mock data based on the React initial cycles.
+#### 4. State Edge Cases
+- Review screens for missing loading states, error boundaries, and empty states.
+- Implement friendly 'empty list' placeholders (with illustrations/icons and clear copy) or shimmer loading effects where data fetching occurs or lists might be empty.
 
+#### 5. Testing Strategy
+- **Widget Smoke Tests**: Delete the default counter app test in `test/widget_test.dart` and add comprehensive smoke tests for core screens like `LoginScreen` and `ProfileSelectorScreen`.
+- **Unit Tests**: Implement unit tests for key Riverpod providers (e.g., `tasks_provider.dart`, `events_provider.dart`) to ensure state mutations (add/update/delete) work as expected.
+- *Note: Full E2E integration tests will be skipped for this phase.*

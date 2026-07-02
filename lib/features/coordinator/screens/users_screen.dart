@@ -157,7 +157,7 @@ class _CoordinatorUsersScreenState
                           width: 160,
                           child: DropdownButtonFormField<UserRecordStatus?>(
                             isExpanded: true,
-                            value: _filterStatus,
+                            initialValue: _filterStatus,
                             decoration: InputDecoration(
                               isDense: true,
                               contentPadding: const EdgeInsets.symmetric(
@@ -236,7 +236,7 @@ class _CoordinatorUsersScreenState
                           ),
                           decoration: BoxDecoration(
                             color: colorScheme.surfaceContainerHighest
-                                .withOpacity(0.5),
+                                .withValues(alpha: 0.5),
                             borderRadius: const BorderRadius.vertical(
                               top: Radius.circular(12),
                             ),
@@ -378,8 +378,8 @@ class _CoordinatorUsersScreenState
                         builder: (context, constraints) {
                           final isMobile = constraints.maxWidth < 600;
                           if (isMobile) {
-                            return Column(
-                              children: const [
+                            return const Column(
+                              children: [
                                 _RoleLegendItem(
                                   role: UserRecordRole.coordinator,
                                 ),
@@ -389,9 +389,9 @@ class _CoordinatorUsersScreenState
                               ],
                             );
                           }
-                          return Row(
+                          return const Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
+                            children: [
                               Expanded(
                                 child: _RoleLegendItem(
                                   role: UserRecordRole.coordinator,
@@ -455,7 +455,7 @@ class _SummaryCard extends StatelessWidget {
           boxShadow: [
             if (!isSelected)
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 4,
                 offset: const Offset(0, 2),
               ),
@@ -717,7 +717,7 @@ class _RoleSelectButton extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected
-              ? colorScheme.primary.withOpacity(0.05)
+              ? colorScheme.primary.withValues(alpha: 0.05)
               : Colors.transparent,
           border: Border.all(
             color: isSelected
@@ -909,7 +909,7 @@ class _UserRow extends StatelessWidget {
               Icon(
                 LucideIcons.chevronDown,
                 size: 12,
-                color: config.color.withOpacity(0.6),
+                color: config.color.withValues(alpha: 0.6),
               ),
             ],
           ),
@@ -965,12 +965,15 @@ class _UserRow extends StatelessWidget {
 
       // adjust text color for dark mode
       if (theme.brightness == Brightness.dark) {
-        if (user.status == UserRecordStatus.active)
+        if (user.status == UserRecordStatus.active) {
           textColor = Colors.green.shade300;
-        if (user.status == UserRecordStatus.inactive)
+        }
+        if (user.status == UserRecordStatus.inactive) {
           textColor = Colors.grey.shade400;
-        if (user.status == UserRecordStatus.pending)
+        }
+        if (user.status == UserRecordStatus.pending) {
           textColor = Colors.amber.shade300;
+        }
       }
 
       return Row(
@@ -1268,7 +1271,7 @@ _RoleConfig _getRoleConfig(UserRecordRole role, BuildContext context) {
         'Coordenador',
         'Acesso total: gerencia usuários, tarefas, eventos e relatórios.',
         isDark ? Colors.amber.shade300 : Colors.amber.shade700,
-        isDark ? Colors.amber.shade900.withOpacity(0.4) : Colors.amber.shade100,
+        isDark ? Colors.amber.shade900.withValues(alpha: 0.4) : Colors.amber.shade100,
         LucideIcons.shield,
       );
     case UserRecordRole.volunteer:
@@ -1276,7 +1279,7 @@ _RoleConfig _getRoleConfig(UserRecordRole role, BuildContext context) {
         'Voluntário',
         'Acesso operacional: tarefas, mapa, inventário e diário.',
         isDark ? Colors.green.shade300 : Colors.green.shade700,
-        isDark ? Colors.green.shade900.withOpacity(0.4) : Colors.green.shade100,
+        isDark ? Colors.green.shade900.withValues(alpha: 0.4) : Colors.green.shade100,
         LucideIcons.user,
       );
 

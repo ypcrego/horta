@@ -176,8 +176,8 @@ class _CoordinatorNotificationsScreenState
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
-                      border: Border.all(color: Colors.red.withOpacity(0.3)),
+                      color: Colors.red.withValues(alpha: 0.1),
+                      border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -441,10 +441,10 @@ class _SummaryCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isSelected ? color.withOpacity(0.15) : colorScheme.surface,
+          color: isSelected ? color.withValues(alpha: 0.15) : colorScheme.surface,
           border: Border.all(
             color: isSelected
-                ? color.withOpacity(0.5)
+                ? color.withValues(alpha: 0.5)
                 : colorScheme.outlineVariant,
           ),
           borderRadius: BorderRadius.circular(12),
@@ -452,7 +452,7 @@ class _SummaryCard extends StatelessWidget {
               ? []
               : [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 4,
                     offset: const Offset(0, 2),
                   ),
@@ -516,7 +516,7 @@ class _FilterTab extends StatelessWidget {
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 2,
                     offset: const Offset(0, 1),
                   ),
@@ -559,17 +559,17 @@ class _NotificationCard extends StatelessWidget {
     switch (notification.level) {
       case NotificationLevel.urgent:
         levelColor = Colors.red;
-        bgColor = Colors.red.withOpacity(0.05);
+        bgColor = Colors.red.withValues(alpha: 0.05);
         badgeLabel = 'Urgente';
         break;
       case NotificationLevel.warning:
         levelColor = Colors.amber;
-        bgColor = Colors.amber.withOpacity(0.05);
+        bgColor = Colors.amber.withValues(alpha: 0.05);
         badgeLabel = 'Atenção';
         break;
       case NotificationLevel.info:
         levelColor = Colors.blue;
-        bgColor = Colors.blue.withOpacity(0.05);
+        bgColor = Colors.blue.withValues(alpha: 0.05);
         badgeLabel = 'Informativo';
         break;
     }
@@ -578,10 +578,10 @@ class _NotificationCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: levelColor.withOpacity(0.3)),
+        border: Border.all(color: levelColor.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -641,7 +641,7 @@ class _NotificationCard extends StatelessWidget {
                                     ),
                                     decoration: BoxDecoration(
                                       color: theme.colorScheme.surface
-                                          .withOpacity(0.5),
+                                          .withValues(alpha: 0.5),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Row(
@@ -766,7 +766,7 @@ class _NotificationCard extends StatelessWidget {
                                   vertical: 2,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: levelColor.withOpacity(0.15),
+                                  color: levelColor.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
