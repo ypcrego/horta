@@ -22,31 +22,31 @@ interface RecurringActivity {
 }
 
 const categoryConfig: Record<ActivityCategory, { label: string; icon: string; bg: string }> = {
-  irrigacao:     { label: 'Irrigação',    icon: '💧', bg: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' },
-  limpeza:       { label: 'Limpeza',      icon: '🧹', bg: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
-  adubacao:      { label: 'Adubação',     icon: '🌿', bg: 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300' },
-  monitoramento: { label: 'Monitoramento',icon: '🔍', bg: 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300' },
-  manutencao:    { label: 'Manutenção',   icon: '🔧', bg: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300' },
-  colheita:      { label: 'Colheita',     icon: '🌾', bg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' },
+  irrigacao: { label: 'Irrigação', icon: '💧', bg: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' },
+  limpeza: { label: 'Limpeza', icon: '🧹', bg: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+  adubacao: { label: 'Adubação', icon: '🌿', bg: 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300' },
+  monitoramento: { label: 'Monitoramento', icon: '🔍', bg: 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300' },
+  manutencao: { label: 'Manutenção', icon: '🔧', bg: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300' },
+  colheita: { label: 'Colheita', icon: '🌾', bg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' },
 };
 
 const freqConfig: Record<Frequency, { label: string; color: string }> = {
-  diaria:     { label: 'Diária',     color: 'text-red-600 bg-red-50 dark:bg-red-950 dark:text-red-300' },
-  semanal:    { label: 'Semanal',    color: 'text-orange-600 bg-orange-50 dark:bg-orange-950 dark:text-orange-300' },
-  quinzenal:  { label: 'Quinzenal',  color: 'text-amber-600 bg-amber-50 dark:bg-amber-950 dark:text-amber-300' },
-  mensal:     { label: 'Mensal',     color: 'text-blue-600 bg-blue-50 dark:bg-blue-950 dark:text-blue-300' },
+  diaria: { label: 'Diária', color: 'text-red-600 bg-red-50 dark:bg-red-950 dark:text-red-300' },
+  semanal: { label: 'Semanal', color: 'text-orange-600 bg-orange-50 dark:bg-orange-950 dark:text-orange-300' },
+  quinzenal: { label: 'Quinzenal', color: 'text-amber-600 bg-amber-50 dark:bg-amber-950 dark:text-amber-300' },
+  mensal: { label: 'Mensal', color: 'text-blue-600 bg-blue-50 dark:bg-blue-950 dark:text-blue-300' },
 };
 
 const ALL_WEEKDAYS: Weekday[] = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 const initialActivities: RecurringActivity[] = [
-  { id: '1', title: 'Irrigação dos canteiros 1-4', category: 'irrigacao', frequency: 'diaria', weekdays: ['Seg','Ter','Qua','Qui','Sex','Sáb'], time: '07:00', duration: '45 min', volunteer: 'Ana Lima', location: 'Canteiros 1-4', active: true, nextOccurrence: 'Amanhã, 07:00', lastDone: 'Hoje, 07:00', notes: 'Verificar umidade do solo antes de iniciar.' },
-  { id: '2', title: 'Irrigação dos canteiros 5-8', category: 'irrigacao', frequency: 'diaria', weekdays: ['Seg','Ter','Qua','Qui','Sex','Sáb'], time: '07:45', duration: '45 min', volunteer: 'Carlos Santos', location: 'Canteiros 5-8', active: true, nextOccurrence: 'Amanhã, 07:45', lastDone: 'Hoje, 07:45', notes: 'Canteiro 6 precisa de mais água (solo argiloso).' },
+  { id: '1', title: 'Irrigação dos canteiros 1-4', category: 'irrigacao', frequency: 'diaria', weekdays: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], time: '07:00', duration: '45 min', volunteer: 'Ana Lima', location: 'Canteiros 1-4', active: true, nextOccurrence: 'Amanhã, 07:00', lastDone: 'Hoje, 07:00', notes: 'Verificar umidade do solo antes de iniciar.' },
+  { id: '2', title: 'Irrigação dos canteiros 5-8', category: 'irrigacao', frequency: 'diaria', weekdays: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], time: '07:45', duration: '45 min', volunteer: 'Carlos Santos', location: 'Canteiros 5-8', active: true, nextOccurrence: 'Amanhã, 07:45', lastDone: 'Hoje, 07:45', notes: 'Canteiro 6 precisa de mais água (solo argiloso).' },
   { id: '3', title: 'Limpeza dos corredores', category: 'limpeza', frequency: 'semanal', weekdays: ['Sáb'], time: '09:00', duration: '1h 30min', volunteer: 'Maria Souza', location: 'Área geral da horta', active: true, nextOccurrence: 'Sáb 13/06, 09:00', lastDone: 'Sáb 06/06', notes: 'Incluir limpeza da área de compostagem.' },
   { id: '4', title: 'Adubação orgânica', category: 'adubacao', frequency: 'quinzenal', weekdays: ['Qua'], time: '08:00', duration: '2h', volunteer: 'Carlos Santos', location: 'Todos os canteiros', active: true, nextOccurrence: 'Qua 17/06, 08:00', lastDone: 'Qua 03/06', notes: 'Usar composto maduro do próprio sistema.' },
-  { id: '5', title: 'Monitoramento de pragas', category: 'monitoramento', frequency: 'semanal', weekdays: ['Ter','Sex'], time: '08:30', duration: '30 min', volunteer: 'Ana Lima', location: 'Todos os canteiros', active: true, nextOccurrence: 'Sex 12/06, 08:30', lastDone: 'Ter 09/06', notes: 'Registrar qualquer ocorrência no diário agrícola.' },
+  { id: '5', title: 'Monitoramento de pragas', category: 'monitoramento', frequency: 'semanal', weekdays: ['Ter', 'Sex'], time: '08:30', duration: '30 min', volunteer: 'Ana Lima', location: 'Todos os canteiros', active: true, nextOccurrence: 'Sex 12/06, 08:30', lastDone: 'Ter 09/06', notes: 'Registrar qualquer ocorrência no diário agrícola.' },
   { id: '6', title: 'Manutenção e limpeza das ferramentas', category: 'manutencao', frequency: 'mensal', weekdays: ['Seg'], time: '09:00', duration: '2h', volunteer: 'Pedro Costa', location: 'Depósito', active: true, nextOccurrence: 'Seg 06/07, 09:00', lastDone: 'Seg 09/06', notes: 'Verificar necessidade de substituição de peças.' },
-  { id: '7', title: 'Colheita de ervas aromáticas', category: 'colheita', frequency: 'semanal', weekdays: ['Qua','Sáb'], time: '08:00', duration: '1h', volunteer: 'Ana Lima', location: 'Canteiro 7', active: false, nextOccurrence: '—', lastDone: 'Sáb 06/06', notes: 'Temporariamente pausada. Canteiro em período de crescimento.' },
+  { id: '7', title: 'Colheita de ervas aromáticas', category: 'colheita', frequency: 'semanal', weekdays: ['Qua', 'Sáb'], time: '08:00', duration: '1h', volunteer: 'Ana Lima', location: 'Canteiro 7', active: false, nextOccurrence: '—', lastDone: 'Sáb 06/06', notes: 'Temporariamente pausada. Canteiro em período de crescimento.' },
 ];
 
 const emptyForm = (): Omit<RecurringActivity, 'id' | 'nextOccurrence' | 'lastDone'> => ({
@@ -219,7 +219,7 @@ export function CoordinatorRecurring() {
                   ['Horário', `${resolvedSelected.time} (${resolvedSelected.duration})`],
                   ['Responsável', resolvedSelected.volunteer || '—'],
                   ['Local', resolvedSelected.location || '—'],
-                  ['Status', resolvedSelected.active ? '✅ Ativa' : '⏸ Pausada'],
+                  ['Status', resolvedSelected.active ? 'Ativa' : 'Pausada'],
                   ['Próxima vez', resolvedSelected.nextOccurrence],
                   ['Última vez', resolvedSelected.lastDone],
                 ].map(([l, v]) => (

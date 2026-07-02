@@ -321,9 +321,41 @@ flutter build ios --no-codesign  # (on macOS)
 
 ---
 
-## 8. Coordinator Botanical Screen Plan
+## 8. Coordinator Botanical Screen Plan (Completed)
 
-**Goal**: Implement `botanical_screen.dart` to visualize the botanical lifecycle of plots (canteiros), track stages (preparo, plantio, crescimento, colheita, pousio), and manage the cycles.
+*(Plan approved and implemented)*
+
+---
+
+## 9. Coordinator Recurring Screen Plan
+
+**Goal**: Implement `recurring_screen.dart` to manage recurring activities such as watering, composting, and pruning.
+
+### Proposed Changes
+
+#### [NEW] `lib/features/coordinator/screens/recurring_screen.dart`
+- **UI/UX Components**:
+  - A scrollable list/grid of recurring activities.
+  - Each activity card should show:
+    - Title and Description
+    - Frequency (e.g., "Daily", "Weekly", "Monday/Wednesday/Friday")
+    - Next scheduled date/time
+    - Assignee (if any)
+    - Status (Active, Paused)
+  - Floating Action Button (FAB) or button to "Nova Atividade Recorrente".
+  - A bottom sheet or dialog to Add/Edit recurring activities.
+  - Form fields: Title, Description, Frequency (with day picker), Assignee, and Status toggle.
+- **State Management**:
+  - Use `recurring_provider.dart` to manage the list of `RecurringActivity` models.
+
+#### [MODIFY] `lib/core/router/app_router.dart`
+- Ensure route for `/coordinator/recurring` points to `CoordinatorRecurringScreen`.
+
+#### [NEW] `lib/data/models/recurring_activity.dart`
+- Data model representing a recurring activity with fields: `id`, `title`, `description`, `frequency`, `nextDate`, `assignee`, `isActive`.
+
+#### [NEW] `lib/data/providers/recurring_provider.dart`
+- Riverpod Notifier holding the `List<RecurringActivity>` mock data.
 
 ### Proposed Changes
 

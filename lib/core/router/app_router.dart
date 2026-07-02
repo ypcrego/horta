@@ -20,6 +20,7 @@ import '../../features/coordinator/screens/events_screen.dart';
 import '../../features/coordinator/screens/inventory_screen.dart';
 import '../../features/coordinator/screens/volunteers_screen.dart';
 import '../../features/coordinator/screens/botanical_screen.dart';
+import '../../features/coordinator/screens/recurring_screen.dart';
 import '../../data/providers/auth_provider.dart';
 
 part 'app_router.g.dart';
@@ -165,7 +166,7 @@ GoRouter appRouter(AppRouterRef ref) {
       ),
       GoRoute(
         path: '/coordinator/recurring',
-        builder: (context, state) => const Scaffold(body: Center(child: Text('Recurring Screen Placeholder'))),
+        builder: (context, state) => const CoordinatorRecurringScreen(),
       ),
       GoRoute(
         path: '/coordinator/volunteers',
