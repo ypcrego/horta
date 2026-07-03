@@ -11,85 +11,11 @@ import '../../../data/providers/events_provider.dart';
 import '../../../shared/widgets/kpi_card.dart';
 import '../../../shared/widgets/section_card.dart';
 
-class CoordinatorOverviewScreen extends ConsumerWidget {
+class CoordinatorOverviewScreen extends StatelessWidget {
   const CoordinatorOverviewScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    final tasks = ref.watch(tasksProvider);
-    final occurrences = ref.watch(occurrencesProvider);
-    final events = ref.watch(eventsProvider);
-
-    final todoCount = tasks.where((t) => t.status == TaskStatus.todo).length;
-    final inProgressCount = tasks
-        .where((t) => t.status == TaskStatus.inProgress)
-        .length;
-    final doneCount = tasks.where((t) => t.status == TaskStatus.done).length;
-    final totalTasks = tasks.length;
-    final completionPct = totalTasks > 0
-        ? ((doneCount / totalTasks) * 100).round()
-        : 0;
-
-    final activeOccurrences = occurrences.where((o) => !o.resolved).toList();
-    final highSeverityOcc = activeOccurrences
-        .where((o) => o.severity == Severity.high)
-        .toList();
-    final pestOcc = activeOccurrences
-        .where(
-          (o) =>
-              o.type == OccurrenceType.praga || o.type == OccurrenceType.doenca,
-        )
-        .toList();
-
-    final now = DateTime(2026, 6, 10);
-    final upcomingEvents =
-        events.where((e) => DateTime.parse(e.date).isAfter(now)).toList()..sort(
-          (a, b) => DateTime.parse(a.date).compareTo(DateTime.parse(b.date)),
-        );
-    final nextEvent = upcomingEvents.isNotEmpty ? upcomingEvents.first : null;
-
-    final recentActivity = [
-      {
-        'who': 'Ana Lima',
-        'action': 'concluiu a tarefa',
-        'target': 'Irrigação do Canteiro 3',
-        'time': '10 min atrás',
-        'type': 'done',
-      },
-      {
-        'who': 'Carlos Santos',
-        'action': 'iniciou',
-        'target': 'Plantio de alface',
-        'time': '32 min atrás',
-        'type': 'start',
-      },
-      {
-        'who': 'João Silva',
-        'action': 'registrou ocorrência em',
-        'target':
-            'Canteiro ${activeOccurrences.isNotEmpty ? activeOccurrences[0].plot : '6'}',
-        'time': '1h atrás',
-        'type': 'alert',
-      },
-      {
-        'who': 'Maria Souza',
-        'action': 'adicionou registro no',
-        'target': 'Diário Agrícola',
-        'time': '2h atrás',
-        'type': 'log',
-      },
-      {
-        'who': 'Pedro Costa',
-        'action': 'confirmou presença no',
-        'target': 'Mutirão de 14/06',
-        'time': '3h atrás',
-        'type': 'event',
-      },
-    ];
-
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Painel Gerencial'),
@@ -102,417 +28,64 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+      body: const SingleChildScrollView(
+        padding: EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Alerts
-            if (highSeverityOcc.isNotEmpty)
-              ...highSeverityOcc
-                  .take(2)
-                  .map(
-                    (o) => _buildAlert(
-                      icon: Icons.bug_report,
-                      message:
-                          '${_getOccurrenceTypeLabel(o.type)} no Canteiro ${o.plot} — reportado por ${o.author}: ${o.description}',
-                      color: Colors.red,
-                    ),
-                  ),
-            if (highSeverityOcc.isEmpty && activeOccurrences.isNotEmpty)
-              _buildAlert(
-                icon: Icons.warning,
-                message:
-                    '${activeOccurrences.length} ocorrência(s) ativa(s) registrada(s) pelos voluntários',
-                color: Colors.orange,
-              ),
-
-            const SizedBox(height: 16),
-
-            // KPI Grid 1
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 800
-                    ? 4
-                    : (constraints.maxWidth > 600 ? 3 : 2);
-                final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
-                return GridView.count(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  childAspectRatio: aspectRatio,
-                  children: [
-                    const KpiCard(
-                      icon: Icons.group,
-                      iconColor: Colors.green,
-                      value: '35',
-                      title: 'Voluntários Ativos',
-                      trendValue: '+5%',
-                      isTrendPositive: true,
-                    ),
-                    const KpiCard(
-                      icon: Icons.trending_up,
-                      iconColor: Colors.blue,
-                      value: '70 kg',
-                      title: 'Colheita em Maio',
-                      trendValue: '+12%',
-                      isTrendPositive: true,
-                    ),
-                    const KpiCard(
-                      icon: Icons.inventory_2,
-                      iconColor: Colors.orange,
-                      value: '85',
-                      title: 'Itens em Estoque',
-                      trendValue: '2 alertas',
-                      isTrendPositive: false,
-                    ),
-                    KpiCard(
-                      icon: Icons.calendar_today,
-                      iconColor: Colors.purple,
-                      value: upcomingEvents.length.toString(),
-                      title: 'Eventos Agendados',
-                      trendValue: 'próximos',
-                      isTrendPositive: true,
-                    ),
-                  ],
-                );
-              },
-            ),
-
-            const SizedBox(height: 12),
-
-            // KPI Grid 2
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 800
-                    ? 4
-                    : (constraints.maxWidth > 600 ? 3 : 2);
-                final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
-                return GridView.count(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  childAspectRatio: aspectRatio,
-                  children: [
-                    KpiCard(
-                      icon: Icons.check_circle_outline,
-                      iconColor: Colors.teal,
-                      value: '$completionPct%',
-                      title: 'Taxa de Conclusão',
-                      trendValue: 'tarefas',
-                      isTrendPositive: true,
-                    ),
-                    KpiCard(
-                      icon: Icons.access_time,
-                      iconColor: Colors.orange,
-                      value: nextEvent != null
-                          ? DateFormat(
-                              'dd/MM',
-                            ).format(DateTime.parse(nextEvent.date))
-                          : '—',
-                      title: 'Próximo Evento',
-                      trendValue:
-                          nextEvent?.title.substring(
-                            0,
-                            nextEvent.title.length > 12
-                                ? 12
-                                : nextEvent.title.length,
-                          ) ??
-                          'Nenhum',
-                      isTrendPositive: true,
-                    ),
-                    KpiCard(
-                      icon: Icons.bug_report,
-                      iconColor: Colors.red,
-                      value: pestOcc.length.toString(),
-                      title: 'Ocorrências Ativas',
-                      trendValue: pestOcc.isNotEmpty
-                          ? 'requerem ação'
-                          : 'tudo ok',
-                      isTrendPositive: pestOcc.isEmpty,
-                    ),
-                    const KpiCard(
-                      icon: Icons.eco,
-                      iconColor: Colors.teal,
-                      value: '8',
-                      title: 'Canteiros Ativos',
-                      trendValue: '2 em colheita',
-                      isTrendPositive: true,
-                    ),
-                  ],
-                );
-              },
-            ),
-
-            const SizedBox(height: 24),
-
-            // Task Status Bar
-            SectionCard(
-              title: 'Status das Tarefas da Equipe ($totalTasks total)',
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (totalTasks > 0) ...[
-                    Container(
-                      height: 16,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Row(
-                        children: [
-                          if (todoCount > 0)
-                            Expanded(
-                              flex: todoCount,
-                              child: Container(color: Colors.grey),
-                            ),
-                          if (inProgressCount > 0)
-                            Expanded(
-                              flex: inProgressCount,
-                              child: Container(color: Colors.orange),
-                            ),
-                          if (doneCount > 0)
-                            Expanded(
-                              flex: doneCount,
-                              child: Container(color: Colors.green),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                  Wrap(
-                    spacing: 16,
-                    runSpacing: 8,
-                    children: [
-                      _buildLegend(Colors.grey, 'A Fazer', todoCount),
-                      _buildLegend(
-                        Colors.orange,
-                        'Em Andamento',
-                        inProgressCount,
-                      ),
-                      _buildLegend(Colors.green, 'Concluídas', doneCount),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 24),
-
-            // Active Occurrences Widget
-            if (activeOccurrences.isNotEmpty)
-              SectionCard(
-                title: 'Ocorrências Ativas (${activeOccurrences.length})',
-                titleIcon: Icons.bug_report,
-                titleIconColor: Colors.red,
-                child: Column(
-                  children: [
-                    ...activeOccurrences
-                        .take(4)
-                        .map(
-                          (o) => Padding(
-                            padding: const EdgeInsets.only(bottom: 8.0),
-                            child: Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: colorScheme.surfaceContainerHighest
-                                    .withValues(alpha: 0.3),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 4,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: _getSeverityColor(
-                                        o.severity,
-                                      ).withValues(alpha: 0.1),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Text(
-                                      _getOccurrenceTypeLabel(o.type),
-                                      style: theme.textTheme.labelSmall
-                                          ?.copyWith(
-                                            color: _getSeverityColor(
-                                              o.severity,
-                                            ),
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Canteiro ${o.plot}',
-                                          style: theme.textTheme.bodyMedium
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                        ),
-                                        Text(
-                                          o.description,
-                                          style: theme.textTheme.bodySmall
-                                              ?.copyWith(
-                                                color: colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Text(
-                                    o.author,
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: colorScheme.onSurfaceVariant,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                    if (activeOccurrences.length > 4)
-                      Center(
-                        child: Text(
-                          '+${activeOccurrences.length - 4} mais — ver em Notificações',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-
-            const SizedBox(height: 24),
-
-            // Charts Layout
-            LayoutBuilder(
-              builder: (context, constraints) {
-                if (constraints.maxWidth > 800) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(flex: 2, child: _buildProductivityChart(theme)),
-                      const SizedBox(width: 24),
-                      Expanded(flex: 1, child: _buildVolunteerChart(theme)),
-                    ],
-                  );
-                }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _buildProductivityChart(theme),
-                    const SizedBox(height: 24),
-                    _buildVolunteerChart(theme),
-                  ],
-                );
-              },
-            ),
-
-            const SizedBox(height: 24),
-
-            // Recent Activity
-            SectionCard(
-              title: 'Atividades Recentes',
-              child: Column(
-                children: recentActivity.map((a) {
-                  final color = a['type'] == 'done'
-                      ? Colors.green
-                      : a['type'] == 'alert'
-                      ? Colors.red
-                      : a['type'] == 'start'
-                      ? Colors.orange
-                      : Colors.blue;
-                  final initials = (a['who'] as String)
-                      .split(' ')
-                      .map((e) => e[0])
-                      .take(2)
-                      .join();
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12.0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CircleAvatar(
-                          radius: 16,
-                          backgroundColor: color.withValues(alpha: 0.1),
-                          foregroundColor: color,
-                          child: Text(
-                            initials,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              RichText(
-                                text: TextSpan(
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: colorScheme.onSurface,
-                                  ),
-                                  children: [
-                                    TextSpan(
-                                      text: '${a['who']} ',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: '${a['action']} ',
-                                      style: TextStyle(
-                                        color: colorScheme.onSurfaceVariant,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: a['target'],
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Text(
-                                a['time'] as String,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-
-            const SizedBox(height: 32),
+            _AlertsSection(),
+            SizedBox(height: 16),
+            _KpiGrid1(),
+            SizedBox(height: 12),
+            _KpiGrid2(),
+            SizedBox(height: 24),
+            _TaskStatusBar(),
+            SizedBox(height: 24),
+            _ActiveOccurrencesList(),
+            SizedBox(height: 24),
+            _ChartsSection(),
+            SizedBox(height: 24),
+            _RecentActivity(),
+            SizedBox(height: 32),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _AlertsSection extends ConsumerWidget {
+  const _AlertsSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final occurrences = ref.watch(occurrencesProvider);
+    final activeOccurrences = occurrences.where((o) => !o.resolved).toList();
+    final highSeverityOcc = activeOccurrences
+        .where((o) => o.severity == Severity.high)
+        .toList();
+
+    return Column(
+      children: [
+        if (highSeverityOcc.isNotEmpty)
+          ...highSeverityOcc
+              .take(2)
+              .map(
+                (o) => _buildAlert(
+                  icon: Icons.bug_report,
+                  message:
+                      '${_getOccurrenceTypeLabel(o.type)} no Canteiro ${o.plot} — reportado por ${o.author}: ${o.description}',
+                  color: Colors.red,
+                ),
+              ),
+        if (highSeverityOcc.isEmpty && activeOccurrences.isNotEmpty)
+          _buildAlert(
+            icon: Icons.warning,
+            message:
+                '${activeOccurrences.length} ocorrência(s) ativa(s) registrada(s) pelos voluntários',
+            color: Colors.orange,
+          ),
+      ],
     );
   }
 
@@ -540,8 +113,220 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
       ),
     );
   }
+}
 
+class _KpiGrid1 extends ConsumerWidget {
+  const _KpiGrid1();
 
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final events = ref.watch(eventsProvider);
+
+    final now = DateTime(2026, 6, 10);
+    final upcomingEvents =
+        events.where((e) => DateTime.parse(e.date).isAfter(now)).toList();
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final crossAxisCount = constraints.maxWidth > 800
+            ? 4
+            : (constraints.maxWidth > 600 ? 3 : 2);
+        final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
+        return GridView.count(
+          crossAxisCount: crossAxisCount,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          childAspectRatio: aspectRatio,
+          children: [
+            const KpiCard(
+              icon: Icons.group,
+              iconColor: Colors.green,
+              value: '35',
+              title: 'Voluntários Ativos',
+              trendValue: '+5%',
+              isTrendPositive: true,
+            ),
+            const KpiCard(
+              icon: Icons.trending_up,
+              iconColor: Colors.blue,
+              value: '70 kg',
+              title: 'Colheita em Maio',
+              trendValue: '+12%',
+              isTrendPositive: true,
+            ),
+            const KpiCard(
+              icon: Icons.inventory_2,
+              iconColor: Colors.orange,
+              value: '85',
+              title: 'Itens em Estoque',
+              trendValue: '2 alertas',
+              isTrendPositive: false,
+            ),
+            KpiCard(
+              icon: Icons.calendar_today,
+              iconColor: Colors.purple,
+              value: upcomingEvents.length.toString(),
+              title: 'Eventos Agendados',
+              trendValue: 'próximos',
+              isTrendPositive: true,
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _KpiGrid2 extends ConsumerWidget {
+  const _KpiGrid2();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tasks = ref.watch(tasksProvider);
+    final occurrences = ref.watch(occurrencesProvider);
+    final events = ref.watch(eventsProvider);
+
+    final totalTasks = tasks.length;
+    final doneCount = tasks.where((t) => t.status == TaskStatus.done).length;
+    final completionPct = totalTasks > 0
+        ? ((doneCount / totalTasks) * 100).round()
+        : 0;
+
+    final pestOcc = occurrences
+        .where((o) =>
+            !o.resolved &&
+            (o.type == OccurrenceType.praga || o.type == OccurrenceType.doenca))
+        .toList();
+
+    final now = DateTime(2026, 6, 10);
+    final upcomingEvents =
+        events.where((e) => DateTime.parse(e.date).isAfter(now)).toList()..sort(
+          (a, b) => DateTime.parse(a.date).compareTo(DateTime.parse(b.date)),
+        );
+    final nextEvent = upcomingEvents.isNotEmpty ? upcomingEvents.first : null;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final crossAxisCount = constraints.maxWidth > 800
+            ? 4
+            : (constraints.maxWidth > 600 ? 3 : 2);
+        final aspectRatio = constraints.maxWidth < 400 ? 1.2 : 1.4;
+        return GridView.count(
+          crossAxisCount: crossAxisCount,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          childAspectRatio: aspectRatio,
+          children: [
+            KpiCard(
+              icon: Icons.check_circle_outline,
+              iconColor: Colors.teal,
+              value: '$completionPct%',
+              title: 'Taxa de Conclusão',
+              trendValue: 'tarefas',
+              isTrendPositive: true,
+            ),
+            KpiCard(
+              icon: Icons.access_time,
+              iconColor: Colors.orange,
+              value: nextEvent != null
+                  ? DateFormat('dd/MM').format(DateTime.parse(nextEvent.date))
+                  : '—',
+              title: 'Próximo Evento',
+              trendValue: nextEvent?.title.substring(
+                    0,
+                    nextEvent.title.length > 12 ? 12 : nextEvent.title.length,
+                  ) ??
+                  'Nenhum',
+              isTrendPositive: true,
+            ),
+            KpiCard(
+              icon: Icons.bug_report,
+              iconColor: Colors.red,
+              value: pestOcc.length.toString(),
+              title: 'Ocorrências Ativas',
+              trendValue: pestOcc.isNotEmpty ? 'requerem ação' : 'tudo ok',
+              isTrendPositive: pestOcc.isEmpty,
+            ),
+            const KpiCard(
+              icon: Icons.eco,
+              iconColor: Colors.teal,
+              value: '8',
+              title: 'Canteiros Ativos',
+              trendValue: '2 em colheita',
+              isTrendPositive: true,
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _TaskStatusBar extends ConsumerWidget {
+  const _TaskStatusBar();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tasks = ref.watch(tasksProvider);
+
+    final todoCount = tasks.where((t) => t.status == TaskStatus.todo).length;
+    final inProgressCount = tasks
+        .where((t) => t.status == TaskStatus.inProgress)
+        .length;
+    final doneCount = tasks.where((t) => t.status == TaskStatus.done).length;
+    final totalTasks = tasks.length;
+
+    return SectionCard(
+      title: 'Status das Tarefas da Equipe ($totalTasks total)',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (totalTasks > 0) ...[
+            Container(
+              height: 16,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Row(
+                children: [
+                  if (todoCount > 0)
+                    Expanded(
+                      flex: todoCount,
+                      child: Container(color: Colors.grey),
+                    ),
+                  if (inProgressCount > 0)
+                    Expanded(
+                      flex: inProgressCount,
+                      child: Container(color: Colors.orange),
+                    ),
+                  if (doneCount > 0)
+                    Expanded(
+                      flex: doneCount,
+                      child: Container(color: Colors.green),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+          Wrap(
+            spacing: 16,
+            runSpacing: 8,
+            children: [
+              _buildLegend(Colors.grey, 'A Fazer', todoCount),
+              _buildLegend(Colors.orange, 'Em Andamento', inProgressCount),
+              _buildLegend(Colors.green, 'Concluídas', doneCount),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildLegend(Color color, String label, int count) {
     return Row(
@@ -560,6 +345,134 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
         ),
       ],
+    );
+  }
+}
+
+class _ActiveOccurrencesList extends ConsumerWidget {
+  const _ActiveOccurrencesList();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final occurrences = ref.watch(occurrencesProvider);
+    final activeOccurrences = occurrences.where((o) => !o.resolved).toList();
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    if (activeOccurrences.isEmpty) return const SizedBox();
+
+    return SectionCard(
+      title: 'Ocorrências Ativas (${activeOccurrences.length})',
+      titleIcon: Icons.bug_report,
+      titleIconColor: Colors.red,
+      child: Column(
+        children: [
+          ...activeOccurrences.take(4).map(
+                (o) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.3),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: _getSeverityColor(o.severity)
+                                .withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            _getOccurrenceTypeLabel(o.type),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: _getSeverityColor(o.severity),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Canteiro ${o.plot}',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(
+                                o.description,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          o.author,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          if (activeOccurrences.length > 4)
+            Center(
+              child: Text(
+                '+${activeOccurrences.length - 4} mais — ver em Notificações',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ChartsSection extends StatelessWidget {
+  const _ChartsSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth > 800) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(flex: 2, child: _buildProductivityChart(theme)),
+              const SizedBox(width: 24),
+              Expanded(flex: 1, child: _buildVolunteerChart(theme)),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildProductivityChart(theme),
+            const SizedBox(height: 24),
+            _buildVolunteerChart(theme),
+          ],
+        );
+      },
     );
   }
 
@@ -721,34 +634,162 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
       ),
     );
   }
+}
 
-  String _getOccurrenceTypeLabel(OccurrenceType type) {
-    switch (type) {
-      case OccurrenceType.praga:
-        return 'Praga';
-      case OccurrenceType.doenca:
-        return 'Doença';
-      case OccurrenceType.dano:
-        return 'Dano físico';
-      case OccurrenceType.clima:
-        return 'Clima adverso';
-      case OccurrenceType.manutencao:
-        return 'Manutenção';
-      case OccurrenceType.faltaAgua:
-        return 'Falta de água';
-      case OccurrenceType.outro:
-        return 'Outro';
-    }
+class _RecentActivity extends StatelessWidget {
+  const _RecentActivity();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final recentActivity = [
+      {
+        'who': 'Ana Lima',
+        'action': 'concluiu a tarefa',
+        'target': 'Irrigação do Canteiro 3',
+        'time': '10 min atrás',
+        'type': 'done',
+      },
+      {
+        'who': 'Carlos Santos',
+        'action': 'iniciou',
+        'target': 'Plantio de alface',
+        'time': '32 min atrás',
+        'type': 'start',
+      },
+      {
+        'who': 'João Silva',
+        'action': 'registrou ocorrência em',
+        'target': 'Canteiro 6',
+        'time': '1h atrás',
+        'type': 'alert',
+      },
+      {
+        'who': 'Maria Souza',
+        'action': 'adicionou registro no',
+        'target': 'Diário Agrícola',
+        'time': '2h atrás',
+        'type': 'log',
+      },
+      {
+        'who': 'Pedro Costa',
+        'action': 'confirmou presença no',
+        'target': 'Mutirão de 14/06',
+        'time': '3h atrás',
+        'type': 'event',
+      },
+    ];
+
+    return SectionCard(
+      title: 'Atividades Recentes',
+      child: Column(
+        children: recentActivity.map((a) {
+          final color = a['type'] == 'done'
+              ? Colors.green
+              : a['type'] == 'alert'
+              ? Colors.red
+              : a['type'] == 'start'
+              ? Colors.orange
+              : Colors.blue;
+          final initials = (a['who'] as String)
+              .split(' ')
+              .map((e) => e[0])
+              .take(2)
+              .join();
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  radius: 16,
+                  backgroundColor: color.withValues(alpha: 0.1),
+                  foregroundColor: color,
+                  child: Text(
+                    initials,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurface,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: '${a['who']} ',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            TextSpan(
+                              text: '${a['action']} ',
+                              style: TextStyle(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            TextSpan(
+                              text: a['target'] as String,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        a['time'] as String,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      ),
+    );
   }
+}
 
-  Color _getSeverityColor(Severity severity) {
-    switch (severity) {
-      case Severity.high:
-        return Colors.red;
-      case Severity.medium:
-        return Colors.orange;
-      case Severity.low:
-        return Colors.green;
-    }
+String _getOccurrenceTypeLabel(OccurrenceType type) {
+  switch (type) {
+    case OccurrenceType.praga:
+      return 'Praga';
+    case OccurrenceType.doenca:
+      return 'Doença';
+    case OccurrenceType.dano:
+      return 'Dano físico';
+    case OccurrenceType.clima:
+      return 'Clima adverso';
+    case OccurrenceType.manutencao:
+      return 'Manutenção';
+    case OccurrenceType.faltaAgua:
+      return 'Falta de água';
+    case OccurrenceType.outro:
+      return 'Outro';
+  }
+}
+
+Color _getSeverityColor(Severity severity) {
+  switch (severity) {
+    case Severity.high:
+      return Colors.red;
+    case Severity.medium:
+      return Colors.orange;
+    case Severity.low:
+      return Colors.green;
   }
 }

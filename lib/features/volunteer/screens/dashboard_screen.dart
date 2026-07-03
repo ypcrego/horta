@@ -12,134 +12,107 @@ import '../../../data/providers/events_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../data/providers/tasks_provider.dart';
 
-class VolunteerDashboardScreen extends ConsumerWidget {
+class VolunteerDashboardScreen extends StatelessWidget {
   const VolunteerDashboardScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      backgroundColor: theme.colorScheme.surface,
+      appBar: const _DashboardAppBar(),
+      body: const SingleChildScrollView(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _SummaryStrip(),
+            SizedBox(height: 24),
+            _ActiveAlerts(),
+            _MyTasks(),
+            SizedBox(height: 24),
+            _UpcomingEvents(),
+            SizedBox(height: 24),
+            _QuickActions(),
+            SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
+  const _DashboardAppBar();
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider);
     final currentVolunteer = user?.name ?? 'João Silva';
-
-    final tasks = ref.watch(tasksProvider);
     final occurrences = ref.watch(occurrencesProvider);
-    final events = ref.watch(eventsProvider);
+    final theme = Theme.of(context);
 
-    final myTasks = tasks
-        .where((t) => t.volunteer == currentVolunteer)
-        .toList();
-    final myPendingTasks = myTasks
-        .where((t) => t.status != TaskStatus.done)
-        .toList();
-    final myDoneTasks = myTasks
-        .where((t) => t.status == TaskStatus.done)
-        .toList();
-
-    final activeOccurrences = occurrences
-        .where((o) => !o.resolved && o.author == currentVolunteer)
-        .toList();
     final highSeverityOcc = occurrences
         .where((o) => !o.resolved && o.severity == Severity.high)
         .toList();
 
-    // Mock today's date for demo logic
-    final today = DateTime(2026, 6, 10);
-    final upcomingEvents = events.where((e) {
-      try {
-        final d = DateTime.parse(e.date);
-        return d.isAfter(today) || d.isAtSameMomentAs(today);
-      } catch (_) {
-        return false;
-      }
-    }).toList()..sort((a, b) => a.date.compareTo(b.date));
-    final nextEvents = upcomingEvents.take(3).toList();
-
-    final myConfirmedEvents = events
-        .where((e) => e.confirmedVolunteers.contains(currentVolunteer))
-        .toList();
-
-    final theme = Theme.of(context);
-
-    return Scaffold(
-      backgroundColor: theme.colorScheme.surface,
-      appBar: AppBar(
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.onPrimary.withValues(alpha: 0.2),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.grass,
-                color: theme.colorScheme.onPrimary,
-                size: 20,
-              ),
+    return AppBar(
+      title: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.onPrimary.withValues(alpha: 0.2),
+              shape: BoxShape.circle,
             ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${_getGreeting()},',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: theme.colorScheme.onPrimary.withValues(alpha: 0.8),
-                  ),
-                ),
-                Text(
-                  currentVolunteer,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onPrimary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
+            child: Icon(
+              Icons.grass,
+              color: theme.colorScheme.onPrimary,
+              size: 20,
             ),
-          ],
-        ),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        actions: [
-          IconButton(
-            icon: Badge(
-              isLabelVisible: highSeverityOcc.isNotEmpty,
-              backgroundColor: theme.colorScheme.error,
-              child: const Icon(Icons.notifications),
-            ),
-            onPressed: () {},
           ),
-          IconButton(
-            icon: const Icon(Icons.person),
-            onPressed: () => context.go('/volunteer/profile'),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${_getGreeting()},',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onPrimary.withValues(alpha: 0.8),
+                ),
+              ),
+              Text(
+                currentVolunteer,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.onPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildSummaryStrip(
-              context,
-              myPendingTasks.length,
-              myDoneTasks.length,
-              myConfirmedEvents.length,
-            ),
-            const SizedBox(height: 24),
-            if (highSeverityOcc.isNotEmpty || activeOccurrences.isNotEmpty) ...[
-              _buildActiveAlerts(context, highSeverityOcc, activeOccurrences),
-              const SizedBox(height: 24),
-            ],
-            _buildMyTasks(context, myPendingTasks),
-            const SizedBox(height: 24),
-            _buildUpcomingEvents(context, nextEvents, currentVolunteer),
-            const SizedBox(height: 24),
-            _buildQuickActions(context),
-            const SizedBox(height: 32),
-          ],
+      backgroundColor: theme.colorScheme.primary,
+      foregroundColor: theme.colorScheme.onPrimary,
+      actions: [
+        IconButton(
+          icon: Badge(
+            isLabelVisible: highSeverityOcc.isNotEmpty,
+            backgroundColor: theme.colorScheme.error,
+            child: const Icon(Icons.notifications),
+          ),
+          onPressed: () {},
         ),
-      ),
+        IconButton(
+          icon: const Icon(Icons.person),
+          onPressed: () => context.go('/volunteer/profile'),
+        ),
+        const SizedBox(width: 8),
+      ],
     );
   }
 
@@ -149,13 +122,27 @@ class VolunteerDashboardScreen extends ConsumerWidget {
     if (h < 18) return 'Boa tarde';
     return 'Boa noite';
   }
+}
 
-  Widget _buildSummaryStrip(
-    BuildContext context,
-    int pendingTasks,
-    int doneTasks,
-    int confirmedEvents,
-  ) {
+class _SummaryStrip extends ConsumerWidget {
+  const _SummaryStrip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final currentVolunteer = user?.name ?? 'João Silva';
+
+    final tasks = ref.watch(tasksProvider);
+    final events = ref.watch(eventsProvider);
+
+    final myTasks = tasks.where((t) => t.volunteer == currentVolunteer).toList();
+    final pendingTasks = myTasks.where((t) => t.status != TaskStatus.done).length;
+    final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).length;
+
+    final confirmedEvents = events
+        .where((e) => e.confirmedVolunteers.contains(currentVolunteer))
+        .length;
+
     return Row(
       children: [
         Expanded(
@@ -218,12 +205,28 @@ class VolunteerDashboardScreen extends ConsumerWidget {
       ),
     );
   }
+}
 
-  Widget _buildActiveAlerts(
-    BuildContext context,
-    List<SharedOccurrence> highSev,
-    List<SharedOccurrence> active,
-  ) {
+class _ActiveAlerts extends ConsumerWidget {
+  const _ActiveAlerts();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final currentVolunteer = user?.name ?? 'João Silva';
+    final occurrences = ref.watch(occurrencesProvider);
+
+    final activeOccurrences = occurrences
+        .where((o) => !o.resolved && o.author == currentVolunteer)
+        .toList();
+    final highSeverityOcc = occurrences
+        .where((o) => !o.resolved && o.severity == Severity.high)
+        .toList();
+
+    if (highSeverityOcc.isEmpty && activeOccurrences.isEmpty) {
+      return const SizedBox();
+    }
+
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -247,9 +250,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 12),
-        ...highSev
-            .take(2)
-            .map(
+        ...highSeverityOcc.take(2).map(
               (o) => _buildAlertCard(
                 context: context,
                 occurrence: o,
@@ -263,7 +264,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                     : theme.colorScheme.onErrorContainer,
               ),
             ),
-        ...active
+        ...activeOccurrences
             .where((o) => o.severity != Severity.high)
             .take(1)
             .map(
@@ -280,6 +281,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                     : Colors.amber.shade900,
               ),
             ),
+        const SizedBox(height: 24),
       ],
     );
   }
@@ -344,7 +346,39 @@ class VolunteerDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildMyTasks(BuildContext context, List<SharedTask> tasks) {
+  String _getOccurrenceLabel(OccurrenceType type) {
+    switch (type) {
+      case OccurrenceType.praga:
+        return 'Praga';
+      case OccurrenceType.doenca:
+        return 'Doença';
+      case OccurrenceType.dano:
+        return 'Dano físico';
+      case OccurrenceType.clima:
+        return 'Clima adverso';
+      case OccurrenceType.manutencao:
+        return 'Manutenção';
+      case OccurrenceType.faltaAgua:
+        return 'Falta de água';
+      case OccurrenceType.outro:
+        return 'Ocorrência';
+    }
+  }
+}
+
+class _MyTasks extends ConsumerWidget {
+  const _MyTasks();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final currentVolunteer = user?.name ?? 'João Silva';
+    final tasks = ref.watch(tasksProvider);
+
+    final myPendingTasks = tasks
+        .where((t) => t.volunteer == currentVolunteer && t.status != TaskStatus.done)
+        .toList();
+
     final theme = Theme.of(context);
 
     return Column(
@@ -381,7 +415,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             ),
           ],
         ),
-        if (tasks.isEmpty)
+        if (myPendingTasks.isEmpty)
           AppCard(
             padding: const EdgeInsets.all(24),
             child: Center(
@@ -410,9 +444,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             ),
           )
         else ...[
-          ...tasks
-              .take(4)
-              .map(
+          ...myPendingTasks.take(4).map(
                 (t) => Padding(
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: AppCard(
@@ -464,21 +496,74 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-          if (tasks.length > 4)
+          if (myPendingTasks.length > 4)
             TextButton(
               onPressed: () => context.go('/volunteer/tasks'),
-              child: Text('+${tasks.length - 4} tarefas restantes'),
+              child: Text('+${myPendingTasks.length - 4} tarefas restantes'),
             ),
         ],
       ],
     );
   }
 
-  Widget _buildUpcomingEvents(
-    BuildContext context,
-    List<SharedEvent> events,
-    String currentVolunteer,
-  ) {
+  Color _getTaskStatusColor(TaskStatus status) {
+    switch (status) {
+      case TaskStatus.todo:
+        return Colors.grey;
+      case TaskStatus.inProgress:
+        return Colors.amber;
+      case TaskStatus.done:
+        return Colors.green;
+      case TaskStatus.blockedProgress:
+        return Colors.red;
+      case TaskStatus.missingMaterial:
+        return Colors.orange;
+    }
+  }
+
+  String _getTaskPriorityLabel(TaskPriority priority) {
+    switch (priority) {
+      case TaskPriority.high:
+        return 'Urgente';
+      case TaskPriority.medium:
+        return 'Normal';
+      case TaskPriority.low:
+        return 'Baixa';
+    }
+  }
+
+  Color _getTaskPriorityColor(TaskPriority priority) {
+    switch (priority) {
+      case TaskPriority.high:
+        return AppColors.lightDestructive;
+      case TaskPriority.medium:
+        return AppColors.lightWarning;
+      case TaskPriority.low:
+        return AppColors.lightSuccess;
+    }
+  }
+}
+
+class _UpcomingEvents extends ConsumerWidget {
+  const _UpcomingEvents();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final currentVolunteer = user?.name ?? 'João Silva';
+    final events = ref.watch(eventsProvider);
+
+    final today = DateTime(2026, 6, 10);
+    final upcomingEvents = events.where((e) {
+      try {
+        final d = DateTime.parse(e.date);
+        return d.isAfter(today) || d.isAtSameMomentAs(today);
+      } catch (_) {
+        return false;
+      }
+    }).toList()..sort((a, b) => a.date.compareTo(b.date));
+    final nextEvents = upcomingEvents.take(3).toList();
+
     final theme = Theme.of(context);
 
     return Column(
@@ -515,7 +600,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             ),
           ],
         ),
-        if (events.isEmpty)
+        if (nextEvents.isEmpty)
           AppCard(
             padding: const EdgeInsets.all(24),
             child: Center(
@@ -528,10 +613,8 @@ class VolunteerDashboardScreen extends ConsumerWidget {
             ),
           )
         else
-          ...events.map((e) {
-            final isConfirmed = e.confirmedVolunteers.contains(
-              currentVolunteer,
-            );
+          ...nextEvents.map((e) {
+            final isConfirmed = e.confirmedVolunteers.contains(currentVolunteer);
             final parts = e.date.split('-');
             final day = parts.length >= 3 ? parts[2] : '';
             final month = parts.length >= 2 ? parts[1] : '';
@@ -610,8 +693,7 @@ class VolunteerDashboardScreen extends ConsumerWidget {
                                 child: Text(
                                   _getEventTypeLabel(e.type),
                                   style: theme.textTheme.labelSmall?.copyWith(
-                                    color:
-                                        theme.colorScheme.onSecondaryContainer,
+                                    color: theme.colorScheme.onSecondaryContainer,
                                     fontSize: 10,
                                   ),
                                 ),
@@ -650,7 +732,29 @@ class VolunteerDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildQuickActions(BuildContext context) {
+  String _getEventTypeLabel(EventType type) {
+    switch (type) {
+      case EventType.plantio:
+        return 'Plantio';
+      case EventType.colheita:
+        return 'Colheita';
+      case EventType.manutencao:
+        return 'Manutenção';
+      case EventType.educacao:
+        return 'Educação';
+      case EventType.reuniao:
+        return 'Reunião';
+      case EventType.visita:
+        return 'Visita Guiada';
+    }
+  }
+}
+
+class _QuickActions extends StatelessWidget {
+  const _QuickActions();
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Column(
@@ -748,78 +852,5 @@ class VolunteerDashboardScreen extends ConsumerWidget {
         ],
       ),
     );
-  }
-
-  String _getOccurrenceLabel(OccurrenceType type) {
-    switch (type) {
-      case OccurrenceType.praga:
-        return 'Praga';
-      case OccurrenceType.doenca:
-        return 'Doença';
-      case OccurrenceType.dano:
-        return 'Dano físico';
-      case OccurrenceType.clima:
-        return 'Clima adverso';
-      case OccurrenceType.manutencao:
-        return 'Manutenção';
-      case OccurrenceType.faltaAgua:
-        return 'Falta de água';
-      case OccurrenceType.outro:
-        return 'Ocorrência';
-    }
-  }
-
-  Color _getTaskStatusColor(TaskStatus status) {
-    switch (status) {
-      case TaskStatus.todo:
-        return Colors.grey;
-      case TaskStatus.inProgress:
-        return Colors.amber;
-      case TaskStatus.done:
-        return Colors.green;
-      case TaskStatus.blockedProgress:
-        return Colors.red;
-      case TaskStatus.missingMaterial:
-        return Colors.orange;
-    }
-  }
-
-  String _getTaskPriorityLabel(TaskPriority priority) {
-    switch (priority) {
-      case TaskPriority.high:
-        return 'Urgente';
-      case TaskPriority.medium:
-        return 'Normal';
-      case TaskPriority.low:
-        return 'Baixa';
-    }
-  }
-
-  Color _getTaskPriorityColor(TaskPriority priority) {
-    switch (priority) {
-      case TaskPriority.high:
-        return AppColors.lightDestructive;
-      case TaskPriority.medium:
-        return AppColors.lightWarning;
-      case TaskPriority.low:
-        return AppColors.lightSuccess;
-    }
-  }
-
-  String _getEventTypeLabel(EventType type) {
-    switch (type) {
-      case EventType.plantio:
-        return 'Plantio';
-      case EventType.colheita:
-        return 'Colheita';
-      case EventType.manutencao:
-        return 'Manutenção';
-      case EventType.educacao:
-        return 'Educação';
-      case EventType.reuniao:
-        return 'Reunião';
-      case EventType.visita:
-        return 'Visita Guiada';
-    }
   }
 }

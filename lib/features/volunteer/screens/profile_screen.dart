@@ -11,37 +11,12 @@ import 'package:horta_app/data/models/occurrence.dart';
 import 'package:horta_app/data/models/event.dart';
 import 'package:horta_app/core/theme/app_colors.dart';
 
-class ProfileScreen extends ConsumerWidget {
+class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
-
-    final gamification = ref.watch(gamificationProvider(userName));
-    final tasks = ref.watch(tasksProvider);
-    final occurrences = ref.watch(occurrencesProvider);
-    final events = ref.watch(eventsProvider);
-
-    final myTasks = tasks.where((t) => t.volunteer == userName).toList();
-    final doneTasks = myTasks
-        .where((t) => t.status == TaskStatus.done)
-        .toList();
-    final myOccurrences = occurrences
-        .where((o) => o.author == userName)
-        .toList();
-    final activeOcc = myOccurrences.where((o) => !o.resolved).toList();
-    final myEvents = events
-        .where((e) => e.confirmedVolunteers.contains(userName))
-        .toList();
-
-    // In React mock, upcoming events are those on or after "2026-05-10".
-    // We will just show all myEvents for simplicity, or we can filter blindly if we assume ISO dates.
-    final upcomingEvents = myEvents;
-
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
@@ -58,497 +33,604 @@ class ProfileScreen extends ConsumerWidget {
           onPressed: () => context.pop(),
         ),
       ),
-      body: SingleChildScrollView(
+      body: const SingleChildScrollView(
         child: Column(
           children: [
-            // Header Profile Banner
-            Container(
-              padding: const EdgeInsets.all(20),
-              color: theme.colorScheme.primary,
-              child: Row(
+            _ProfileHeader(),
+            Padding(
+              padding: EdgeInsets.all(16.0),
+              child: Column(
                 children: [
-                  CircleAvatar(
-                    radius: 28,
-                    backgroundColor: Colors.white.withValues(alpha: 0.2),
-                    child: Text(
-                      userName.split(' ').map((e) => e[0]).take(2).join(),
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          userName,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                        Text(
-                          gamification.title,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFFFDE68A),
-                          ), // amber-200
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          '${gamification.xp}',
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFFFCD34D),
-                            height: 1.0,
-                          ), // amber-300
-                        ),
-                        const SizedBox(height: 2),
-                        const Text(
-                          'PONTOS XP',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white70,
-                            letterSpacing: 1.0,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _StatsGrid(),
+                  SizedBox(height: 16),
+                  _CompletionRateSection(),
+                  SizedBox(height: 16),
+                  _BadgesSection(),
+                  SizedBox(height: 16),
+                  _UpcomingEventsSection(),
+                  SizedBox(height: 16),
+                  _ActiveOccurrencesSection(),
+                  SizedBox(height: 16),
+                  _TaskHistorySection(),
+                  SizedBox(height: 16),
+                  _OccurrenceHistorySection(),
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                children: [
-                  // Stats grid
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _StatCard(
-                          value: '${myTasks.length}',
-                          label: 'Tarefas atribuídas',
-                          valueColor: theme.colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _StatCard(
-                          value: '${doneTasks.length}',
-                          label: 'Concluídas',
-                          valueColor: isDark
-                              ? AppColors.darkPrimary
-                              : AppColors.lightPrimary,
-                        ),
-                      ),
-                    ],
+class _ProfileHeader extends ConsumerWidget {
+  const _ProfileHeader();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+    final gamification = ref.watch(gamificationProvider(userName));
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      color: theme.colorScheme.primary,
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 28,
+            backgroundColor: Colors.white.withValues(alpha: 0.2),
+            child: Text(
+              userName.split(' ').map((e) => e[0]).take(2).join(),
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  userName,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _StatCard(
-                          value: '${myEvents.length}',
-                          label: 'Eventos confirmados',
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _StatCard(
-                          value: '${myOccurrences.length}',
-                          label: 'Ocorrências registradas',
-                        ),
-                      ),
-                    ],
+                ),
+                Text(
+                  gamification.title,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFFFDE68A),
+                  ), // amber-200
+                ),
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 8,
+            ),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              children: [
+                Text(
+                  '${gamification.xp}',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFFCD34D),
+                    height: 1.0,
+                  ), // amber-300
+                ),
+                const SizedBox(height: 2),
+                const Text(
+                  'PONTOS XP',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white70,
+                    letterSpacing: 1.0,
                   ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-                  const SizedBox(height: 16),
+class _StatsGrid extends ConsumerWidget {
+  const _StatsGrid();
 
-                  // Completion rate
-                  _SectionCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.trending_up,
-                              size: 20,
-                              color: theme.colorScheme.primary,
-                            ),
-                            const SizedBox(width: 8),
-                            const Text(
-                              'Taxa de conclusão de tarefas',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              '${doneTasks.length} de ${myTasks.length} tarefas',
-                              style: TextStyle(
-                                color: theme.colorScheme.onSurfaceVariant,
-                                fontSize: 14,
-                              ),
-                            ),
-                            Text(
-                              '${gamification.completionRate}%',
-                              style: TextStyle(
-                                color: theme.colorScheme.primary,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: LinearProgressIndicator(
-                            value: myTasks.isEmpty
-                                ? 0
-                                : gamification.completionRate / 100,
-                            minHeight: 12,
-                            backgroundColor:
-                                theme.colorScheme.surfaceContainerHighest,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              gamification.completionRate >= 70
-                                  ? Colors.green
-                                  : gamification.completionRate >= 40
-                                  ? Colors.amber
-                                  : Colors.red,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+
+    final tasks = ref.watch(tasksProvider);
+    final occurrences = ref.watch(occurrencesProvider);
+    final events = ref.watch(eventsProvider);
+
+    final myTasks = tasks.where((t) => t.volunteer == userName).toList();
+    final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).toList();
+    final myOccurrences = occurrences.where((o) => o.author == userName).toList();
+    final myEvents = events.where((e) => e.confirmedVolunteers.contains(userName)).toList();
+
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: _StatCard(
+                value: '${myTasks.length}',
+                label: 'Tarefas atribuídas',
+                valueColor: theme.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _StatCard(
+                value: '${doneTasks.length}',
+                label: 'Concluídas',
+                valueColor: isDark ? AppColors.darkPrimary : AppColors.lightPrimary,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: _StatCard(
+                value: '${myEvents.length}',
+                label: 'Eventos confirmados',
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _StatCard(
+                value: '${myOccurrences.length}',
+                label: 'Ocorrências registradas',
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _CompletionRateSection extends ConsumerWidget {
+  const _CompletionRateSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+    final gamification = ref.watch(gamificationProvider(userName));
+    final tasks = ref.watch(tasksProvider);
+
+    final myTasks = tasks.where((t) => t.volunteer == userName).toList();
+    final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).toList();
+    final theme = Theme.of(context);
+
+    return _SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.trending_up,
+                size: 20,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'Taxa de conclusão de tarefas',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${doneTasks.length} de ${myTasks.length} tarefas',
+                style: TextStyle(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontSize: 14,
+                ),
+              ),
+              Text(
+                '${gamification.completionRate}%',
+                style: TextStyle(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: myTasks.isEmpty ? 0 : gamification.completionRate / 100,
+              minHeight: 12,
+              backgroundColor: theme.colorScheme.surfaceContainerHighest,
+              valueColor: AlwaysStoppedAnimation<Color>(
+                gamification.completionRate >= 70
+                    ? Colors.green
+                    : gamification.completionRate >= 40
+                    ? Colors.amber
+                    : Colors.red,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BadgesSection extends ConsumerWidget {
+  const _BadgesSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+    final gamification = ref.watch(gamificationProvider(userName));
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    if (gamification.badges.isEmpty) return const SizedBox.shrink();
+
+    return _SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(
+                Icons.emoji_events,
+                size: 20,
+                color: Colors.amber,
+              ),
+              SizedBox(width: 8),
+              Text(
+                'Conquistas',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: gamification.badges
+                .map(
+                  (b) => _BadgeChip(badge: b, isDark: isDark),
+                )
+                .toList(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _UpcomingEventsSection extends ConsumerWidget {
+  const _UpcomingEventsSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+    final events = ref.watch(eventsProvider);
+    final upcomingEvents = events.where((e) => e.confirmedVolunteers.contains(userName)).toList();
+    final theme = Theme.of(context);
+
+    return _SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.calendar_today,
+                size: 20,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'Meus Eventos',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '${upcomingEvents.length} próximos',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: theme.colorScheme.onPrimaryContainer,
                   ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          if (upcomingEvents.isEmpty)
+            Text(
+              'Nenhum evento confirmado ainda.',
+              style: TextStyle(
+                color: theme.colorScheme.onSurfaceVariant,
+                fontSize: 14,
+              ),
+            )
+          else
+            ...upcomingEvents.take(3).map((e) => _EventTile(event: e)),
+        ],
+      ),
+    );
+  }
+}
 
-                  const SizedBox(height: 16),
+class _ActiveOccurrencesSection extends ConsumerWidget {
+  const _ActiveOccurrencesSection();
 
-                  // Badges
-                  if (gamification.badges.isNotEmpty)
-                    _SectionCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Icon(
-                                Icons.emoji_events,
-                                size: 20,
-                                color: Colors.amber,
-                              ),
-                              SizedBox(width: 8),
-                              Text(
-                                'Conquistas',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: gamification.badges
-                                .map(
-                                  (b) => _BadgeChip(badge: b, isDark: isDark),
-                                )
-                                .toList(),
-                          ),
-                        ],
-                      ),
-                    ),
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+    final occurrences = ref.watch(occurrencesProvider);
+    final activeOcc = occurrences
+        .where((o) => o.author == userName && !o.resolved)
+        .toList();
 
-                  const SizedBox(height: 16),
+    if (activeOcc.isEmpty) return const SizedBox.shrink();
 
-                  // Upcoming events
-                  _SectionCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.calendar_today,
-                              size: 20,
-                              color: theme.colorScheme.primary,
-                            ),
-                            const SizedBox(width: 8),
-                            const Text(
-                              'Meus Eventos',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.primaryContainer,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                '${upcomingEvents.length} próximos',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: theme.colorScheme.onPrimaryContainer,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        if (upcomingEvents.isEmpty)
-                          Text(
-                            'Nenhum evento confirmado ainda.',
-                            style: TextStyle(
-                              color: theme.colorScheme.onSurfaceVariant,
-                              fontSize: 14,
-                            ),
-                          )
-                        else
-                          ...upcomingEvents
-                              .take(3)
-                              .map((e) => _EventTile(event: e)),
-                      ],
-                    ),
+    return _SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.warning,
+                size: 20,
+                color: Colors.amber,
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'Ocorrências em Aberto',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.red.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Text(
+                  'Abertas',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.red,
                   ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          ...activeOcc.map(
+            (o) => _OccurrenceTile(occurrence: o),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-                  const SizedBox(height: 16),
+class _TaskHistorySection extends ConsumerWidget {
+  const _TaskHistorySection();
 
-                  // Active Occurrences
-                  if (activeOcc.isNotEmpty)
-                    _SectionCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.warning,
-                                size: 20,
-                                color: Colors.amber,
-                              ),
-                              const SizedBox(width: 8),
-                              const Text(
-                                'Ocorrências em Aberto',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.red.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Text(
-                                  'Abertas',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.red,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          ...activeOcc.map(
-                            (o) => _OccurrenceTile(occurrence: o),
-                          ),
-                        ],
-                      ),
-                    ),
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+    final tasks = ref.watch(tasksProvider);
+    final myTasks = tasks.where((t) => t.volunteer == userName).toList();
+    final theme = Theme.of(context);
 
-                  const SizedBox(height: 16),
-
-                  // Task History
-                  Card(
-                    margin: EdgeInsets.zero,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      side: BorderSide(color: theme.colorScheme.outlineVariant),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: Theme(
-                      data: theme.copyWith(dividerColor: Colors.transparent),
-                      child: ExpansionTile(
-                        leading: Icon(
-                          Icons.check_circle_outline,
-                          color: theme.colorScheme.primary,
-                        ),
-                        title: Text(
-                          'Minhas Tarefas (${myTasks.length})',
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        children: [
-                          const Divider(height: 1),
-                          ...myTasks.map(
-                            (t) => ListTile(
-                              leading: Container(
-                                width: 10,
-                                height: 10,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: t.status == TaskStatus.done
-                                      ? Colors.green
-                                      : t.status == TaskStatus.inProgress
-                                      ? Colors.amber
-                                      : Colors.grey,
-                                ),
-                              ),
-                              title: Text(
-                                t.title,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: t.status == TaskStatus.done
-                                      ? FontWeight.normal
-                                      : FontWeight.w500,
-                                  decoration: t.status == TaskStatus.done
-                                      ? TextDecoration.lineThrough
-                                      : null,
-                                  color: t.status == TaskStatus.done
-                                      ? theme.colorScheme.onSurfaceVariant
-                                      : null,
-                                ),
-                              ),
-                              subtitle: Text(
-                                '${t.plot} · vence ${t.dueDate}',
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                              trailing: Text(
-                                t.status == TaskStatus.done
-                                    ? '✓ Concluída'
-                                    : t.status == TaskStatus.inProgress
-                                    ? 'Em andamento'
-                                    : 'A fazer',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: theme.colorScheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: theme.copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          leading: Icon(
+            Icons.check_circle_outline,
+            color: theme.colorScheme.primary,
+          ),
+          title: Text(
+            'Minhas Tarefas (${myTasks.length})',
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          children: [
+            const Divider(height: 1),
+            ...myTasks.map(
+              (t) => ListTile(
+                leading: Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: t.status == TaskStatus.done
+                        ? Colors.green
+                        : t.status == TaskStatus.inProgress
+                        ? Colors.amber
+                        : Colors.grey,
                   ),
+                ),
+                title: Text(
+                  t.title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: t.status == TaskStatus.done
+                        ? FontWeight.normal
+                        : FontWeight.w500,
+                    decoration: t.status == TaskStatus.done
+                        ? TextDecoration.lineThrough
+                        : null,
+                    color: t.status == TaskStatus.done
+                        ? theme.colorScheme.onSurfaceVariant
+                        : null,
+                  ),
+                ),
+                subtitle: Text(
+                  '${t.plot} · vence ${t.dueDate}',
+                  style: const TextStyle(fontSize: 12),
+                ),
+                trailing: Text(
+                  t.status == TaskStatus.done
+                      ? '✓ Concluída'
+                      : t.status == TaskStatus.inProgress
+                      ? 'Em andamento'
+                      : 'A fazer',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-                  const SizedBox(height: 16),
+class _OccurrenceHistorySection extends ConsumerWidget {
+  const _OccurrenceHistorySection();
 
-                  // Occurrence History
-                  if (myOccurrences.isNotEmpty)
-                    Card(
-                      margin: EdgeInsets.zero,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(
-                          color: theme.colorScheme.outlineVariant,
-                        ),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Theme(
-                        data: theme.copyWith(dividerColor: Colors.transparent),
-                        child: ExpansionTile(
-                          leading: const Icon(
-                            Icons.access_time,
-                            color: Colors.grey,
-                          ),
-                          title: Text(
-                            'Ocorrências Registradas (${myOccurrences.length})',
-                            style: const TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          children: [
-                            const Divider(height: 1),
-                            ...myOccurrences.map(
-                              (o) => ListTile(
-                                leading: Container(
-                                  width: 10,
-                                  height: 10,
-                                  margin: const EdgeInsets.only(top: 6),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: o.resolved
-                                        ? Colors.green
-                                        : Colors.amber,
-                                  ),
-                                ),
-                                title: Text(
-                                  '${o.type.name.toUpperCase()} — Canteiro ${o.plot}',
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      o.description,
-                                      style: const TextStyle(fontSize: 12),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      '${o.date} · ${o.resolved ? 'Resolvida' : 'Em aberto'}',
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        color:
-                                            theme.colorScheme.onSurfaceVariant,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider);
+    final userName = user?.name ?? 'João Silva';
+    final occurrences = ref.watch(occurrencesProvider);
+    final myOccurrences = occurrences.where((o) => o.author == userName).toList();
+    final theme = Theme.of(context);
+
+    if (myOccurrences.isEmpty) return const SizedBox.shrink();
+
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: theme.colorScheme.outlineVariant,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: theme.copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          leading: const Icon(
+            Icons.access_time,
+            color: Colors.grey,
+          ),
+          title: Text(
+            'Ocorrências Registradas (${myOccurrences.length})',
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          children: [
+            const Divider(height: 1),
+            ...myOccurrences.map(
+              (o) => ListTile(
+                leading: Container(
+                  width: 10,
+                  height: 10,
+                  margin: const EdgeInsets.only(top: 6),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: o.resolved ? Colors.green : Colors.amber,
+                  ),
+                ),
+                title: Text(
+                  '${o.type.name.toUpperCase()} — Canteiro ${o.plot}',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      o.description,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${o.date} · ${o.resolved ? 'Resolvida' : 'Em aberto'}',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],

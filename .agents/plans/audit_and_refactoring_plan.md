@@ -188,7 +188,7 @@ Create a centralized `lib/data/seed/volunteer_names.dart` file (or add to existi
 
 ### Priority 3 — Medium (Performance & Architecture)
 
-#### P3.1 — Break up monolithic `ConsumerWidget` screens
+#### [x] P3.1 — Break up monolithic `ConsumerWidget` screens
 
 For `CoordinatorOverviewScreen`, `VolunteerDashboardScreen`, and `ProfileScreen`:
 1. Convert the top-level screen to a plain `StatelessWidget` (or `ConsumerWidget` watching only essential providers)
