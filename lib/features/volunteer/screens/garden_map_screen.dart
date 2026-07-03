@@ -362,12 +362,12 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                       )
                                     : Container(
                                         color: colors.bg,
-                                        child: const Center(
+                                        child: Center(
                                           child: Column(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             children: [
-                                              Icon(
+                                              const Icon(
                                                 Icons.image,
                                                 size: 20,
                                                 color: Colors.white70,
@@ -375,10 +375,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                               SizedBox(height: 4),
                                               Text(
                                                 'Sem foto',
-                                                style: TextStyle(
-                                                  fontSize: 9,
-                                                  color: Colors.white70,
-                                                ),
+                                                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white70,),
                                               ),
                                             ],
                                           ),
@@ -413,11 +410,8 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                     ),
                                     child: Text(
                                       activeOccs.length.toString(),
-                                      style: const TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold,
+                                        color: Colors.white,),
                                       textAlign: TextAlign.center,
                                     ),
                                   ),
@@ -566,18 +560,12 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                       children: [
                         Text(
                           'Canteiro ${_selectedPlot!.number}',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white,
+                            fontWeight: FontWeight.bold,),
                         ),
                         Text(
                           _selectedPlot!.plant,
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white70,),
                         ),
                       ],
                     ),

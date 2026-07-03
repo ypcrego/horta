@@ -800,11 +800,8 @@ class _UserRow extends StatelessWidget {
         radius: 18,
         child: Text(
           user.avatar,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white,
+            fontWeight: FontWeight.bold,),
         ),
       );
     }
@@ -940,7 +937,7 @@ class _UserRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 minimumSize: Size.zero,
               ),
-              child: const Text('Cancelar', style: TextStyle(fontSize: 12)),
+              child: Text('Cancelar', style: Theme.of(context).textTheme.bodySmall),
             ),
             ElevatedButton(
               onPressed: () => onDelete(user.id),
@@ -950,7 +947,7 @@ class _UserRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 minimumSize: Size.zero,
               ),
-              child: const Text('Excluir', style: TextStyle(fontSize: 12)),
+              child: Text('Excluir', style: Theme.of(context).textTheme.bodySmall),
             ),
           ],
         );

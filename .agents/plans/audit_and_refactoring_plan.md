@@ -227,7 +227,7 @@ Convert `_EventFormModal`, `_ItemFormModal`, and similar form widgets from `Stat
 
 ---
 
-#### P4.2 — Replace inline `TextStyle` with `theme.textTheme`
+#### [x] P4.2 — Replace inline `TextStyle` with `theme.textTheme`
 
 Replace the ~130 instances of `TextStyle(fontSize: N)` with appropriate `theme.textTheme.labelSmall`, `bodySmall`, `bodyMedium`, etc. This improves accessibility and consistency.
 

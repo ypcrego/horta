@@ -270,7 +270,7 @@ class _ProfileCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
-                    child: Text(icon, style: const TextStyle(fontSize: 24)),
+                    child: Text(icon, style: Theme.of(context).textTheme.headlineSmall),
                   ),
                 ),
                 Icon(

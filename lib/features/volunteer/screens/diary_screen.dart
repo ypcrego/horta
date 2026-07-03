@@ -659,11 +659,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                     const SizedBox(height: 4),
                                     Text(
                                       'Volume colhido: ${e.productionVolume} kg',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.amber,
-                                        fontSize: 13,
-                                      ),
+                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,
+                                        color: Colors.amber,),
                                     ),
                                   ],
                                   const SizedBox(height: 8),
@@ -847,7 +844,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                       Chip(
                                         label: Text(
                                           'Canteiro ${o.plot}',
-                                          style: const TextStyle(fontSize: 12),
+                                          style: Theme.of(context).textTheme.bodySmall,
                                         ),
                                         padding: EdgeInsets.zero,
                                         visualDensity: VisualDensity.compact,

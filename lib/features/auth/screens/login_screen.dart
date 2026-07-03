@@ -385,11 +385,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         radius: 16,
                                         child: Text(
                                           u.avatar,
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white,
+                                            fontWeight: FontWeight.bold,),
                                         ),
                                       ),
                                       const SizedBox(width: 12),
@@ -435,11 +432,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                           isCoordinator
                                               ? 'Coordenador'
                                               : 'Voluntário',
-                                          style: TextStyle(
-                                            color: badgeTextColor,
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w600,
-                                          ),
+                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: badgeTextColor,
+                                            fontWeight: FontWeight.w600,),
                                         ),
                                       ),
                                     ],

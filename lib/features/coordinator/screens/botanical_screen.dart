@@ -151,23 +151,17 @@ class _CoordinatorBotanicalScreenState
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(config.icon, style: const TextStyle(fontSize: 14)),
+            Text(config.icon, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(width: 6),
             Text(
               config.label,
-              style: TextStyle(
-                fontSize: 13,
-                color: config.textColor,
-                fontWeight: FontWeight.w500,
-              ),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: config.textColor,
+                fontWeight: FontWeight.w500,),
             ),
             const SizedBox(width: 6),
             Text(
               '$count',
-              style: TextStyle(
-                fontSize: 13,
-                color: config.textColor.withValues(alpha: 0.7),
-              ),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: config.textColor.withValues(alpha: 0.7),),
             ),
           ],
         ),
@@ -192,9 +186,9 @@ class _CoordinatorBotanicalScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Mapa dos Canteiros',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,),
             ),
             const SizedBox(height: 16),
             GridView.builder(
@@ -227,15 +221,12 @@ class _CoordinatorBotanicalScreenState
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(config.icon, style: const TextStyle(fontSize: 24)),
+                        Text(config.icon, style: Theme.of(context).textTheme.headlineSmall),
                         const SizedBox(height: 4),
                         Text(
                           c.plot.replaceAll('Canteiro ', 'C'),
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                            color: config.textColor,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold,
+                            color: config.textColor,),
                         ),
                       ],
                     ),
@@ -263,7 +254,7 @@ class _CoordinatorBotanicalScreenState
                     const SizedBox(width: 6),
                     Text(
                       '${config.icon} ${config.label}',
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
                     ),
                   ],
                 );
@@ -288,9 +279,9 @@ class _CoordinatorBotanicalScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Detalhes do Canteiro',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,),
             ),
             const SizedBox(height: 16),
             if (cycle == null)
@@ -312,7 +303,7 @@ class _CoordinatorBotanicalScreenState
                     alignment: Alignment.center,
                     child: Text(
                       _getStageConfig(cycle.stage, theme).icon,
-                      style: const TextStyle(fontSize: 28),
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -322,10 +313,7 @@ class _CoordinatorBotanicalScreenState
                       children: [
                         Text(
                           cycle.plot,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                          ),
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold,),
                         ),
                         Text(
                           cycle.plant,
@@ -381,15 +369,12 @@ class _CoordinatorBotanicalScreenState
                           ),
                           child: Text(
                             '${config.icon} ${config.label}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: isActive
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: isActive
                                   ? config.textColor
                                   : theme.colorScheme.onSurfaceVariant,
                               fontWeight: isActive
                                   ? FontWeight.bold
-                                  : FontWeight.normal,
-                            ),
+                                  : FontWeight.normal,),
                           ),
                         ),
                         if (s != PlotStage.pousio)
@@ -412,16 +397,13 @@ class _CoordinatorBotanicalScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Progresso do ciclo',
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
                   ),
                   Text(
                     '${cycle.progress}%',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,),
                   ),
                 ],
               ),
@@ -452,10 +434,7 @@ class _CoordinatorBotanicalScreenState
                   ),
                   child: Text(
                     cycle.notes,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
                   ),
                 ),
               ],
@@ -472,10 +451,10 @@ class _CoordinatorBotanicalScreenState
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: Colors.grey, fontSize: 13)),
+          Text(label, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey,)),
           Text(
             value,
-            style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500,),
           ),
         ],
       ),
@@ -501,7 +480,7 @@ class _CoordinatorBotanicalScreenState
           children: [
             Text(
               'Ciclos (${cycles.length})',
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,),
             ),
             const SizedBox(height: 16),
             if (cycles.isEmpty)
@@ -543,7 +522,7 @@ class _CoordinatorBotanicalScreenState
                         children: [
                           Text(
                             config.icon,
-                            style: const TextStyle(fontSize: 24),
+                            style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -552,17 +531,11 @@ class _CoordinatorBotanicalScreenState
                               children: [
                                 Text(
                                   c.plant,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
-                                  ),
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
                                 ),
                                 Text(
                                   c.plot,
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.grey,
-                                  ),
+                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey,),
                                 ),
                                 const SizedBox(height: 6),
                                 LinearProgressIndicator(
@@ -588,11 +561,8 @@ class _CoordinatorBotanicalScreenState
                             ),
                             child: Text(
                               '${c.progress}%',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: config.textColor,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: config.textColor,
+                                fontWeight: FontWeight.bold,),
                             ),
                           ),
                           IconButton(

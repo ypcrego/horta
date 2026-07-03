@@ -205,13 +205,10 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
             ),
             child: Text(
               count.toString(),
-              style: TextStyle(
-                fontSize: 10,
-                color: isSelected
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: isSelected
                     ? theme.colorScheme.onPrimary
                     : theme.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.bold,
-              ),
+                fontWeight: FontWeight.bold,),
             ),
           ),
         ],
@@ -225,12 +222,9 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
         alpha: 0.5,
       ),
       selectedColor: theme.colorScheme.primary,
-      labelStyle: TextStyle(
-        color: isSelected
+      labelStyle: Theme.of(context).textTheme.bodySmall?.copyWith(color: isSelected
             ? theme.colorScheme.onPrimary
-            : theme.colorScheme.onSurfaceVariant,
-        fontSize: 13,
-      ),
+            : theme.colorScheme.onSurfaceVariant,),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),

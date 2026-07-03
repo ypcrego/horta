@@ -123,9 +123,9 @@ class _CoordinatorVolunteersScreenState
                       const SizedBox(width: 12),
                       FilledButton.icon(
                         icon: const Icon(Icons.add, size: 16),
-                        label: const Text(
+                        label: Text(
                           'Adicionar',
-                          style: TextStyle(fontSize: 12),
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                         onPressed: () => _openForm(),
                       ),
@@ -136,9 +136,9 @@ class _CoordinatorVolunteersScreenState
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        const Text(
+                        Text(
                           'Ordenar: ',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
                         ),
                         const SizedBox(width: 8),
                         _buildSortBtn(
@@ -202,18 +202,12 @@ class _CoordinatorVolunteersScreenState
             children: [
               Text(
                 value,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold,),
               ),
               const SizedBox(height: 4),
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
               ),
             ],
           ),
@@ -248,12 +242,9 @@ class _CoordinatorVolunteersScreenState
           children: [
             Text(
               label,
-              style: TextStyle(
-                fontSize: 12,
-                color: isActive
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: isActive
                     ? theme.colorScheme.onPrimary
-                    : theme.colorScheme.onSurface,
-              ),
+                    : theme.colorScheme.onSurface,),
             ),
             if (isActive) ...[
               const SizedBox(width: 4),
@@ -323,7 +314,7 @@ class _CoordinatorVolunteersScreenState
                         right: -4,
                         child: Text(
                           medal,
-                          style: const TextStyle(fontSize: 16),
+                          style: Theme.of(context).textTheme.bodyLarge,
                         ),
                       ),
                   ],
@@ -344,26 +335,17 @@ class _CoordinatorVolunteersScreenState
                               children: [
                                 Text(
                                   vol.name,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
+                                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   '${vol.role} • desde ${vol.joinDate}',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
+                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
                                 ),
                                 if (vol.email.isNotEmpty)
                                   Text(
                                     vol.email,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: theme.colorScheme.onSurfaceVariant,
-                                    ),
+                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
                                   ),
                               ],
                             ),
@@ -449,17 +431,11 @@ class _CoordinatorVolunteersScreenState
                         children: [
                           Text(
                             'Horas totais',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
                           ),
                           Text(
                             '${vol.totalHours}h',
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,),
                           ),
                         ],
                       ),
@@ -469,17 +445,11 @@ class _CoordinatorVolunteersScreenState
                         children: [
                           Text(
                             'Participação este mês',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
                           ),
                           Text(
                             '${vol.monthHours}h / ${vol.monthTarget}h',
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,),
                           ),
                         ],
                       ),
@@ -548,20 +518,17 @@ class _CoordinatorVolunteersScreenState
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                       const SizedBox(width: 8),
-                      const Text(
+                      Text(
                         'Atividade Recente',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
                   if (vol.recentActivity.isEmpty)
-                    const Text(
+                    Text(
                       'Nenhuma atividade registrada ainda.',
-                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                     )
                   else
                     ...vol.recentActivity.map(
@@ -574,16 +541,13 @@ class _CoordinatorVolunteersScreenState
                               width: 45,
                               child: Text(
                                 a.date,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey,
-                                ),
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey,),
                               ),
                             ),
                             Expanded(
                               child: Text(
                                 a.action,
-                                style: const TextStyle(fontSize: 14),
+                                style: Theme.of(context).textTheme.bodyMedium,
                               ),
                             ),
                           ],
@@ -604,7 +568,7 @@ class _CoordinatorVolunteersScreenState
       children: [
         Icon(icon, size: 12, color: Colors.grey),
         const SizedBox(width: 4),
-        Text(text, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+        Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey)),
       ],
     );
   }
@@ -619,15 +583,12 @@ class _CoordinatorVolunteersScreenState
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(badge.icon, style: const TextStyle(fontSize: 12)),
+          Text(badge.icon, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(width: 4),
           Text(
             badge.label,
-            style: TextStyle(
-              fontSize: 12,
-              color: badge.textColor,
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: badge.textColor,
+              fontWeight: FontWeight.bold,),
           ),
         ],
       ),

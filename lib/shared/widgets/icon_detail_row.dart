@@ -30,10 +30,7 @@ class IconDetailRow extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: textStyle ?? TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontSize: 14,
-            ),
+            style: textStyle ?? Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant,),
           ),
         ),
       ],

@@ -385,10 +385,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     isConfirmed
                         ? '✓ Você está confirmado — Cancelar'
                         : 'Confirmar presença',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                    ),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,),
                   ),
                 ),
               ),
@@ -470,18 +467,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 children: [
                   Text(
                     '${parts[1]}/${parts[0].substring(2)}',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: colorScheme.onPrimary.withAlpha(200),
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colorScheme.onPrimary.withAlpha(200),),
                   ),
                   Text(
                     parts[2],
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onPrimary,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold,
+                      color: colorScheme.onPrimary,),
                   ),
                 ],
               ),
@@ -520,11 +511,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                         ),
                         child: Text(
                           _getEventLabel(event.type),
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: _getEventColor(event.type),
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: _getEventColor(event.type),
+                            fontWeight: FontWeight.bold,),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -548,10 +536,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'Confirmado',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.green.shade700,
-                    ),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.green.shade700,),
                   ),
                 ],
               )
@@ -566,7 +551,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   minimumSize: const Size(0, 36),
                 ),
-                child: const Text('Confirmar', style: TextStyle(fontSize: 12)),
+                child: Text('Confirmar', style: Theme.of(context).textTheme.bodySmall),
               ),
           ],
         ),

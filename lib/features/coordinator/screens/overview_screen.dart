@@ -72,6 +72,7 @@ class _AlertsSection extends ConsumerWidget {
               .take(2)
               .map(
                 (o) => _buildAlert(
+                  context,
                   icon: Icons.bug_report,
                   message:
                       '${_getOccurrenceTypeLabel(o.type)} no Canteiro ${o.plot} — reportado por ${o.author}: ${o.description}',
@@ -80,6 +81,7 @@ class _AlertsSection extends ConsumerWidget {
               ),
         if (highSeverityOcc.isEmpty && activeOccurrences.isNotEmpty)
           _buildAlert(
+            context,
             icon: Icons.warning,
             message:
                 '${activeOccurrences.length} ocorrência(s) ativa(s) registrada(s) pelos voluntários',
@@ -89,7 +91,8 @@ class _AlertsSection extends ConsumerWidget {
     );
   }
 
-  Widget _buildAlert({
+  Widget _buildAlert(
+    BuildContext context, {
     required IconData icon,
     required String message,
     required Color color,
@@ -107,7 +110,7 @@ class _AlertsSection extends ConsumerWidget {
           Icon(icon, color: color, size: 20),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(message, style: TextStyle(color: color, fontSize: 14)),
+            child: Text(message, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color,)),
           ),
         ],
       ),
@@ -318,9 +321,9 @@ class _TaskStatusBar extends ConsumerWidget {
             spacing: 16,
             runSpacing: 8,
             children: [
-              _buildLegend(Colors.grey, 'A Fazer', todoCount),
-              _buildLegend(Colors.orange, 'Em Andamento', inProgressCount),
-              _buildLegend(Colors.green, 'Concluídas', doneCount),
+              _buildLegend(context, Colors.grey, 'A Fazer', todoCount),
+              _buildLegend(context, Colors.orange, 'Em Andamento', inProgressCount),
+              _buildLegend(context, Colors.green, 'Concluídas', doneCount),
             ],
           ),
         ],
@@ -328,7 +331,7 @@ class _TaskStatusBar extends ConsumerWidget {
     );
   }
 
-  Widget _buildLegend(Color color, String label, int count) {
+  Widget _buildLegend(BuildContext context, Color color, String label, int count) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -338,11 +341,11 @@ class _TaskStatusBar extends ConsumerWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 8),
-        Text(label, style: const TextStyle(color: Colors.grey, fontSize: 14)),
+        Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey,)),
         const SizedBox(width: 4),
         Text(
           count.toString(),
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
         ),
       ],
     );
@@ -498,10 +501,7 @@ class _ChartsSection extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 8.0),
                         child: Text(
                           titles[value.toInt()],
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
+                          style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey,),
                         ),
                       );
                     }
@@ -516,7 +516,7 @@ class _ChartsSection extends StatelessWidget {
                   getTitlesWidget: (value, meta) {
                     return Text(
                       value.toInt().toString(),
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
                     );
                   },
                 ),
@@ -591,11 +591,8 @@ class _ChartsSection extends StatelessWidget {
                         value: e['value'] as double,
                         title: '${(e['value'] as double).toInt()}',
                         radius: 35,
-                        titleStyle: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
+                        titleStyle: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,
+                          color: Colors.white,),
                       ),
                     )
                     .toList(),
@@ -622,7 +619,7 @@ class _ChartsSection extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           e['name'] as String,
-                          style: const TextStyle(fontSize: 12),
+                          style: theme.textTheme.bodySmall,
                         ),
                       ],
                     ),
@@ -708,10 +705,7 @@ class _RecentActivity extends StatelessWidget {
                   foregroundColor: color,
                   child: Text(
                     initials,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,),
                   ),
                 ),
                 const SizedBox(width: 12),

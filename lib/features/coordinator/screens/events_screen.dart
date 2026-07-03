@@ -244,12 +244,9 @@ class _CoordinatorEventsScreenState
                                           if (evIdx == 2) {
                                             return Text(
                                               '+${dayEvents.length - 2}',
-                                              style: TextStyle(
-                                                fontSize: 8,
-                                                color: theme
+                                              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme
                                                     .colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
+                                                    .onSurfaceVariant,),
                                               textAlign: TextAlign.center,
                                             );
                                           }
@@ -277,12 +274,9 @@ class _CoordinatorEventsScreenState
                                           ),
                                           child: Text(
                                             ev.title,
-                                            style: TextStyle(
-                                              fontSize: 8,
-                                              color: conf.color,
+                                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: conf.color,
                                               fontWeight: FontWeight.bold,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
+                                              overflow: TextOverflow.ellipsis,),
                                             maxLines: 1,
                                           ),
                                         );
@@ -475,19 +469,13 @@ class _CoordinatorEventsScreenState
                                     'MMM',
                                     'pt_BR',
                                   ).format(date).toUpperCase(),
-                                  style: TextStyle(
-                                    color: theme.colorScheme.onPrimary,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme.colorScheme.onPrimary,
+                                    fontWeight: FontWeight.w500,),
                                 ),
                                 Text(
                                   date.day.toString(),
-                                  style: TextStyle(
-                                    color: theme.colorScheme.onPrimary,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(color: theme.colorScheme.onPrimary,
+                                    fontWeight: FontWeight.bold,),
                                 ),
                               ],
                             ),
@@ -530,11 +518,8 @@ class _CoordinatorEventsScreenState
                                       ),
                                       child: Text(
                                         typeConf.label,
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          color: typeConf.color,
-                                          fontWeight: FontWeight.w600,
-                                        ),
+                                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: typeConf.color,
+                                          fontWeight: FontWeight.w600,),
                                       ),
                                     ),
                                     const SizedBox(width: 8),

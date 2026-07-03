@@ -552,12 +552,9 @@ class _CoordinatorRecurringScreenState
                             ),
                             child: Text(
                               _getFrequencyLabel(activity.frequency),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Theme.of(
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(
                                   context,
-                                ).colorScheme.onPrimaryContainer,
-                              ),
+                                ).colorScheme.onPrimaryContainer,),
                             ),
                           ),
                         ],
@@ -619,13 +616,10 @@ class _CoordinatorRecurringScreenState
                       ),
                       child: Text(
                         _getWeekdayLabel(d),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,
                           color: isSelected
                               ? Theme.of(context).colorScheme.onPrimary
-                              : Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
+                              : Theme.of(context).colorScheme.onSurfaceVariant,),
                       ),
                     );
                   }).toList(),

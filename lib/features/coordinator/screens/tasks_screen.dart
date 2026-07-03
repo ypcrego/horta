@@ -322,10 +322,7 @@ class _TaskCard extends ConsumerWidget {
                       foregroundColor: theme.colorScheme.onPrimaryContainer,
                       child: Text(
                         initials,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold,),
                       ),
                     ),
                     const SizedBox(width: 6),

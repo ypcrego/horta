@@ -211,7 +211,7 @@ class _CoordinatorInventoryScreenState
               const SizedBox(width: 8),
               FilledButton.icon(
                 icon: const Icon(Icons.add, size: 16),
-                label: const Text('Novo Item', style: TextStyle(fontSize: 12)),
+                label: Text('Novo Item', style: Theme.of(context).textTheme.bodySmall),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
@@ -250,18 +250,12 @@ class _CoordinatorInventoryScreenState
                             children: [
                               Text(
                                 item['name'],
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                ),
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 '${item['category']} • ${item['location']}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
                               ),
                               const SizedBox(height: 8),
                               StatusBadge(
@@ -323,10 +317,7 @@ class _CoordinatorInventoryScreenState
                                 width: 28,
                                 child: Text(
                                   '${item['quantity']}',
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -412,11 +403,8 @@ class _CoordinatorInventoryScreenState
                       ),
                       child: Text(
                         '$alerts',
-                        style: const TextStyle(
-                          color: Colors.red,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.red,
+                          fontWeight: FontWeight.bold,),
                       ),
                     ),
                   ],
@@ -425,17 +413,11 @@ class _CoordinatorInventoryScreenState
               const SizedBox(height: 8),
               Text(
                 '$count',
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold,),
               ),
               Text(
                 title,
-                style: TextStyle(
-                  fontSize: 10,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
                 overflow: TextOverflow.ellipsis,
               ),
             ],
@@ -530,7 +512,7 @@ class _CoordinatorInventoryScreenState
                     const SizedBox(width: 4),
                     Text(
                       'Solicitado: ${req.requestedAt}',
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
                     ),
                   ],
                 ),
