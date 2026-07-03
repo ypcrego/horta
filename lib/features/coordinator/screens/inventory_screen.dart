@@ -678,61 +678,21 @@ class _CoordinatorInventoryScreenState
       useSafeArea: true,
       builder: (context) => _ItemFormModal(
         initialItem: initialItem,
-        onSave: (formData, isTool) {
-          if (isTool) {
-            final tool = Tool(
-              id: formData['id'],
-              name: formData['name'],
-              status: formData['status'],
-              location: formData['location'],
-              quantity: formData['quantity'],
-            );
-            if (initialItem == null) {
-              ref.read(toolsProvider.notifier).add(tool);
-            } else {
-              ref.read(toolsProvider.notifier).updateTool(tool);
-            }
-          } else {
-            final plant = Plant(
-              id: formData['id'],
-              name: formData['name'],
-              type: formData['type'],
-              quantity: formData['quantity'],
-              unit: formData['unit'],
-              location: formData['location'],
-              season: formData['season'],
-            );
-            if (initialItem == null) {
-              ref.read(plantsProvider.notifier).add(plant);
-            } else {
-              ref.read(plantsProvider.notifier).updatePlant(plant);
-            }
-          }
-        },
-        onDelete: (id, isTool) {
-          if (isTool) {
-            ref.read(toolsProvider.notifier).deleteTool(id);
-          } else {
-            ref.read(plantsProvider.notifier).deletePlant(id);
-          }
-        },
       ),
     );
   }
 }
 
-class _ItemFormModal extends StatefulWidget {
+class _ItemFormModal extends ConsumerStatefulWidget {
   final Map<String, dynamic>? initialItem;
-  final void Function(Map<String, dynamic>, bool) onSave;
-  final void Function(String, bool)? onDelete;
 
-  const _ItemFormModal({this.initialItem, required this.onSave, this.onDelete});
+  const _ItemFormModal({this.initialItem});
 
   @override
-  State<_ItemFormModal> createState() => _ItemFormModalState();
+  ConsumerState<_ItemFormModal> createState() => _ItemFormModalState();
 }
 
-class _ItemFormModalState extends State<_ItemFormModal> {
+class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
   late TextEditingController _nameController;
   late TextEditingController _locationController;
   late TextEditingController _quantityController;
@@ -782,15 +742,42 @@ class _ItemFormModalState extends State<_ItemFormModal> {
 
     if (isTool) {
       formData['status'] = _toolStatus;
+      
+      final tool = Tool(
+        id: formData['id'] as String,
+        name: formData['name'] as String,
+        status: formData['status'] as ToolStatus,
+        location: formData['location'] as String,
+        quantity: formData['quantity'] as int,
+      );
+      if (widget.initialItem == null) {
+        ref.read(toolsProvider.notifier).add(tool);
+      } else {
+        ref.read(toolsProvider.notifier).updateTool(tool);
+      }
     } else {
       formData['type'] = _category == 'Sementes'
           ? PlantType.seed
           : (_category == 'Mudas' ? PlantType.seedling : PlantType.insumo);
       formData['unit'] = 'unidades';
       formData['season'] = 'Ano todo';
+      
+      final plant = Plant(
+        id: formData['id'] as String,
+        name: formData['name'] as String,
+        type: formData['type'] as PlantType,
+        quantity: formData['quantity'] as int,
+        unit: formData['unit'] as String,
+        location: formData['location'] as String,
+        season: formData['season'] as String,
+      );
+      if (widget.initialItem == null) {
+        ref.read(plantsProvider.notifier).add(plant);
+      } else {
+        ref.read(plantsProvider.notifier).updatePlant(plant);
+      }
     }
 
-    widget.onSave(formData, isTool);
     Navigator.pop(context);
   }
 
@@ -806,11 +793,12 @@ class _ItemFormModalState extends State<_ItemFormModal> {
     );
 
     if (confirmed == true) {
-      if (widget.onDelete != null && widget.initialItem != null) {
-        widget.onDelete!(
-          widget.initialItem!['id'],
-          widget.initialItem!['type'] == 'tool',
-        );
+      if (widget.initialItem != null) {
+        if (widget.initialItem!['type'] == 'tool') {
+          ref.read(toolsProvider.notifier).deleteTool(widget.initialItem!['id']);
+        } else {
+          ref.read(plantsProvider.notifier).deletePlant(widget.initialItem!['id']);
+        }
       }
       if (mounted) Navigator.pop(context);
     }

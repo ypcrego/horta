@@ -53,19 +53,6 @@ class _CoordinatorEventsScreenState
       useSafeArea: true,
       builder: (context) => _EventFormModal(
         initialEvent: event,
-        onSave: (formEvent) {
-          if (event != null) {
-            ref.read(eventsProvider.notifier).updateEvent(formEvent);
-            if (_selectedEvent?.id == event.id) {
-              setState(() {
-                _selectedEvent = formEvent;
-              });
-            }
-          } else {
-            ref.read(eventsProvider.notifier).add(formEvent);
-          }
-          Navigator.pop(context);
-        },
       ),
     );
   }
@@ -598,17 +585,16 @@ class _CoordinatorEventsScreenState
   }
 }
 
-class _EventFormModal extends StatefulWidget {
+class _EventFormModal extends ConsumerStatefulWidget {
   final SharedEvent? initialEvent;
-  final void Function(SharedEvent) onSave;
 
-  const _EventFormModal({this.initialEvent, required this.onSave});
+  const _EventFormModal({this.initialEvent});
 
   @override
-  State<_EventFormModal> createState() => _EventFormModalState();
+  ConsumerState<_EventFormModal> createState() => _EventFormModalState();
 }
 
-class _EventFormModalState extends State<_EventFormModal> {
+class _EventFormModalState extends ConsumerState<_EventFormModal> {
   late TextEditingController _titleController;
   late TextEditingController _locationController;
   late TextEditingController _capacityController;
@@ -666,7 +652,13 @@ class _EventFormModalState extends State<_EventFormModal> {
       description: _descriptionController.text.trim(),
     );
 
-    widget.onSave(newEvent);
+    if (widget.initialEvent != null) {
+      ref.read(eventsProvider.notifier).updateEvent(newEvent);
+    } else {
+      ref.read(eventsProvider.notifier).add(newEvent);
+    }
+
+    Navigator.pop(context);
   }
 
   @override

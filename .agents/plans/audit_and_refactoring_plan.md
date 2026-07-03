@@ -208,7 +208,7 @@ overview_screen.dart (Scaffold + layout)
 
 ---
 
-#### P3.2 — Reduce prop drilling in task/event forms
+#### [x] P3.2 — Reduce prop drilling in task/event forms
 
 Convert `_EventFormModal`, `_ItemFormModal`, and similar form widgets from `StatefulWidget` to `ConsumerStatefulWidget` so they can call `ref.read(provider.notifier)` directly, eliminating callback chains.
 

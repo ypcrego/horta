@@ -137,66 +137,11 @@ class _CoordinatorTasksScreenState
         ),
         body: TabBarView(
           children: [
-            _TaskListTab(
-              tasks: todoTasks,
-              onEdit: (task) => _showTaskForm(context, task),
-              onDelete: (task) => _confirmDelete(context, task),
-              onStatusChange: (task, newStatus) {
-                ref
-                    .read(tasksProvider.notifier)
-                    .updateTask(task.copyWith(status: newStatus));
-              },
-            ),
-            _TaskListTab(
-              tasks: inProgressTasks,
-              onEdit: (task) => _showTaskForm(context, task),
-              onDelete: (task) => _confirmDelete(context, task),
-              onStatusChange: (task, newStatus) {
-                ref
-                    .read(tasksProvider.notifier)
-                    .updateTask(task.copyWith(status: newStatus));
-              },
-            ),
-            _TaskListTab(
-              tasks: doneTasks,
-              onEdit: (task) => _showTaskForm(context, task),
-              onDelete: (task) => _confirmDelete(context, task),
-              onStatusChange: (task, newStatus) {
-                ref
-                    .read(tasksProvider.notifier)
-                    .updateTask(task.copyWith(status: newStatus));
-              },
-            ),
+            _TaskListTab(tasks: todoTasks),
+            _TaskListTab(tasks: inProgressTasks),
+            _TaskListTab(tasks: doneTasks),
           ],
         ),
-      ),
-    );
-  }
-
-  void _confirmDelete(BuildContext context, SharedTask task) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => const ConfirmDialog(
-        title: 'Excluir tarefa?',
-        content: 'Esta ação não pode ser desfeita.',
-        confirmText: 'Excluir',
-        isDestructive: true,
-      ),
-    );
-    if (confirmed == true && context.mounted) {
-      ref.read(tasksProvider.notifier).deleteTask(task.id);
-    }
-  }
-
-  void _showTaskForm(BuildContext context, SharedTask? existingTask) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        child: _TaskForm(task: existingTask),
       ),
     );
   }
@@ -204,15 +149,9 @@ class _CoordinatorTasksScreenState
 
 class _TaskListTab extends StatefulWidget {
   final List<SharedTask> tasks;
-  final ValueChanged<SharedTask> onEdit;
-  final ValueChanged<SharedTask> onDelete;
-  final void Function(SharedTask, TaskStatus) onStatusChange;
 
   const _TaskListTab({
     required this.tasks,
-    required this.onEdit,
-    required this.onDelete,
-    required this.onStatusChange,
   });
 
   @override
@@ -240,32 +179,19 @@ class _TaskListTabState extends State<_TaskListTab>
       itemCount: widget.tasks.length,
       itemBuilder: (context, index) {
         final task = widget.tasks[index];
-        return _TaskCard(
-          task: task,
-          onEdit: () => widget.onEdit(task),
-          onDelete: () => widget.onDelete(task),
-          onStatusChange: (newStatus) => widget.onStatusChange(task, newStatus),
-        );
+        return _TaskCard(task: task);
       },
     );
   }
 }
 
-class _TaskCard extends StatelessWidget {
+class _TaskCard extends ConsumerWidget {
   final SharedTask task;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
-  final ValueChanged<TaskStatus> onStatusChange;
 
-  const _TaskCard({
-    required this.task,
-    required this.onEdit,
-    required this.onDelete,
-    required this.onStatusChange,
-  });
+  const _TaskCard({required this.task});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
 
     Widget? background;
@@ -317,23 +243,27 @@ class _TaskCard extends StatelessWidget {
       background: background,
       secondaryBackground: secondaryBackground,
       confirmDismiss: (direction) async {
+        void updateStatus(TaskStatus newStatus) {
+          ref.read(tasksProvider.notifier).updateTask(task.copyWith(status: newStatus));
+        }
+
         if (task.status == TaskStatus.todo) {
           if (direction == DismissDirection.startToEnd) {
-            onStatusChange(TaskStatus.inProgress);
+            updateStatus(TaskStatus.inProgress);
           } else {
-            onStatusChange(TaskStatus.done);
+            updateStatus(TaskStatus.done);
           }
           return true;
         } else if (task.status == TaskStatus.inProgress) {
           if (direction == DismissDirection.startToEnd) {
-            onStatusChange(TaskStatus.todo);
+            updateStatus(TaskStatus.todo);
           } else {
-            onStatusChange(TaskStatus.done);
+            updateStatus(TaskStatus.done);
           }
           return true;
         } else if (task.status == TaskStatus.done) {
           if (direction == DismissDirection.startToEnd) {
-            onStatusChange(TaskStatus.inProgress);
+            updateStatus(TaskStatus.inProgress);
             return true;
           }
         }
@@ -351,7 +281,7 @@ class _TaskCard extends StatelessWidget {
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: onEdit,
+          onTap: () => _showTaskForm(context, task),
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -456,7 +386,7 @@ class _TaskCard extends StatelessWidget {
                             size: 18,
                             color: theme.colorScheme.primary,
                           ),
-                          onPressed: onEdit,
+                          onPressed: () => _showTaskForm(context, task),
                           constraints: const BoxConstraints(),
                           padding: const EdgeInsets.all(4),
                           visualDensity: VisualDensity.compact,
@@ -467,7 +397,7 @@ class _TaskCard extends StatelessWidget {
                             size: 18,
                             color: theme.colorScheme.error,
                           ),
-                          onPressed: onDelete,
+                          onPressed: () => _confirmDelete(context, ref, task),
                           constraints: const BoxConstraints(),
                           padding: const EdgeInsets.all(4),
                           visualDensity: VisualDensity.compact,
@@ -528,6 +458,34 @@ class _TaskCard extends StatelessWidget {
         return const StatusBadge(label: 'Baixa', color: Colors.grey);
     }
   }
+}
+
+void _confirmDelete(BuildContext context, WidgetRef ref, SharedTask task) async {
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (context) => const ConfirmDialog(
+      title: 'Excluir tarefa?',
+      content: 'Esta ação não pode ser desfeita.',
+      confirmText: 'Excluir',
+      isDestructive: true,
+    ),
+  );
+  if (confirmed == true && context.mounted) {
+    ref.read(tasksProvider.notifier).deleteTask(task.id);
+  }
+}
+
+void _showTaskForm(BuildContext context, SharedTask? existingTask) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: _TaskForm(task: existingTask),
+    ),
+  );
 }
 
 class _TaskForm extends ConsumerStatefulWidget {

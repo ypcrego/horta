@@ -637,13 +637,6 @@ class _CoordinatorBotanicalScreenState
       builder: (context) => _PlotFormModal(
         initialCycle: cycle,
         volunteers: _volunteers,
-        onSave: (c) {
-          if (cycle == null) {
-            ref.read(botanicalProvider.notifier).addCycle(c);
-          } else {
-            ref.read(botanicalProvider.notifier).updateCycle(c);
-          }
-        },
       ),
     );
   }
@@ -731,22 +724,20 @@ _StageConfig _getStageConfig(PlotStage stage, ThemeData theme) {
   }
 }
 
-class _PlotFormModal extends StatefulWidget {
+class _PlotFormModal extends ConsumerStatefulWidget {
   final PlotCycle? initialCycle;
   final List<String> volunteers;
-  final void Function(PlotCycle) onSave;
 
   const _PlotFormModal({
     this.initialCycle,
     required this.volunteers,
-    required this.onSave,
   });
 
   @override
-  State<_PlotFormModal> createState() => _PlotFormModalState();
+  ConsumerState<_PlotFormModal> createState() => _PlotFormModalState();
 }
 
-class _PlotFormModalState extends State<_PlotFormModal> {
+class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
   late TextEditingController _plotCtrl;
   late TextEditingController _plantCtrl;
   late TextEditingController _plantedDateCtrl;
@@ -806,7 +797,11 @@ class _PlotFormModalState extends State<_PlotFormModal> {
           notes: _notesCtrl.text.trim(),
         );
 
-    widget.onSave(cycle);
+    if (widget.initialCycle == null) {
+      ref.read(botanicalProvider.notifier).addCycle(cycle);
+    } else {
+      ref.read(botanicalProvider.notifier).updateCycle(cycle);
+    }
     Navigator.pop(context);
   }
 
