@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/plot_cycle.dart';
 import '../../../data/providers/botanical_provider.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
-
+import '../../../data/seed/volunteer_names.dart';
 class CoordinatorBotanicalScreen extends ConsumerStatefulWidget {
   const CoordinatorBotanicalScreen({super.key});
 
@@ -18,11 +18,7 @@ class _CoordinatorBotanicalScreenState
   PlotCycle? _selectedCycle;
 
   static const _volunteers = [
-    'Ana Lima',
-    'Carlos Santos',
-    'Maria Souza',
-    'Pedro Costa',
-    'João Ferreira',
+    ...SeedVolunteers.names,
     '—',
   ];
 

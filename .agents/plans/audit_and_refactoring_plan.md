@@ -180,7 +180,7 @@ Extend the existing [ConfirmDialog](file:///c:/Users/neope/horta/lib/shared/widg
 
 ---
 
-#### P2.3 — Extract hardcoded volunteer lists
+#### [x] P2.3 — Extract hardcoded volunteer lists
 
 Create a centralized `lib/data/seed/volunteer_names.dart` file (or add to existing seed data) containing the volunteer names list. Replace the 3 duplicated `_volunteers` constants in `tasks_screen.dart` (×2) and `botanical_screen.dart`.
 

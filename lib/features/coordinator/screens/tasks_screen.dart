@@ -6,6 +6,7 @@ import '../../../data/providers/tasks_provider.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
+import '../../../data/seed/volunteer_names.dart';
 
 class CoordinatorTasksScreen extends ConsumerStatefulWidget {
   const CoordinatorTasksScreen({super.key});
@@ -22,12 +23,7 @@ class _CoordinatorTasksScreenState
 
   static const _volunteers = [
     'Todos',
-    'Ana Lima',
-    'Carlos Santos',
-    'Maria Souza',
-    'Pedro Costa',
-    'João Ferreira',
-    'João Silva',
+    ...SeedVolunteers.names,
   ];
 
   @override
@@ -554,14 +550,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   late TaskStatus _status;
   late String _description;
 
-  static const _volunteers = [
-    'Ana Lima',
-    'Carlos Santos',
-    'Maria Souza',
-    'Pedro Costa',
-    'João Ferreira',
-    'João Silva',
-  ];
+  static const _volunteers = SeedVolunteers.names;
 
   @override
   void initState() {
