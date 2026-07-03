@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
 
 class KpiCard extends StatelessWidget {
   final String title;
@@ -73,7 +74,10 @@ class KpiCard extends StatelessWidget {
                   Icon(
                     isTrendPositive ? Icons.arrow_upward : Icons.arrow_downward,
                     size: 16,
-                    color: isTrendPositive ? Colors.green : colorScheme.error,
+                    color: isTrendPositive
+                        ? theme.extension<AppColorsExtension>()?.success ??
+                            Colors.green
+                        : colorScheme.error,
                   ),
                   const SizedBox(width: 4),
                   Expanded(
@@ -81,7 +85,8 @@ class KpiCard extends StatelessWidget {
                       trendValue!,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: isTrendPositive
-                            ? Colors.green
+                            ? theme.extension<AppColorsExtension>()?.success ??
+                                Colors.green
                             : colorScheme.error,
                         fontWeight: FontWeight.w600,
                       ),

@@ -25,6 +25,10 @@ class AppColors {
   static const Color lightWarning = Color(0xFFF59E0B);
   static const Color lightInfo = Color(0xFF3B82F6);
 
+  static const Color darkSuccess = Color(0xFF7BB58E);
+  static const Color darkWarning = Color(0xFFFBBF24);
+  static const Color darkInfo = Color(0xFF60A5FA);
+
   // Charts
   static const Color chart1 = Color(0xFF4A7C59);
   static const Color chart2 = Color(0xFF8B7355);

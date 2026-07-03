@@ -216,7 +216,7 @@ Convert `_EventFormModal`, `_ItemFormModal`, and similar form widgets from `Stat
 
 ### Priority 4 — Low (Polish)
 
-#### P4.1 — Systematize hardcoded `Colors.*` usage
+#### [x] P4.1 — Systematize hardcoded `Colors.*` usage
 
 1. Expand `AppColorsExtension` with semantic tokens: `success`, `warning`, `info`, `danger` (partially done — needs dark-mode-specific values for `success`, `warning`, `info`)
 2. Add status-specific color helpers (e.g., `StatusColors.forPriority(priority)`)

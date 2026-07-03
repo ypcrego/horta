@@ -147,9 +147,9 @@ class AppTheme {
           mutedForeground: AppColors.darkMutedForeground,
           accent: AppColors.darkAccent,
           accentForeground: AppColors.darkAccentForeground,
-          success: AppColors.lightSuccess, // Assuming same for now
-          warning: AppColors.lightWarning,
-          info: AppColors.lightInfo,
+          success: AppColors.darkSuccess,
+          warning: AppColors.darkWarning,
+          info: AppColors.darkInfo,
           chart1: AppColors.chart1,
           chart2: AppColors.chart2,
           chart3: AppColors.chart3,
