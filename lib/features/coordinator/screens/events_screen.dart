@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../data/models/event.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
+import '../../../shared/widgets/icon_detail_row.dart';
 
 class CoordinatorEventsScreen extends ConsumerStatefulWidget {
   const CoordinatorEventsScreen({super.key});
@@ -378,18 +379,18 @@ class _CoordinatorEventsScreenState
                         ),
                       ),
                       const SizedBox(height: 12),
-                      _DetailRow(
+                      IconDetailRow(
                         icon: Icons.access_time,
                         text:
                             '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.date))} às ${resolvedSelected.time}',
                       ),
                       const SizedBox(height: 8),
-                      _DetailRow(
+                      IconDetailRow(
                         icon: Icons.location_on,
                         text: resolvedSelected.location,
                       ),
                       const SizedBox(height: 8),
-                      _DetailRow(
+                      IconDetailRow(
                         icon: Icons.group,
                         text:
                             '${resolvedSelected.confirmed} / ${resolvedSelected.capacity} confirmados',
@@ -600,36 +601,6 @@ class _CoordinatorEventsScreenState
           ],
         ),
       ),
-    );
-  }
-}
-
-class _DetailRow extends StatelessWidget {
-  final IconData icon;
-  final String text;
-
-  const _DetailRow({required this.icon, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(
-          icon,
-          size: 16,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            text,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontSize: 14,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

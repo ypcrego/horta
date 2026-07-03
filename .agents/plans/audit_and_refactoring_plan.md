@@ -160,7 +160,7 @@ Replace all `AppColors.light*` references used in theme-agnostic contexts with p
 
 ### Priority 2 — High (DRY & Maintainability)
 
-#### P2.1 — Extract shared helper widgets to `lib/shared/widgets/`
+#### [x] P2.1 — Extract shared helper widgets to `lib/shared/widgets/`
 
 | New Widget | Replaces | Used By |
 |-----------|----------|---------|

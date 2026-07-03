@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/recurring_activity.dart';
 import '../../../data/providers/recurring_provider.dart';
+import '../../../shared/widgets/detail_row.dart';
+import '../../../shared/widgets/icon_detail_row.dart';
+import '../../../shared/widgets/summary_card.dart';
 
 class CoordinatorRecurringScreen extends ConsumerStatefulWidget {
   const CoordinatorRecurringScreen({super.key});
@@ -563,32 +566,32 @@ class _CoordinatorRecurringScreenState
                   ],
                 ),
                 const SizedBox(height: 24),
-                _DetailRow(
+                DetailRow(
                   label: 'Horário',
                   value: '${activity.time} (${activity.duration})',
                 ),
                 const SizedBox(height: 8),
-                _DetailRow(
+                DetailRow(
                   label: 'Responsável',
                   value: activity.volunteer.isEmpty ? '—' : activity.volunteer,
                 ),
                 const SizedBox(height: 8),
-                _DetailRow(
+                DetailRow(
                   label: 'Local',
                   value: activity.location.isEmpty ? '—' : activity.location,
                 ),
                 const SizedBox(height: 8),
-                _DetailRow(
+                DetailRow(
                   label: 'Status',
                   value: activity.active ? 'Ativa' : 'Pausada',
                 ),
                 const SizedBox(height: 8),
-                _DetailRow(
+                DetailRow(
                   label: 'Próxima vez',
                   value: activity.nextOccurrence,
                 ),
                 const SizedBox(height: 8),
-                _DetailRow(label: 'Última vez', value: activity.lastDone),
+                DetailRow(label: 'Última vez', value: activity.lastDone),
                 const SizedBox(height: 16),
                 Text(
                   'Dias da semana',
@@ -712,23 +715,23 @@ class _CoordinatorRecurringScreenState
                   physics: const NeverScrollableScrollPhysics(),
                   childAspectRatio: 1.8,
                   children: [
-                    _SummaryCard(
+                    SummaryCard(
                       value: activeCount.toString(),
-                      label: 'Atividades ativas',
+                      subtitle: 'Atividades ativas',
                       valueColor: Colors.green,
                     ),
-                    _SummaryCard(
+                    SummaryCard(
                       value: pausedCount.toString(),
-                      label: 'Pausadas',
+                      subtitle: 'Pausadas',
                       valueColor: Colors.grey,
                     ),
-                    _SummaryCard(
+                    SummaryCard(
                       value: diariaCount.toString(),
-                      label: 'Ocorrem todo dia',
+                      subtitle: 'Ocorrem todo dia',
                     ),
-                    _SummaryCard(
+                    SummaryCard(
                       value: amanhaCount.toString(),
-                      label: 'Amanhã',
+                      subtitle: 'Amanhã',
                     ),
                   ],
                 );
@@ -895,18 +898,18 @@ class _CoordinatorRecurringScreenState
                                           spacing: 16,
                                           runSpacing: 4,
                                           children: [
-                                            _IconText(
+                                            IconDetailRow(
                                               icon: Icons.access_time,
                                               text:
                                                   '${activity.time} · ${activity.duration}',
                                             ),
                                             if (activity.volunteer.isNotEmpty)
-                                              _IconText(
+                                              IconDetailRow(
                                                 icon: Icons.person,
                                                 text: activity.volunteer,
                                               ),
                                             if (activity.location.isNotEmpty)
-                                              _IconText(
+                                              IconDetailRow(
                                                 icon: Icons.location_on,
                                                 text: activity.location,
                                               ),
@@ -935,101 +938,4 @@ class _CoordinatorRecurringScreenState
   }
 }
 
-class _DetailRow extends StatelessWidget {
-  final String label;
-  final String value;
 
-  const _DetailRow({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
-        Text(
-          value,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
-        ),
-      ],
-    );
-  }
-}
-
-class _IconText extends StatelessWidget {
-  final IconData icon;
-  final String text;
-
-  const _IconText({required this.icon, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          icon,
-          size: 14,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
-        const SizedBox(width: 4),
-        Text(
-          text,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SummaryCard extends StatelessWidget {
-  final String value;
-  final String label;
-  final Color? valueColor;
-
-  const _SummaryCard({
-    required this.value,
-    required this.label,
-    this.valueColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            value,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: valueColor ?? Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-}

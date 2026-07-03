@@ -9,6 +9,7 @@ import '../../../data/providers/tasks_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../shared/widgets/kpi_card.dart';
+import '../../../shared/widgets/section_card.dart';
 
 class CoordinatorOverviewScreen extends ConsumerWidget {
   const CoordinatorOverviewScreen({super.key});
@@ -250,7 +251,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
             const SizedBox(height: 24),
 
             // Task Status Bar
-            _buildSectionCard(
+            SectionCard(
               title: 'Status das Tarefas da Equipe ($totalTasks total)',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -305,7 +306,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
 
             // Active Occurrences Widget
             if (activeOccurrences.isNotEmpty)
-              _buildSectionCard(
+              SectionCard(
                 title: 'Ocorrências Ativas (${activeOccurrences.length})',
                 titleIcon: Icons.bug_report,
                 titleIconColor: Colors.red,
@@ -427,7 +428,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
             const SizedBox(height: 24),
 
             // Recent Activity
-            _buildSectionCard(
+            SectionCard(
               title: 'Atividades Recentes',
               child: Column(
                 children: recentActivity.map((a) {
@@ -540,48 +541,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildSectionCard({
-    required String title,
-    required Widget child,
-    IconData? titleIcon,
-    Color? titleIconColor,
-  }) {
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.grey.withValues(alpha: 0.2)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                if (titleIcon != null) ...[
-                  Icon(titleIcon, color: titleIconColor, size: 20),
-                  const SizedBox(width: 8),
-                ],
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            child,
-          ],
-        ),
-      ),
-    );
-  }
+
 
   Widget _buildLegend(Color color, String label, int count) {
     return Row(
@@ -604,7 +564,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
   }
 
   Widget _buildProductivityChart(ThemeData theme) {
-    return _buildSectionCard(
+    return SectionCard(
       title: 'Produtividade Mensal (kg)',
       child: SizedBox(
         height: 220,
@@ -701,7 +661,7 @@ class CoordinatorOverviewScreen extends ConsumerWidget {
       {'name': 'Inativos', 'value': 5.0, 'color': const Color(0xFFd4cfc7)},
     ];
 
-    return _buildSectionCard(
+    return SectionCard(
       title: 'Participação de Voluntários',
       child: Column(
         children: [

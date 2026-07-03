@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/user_record.dart';
 import '../../../data/providers/users_provider.dart';
+import '../../../shared/widgets/summary_card.dart';
 
 class CoordinatorUsersScreen extends ConsumerStatefulWidget {
   const CoordinatorUsersScreen({super.key});
@@ -87,25 +88,25 @@ class _CoordinatorUsersScreenState
                       mainAxisSpacing: 12,
                       childAspectRatio: isMobile ? 0.85 : 1.5,
                       children: [
-                        _SummaryCard(
+                        SummaryCard(
                           title: 'Todos',
-                          count: allCount,
+                          value: allCount.toString(),
                           subtitle: 'Total de usuários',
                           isSelected: _filterRole == null,
                           onTap: () => setState(() => _filterRole = null),
                         ),
-                        _SummaryCard(
+                        SummaryCard(
                           title: 'Coordenadores',
-                          count: coordinatorCount,
+                          value: coordinatorCount.toString(),
                           subtitle: 'Coordenadores',
                           isSelected: _filterRole == UserRecordRole.coordinator,
                           onTap: () => setState(
                             () => _filterRole = UserRecordRole.coordinator,
                           ),
                         ),
-                        _SummaryCard(
+                        SummaryCard(
                           title: 'Voluntários',
-                          count: volunteerCount,
+                          value: volunteerCount.toString(),
                           subtitle: 'Voluntários',
                           isSelected: _filterRole == UserRecordRole.volunteer,
                           onTap: () => setState(
@@ -418,74 +419,6 @@ class _CoordinatorUsersScreenState
   }
 }
 
-class _SummaryCard extends StatelessWidget {
-  final String title;
-  final int count;
-  final String subtitle;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _SummaryCard({
-    required this.title,
-    required this.count,
-    required this.subtitle,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: isSelected
-                ? theme.colorScheme.primary
-                : theme.colorScheme.outlineVariant,
-            width: isSelected ? 2 : 1,
-          ),
-          boxShadow: [
-            if (!isSelected)
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 4,
-                offset: const Offset(0, 2),
-              ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              '$count',
-              style: theme.textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 4),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class _CreateUserForm extends StatefulWidget {
   final VoidCallback onClose;

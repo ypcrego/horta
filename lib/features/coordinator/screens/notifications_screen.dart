@@ -4,6 +4,7 @@ import '../../../data/models/occurrence.dart';
 import '../../../data/models/static_notification.dart';
 import '../../../data/providers/notifications_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
+import '../../../shared/widgets/summary_card.dart';
 
 class CoordinatorNotificationsScreen extends ConsumerStatefulWidget {
   const CoordinatorNotificationsScreen({super.key});
@@ -113,12 +114,12 @@ class _CoordinatorNotificationsScreenState
                 Row(
                   children: [
                     Expanded(
-                      child: _SummaryCard(
-                        level: NotificationLevel.urgent,
-                        count: urgentCount,
+                      child: SummaryCard(
+                        value: '$urgentCount',
                         icon: Icons.warning,
-                        label: 'Urgente',
+                        title: 'Urgente',
                         color: Colors.red,
+                        valueColor: Colors.red,
                         isSelected: _filterLevel == NotificationLevel.urgent,
                         onTap: () => setState(() {
                           _filterLevel =
@@ -130,12 +131,12 @@ class _CoordinatorNotificationsScreenState
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: _SummaryCard(
-                        level: NotificationLevel.warning,
-                        count: warningCount,
+                      child: SummaryCard(
+                        value: '$warningCount',
                         icon: Icons.warning,
-                        label: 'Atenção',
+                        title: 'Atenção',
                         color: Colors.amber,
+                        valueColor: Colors.amber,
                         isSelected: _filterLevel == NotificationLevel.warning,
                         onTap: () => setState(() {
                           _filterLevel =
@@ -147,12 +148,12 @@ class _CoordinatorNotificationsScreenState
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: _SummaryCard(
-                        level: NotificationLevel.info,
-                        count: infoCount,
+                      child: SummaryCard(
+                        value: '$infoCount',
                         icon: Icons.info_outline,
-                        label: 'Informativo',
+                        title: 'Informativo',
                         color: Colors.blue,
+                        valueColor: Colors.blue,
                         isSelected: _filterLevel == NotificationLevel.info,
                         onTap: () => setState(() {
                           _filterLevel = _filterLevel == NotificationLevel.info
@@ -407,86 +408,6 @@ class _UnifiedNotification {
     this.originalOccurrence,
     this.originalStatic,
   });
-}
-
-class _SummaryCard extends StatelessWidget {
-  final NotificationLevel level;
-  final int count;
-  final IconData icon;
-  final String label;
-  final Color color;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _SummaryCard({
-    required this.level,
-    required this.count,
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: isSelected ? color.withValues(alpha: 0.15) : colorScheme.surface,
-          border: Border.all(
-            color: isSelected
-                ? color.withValues(alpha: 0.5)
-                : colorScheme.outlineVariant,
-          ),
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: isSelected
-              ? []
-              : [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, size: 16, color: color),
-                const SizedBox(width: 4),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '$count',
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: color,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _FilterTab extends StatelessWidget {
