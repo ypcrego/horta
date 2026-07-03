@@ -101,7 +101,7 @@ class _ProfileHeader extends ConsumerWidget {
                 Text(
                   gamification.title,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500,
-                    color: Color(0xFFFDE68A),), // amber-200
+                    color: const Color(0xFFFDE68A),), // amber-200
                 ),
               ],
             ),
@@ -120,7 +120,7 @@ class _ProfileHeader extends ConsumerWidget {
                 Text(
                   '${gamification.xp}',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold,
-                    color: Color(0xFFFCD34D),
+                    color: const Color(0xFFFCD34D),
                     height: 1.0,), // amber-300
                 ),
                 const SizedBox(height: 2),
@@ -290,12 +290,12 @@ class _BadgesSection extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(
+              const Icon(
                 Icons.emoji_events,
                 size: 20,
                 color: Colors.amber,
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Text(
                 'Conquistas',
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600,),

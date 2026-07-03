@@ -233,7 +233,7 @@ Replace the ~130 instances of `TextStyle(fontSize: N)` with appropriate `theme.t
 
 ---
 
-#### P4.3 — Define spacing tokens
+#### [x] P4.3 — Define spacing tokens
 
 Create a `lib/core/theme/app_spacing.dart` with constants like:
 ```dart

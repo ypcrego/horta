@@ -372,7 +372,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                                 size: 20,
                                                 color: Colors.white70,
                                               ),
-                                              SizedBox(height: 4),
+                                              const SizedBox(height: 4),
                                               Text(
                                                 'Sem foto',
                                                 style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white70,),

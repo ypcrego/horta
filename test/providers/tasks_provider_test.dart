@@ -14,7 +14,7 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    final newTask = SharedTask(
+    const newTask = SharedTask(
       id: 'test_task_1',
       title: 'Test Task',
       volunteer: 'user1',

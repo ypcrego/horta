@@ -14,7 +14,7 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    final newEvent = SharedEvent(
+    const newEvent = SharedEvent(
       id: 'test_event_1',
       title: 'Test Event',
       type: EventType.plantio,
