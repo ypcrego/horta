@@ -6,6 +6,7 @@ import '../../../data/models/event.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
+import '../../../shared/widgets/confirm_dialog.dart';
 
 class CoordinatorEventsScreen extends ConsumerStatefulWidget {
   const CoordinatorEventsScreen({super.key});
@@ -69,34 +70,26 @@ class _CoordinatorEventsScreenState
     );
   }
 
-  void _confirmDelete(SharedEvent event) {
-    showDialog(
+  void _confirmDelete(SharedEvent event) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.delete_outline, color: Colors.red),
-        title: const Text('Excluir evento?'),
-        content: const Text('Esta ação não pode ser desfeita.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () {
-              ref.read(eventsProvider.notifier).deleteEvent(event.id);
-              if (_selectedEvent?.id == event.id) {
-                setState(() {
-                  _selectedEvent = null;
-                });
-              }
-              Navigator.pop(context);
-            },
-            child: const Text('Excluir'),
-          ),
-        ],
+      builder: (context) => const ConfirmDialog(
+        title: 'Excluir evento?',
+        content: 'Esta ação não pode ser desfeita.',
+        confirmText: 'Excluir',
+        isDestructive: true,
+        icon: Icons.delete_outline,
       ),
     );
+
+    if (confirmed == true) {
+      ref.read(eventsProvider.notifier).deleteEvent(event.id);
+      if (_selectedEvent?.id == event.id) {
+        setState(() {
+          _selectedEvent = null;
+        });
+      }
+    }
   }
 
   @override

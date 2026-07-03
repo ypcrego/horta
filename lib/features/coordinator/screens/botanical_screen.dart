@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/plot_cycle.dart';
 import '../../../data/providers/botanical_provider.dart';
+import '../../../shared/widgets/confirm_dialog.dart';
 
 class CoordinatorBotanicalScreen extends ConsumerStatefulWidget {
   const CoordinatorBotanicalScreen({super.key});
@@ -651,34 +652,24 @@ class _CoordinatorBotanicalScreenState
     );
   }
 
-  void _confirmDelete(String id) {
-    showDialog(
+  void _confirmDelete(String id) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.delete_outline, color: Colors.red, size: 32),
-        title: const Text('Remover canteiro?'),
-        content: const Text(
-          'O ciclo botânico deste canteiro será excluído permanentemente.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () {
-              ref.read(botanicalProvider.notifier).deleteCycle(id);
-              if (_selectedCycle?.id == id) {
-                setState(() => _selectedCycle = null);
-              }
-              Navigator.pop(context);
-            },
-            child: const Text('Remover'),
-          ),
-        ],
+      builder: (context) => const ConfirmDialog(
+        title: 'Remover canteiro?',
+        content: 'O ciclo botânico deste canteiro será excluído permanentemente.',
+        confirmText: 'Remover',
+        isDestructive: true,
+        icon: Icons.delete_outline,
       ),
     );
+
+    if (confirmed == true) {
+      ref.read(botanicalProvider.notifier).deleteCycle(id);
+      if (_selectedCycle?.id == id) {
+        setState(() => _selectedCycle = null);
+      }
+    }
   }
 }
 

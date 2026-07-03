@@ -6,6 +6,7 @@ import '../../../data/models/inventory_request.dart';
 import '../../../data/providers/inventory_items_provider.dart';
 import '../../../data/providers/inventory_requests_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
+import '../../../shared/widgets/confirm_dialog.dart';
 
 class CoordinatorInventoryScreen extends ConsumerStatefulWidget {
   const CoordinatorInventoryScreen({super.key});
@@ -793,34 +794,26 @@ class _ItemFormModalState extends State<_ItemFormModal> {
     Navigator.pop(context);
   }
 
-  void _confirmDelete() {
-    showDialog(
+  void _confirmDelete() async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Excluir item?'),
-        content: const Text('Tem certeza de que deseja excluir este item?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () {
-              Navigator.pop(context); // Close dialog
-              if (widget.onDelete != null && widget.initialItem != null) {
-                widget.onDelete!(
-                  widget.initialItem!['id'],
-                  widget.initialItem!['type'] == 'tool',
-                );
-              }
-              Navigator.pop(this.context); // Close bottom sheet
-            },
-            child: const Text('Excluir'),
-          ),
-        ],
+      builder: (context) => const ConfirmDialog(
+        title: 'Excluir item?',
+        content: 'Tem certeza de que deseja excluir este item?',
+        confirmText: 'Excluir',
+        isDestructive: true,
       ),
     );
+
+    if (confirmed == true) {
+      if (widget.onDelete != null && widget.initialItem != null) {
+        widget.onDelete!(
+          widget.initialItem!['id'],
+          widget.initialItem!['type'] == 'tool',
+        );
+      }
+      if (mounted) Navigator.pop(context);
+    }
   }
 
   @override

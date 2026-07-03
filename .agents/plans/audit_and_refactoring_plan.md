@@ -170,7 +170,7 @@ Replace all `AppColors.light*` references used in theme-agnostic contexts with p
 
 ---
 
-#### P2.2 — Consolidate delete confirmation dialogs
+#### [x] P2.2 — Consolidate delete confirmation dialogs
 
 Extend the existing [ConfirmDialog](file:///c:/Users/neope/horta/lib/shared/widgets/confirm_dialog.dart) to support an optional `icon` parameter, then replace all 4 inline `AlertDialog` delete confirmations in:
 - `events_screen.dart`

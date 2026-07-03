@@ -6,6 +6,7 @@ class ConfirmDialog extends StatelessWidget {
   final String confirmText;
   final String cancelText;
   final bool isDestructive;
+  final IconData? icon;
 
   const ConfirmDialog({
     super.key,
@@ -14,6 +15,7 @@ class ConfirmDialog extends StatelessWidget {
     this.confirmText = 'Confirmar',
     this.cancelText = 'Cancelar',
     this.isDestructive = false,
+    this.icon,
   });
 
   @override
@@ -21,6 +23,13 @@ class ConfirmDialog extends StatelessWidget {
     final theme = Theme.of(context);
 
     return AlertDialog(
+      icon: icon != null
+          ? Icon(
+              icon,
+              size: 32,
+              color: isDestructive ? theme.colorScheme.error : theme.colorScheme.onSurface,
+            )
+          : null,
       title: Text(title),
       content: Text(content),
       actions: [

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/providers/volunteers_provider.dart';
+import '../../../shared/widgets/confirm_dialog.dart';
 
 
 enum _SortKey { totalHours, monthHours, events, name }
@@ -651,31 +652,21 @@ class _CoordinatorVolunteersScreenState
     );
   }
 
-  void _confirmDelete(String id) {
-    showDialog(
+  void _confirmDelete(String id) async {
+    final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.delete_outline, color: Colors.red, size: 32),
-        title: const Text('Remover voluntário?'),
-        content: const Text(
-          'O histórico de participação também será removido. Esta ação não pode ser desfeita.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () {
-              ref.read(volunteersProvider.notifier).deleteVolunteer(id);
-              Navigator.pop(context);
-            },
-            child: const Text('Remover'),
-          ),
-        ],
+      builder: (context) => const ConfirmDialog(
+        title: 'Remover voluntário?',
+        content: 'O histórico de participação também será removido. Esta ação não pode ser desfeita.',
+        confirmText: 'Remover',
+        isDestructive: true,
+        icon: Icons.delete_outline,
       ),
     );
+
+    if (confirmed == true) {
+      ref.read(volunteersProvider.notifier).deleteVolunteer(id);
+    }
   }
 }
 
