@@ -38,12 +38,12 @@ This plan outlines the strict, incremental implementation steps required to migr
 **Objective:** Programmatically extract the current in-memory mock data from Flutter providers and convert it into a repeatable Supabase `seed.sql` script before ripping the mock data out of the app.
 
 **Implementation Steps:**
-1. Create a temporary Dart executable script (e.g., `bin/generate_seed.dart`).
-2. Import the existing hardcoded mock data lists from the `build()` methods of the current providers (e.g., `botanical_provider.dart`, `events_provider.dart`, etc.).
-3. Write script logic to iterate over these lists and automatically generate formatted `INSERT INTO public.<table_name> (...) VALUES (...);` SQL statements.
-4. Ensure the script injects a default global `garden_id` into these statements so the mock data is valid under the new multi-tenant schema.
-5. Run the script and direct its output to populate the `supabase/seed.sql` file.
-6. Run `npx supabase db reset` to verify the seed script correctly populates the local database.
+- [x] 1. Create a temporary Dart executable script (e.g., `bin/generate_seed.dart`).
+- [x] 2. Import the existing hardcoded mock data lists from the `build()` methods of the current providers (e.g., `botanical_provider.dart`, `events_provider.dart`, etc.).
+- [x] 3. Write script logic to iterate over these lists and automatically generate formatted `INSERT INTO public.<table_name> (...) VALUES (...);` SQL statements.
+- [x] 4. Ensure the script injects a default global `garden_id` into these statements so the mock data is valid under the new multi-tenant schema.
+- [x] 5. Run the script and direct its output to populate the `supabase/seed.sql` file.
+- [x] 6. Run `npx supabase db reset` to verify the seed script correctly populates the local database (Verified against local Supabase instance).
 
 ## Phase 3: Auth & Routing
 

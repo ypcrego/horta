@@ -1,0 +1,596 @@
+import 'dart:io';
+import 'dart:convert';
+import 'package:horta_app/data/seed/seed_data.dart';
+import 'package:horta_app/data/models/plot_cycle.dart';
+import 'package:horta_app/data/models/user_record.dart';
+import 'package:horta_app/data/models/recurring_activity.dart';
+import 'package:horta_app/data/models/forum_message.dart';
+import 'package:horta_app/data/models/static_notification.dart';
+
+const _initialActivities = [
+  RecurringActivity(
+    id: '1',
+    gardenId: 'mock-garden-1',
+    title: 'Irrigação dos canteiros 1-4',
+    category: ActivityCategory.irrigacao,
+    frequency: Frequency.diaria,
+    weekdays: [
+      Weekday.seg,
+      Weekday.ter,
+      Weekday.qua,
+      Weekday.qui,
+      Weekday.sex,
+      Weekday.sab,
+    ],
+    time: '07:00',
+    duration: '45 min',
+    volunteer: 'Ana Lima',
+    location: 'Canteiros 1-4',
+    active: true,
+    nextOccurrence: 'Amanhã, 07:00',
+    lastDone: 'Hoje, 07:00',
+    notes: 'Verificar umidade do solo antes de iniciar.',
+  ),
+  RecurringActivity(
+    id: '2',
+    gardenId: 'mock-garden-1',
+    title: 'Irrigação dos canteiros 5-8',
+    category: ActivityCategory.irrigacao,
+    frequency: Frequency.diaria,
+    weekdays: [
+      Weekday.seg,
+      Weekday.ter,
+      Weekday.qua,
+      Weekday.qui,
+      Weekday.sex,
+      Weekday.sab,
+    ],
+    time: '07:45',
+    duration: '45 min',
+    volunteer: 'Carlos Santos',
+    location: 'Canteiros 5-8',
+    active: true,
+    nextOccurrence: 'Amanhã, 07:45',
+    lastDone: 'Hoje, 07:45',
+    notes: 'Canteiro 6 precisa de mais água (solo argiloso).',
+  ),
+  RecurringActivity(
+    id: '3',
+    gardenId: 'mock-garden-1',
+    title: 'Limpeza dos corredores',
+    category: ActivityCategory.limpeza,
+    frequency: Frequency.semanal,
+    weekdays: [Weekday.sab],
+    time: '09:00',
+    duration: '1h 30min',
+    volunteer: 'Maria Souza',
+    location: 'Área geral da horta',
+    active: true,
+    nextOccurrence: 'Sáb 13/06, 09:00',
+    lastDone: 'Sáb 06/06',
+    notes: 'Incluir limpeza da área de compostagem.',
+  ),
+  RecurringActivity(
+    id: '4',
+    gardenId: 'mock-garden-1',
+    title: 'Adubação orgânica',
+    category: ActivityCategory.adubacao,
+    frequency: Frequency.quinzenal,
+    weekdays: [Weekday.qua],
+    time: '08:00',
+    duration: '2h',
+    volunteer: 'Carlos Santos',
+    location: 'Todos os canteiros',
+    active: true,
+    nextOccurrence: 'Qua 17/06, 08:00',
+    lastDone: 'Qua 03/06',
+    notes: 'Usar composto maduro do próprio sistema.',
+  ),
+  RecurringActivity(
+    id: '5',
+    gardenId: 'mock-garden-1',
+    title: 'Monitoramento de pragas',
+    category: ActivityCategory.monitoramento,
+    frequency: Frequency.semanal,
+    weekdays: [Weekday.ter, Weekday.sex],
+    time: '08:30',
+    duration: '30 min',
+    volunteer: 'Ana Lima',
+    location: 'Todos os canteiros',
+    active: true,
+    nextOccurrence: 'Sex 12/06, 08:30',
+    lastDone: 'Ter 09/06',
+    notes: 'Registrar qualquer ocorrência no diário agrícola.',
+  ),
+  RecurringActivity(
+    id: '6',
+    gardenId: 'mock-garden-1',
+    title: 'Manutenção e limpeza das ferramentas',
+    category: ActivityCategory.manutencao,
+    frequency: Frequency.mensal,
+    weekdays: [Weekday.seg],
+    time: '09:00',
+    duration: '2h',
+    volunteer: 'Pedro Costa',
+    location: 'Depósito',
+    active: true,
+    nextOccurrence: 'Seg 06/07, 09:00',
+    lastDone: 'Seg 09/06',
+    notes: 'Verificar necessidade de substituição de peças.',
+  ),
+  RecurringActivity(
+    id: '7',
+    gardenId: 'mock-garden-1',
+    title: 'Colheita de ervas aromáticas',
+    category: ActivityCategory.colheita,
+    frequency: Frequency.semanal,
+    weekdays: [Weekday.qua, Weekday.sab],
+    time: '08:00',
+    duration: '1h',
+    volunteer: 'Ana Lima',
+    location: 'Canteiro 7',
+    active: false,
+    nextOccurrence: '—',
+    lastDone: 'Sáb 06/06',
+    notes: 'Temporariamente pausada. Canteiro em período de crescimento.',
+  ),
+];
+
+final _initialForumMessages = [
+  const ForumMessage(
+    id: '1',
+    gardenId: 'mock_garden_1',
+    author: 'Maria Santos',
+    content:
+        'Pessoal, alguém tem dicas para controlar pulgões naturalmente? Estou tendo problemas no canteiro de alfaces.',
+    timestamp: 'Há 2 horas',
+    likes: 5,
+    replies: 3,
+    isLiked: false,
+  ),
+  const ForumMessage(
+    id: '2',
+    gardenId: 'mock_garden_1',
+    author: 'Carlos Mendes',
+    content:
+        'Ótima colheita de tomates hoje! Conseguimos 8kg. Obrigado a todos que ajudaram no cuidado! 🍅',
+    timestamp: 'Há 4 horas',
+    likes: 12,
+    replies: 7,
+    isLiked: true,
+  ),
+  const ForumMessage(
+    id: '3',
+    gardenId: 'mock_garden_1',
+    author: 'Ana Lima',
+    content:
+        'Lembrete: Amanhã tem oficina de compostagem às 14h. Não percam!',
+    timestamp: 'Há 6 horas',
+    likes: 8,
+    replies: 2,
+    isLiked: false,
+  ),
+  const ForumMessage(
+    id: '4',
+    gardenId: 'mock_garden_1',
+    author: 'Pedro Costa',
+    content:
+        'Alguém sabe quando é a próxima entrega de adubo orgânico? Preciso programar a adubação.',
+    timestamp: 'Ontem',
+    likes: 3,
+    replies: 5,
+    isLiked: false,
+  ),
+  const ForumMessage(
+    id: '5',
+    gardenId: 'mock_garden_1',
+    author: 'João Silva',
+    content:
+        'Terminei de instalar o novo sistema de irrigação no canteiro 3. Agora está automatizado!',
+    timestamp: 'Ontem',
+    likes: 15,
+    replies: 4,
+    isLiked: true,
+  ),
+].reversed.toList();
+
+const _initialStaticNotifications = [
+  StaticNotification(
+    id: 's1',
+    gardenId: 'g1',
+    level: NotificationLevel.urgent,
+    title: 'Estoque crítico: Sementes de cenoura',
+    description: 'Apenas 2 pacotes restantes. Mínimo recomendado: 5 pacotes.',
+    time: '1h atrás',
+    category: NotificationCategory.inventory,
+  ),
+  StaticNotification(
+    id: 's2',
+    gardenId: 'g1',
+    level: NotificationLevel.urgent,
+    title: 'Tarefa vencida: Poda das árvores frutíferas',
+    description:
+        'Responsável: João Ferreira. Data limite era 08/06/2026. Não iniciada.',
+    time: '2h atrás',
+    category: NotificationCategory.task,
+  ),
+  StaticNotification(
+    id: 's3',
+    gardenId: 'g1',
+    level: NotificationLevel.warning,
+    title: 'Mutirão de 14/06 — confirmações insuficientes',
+    description: '5 vagas em aberto de 20. Faltam 2 dias para o evento.',
+    time: '3h atrás',
+    category: NotificationCategory.event,
+  ),
+  StaticNotification(
+    id: 's4',
+    gardenId: 'g1',
+    level: NotificationLevel.warning,
+    title: 'Estoque baixo: Sementes de tomate',
+    description:
+        '3 pacotes restantes (mínimo: 4). Repor antes do próximo ciclo.',
+    time: '5h atrás',
+    category: NotificationCategory.inventory,
+  ),
+  StaticNotification(
+    id: 's5',
+    gardenId: 'g1',
+    level: NotificationLevel.info,
+    title: 'João Ferreira completou 40 horas voluntárias',
+    description:
+        'Marco importante atingido! Considere reconhecer a contribuição.',
+    time: '1 dia atrás',
+    category: NotificationCategory.volunteer,
+  ),
+  StaticNotification(
+    id: 's6',
+    gardenId: 'g1',
+    level: NotificationLevel.info,
+    title: 'Relatório mensal disponível',
+    description:
+        'Dados de maio consolidados: 70kg colhidos, 35 voluntários ativos.',
+    time: '2 dias atrás',
+    category: NotificationCategory.botanical,
+  ),
+];
+
+const _initialUsers = [
+  UserRecord(
+    id: '1',
+    gardenId: 'default',
+    name: 'Ana Lima',
+    email: 'ana.lima@email.com',
+    phone: '(11) 99234-5678',
+    role: UserRecordRole.coordinator,
+    status: UserRecordStatus.active,
+    joinDate: '10/03/2025',
+    lastAccess: 'Hoje',
+    avatar: 'AL',
+  ),
+  UserRecord(
+    id: '2',
+    gardenId: 'default',
+    name: 'Carlos Santos',
+    email: 'carlos.s@email.com',
+    phone: '(11) 98765-4321',
+    role: UserRecordRole.volunteer,
+    status: UserRecordStatus.active,
+    joinDate: '15/06/2025',
+    lastAccess: 'Ontem',
+    avatar: 'CS',
+  ),
+  UserRecord(
+    id: '3',
+    gardenId: 'default',
+    name: 'Maria Souza',
+    email: 'maria.souza@email.com',
+    phone: '(11) 97654-3210',
+    role: UserRecordRole.volunteer,
+    status: UserRecordStatus.active,
+    joinDate: '22/08/2025',
+    lastAccess: '08/06/2026',
+    avatar: 'MS',
+  ),
+  UserRecord(
+    id: '4',
+    gardenId: 'default',
+    name: 'Pedro Costa',
+    email: 'pedro.costa@email.com',
+    phone: '(11) 96543-2109',
+    role: UserRecordRole.volunteer,
+    status: UserRecordStatus.active,
+    joinDate: '05/10/2025',
+    lastAccess: 'Hoje',
+    avatar: 'PC',
+  ),
+  UserRecord(
+    id: '5',
+    gardenId: 'default',
+    name: 'João Ferreira',
+    email: 'joao.ferreira@email.com',
+    phone: '(11) 95432-1098',
+    role: UserRecordRole.volunteer,
+    status: UserRecordStatus.active,
+    joinDate: '18/01/2026',
+    lastAccess: '06/06/2026',
+    avatar: 'JF',
+  ),
+  UserRecord(
+    id: '6',
+    gardenId: 'default',
+    name: 'Lúcia Ramos',
+    email: 'lucia.ramos@email.com',
+    phone: '(11) 94321-0987',
+    role: UserRecordRole.volunteer,
+    status: UserRecordStatus.pending,
+    joinDate: '01/06/2026',
+    lastAccess: 'Nunca',
+    avatar: 'LR',
+  ),
+  UserRecord(
+    id: '7',
+    gardenId: 'default',
+    name: 'Roberto Alves',
+    email: 'roberto.a@email.com',
+    phone: '(11) 93210-9876',
+    role: UserRecordRole.volunteer,
+    status: UserRecordStatus.inactive,
+    joinDate: '12/04/2025',
+    lastAccess: '10/01/2026',
+    avatar: 'RA',
+  ),
+];
+
+final _initialPlotCycles = [
+  const PlotCycle(
+    id: '1',
+    gardenId: 'default',
+    plot: 'Canteiro 1',
+    plant: 'Alface crespa',
+    stage: PlotStage.colheita,
+    plantedDate: '15/04/2026',
+    estimatedHarvest: '15/06/2026',
+    progress: 90,
+    volunteer: 'Ana Lima',
+    notes: 'Pronta para colheita nos próximos dias.',
+  ),
+  const PlotCycle(
+    id: '2',
+    gardenId: 'default',
+    plot: 'Canteiro 2',
+    plant: 'Tomate cereja',
+    stage: PlotStage.crescimento,
+    plantedDate: '01/05/2026',
+    estimatedHarvest: '01/08/2026',
+    progress: 55,
+    volunteer: 'Carlos Santos',
+    notes: 'Flores surgindo. Irrigar com frequência.',
+  ),
+  const PlotCycle(
+    id: '3',
+    gardenId: 'default',
+    plot: 'Canteiro 3',
+    plant: 'Cenoura Nantes',
+    stage: PlotStage.plantio,
+    plantedDate: '05/06/2026',
+    estimatedHarvest: '05/09/2026',
+    progress: 10,
+    volunteer: 'Pedro Costa',
+    notes: 'Semeado recentemente. Acompanhar germinação.',
+  ),
+  const PlotCycle(
+    id: '4',
+    gardenId: 'default',
+    plot: 'Canteiro 4',
+    plant: 'Coentro',
+    stage: PlotStage.colheita,
+    plantedDate: '10/04/2026',
+    estimatedHarvest: '10/06/2026',
+    progress: 95,
+    volunteer: 'Ana Lima',
+    notes: 'Colheita urgente antes do florescimento.',
+  ),
+  const PlotCycle(
+    id: '5',
+    gardenId: 'default',
+    plot: 'Canteiro 5',
+    plant: 'Brócolis',
+    stage: PlotStage.crescimento,
+    plantedDate: '20/04/2026',
+    estimatedHarvest: '20/07/2026',
+    progress: 60,
+    volunteer: 'Maria Souza',
+    notes: 'Desenvolvimento saudável. Monitorar pragas.',
+  ),
+  const PlotCycle(
+    id: '6',
+    gardenId: 'default',
+    plot: 'Canteiro 6',
+    plant: 'Rúcula',
+    stage: PlotStage.preparo,
+    plantedDate: '—',
+    estimatedHarvest: '20/07/2026',
+    progress: 5,
+    volunteer: 'João Ferreira',
+    notes: 'Solo em processo de calagem e adubação.',
+  ),
+  const PlotCycle(
+    id: '7',
+    gardenId: 'default',
+    plot: 'Canteiro 7',
+    plant: 'Couve manteiga',
+    stage: PlotStage.crescimento,
+    plantedDate: '01/04/2026',
+    estimatedHarvest: 'Contínua',
+    progress: 70,
+    volunteer: 'Carlos Santos',
+    notes: 'Colheita folha a folha. Planta perene.',
+  ),
+  const PlotCycle(
+    id: '8',
+    gardenId: 'default',
+    plot: 'Canteiro 8',
+    plant: '(vazio)',
+    stage: PlotStage.pousio,
+    plantedDate: '—',
+    estimatedHarvest: 'Jul 2026',
+    progress: 0,
+    volunteer: '—',
+    notes: 'Aguardando novo ciclo.',
+  ),
+];
+
+void main() {
+  final buffer = StringBuffer();
+  buffer.writeln('-- Auto-generated seed file');
+  buffer.writeln();
+
+  String generateInsert(String table, List<Map<String, dynamic>> items) {
+    if (items.isEmpty) return '';
+    final sb = StringBuffer();
+    sb.writeln('-- Table: $table');
+    for (var item in items) {
+      if (!item.containsKey('garden_id') || item['garden_id'] == null || item['garden_id'].toString().isEmpty || item['garden_id'] == 'default' || item['garden_id'].toString().startsWith('mock') || item['garden_id'].toString().startsWith('garden_1') || item['garden_id'].toString().startsWith('g1') || item['garden_id'] == 'global-garden-1') {
+        item['garden_id'] = '11111111-1111-1111-1111-111111111111';
+      }
+
+      // Remove IDs to let PostgreSQL generate UUIDs
+      item.remove('id');
+
+      // Remove columns that do not match the Supabase schema
+      if (table == 'diary_entries') {
+        item.remove('plot_number');
+        item.remove('author');
+      } else if (table == 'occurrences') {
+        item.remove('plot');
+        item.remove('author');
+      } else if (table == 'events') {
+        item.remove('confirmed_volunteers');
+        item.remove('confirmed');
+        item.remove('date');
+        item.remove('time');
+        // Schema has start_time
+        item['start_time'] = '2026-06-14T09:00:00Z'; 
+      } else if (table == 'tasks') {
+        item.remove('volunteer');
+        item.remove('plot');
+        item.remove('due_date');
+      } else if (table == 'inventory_requests') {
+        item.remove('tool_id'); // mock uses '1', '2', etc.
+        item.remove('tool_name');
+        item.remove('volunteer');
+        item.remove('return_date');
+        item.remove('requested_at');
+      } else if (table == 'tools') {
+        item.remove('used_by');
+        item.remove('last_used');
+      } else if (table == 'plot_cycles') {
+        item.remove('plot');
+        item.remove('plant');
+        item.remove('volunteer');
+        item.remove('planted_date');
+        item.remove('estimated_harvest');
+      } else if (table == 'recurring_activities') {
+        item.remove('volunteer');
+        item.remove('next_occurrence');
+        item.remove('last_done');
+      } else if (table == 'forum_messages') {
+        item.remove('author');
+        item.remove('timestamp');
+        item.remove('likes');
+        item.remove('replies');
+        item.remove('is_liked');
+      } else if (table == 'notifications') {
+        item.remove('time');
+      } else if (table == 'seed_inventory') {
+        item.remove('name');
+        item.remove('season');
+      } else if (table == 'users') {
+        item.remove('garden_id');
+        item.remove('join_date');
+        item.remove('last_access');
+        item.remove('role');
+        item.remove('status');
+        if (item.containsKey('avatar')) {
+          item['avatar_url'] = item.remove('avatar');
+        }
+      }
+      
+      final keys = item.keys.join(', ');
+      final values = item.values.map((v) {
+        if (v == null) return 'NULL';
+        if (v is String) {
+          if (v == 'falta_agua') v = 'faltaAgua';
+          if (v == 'in_progress') v = 'inProgress';
+          if (v == 'blocked_progress') v = 'blockedProgress';
+          if (v == 'missing_material') v = 'missingMaterial';
+          if (v == 'needs_water') v = 'needsWater';
+          if (v == 'pest_issue') v = 'pestIssue';
+          if (v == 'ready_harvest') v = 'readyHarvest';
+          if (v == 'in_use') v = 'inUse';
+          
+          if (v.startsWith('Ontem, ')) {
+            final timeStr = (v as String).substring(7);
+            v = '2026-06-13T$timeStr:00Z';
+          } else if (v.startsWith('Hoje, ')) {
+            final timeStr = (v as String).substring(6);
+            v = '2026-06-14T$timeStr:00Z';
+          } else if (RegExp(r'^\d{2}/\d{2}, \d{2}:\d{2}$').hasMatch(v as String)) {
+            final parts = v.split(RegExp(r'[, ]+'));
+            final dateParts = parts[0].split('/');
+            final timeStr = parts[1];
+            // Format: dd/mm, hh:mm -> 2026-mm-ddThh:mm:00Z
+            v = '2026-${dateParts[1]}-${dateParts[0]}T$timeStr:00Z';
+          } else if (RegExp(r'^\d{2}/\d{2}/\d{4}$').hasMatch(v as String)) {
+            final parts = v.split('/');
+            v = '${parts[2]}-${parts[1]}-${parts[0]}T00:00:00Z';
+          }
+          
+          final escaped = (v as String).replaceAll("'", "''");
+          return "'$escaped'";
+        }
+        if (v is List) {
+          if (v.every((e) => e is String)) {
+            final arrayContent = v.map((e) => '"$e"').join(',');
+            return "'{$arrayContent}'";
+          }
+          final jsonStr = jsonEncode(v).replaceAll("'", "''");
+          return "'$jsonStr'::jsonb";
+        }
+        if (v is Map) {
+          final jsonStr = jsonEncode(v).replaceAll("'", "''");
+          return "'$jsonStr'::jsonb";
+        }
+        return v.toString();
+      }).join(', ');
+      sb.writeln('INSERT INTO public.$table ($keys) VALUES ($values);');
+    }
+    sb.writeln();
+    return sb.toString();
+  }
+
+  buffer.writeln("INSERT INTO public.gardens (id, name, is_public) VALUES ('11111111-1111-1111-1111-111111111111', 'Horta Comunitária Principal', true) ON CONFLICT DO NOTHING;");
+  buffer.writeln();
+
+  buffer.write(generateInsert('diary_entries', SeedData.initialDiaryEntries.map((e) => e.toJson()).toList()));
+  buffer.write(generateInsert('occurrences', SeedData.initialOccurrences.map((e) => e.toJson()).toList()));
+  buffer.write(generateInsert('events', SeedData.initialEvents.map((e) => e.toJson()).toList()));
+  buffer.write(generateInsert('tasks', SeedData.initialTasks.map((e) => e.toJson()).toList()));
+  buffer.write(generateInsert('inventory_requests', SeedData.initialInventoryRequests.map((e) => e.toJson()).toList()));
+  buffer.write(generateInsert('tools', SeedData.initialTools.map((e) => e.toJson()).toList()));
+  buffer.write(generateInsert('seed_inventory', SeedData.initialPlants.map((e) => e.toJson()).toList()));
+  
+  buffer.write(generateInsert('plot_cycles', _initialPlotCycles.map((e) => e.toJson()).cast<Map<String, dynamic>>().toList()));
+  buffer.write(generateInsert('recurring_activities', _initialActivities.map((e) => e.toJson()).cast<Map<String, dynamic>>().toList()));
+  buffer.write(generateInsert('forum_messages', _initialForumMessages.map((e) => e.toJson()).cast<Map<String, dynamic>>().toList()));
+  buffer.write(generateInsert('notifications', _initialStaticNotifications.map((e) => e.toJson()).cast<Map<String, dynamic>>().toList()));
+  
+  // Ensure supabase directory exists
+  final dir = Directory('supabase');
+  if (!dir.existsSync()) {
+    dir.createSync();
+  }
+  File('supabase/seed.sql').writeAsStringSync(buffer.toString());
+  print('Seed generated successfully!');
+}
