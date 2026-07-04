@@ -649,9 +649,8 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
     if (_titleController.text.trim().isEmpty) return;
 
     final newEvent = SharedEvent(
-      id:
-          widget.initialEvent?.id ??
-          'evt_${DateTime.now().millisecondsSinceEpoch}',
+      id: widget.initialEvent?.id ?? 'evt_${DateTime.now().millisecondsSinceEpoch}',
+      gardenId: widget.initialEvent?.gardenId ?? 'g1',
       title: _titleController.text.trim(),
       date: DateFormat('yyyy-MM-dd').format(_date),
       time:

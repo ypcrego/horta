@@ -1,0 +1,307 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'event.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$SharedEvent {
+
+ String get id; String get gardenId; String get title; String get date; String get time; String get location; int get capacity; int get confirmed; List<String> get confirmedVolunteers; EventType get type; String get description;
+/// Create a copy of SharedEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SharedEventCopyWith<SharedEvent> get copyWith => _$SharedEventCopyWithImpl<SharedEvent>(this as SharedEvent, _$identity);
+
+  /// Serializes this SharedEvent to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SharedEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.date, date) || other.date == date)&&(identical(other.time, time) || other.time == time)&&(identical(other.location, location) || other.location == location)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.confirmed, confirmed) || other.confirmed == confirmed)&&const DeepCollectionEquality().equals(other.confirmedVolunteers, confirmedVolunteers)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,gardenId,title,date,time,location,capacity,confirmed,const DeepCollectionEquality().hash(confirmedVolunteers),type,description);
+
+@override
+String toString() {
+  return 'SharedEvent(id: $id, gardenId: $gardenId, title: $title, date: $date, time: $time, location: $location, capacity: $capacity, confirmed: $confirmed, confirmedVolunteers: $confirmedVolunteers, type: $type, description: $description)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SharedEventCopyWith<$Res>  {
+  factory $SharedEventCopyWith(SharedEvent value, $Res Function(SharedEvent) _then) = _$SharedEventCopyWithImpl;
+@useResult
+$Res call({
+ String id, String gardenId, String title, String date, String time, String location, int capacity, int confirmed, List<String> confirmedVolunteers, EventType type, String description
+});
+
+
+
+
+}
+/// @nodoc
+class _$SharedEventCopyWithImpl<$Res>
+    implements $SharedEventCopyWith<$Res> {
+  _$SharedEventCopyWithImpl(this._self, this._then);
+
+  final SharedEvent _self;
+  final $Res Function(SharedEvent) _then;
+
+/// Create a copy of SharedEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? date = null,Object? time = null,Object? location = null,Object? capacity = null,Object? confirmed = null,Object? confirmedVolunteers = null,Object? type = null,Object? description = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,time: null == time ? _self.time : time // ignore: cast_nullable_to_non_nullable
+as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String,capacity: null == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
+as int,confirmed: null == confirmed ? _self.confirmed : confirmed // ignore: cast_nullable_to_non_nullable
+as int,confirmedVolunteers: null == confirmedVolunteers ? _self.confirmedVolunteers : confirmedVolunteers // ignore: cast_nullable_to_non_nullable
+as List<String>,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as EventType,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SharedEvent].
+extension SharedEventPatterns on SharedEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SharedEvent value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SharedEvent() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SharedEvent value)  $default,){
+final _that = this;
+switch (_that) {
+case _SharedEvent():
+return $default(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SharedEvent value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SharedEvent() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String date,  String time,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String description)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SharedEvent() when $default != null:
+return $default(_that.id,_that.gardenId,_that.title,_that.date,_that.time,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String date,  String time,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String description)  $default,) {final _that = this;
+switch (_that) {
+case _SharedEvent():
+return $default(_that.id,_that.gardenId,_that.title,_that.date,_that.time,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String date,  String time,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String description)?  $default,) {final _that = this;
+switch (_that) {
+case _SharedEvent() when $default != null:
+return $default(_that.id,_that.gardenId,_that.title,_that.date,_that.time,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SharedEvent implements SharedEvent {
+  const _SharedEvent({required this.id, required this.gardenId, required this.title, required this.date, required this.time, required this.location, required this.capacity, required this.confirmed, required final  List<String> confirmedVolunteers, required this.type, required this.description}): _confirmedVolunteers = confirmedVolunteers;
+  factory _SharedEvent.fromJson(Map<String, dynamic> json) => _$SharedEventFromJson(json);
+
+@override final  String id;
+@override final  String gardenId;
+@override final  String title;
+@override final  String date;
+@override final  String time;
+@override final  String location;
+@override final  int capacity;
+@override final  int confirmed;
+ final  List<String> _confirmedVolunteers;
+@override List<String> get confirmedVolunteers {
+  if (_confirmedVolunteers is EqualUnmodifiableListView) return _confirmedVolunteers;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_confirmedVolunteers);
+}
+
+@override final  EventType type;
+@override final  String description;
+
+/// Create a copy of SharedEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SharedEventCopyWith<_SharedEvent> get copyWith => __$SharedEventCopyWithImpl<_SharedEvent>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SharedEventToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharedEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.date, date) || other.date == date)&&(identical(other.time, time) || other.time == time)&&(identical(other.location, location) || other.location == location)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.confirmed, confirmed) || other.confirmed == confirmed)&&const DeepCollectionEquality().equals(other._confirmedVolunteers, _confirmedVolunteers)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,gardenId,title,date,time,location,capacity,confirmed,const DeepCollectionEquality().hash(_confirmedVolunteers),type,description);
+
+@override
+String toString() {
+  return 'SharedEvent(id: $id, gardenId: $gardenId, title: $title, date: $date, time: $time, location: $location, capacity: $capacity, confirmed: $confirmed, confirmedVolunteers: $confirmedVolunteers, type: $type, description: $description)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SharedEventCopyWith<$Res> implements $SharedEventCopyWith<$Res> {
+  factory _$SharedEventCopyWith(_SharedEvent value, $Res Function(_SharedEvent) _then) = __$SharedEventCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String gardenId, String title, String date, String time, String location, int capacity, int confirmed, List<String> confirmedVolunteers, EventType type, String description
+});
+
+
+
+
+}
+/// @nodoc
+class __$SharedEventCopyWithImpl<$Res>
+    implements _$SharedEventCopyWith<$Res> {
+  __$SharedEventCopyWithImpl(this._self, this._then);
+
+  final _SharedEvent _self;
+  final $Res Function(_SharedEvent) _then;
+
+/// Create a copy of SharedEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? date = null,Object? time = null,Object? location = null,Object? capacity = null,Object? confirmed = null,Object? confirmedVolunteers = null,Object? type = null,Object? description = null,}) {
+  return _then(_SharedEvent(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,time: null == time ? _self.time : time // ignore: cast_nullable_to_non_nullable
+as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String,capacity: null == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
+as int,confirmed: null == confirmed ? _self.confirmed : confirmed // ignore: cast_nullable_to_non_nullable
+as int,confirmedVolunteers: null == confirmedVolunteers ? _self._confirmedVolunteers : confirmedVolunteers // ignore: cast_nullable_to_non_nullable
+as List<String>,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as EventType,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

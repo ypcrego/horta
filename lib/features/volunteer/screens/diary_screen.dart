@@ -126,6 +126,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                   id:
                       entry?.id ??
                       DateTime.now().millisecondsSinceEpoch.toString(),
+                  gardenId: entry?.gardenId ?? 'g1',
                   plotNumber: plotNumber,
                   activity: activity,
                   observations: observations,

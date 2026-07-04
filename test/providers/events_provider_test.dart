@@ -16,6 +16,7 @@ void main() {
     // Test add
     const newEvent = SharedEvent(
       id: 'test_event_1',
+      gardenId: 'g1',
       title: 'Test Event',
       type: EventType.plantio,
       date: '2026-10-10',

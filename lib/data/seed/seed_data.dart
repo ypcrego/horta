@@ -10,6 +10,7 @@ class SeedData {
   static const List<DiaryEntry> initialDiaryEntries = [
     DiaryEntry(
       id: "d1",
+      gardenId: "g1",
       plotNumber: "3",
       activity: ActivityType.irrigacao,
       observations:
@@ -19,6 +20,7 @@ class SeedData {
     ),
     DiaryEntry(
       id: "d2",
+      gardenId: "g1",
       plotNumber: "5",
       activity: ActivityType.colheita,
       observations:
@@ -28,6 +30,7 @@ class SeedData {
     ),
     DiaryEntry(
       id: "d3",
+      gardenId: "g1",
       plotNumber: "7",
       activity: ActivityType.poda,
       observations:
@@ -81,6 +84,7 @@ class SeedData {
   static const List<SharedEvent> initialEvents = [
     SharedEvent(
       id: "e1",
+      gardenId: "g1",
       title: "Mutirão de Plantio",
       date: "2026-06-14",
       time: "09:00",
@@ -93,6 +97,7 @@ class SeedData {
     ),
     SharedEvent(
       id: "e2",
+      gardenId: "g1",
       title: "Oficina de Compostagem",
       date: "2026-06-17",
       time: "14:00",
@@ -105,6 +110,7 @@ class SeedData {
     ),
     SharedEvent(
       id: "e3",
+      gardenId: "g1",
       title: "Colheita Coletiva",
       date: "2026-06-20",
       time: "08:00",
@@ -117,6 +123,7 @@ class SeedData {
     ),
     SharedEvent(
       id: "e4",
+      gardenId: "g1",
       title: "Reunião de Planejamento",
       date: "2026-06-25",
       time: "18:00",
@@ -129,6 +136,7 @@ class SeedData {
     ),
     SharedEvent(
       id: "e5",
+      gardenId: "g1",
       title: "Manutenção das Ferramentas",
       date: "2026-07-02",
       time: "09:00",
@@ -141,6 +149,7 @@ class SeedData {
     ),
     SharedEvent(
       id: "e6",
+      gardenId: "g1",
       title: "Plantio de Mudas de Inverno",
       date: "2026-07-08",
       time: "08:30",
