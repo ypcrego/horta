@@ -1,39 +1,21 @@
-class ForumMessage {
-  final String id;
-  final String author;
-  final String content;
-  final String timestamp;
-  final int likes;
-  final int replies;
-  final bool isLiked;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  const ForumMessage({
-    required this.id,
-    required this.author,
-    required this.content,
-    required this.timestamp,
-    required this.likes,
-    required this.replies,
-    this.isLiked = false,
-  });
+part 'forum_message.freezed.dart';
+part 'forum_message.g.dart';
 
-  ForumMessage copyWith({
-    String? id,
-    String? author,
-    String? content,
-    String? timestamp,
-    int? likes,
-    int? replies,
-    bool? isLiked,
-  }) {
-    return ForumMessage(
-      id: id ?? this.id,
-      author: author ?? this.author,
-      content: content ?? this.content,
-      timestamp: timestamp ?? this.timestamp,
-      likes: likes ?? this.likes,
-      replies: replies ?? this.replies,
-      isLiked: isLiked ?? this.isLiked,
-    );
-  }
+@freezed
+sealed class ForumMessage with _$ForumMessage {
+  const factory ForumMessage({
+    required String id,
+    required String gardenId,
+    required String author,
+    required String content,
+    required String timestamp,
+    required int likes,
+    required int replies,
+    @Default(false) bool isLiked,
+  }) = _ForumMessage;
+
+  factory ForumMessage.fromJson(Map<String, dynamic> json) =>
+      _$ForumMessageFromJson(json);
 }

@@ -10,6 +10,7 @@ class Forum extends _$Forum {
     return [
       const ForumMessage(
         id: '1',
+        gardenId: 'mock_garden_1',
         author: 'Maria Santos',
         content:
             'Pessoal, alguém tem dicas para controlar pulgões naturalmente? Estou tendo problemas no canteiro de alfaces.',
@@ -20,6 +21,7 @@ class Forum extends _$Forum {
       ),
       const ForumMessage(
         id: '2',
+        gardenId: 'mock_garden_1',
         author: 'Carlos Mendes',
         content:
             'Ótima colheita de tomates hoje! Conseguimos 8kg. Obrigado a todos que ajudaram no cuidado! 🍅',
@@ -30,6 +32,7 @@ class Forum extends _$Forum {
       ),
       const ForumMessage(
         id: '3',
+        gardenId: 'mock_garden_1',
         author: 'Ana Lima',
         content:
             'Lembrete: Amanhã tem oficina de compostagem às 14h. Não percam!',
@@ -40,6 +43,7 @@ class Forum extends _$Forum {
       ),
       const ForumMessage(
         id: '4',
+        gardenId: 'mock_garden_1',
         author: 'Pedro Costa',
         content:
             'Alguém sabe quando é a próxima entrega de adubo orgânico? Preciso programar a adubação.',
@@ -50,6 +54,7 @@ class Forum extends _$Forum {
       ),
       const ForumMessage(
         id: '5',
+        gardenId: 'mock_garden_1',
         author: 'João Silva',
         content:
             'Terminei de instalar o novo sistema de irrigação no canteiro 3. Agora está automatizado!',
@@ -64,6 +69,7 @@ class Forum extends _$Forum {
   void addMessage(String content, String author) {
     final newMessage = ForumMessage(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
+      gardenId: 'mock_garden_1',
       author: author,
       content: content,
       timestamp: 'Agora',

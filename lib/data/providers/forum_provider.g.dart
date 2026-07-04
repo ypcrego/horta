@@ -40,7 +40,7 @@ final class ForumProvider extends $NotifierProvider<Forum, List<ForumMessage>> {
   }
 }
 
-String _$forumHash() => r'1316df4a52bf27e3de275e1078566101cf476445';
+String _$forumHash() => r'ebec094cb0940f2f97bbd66b03d5c1ac2d10c088';
 
 abstract class _$Forum extends $Notifier<List<ForumMessage>> {
   List<ForumMessage> build();
