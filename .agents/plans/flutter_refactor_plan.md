@@ -26,11 +26,12 @@ This plan outlines the strict, incremental implementation steps required to migr
 
 **Implementation Steps:**
 1. Migrate all models to use the `freezed` package for immutability alongside `json_serializable`.
-2. Annotate the classes with `@freezed` and `@JsonSerializable(fieldRename: FieldRename.snake)`.
-3. Map Dart enums to Postgres using `@JsonEnum(fieldRename: FieldRename.snake)`.
-4. Add `final String gardenId;` to the fields of each applicable model.
-5. **CRITICAL:** Do NOT make `id` fields nullable. Keep them as `String` (non-nullable). Ensure the `uuid` package is used to generate UUIDs client-side (e.g., `Uuid().v4()`) when instantiating new records to maintain strict null-safety across the UI layer.
-6. Run `dart run build_runner build -d` to generate the `.freezed.dart` and `.g.dart` files.
+2. **Freezed V3 Pattern:** Define all models as `sealed class` (e.g., `sealed class Event with _$Event`).
+3. **JSON Serialization:** Do not add `@JsonSerializable` to the classes; `fieldRename: FieldRename.snake` is configured globally in `build.yaml`.
+4. Map Dart enums to Postgres using `@JsonEnum(fieldRename: FieldRename.snake)`.
+5. Add `final String gardenId;` to the fields of each applicable model.
+6. **CRITICAL:** Do NOT make `id` fields nullable. Keep them as `String` (non-nullable). Ensure the `uuid` package is used to generate UUIDs client-side (e.g., `Uuid().v4()`) when instantiating new records to maintain strict null-safety across the UI layer.
+7. Run `dart run build_runner build -d` to generate the `.freezed.dart` and `.g.dart` files.
 
 ## Phase 2: Data Seeding & Migration
 
