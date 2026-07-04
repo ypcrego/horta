@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../data/models/event.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
@@ -51,9 +52,7 @@ class _CoordinatorEventsScreenState
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => _EventFormModal(
-        initialEvent: event,
-      ),
+      builder: (context) => _EventFormModal(initialEvent: event),
     );
   }
 
@@ -112,7 +111,7 @@ class _CoordinatorEventsScreenState
         : null;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CustomAppBar(
         title: const Text('Eventos e Mutirões'),
         actions: [
           IconButton(
@@ -244,9 +243,14 @@ class _CoordinatorEventsScreenState
                                           if (evIdx == 2) {
                                             return Text(
                                               '+${dayEvents.length - 2}',
-                                              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme
-                                                    .colorScheme
-                                                    .onSurfaceVariant,),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelSmall
+                                                  ?.copyWith(
+                                                    color: theme
+                                                        .colorScheme
+                                                        .onSurfaceVariant,
+                                                  ),
                                               textAlign: TextAlign.center,
                                             );
                                           }
@@ -274,9 +278,15 @@ class _CoordinatorEventsScreenState
                                           ),
                                           child: Text(
                                             ev.title,
-                                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: conf.color,
-                                              fontWeight: FontWeight.bold,
-                                              overflow: TextOverflow.ellipsis,),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .labelSmall
+                                                ?.copyWith(
+                                                  color: conf.color,
+                                                  fontWeight: FontWeight.bold,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
                                             maxLines: 1,
                                           ),
                                         );
@@ -327,7 +337,10 @@ class _CoordinatorEventsScreenState
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline, size: 20),
+                                icon: const Icon(
+                                  Icons.delete_outline,
+                                  size: 20,
+                                ),
                                 onPressed: () =>
                                     _confirmDelete(resolvedSelected),
                                 color: theme.colorScheme.error,
@@ -469,13 +482,19 @@ class _CoordinatorEventsScreenState
                                     'MMM',
                                     'pt_BR',
                                   ).format(date).toUpperCase(),
-                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme.colorScheme.onPrimary,
-                                    fontWeight: FontWeight.w500,),
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(
+                                        color: theme.colorScheme.onPrimary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                 ),
                                 Text(
                                   date.day.toString(),
-                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(color: theme.colorScheme.onPrimary,
-                                    fontWeight: FontWeight.bold,),
+                                  style: Theme.of(context).textTheme.titleLarge
+                                      ?.copyWith(
+                                        color: theme.colorScheme.onPrimary,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                 ),
                               ],
                             ),
@@ -518,8 +537,13 @@ class _CoordinatorEventsScreenState
                                       ),
                                       child: Text(
                                         typeConf.label,
-                                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: typeConf.color,
-                                          fontWeight: FontWeight.w600,),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              color: typeConf.color,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                       ),
                                     ),
                                     const SizedBox(width: 8),
@@ -549,7 +573,10 @@ class _CoordinatorEventsScreenState
                               ),
                               const SizedBox(height: 8),
                               IconButton(
-                                icon: const Icon(Icons.delete_outline, size: 18),
+                                icon: const Icon(
+                                  Icons.delete_outline,
+                                  size: 18,
+                                ),
                                 onPressed: () => _confirmDelete(e),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),

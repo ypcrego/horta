@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:horta_app/data/providers/auth_provider.dart';
+import 'package:horta_app/shared/widgets/custom_app_bar.dart';
 import 'package:horta_app/data/providers/gamification_provider.dart';
 import 'package:horta_app/data/providers/tasks_provider.dart';
 import 'package:horta_app/data/providers/occurrences_provider.dart';
@@ -20,18 +20,12 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
-      appBar: AppBar(
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        title: const Text(
-          'Meu Perfil',
-          style: TextStyle(fontWeight: FontWeight.w600),
-        ),
-        centerTitle: false,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
-        ),
+      appBar: CustomAppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        actions: [
+          IconButton(icon: const Icon(Icons.settings), onPressed: () {}),
+        ],
       ),
       body: const SingleChildScrollView(
         child: Column(
@@ -84,8 +78,10 @@ class _ProfileHeader extends ConsumerWidget {
             backgroundColor: Colors.white.withValues(alpha: 0.2),
             child: Text(
               userName.split(' ').map((e) => e[0]).take(2).join(),
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold,
-                color: Colors.white,),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
           ),
           const SizedBox(width: 16),
@@ -95,22 +91,23 @@ class _ProfileHeader extends ConsumerWidget {
               children: [
                 Text(
                   userName,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold,
-                    color: Colors.white,),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
                 Text(
                   gamification.title,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500,
-                    color: const Color(0xFFFDE68A),), // amber-200
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFFFDE68A),
+                  ), // amber-200
                 ),
               ],
             ),
           ),
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
@@ -119,16 +116,20 @@ class _ProfileHeader extends ConsumerWidget {
               children: [
                 Text(
                   '${gamification.xp}',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
                     color: const Color(0xFFFCD34D),
-                    height: 1.0,), // amber-300
+                    height: 1.0,
+                  ), // amber-300
                 ),
                 const SizedBox(height: 2),
                 Text(
                   'PONTOS XP',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
                     color: Colors.white70,
-                    letterSpacing: 1.0,),
+                    letterSpacing: 1.0,
+                  ),
                 ),
               ],
             ),
@@ -152,9 +153,15 @@ class _StatsGrid extends ConsumerWidget {
     final events = ref.watch(eventsProvider);
 
     final myTasks = tasks.where((t) => t.volunteer == userName).toList();
-    final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).toList();
-    final myOccurrences = occurrences.where((o) => o.author == userName).toList();
-    final myEvents = events.where((e) => e.confirmedVolunteers.contains(userName)).toList();
+    final doneTasks = myTasks
+        .where((t) => t.status == TaskStatus.done)
+        .toList();
+    final myOccurrences = occurrences
+        .where((o) => o.author == userName)
+        .toList();
+    final myEvents = events
+        .where((e) => e.confirmedVolunteers.contains(userName))
+        .toList();
 
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -175,7 +182,9 @@ class _StatsGrid extends ConsumerWidget {
               child: _StatCard(
                 value: '${doneTasks.length}',
                 label: 'Concluídas',
-                valueColor: isDark ? AppColors.darkPrimary : AppColors.lightPrimary,
+                valueColor: isDark
+                    ? AppColors.darkPrimary
+                    : AppColors.lightPrimary,
               ),
             ),
           ],
@@ -214,7 +223,9 @@ class _CompletionRateSection extends ConsumerWidget {
     final tasks = ref.watch(tasksProvider);
 
     final myTasks = tasks.where((t) => t.volunteer == userName).toList();
-    final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).toList();
+    final doneTasks = myTasks
+        .where((t) => t.status == TaskStatus.done)
+        .toList();
     final theme = Theme.of(context);
 
     return _SectionCard(
@@ -231,7 +242,9 @@ class _CompletionRateSection extends ConsumerWidget {
               const SizedBox(width: 8),
               Text(
                 'Taxa de conclusão de tarefas',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600,),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -241,12 +254,16 @@ class _CompletionRateSection extends ConsumerWidget {
             children: [
               Text(
                 '${doneTasks.length} de ${myTasks.length} tarefas',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
               Text(
                 '${gamification.completionRate}%',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -290,15 +307,13 @@ class _BadgesSection extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.emoji_events,
-                size: 20,
-                color: Colors.amber,
-              ),
+              const Icon(Icons.emoji_events, size: 20, color: Colors.amber),
               const SizedBox(width: 8),
               Text(
                 'Conquistas',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600,),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -307,9 +322,7 @@ class _BadgesSection extends ConsumerWidget {
             spacing: 8,
             runSpacing: 8,
             children: gamification.badges
-                .map(
-                  (b) => _BadgeChip(badge: b, isDark: isDark),
-                )
+                .map((b) => _BadgeChip(badge: b, isDark: isDark))
                 .toList(),
           ),
         ],
@@ -326,7 +339,9 @@ class _UpcomingEventsSection extends ConsumerWidget {
     final user = ref.watch(authProvider);
     final userName = user?.name ?? 'João Silva';
     final events = ref.watch(eventsProvider);
-    final upcomingEvents = events.where((e) => e.confirmedVolunteers.contains(userName)).toList();
+    final upcomingEvents = events
+        .where((e) => e.confirmedVolunteers.contains(userName))
+        .toList();
     final theme = Theme.of(context);
 
     return _SectionCard(
@@ -343,21 +358,22 @@ class _UpcomingEventsSection extends ConsumerWidget {
               const SizedBox(width: 8),
               Text(
                 'Meus Eventos',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600,),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   '${upcomingEvents.length} próximos',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onPrimaryContainer,),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onPrimaryContainer,
+                  ),
                 ),
               ),
             ],
@@ -366,7 +382,9 @@ class _UpcomingEventsSection extends ConsumerWidget {
           if (upcomingEvents.isEmpty)
             Text(
               'Nenhum evento confirmado ainda.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             )
           else
             ...upcomingEvents.take(3).map((e) => _EventTile(event: e)),
@@ -396,37 +414,32 @@ class _ActiveOccurrencesSection extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.warning,
-                size: 20,
-                color: Colors.amber,
-              ),
+              const Icon(Icons.warning, size: 20, color: Colors.amber),
               const SizedBox(width: 8),
               Text(
                 'Ocorrências em Aberto',
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600,),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: Colors.red.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   'Abertas',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.red,),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.red),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          ...activeOcc.map(
-            (o) => _OccurrenceTile(occurrence: o),
-          ),
+          ...activeOcc.map((o) => _OccurrenceTile(occurrence: o)),
         ],
       ),
     );
@@ -481,7 +494,8 @@ class _TaskHistorySection extends ConsumerWidget {
                 ),
                 title: Text(
                   t.title,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: t.status == TaskStatus.done
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: t.status == TaskStatus.done
                         ? FontWeight.normal
                         : FontWeight.w500,
                     decoration: t.status == TaskStatus.done
@@ -489,7 +503,8 @@ class _TaskHistorySection extends ConsumerWidget {
                         : null,
                     color: t.status == TaskStatus.done
                         ? theme.colorScheme.onSurfaceVariant
-                        : null,),
+                        : null,
+                  ),
                 ),
                 subtitle: Text(
                   '${t.plot} · vence ${t.dueDate}',
@@ -501,7 +516,9 @@ class _TaskHistorySection extends ConsumerWidget {
                       : t.status == TaskStatus.inProgress
                       ? 'Em andamento'
                       : 'A fazer',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),
@@ -520,7 +537,9 @@ class _OccurrenceHistorySection extends ConsumerWidget {
     final user = ref.watch(authProvider);
     final userName = user?.name ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider);
-    final myOccurrences = occurrences.where((o) => o.author == userName).toList();
+    final myOccurrences = occurrences
+        .where((o) => o.author == userName)
+        .toList();
     final theme = Theme.of(context);
 
     if (myOccurrences.isEmpty) return const SizedBox.shrink();
@@ -530,18 +549,13 @@ class _OccurrenceHistorySection extends ConsumerWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: theme.colorScheme.outlineVariant,
-        ),
+        side: BorderSide(color: theme.colorScheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
       child: Theme(
         data: theme.copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
-          leading: const Icon(
-            Icons.access_time,
-            color: Colors.grey,
-          ),
+          leading: const Icon(Icons.access_time, color: Colors.grey),
           title: Text(
             'Ocorrências Registradas (${myOccurrences.length})',
             style: const TextStyle(fontWeight: FontWeight.w600),
@@ -561,7 +575,9 @@ class _OccurrenceHistorySection extends ConsumerWidget {
                 ),
                 title: Text(
                   '${o.type.name.toUpperCase()} — Canteiro ${o.plot}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500,),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -573,7 +589,9 @@ class _OccurrenceHistorySection extends ConsumerWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${o.date} · ${o.resolved ? 'Resolvida' : 'Em aberto'}',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -609,13 +627,17 @@ class _StatCard extends StatelessWidget {
         children: [
           Text(
             value,
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold,
-              color: valueColor ?? theme.colorScheme.onSurface,),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: valueColor ?? theme.colorScheme.onSurface,
+            ),
           ),
           const SizedBox(height: 4),
           Text(
             label,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -682,7 +704,10 @@ class _BadgeChip extends StatelessWidget {
       ),
       child: Text(
         badge.label,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: fg, fontWeight: FontWeight.w500),
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: fg,
+          fontWeight: FontWeight.w500,
+        ),
       ),
     );
   }
@@ -718,13 +743,17 @@ class _EventTile extends StatelessWidget {
               children: [
                 Text(
                   month,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white70),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelSmall?.copyWith(color: Colors.white70),
                 ),
                 Text(
                   day,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
                     color: Colors.white,
-                    height: 1.0,),
+                    height: 1.0,
+                  ),
                 ),
               ],
             ),
@@ -736,11 +765,15 @@ class _EventTile extends StatelessWidget {
               children: [
                 Text(
                   event.title,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500,),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 Text(
                   '${event.time} · ${event.location}',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -786,19 +819,25 @@ class _OccurrenceTile extends StatelessWidget {
               children: [
                 Text(
                   '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plot}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500,),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   occurrence.description,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
                 Text(
                   occurrence.date,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

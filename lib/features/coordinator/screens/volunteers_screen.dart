@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/providers/volunteers_provider.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
-
+import '../../../shared/widgets/custom_app_bar.dart';
 
 enum _SortKey { totalHours, monthHours, events, name }
 
@@ -57,7 +57,7 @@ class _CoordinatorVolunteersScreenState
     final totalTasks = volunteers.fold<int>(0, (sum, v) => sum + v.tasks);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Voluntários')),
+      appBar: const CustomAppBar(title: Text('Voluntários')),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -138,7 +138,9 @@ class _CoordinatorVolunteersScreenState
                       children: [
                         Text(
                           'Ordenar: ',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodySmall?.copyWith(color: Colors.grey),
                         ),
                         const SizedBox(width: 8),
                         _buildSortBtn(
@@ -202,12 +204,16 @@ class _CoordinatorVolunteersScreenState
             children: [
               Text(
                 value,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold,),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
                 label,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -242,9 +248,11 @@ class _CoordinatorVolunteersScreenState
           children: [
             Text(
               label,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: isActive
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: isActive
                     ? theme.colorScheme.onPrimary
-                    : theme.colorScheme.onSurface,),
+                    : theme.colorScheme.onSurface,
+              ),
             ),
             if (isActive) ...[
               const SizedBox(width: 4),
@@ -335,17 +343,27 @@ class _CoordinatorVolunteersScreenState
                               children: [
                                 Text(
                                   vol.name,
-                                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,),
+                                  style: Theme.of(context).textTheme.bodyLarge
+                                      ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   '${vol.role} • desde ${vol.joinDate}',
-                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
+                                      ),
                                 ),
                                 if (vol.email.isNotEmpty)
                                   Text(
                                     vol.email,
-                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                                    style: Theme.of(context).textTheme.bodySmall
+                                        ?.copyWith(
+                                          color: theme
+                                              .colorScheme
+                                              .onSurfaceVariant,
+                                        ),
                                   ),
                               ],
                             ),
@@ -356,10 +374,7 @@ class _CoordinatorVolunteersScreenState
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               PopupMenuButton<String>(
-                                icon: const Icon(
-                                  Icons.more_vert,
-                                  size: 20,
-                                ),
+                                icon: const Icon(Icons.more_vert, size: 20),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(
                                   minWidth: 32,
@@ -431,11 +446,15 @@ class _CoordinatorVolunteersScreenState
                         children: [
                           Text(
                             'Horas totais',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
                           ),
                           Text(
                             '${vol.totalHours}h',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                         ],
                       ),
@@ -445,11 +464,15 @@ class _CoordinatorVolunteersScreenState
                         children: [
                           Text(
                             'Participação este mês',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
                           ),
                           Text(
                             '${vol.monthHours}h / ${vol.monthTarget}h',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                         ],
                       ),
@@ -520,7 +543,9 @@ class _CoordinatorVolunteersScreenState
                       const SizedBox(width: 8),
                       Text(
                         'Atividade Recente',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
@@ -528,7 +553,9 @@ class _CoordinatorVolunteersScreenState
                   if (vol.recentActivity.isEmpty)
                     Text(
                       'Nenhuma atividade registrada ainda.',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                     )
                   else
                     ...vol.recentActivity.map(
@@ -541,7 +568,8 @@ class _CoordinatorVolunteersScreenState
                               width: 45,
                               child: Text(
                                 a.date,
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey,),
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: Colors.grey),
                               ),
                             ),
                             Expanded(
@@ -568,7 +596,12 @@ class _CoordinatorVolunteersScreenState
       children: [
         Icon(icon, size: 12, color: Colors.grey),
         const SizedBox(width: 4),
-        Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey)),
+        Text(
+          text,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: Colors.grey),
+        ),
       ],
     );
   }
@@ -587,8 +620,10 @@ class _CoordinatorVolunteersScreenState
           const SizedBox(width: 4),
           Text(
             badge.label,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: badge.textColor,
-              fontWeight: FontWeight.bold,),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: badge.textColor,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ],
       ),
@@ -618,7 +653,8 @@ class _CoordinatorVolunteersScreenState
       context: context,
       builder: (context) => const ConfirmDialog(
         title: 'Remover voluntário?',
-        content: 'O histórico de participação também será removido. Esta ação não pode ser desfeita.',
+        content:
+            'O histórico de participação também será removido. Esta ação não pode ser desfeita.',
         confirmText: 'Remover',
         isDestructive: true,
         icon: Icons.delete_outline,

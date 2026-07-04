@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:horta_app/shared/widgets/more_menu_sheet.dart';
+import 'package:horta_app/shared/widgets/theme_toggle_button.dart';
 
 class CoordinatorShell extends StatelessWidget {
   const CoordinatorShell({super.key, required this.navigationShell});
@@ -22,60 +24,64 @@ class CoordinatorShell extends StatelessWidget {
   void _showMoreBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.inventory_2),
-              title: const Text('Inventário'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/coordinator/inventory');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.repeat),
-              title: const Text('Recorrentes'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/coordinator/recurring');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.people),
-              title: const Text('Voluntários'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/coordinator/volunteers');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.grass),
-              title: const Text('Botânico'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/coordinator/botanical');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.notifications),
-              title: const Text('Alertas'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/coordinator/notifications');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.manage_accounts),
-              title: const Text('Usuários'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/coordinator/users');
-              },
-            ),
-          ],
-        ),
+      isScrollControlled: true,
+      builder: (context) => MoreMenuBottomSheet(
+        items: [
+          MoreMenuItem(
+            icon: Icons.inventory_2,
+            title: 'Inventário',
+            subtitle: 'Gestão de materiais',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/coordinator/inventory');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.repeat,
+            title: 'Recorrentes',
+            subtitle: 'Tarefas automáticas',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/coordinator/recurring');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.people,
+            title: 'Voluntários',
+            subtitle: 'Lista de membros',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/coordinator/volunteers');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.grass,
+            title: 'Botânico',
+            subtitle: 'Espécies e canteiros',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/coordinator/botanical');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.notifications,
+            title: 'Alertas',
+            subtitle: 'Notificações do sistema',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/coordinator/notifications');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.manage_accounts,
+            title: 'Usuários',
+            subtitle: 'Gestão de acessos',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/coordinator/users');
+            },
+          ),
+        ],
       ),
     );
   }
@@ -84,6 +90,7 @@ class CoordinatorShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
+      floatingActionButton: const ThemeToggleButton(),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => _onTap(context, index),

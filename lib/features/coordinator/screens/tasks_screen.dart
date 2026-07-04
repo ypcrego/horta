@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/models/task.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/tasks_provider.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/status_badge.dart';
@@ -21,10 +22,7 @@ class _CoordinatorTasksScreenState
   String _searchQuery = '';
   String _selectedVolunteer = 'Todos';
 
-  static const _volunteers = [
-    'Todos',
-    ...SeedVolunteers.names,
-  ];
+  static const _volunteers = ['Todos', ...SeedVolunteers.names];
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +50,7 @@ class _CoordinatorTasksScreenState
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CustomAppBar(
           title: const Text('Gestão de Tarefas'),
           actions: [
             IconButton(
@@ -150,9 +148,7 @@ class _CoordinatorTasksScreenState
 class _TaskListTab extends StatefulWidget {
   final List<SharedTask> tasks;
 
-  const _TaskListTab({
-    required this.tasks,
-  });
+  const _TaskListTab({required this.tasks});
 
   @override
   State<_TaskListTab> createState() => _TaskListTabState();
@@ -244,7 +240,9 @@ class _TaskCard extends ConsumerWidget {
       secondaryBackground: secondaryBackground,
       confirmDismiss: (direction) async {
         void updateStatus(TaskStatus newStatus) {
-          ref.read(tasksProvider.notifier).updateTask(task.copyWith(status: newStatus));
+          ref
+              .read(tasksProvider.notifier)
+              .updateTask(task.copyWith(status: newStatus));
         }
 
         if (task.status == TaskStatus.todo) {
@@ -322,7 +320,9 @@ class _TaskCard extends ConsumerWidget {
                       foregroundColor: theme.colorScheme.onPrimaryContainer,
                       child: Text(
                         initials,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold,),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -457,7 +457,11 @@ class _TaskCard extends ConsumerWidget {
   }
 }
 
-void _confirmDelete(BuildContext context, WidgetRef ref, SharedTask task) async {
+void _confirmDelete(
+  BuildContext context,
+  WidgetRef ref,
+  SharedTask task,
+) async {
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (context) => const ConfirmDialog(

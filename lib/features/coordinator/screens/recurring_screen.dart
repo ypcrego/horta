@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/recurring_activity.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/recurring_provider.dart';
 import '../../../shared/widgets/detail_row.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
@@ -552,9 +553,12 @@ class _CoordinatorRecurringScreenState
                             ),
                             child: Text(
                               _getFrequencyLabel(activity.frequency),
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(
-                                  context,
-                                ).colorScheme.onPrimaryContainer,),
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onPrimaryContainer,
+                                  ),
                             ),
                           ),
                         ],
@@ -583,10 +587,7 @@ class _CoordinatorRecurringScreenState
                   value: activity.active ? 'Ativa' : 'Pausada',
                 ),
                 const SizedBox(height: 8),
-                DetailRow(
-                  label: 'Próxima vez',
-                  value: activity.nextOccurrence,
-                ),
+                DetailRow(label: 'Próxima vez', value: activity.nextOccurrence),
                 const SizedBox(height: 8),
                 DetailRow(label: 'Última vez', value: activity.lastDone),
                 const SizedBox(height: 16),
@@ -616,10 +617,12 @@ class _CoordinatorRecurringScreenState
                       ),
                       child: Text(
                         _getWeekdayLabel(d),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.bold,
                           color: isSelected
                               ? Theme.of(context).colorScheme.onPrimary
-                              : Theme.of(context).colorScheme.onSurfaceVariant,),
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     );
                   }).toList(),
@@ -671,7 +674,7 @@ class _CoordinatorRecurringScreenState
         : activities.where((a) => a.category == _filterCategory).toList();
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CustomAppBar(
         title: const Text('Recorrentes'),
         actions: [
           IconButton(
@@ -931,5 +934,3 @@ class _CoordinatorRecurringScreenState
     );
   }
 }
-
-

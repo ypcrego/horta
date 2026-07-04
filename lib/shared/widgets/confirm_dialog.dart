@@ -27,7 +27,9 @@ class ConfirmDialog extends StatelessWidget {
           ? Icon(
               icon,
               size: 32,
-              color: isDestructive ? theme.colorScheme.error : theme.colorScheme.onSurface,
+              color: isDestructive
+                  ? theme.colorScheme.error
+                  : theme.colorScheme.onSurface,
             )
           : null,
       title: Text(title),

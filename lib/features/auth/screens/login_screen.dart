@@ -177,10 +177,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             onChanged: (_) => setState(() => _error = null),
                             decoration: InputDecoration(
                               hintText: 'seu@email.com',
-                              prefixIcon: const Icon(
-                                Icons.mail,
-                                size: 20,
-                              ),
+                              prefixIcon: const Icon(Icons.mail, size: 20),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide: BorderSide(
@@ -215,10 +212,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             onChanged: (_) => setState(() => _error = null),
                             decoration: InputDecoration(
                               hintText: '••••••••',
-                              prefixIcon: const Icon(
-                                Icons.lock,
-                                size: 20,
-                              ),
+                              prefixIcon: const Icon(Icons.lock, size: 20),
                               suffixIcon: IconButton(
                                 icon: Icon(
                                   _showPassword
@@ -385,8 +379,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         radius: 16,
                                         child: Text(
                                           u.avatar,
-                                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white,
-                                            fontWeight: FontWeight.bold,),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall
+                                              ?.copyWith(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                         ),
                                       ),
                                       const SizedBox(width: 12),
@@ -432,8 +431,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                           isCoordinator
                                               ? 'Coordenador'
                                               : 'Voluntário',
-                                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: badgeTextColor,
-                                            fontWeight: FontWeight.w600,),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelSmall
+                                              ?.copyWith(
+                                                color: badgeTextColor,
+                                                fontWeight: FontWeight.w600,
+                                              ),
                                         ),
                                       ),
                                     ],

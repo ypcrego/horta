@@ -76,7 +76,7 @@ class KpiCard extends StatelessWidget {
                     size: 16,
                     color: isTrendPositive
                         ? theme.extension<AppColorsExtension>()?.success ??
-                            Colors.green
+                              Colors.green
                         : colorScheme.error,
                   ),
                   const SizedBox(width: 4),
@@ -86,7 +86,7 @@ class KpiCard extends StatelessWidget {
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: isTrendPositive
                             ? theme.extension<AppColorsExtension>()?.success ??
-                                Colors.green
+                                  Colors.green
                             : colorScheme.error,
                         fontWeight: FontWeight.w600,
                       ),

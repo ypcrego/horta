@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/tool.dart';
 import '../../../data/models/plant.dart';
 import '../../../data/models/inventory_request.dart';
@@ -28,9 +29,9 @@ class _CoordinatorInventoryScreenState
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Estoque e Materiais'),
-          bottom: const TabBar(
+        appBar: const CustomAppBar(
+          title: Text('Estoque e Materiais'),
+          bottom: TabBar(
             tabs: [
               Tab(text: 'Estoque'),
               Tab(text: 'Solicitações'),
@@ -211,7 +212,10 @@ class _CoordinatorInventoryScreenState
               const SizedBox(width: 8),
               FilledButton.icon(
                 icon: const Icon(Icons.add, size: 16),
-                label: Text('Novo Item', style: Theme.of(context).textTheme.bodySmall),
+                label: Text(
+                  'Novo Item',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),
@@ -250,12 +254,16 @@ class _CoordinatorInventoryScreenState
                             children: [
                               Text(
                                 item['name'],
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 '${item['category']} • ${item['location']}',
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
                               ),
                               const SizedBox(height: 8),
                               StatusBadge(
@@ -317,7 +325,8 @@ class _CoordinatorInventoryScreenState
                                 width: 28,
                                 child: Text(
                                   '${item['quantity']}',
-                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(fontWeight: FontWeight.bold),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -403,8 +412,10 @@ class _CoordinatorInventoryScreenState
                       ),
                       child: Text(
                         '$alerts',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.red,
-                          fontWeight: FontWeight.bold,),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: Colors.red,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ],
@@ -413,11 +424,15 @@ class _CoordinatorInventoryScreenState
               const SizedBox(height: 8),
               Text(
                 '$count',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold,),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
               Text(
                 title,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant,),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ],
@@ -512,7 +527,9 @@ class _CoordinatorInventoryScreenState
                     const SizedBox(width: 4),
                     Text(
                       'Solicitado: ${req.requestedAt}',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(color: Colors.grey),
                     ),
                   ],
                 ),
@@ -658,9 +675,7 @@ class _CoordinatorInventoryScreenState
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => _ItemFormModal(
-        initialItem: initialItem,
-      ),
+      builder: (context) => _ItemFormModal(initialItem: initialItem),
     );
   }
 }
@@ -724,7 +739,7 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
 
     if (isTool) {
       formData['status'] = _toolStatus;
-      
+
       final tool = Tool(
         id: formData['id'] as String,
         name: formData['name'] as String,
@@ -743,7 +758,7 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
           : (_category == 'Mudas' ? PlantType.seedling : PlantType.insumo);
       formData['unit'] = 'unidades';
       formData['season'] = 'Ano todo';
-      
+
       final plant = Plant(
         id: formData['id'] as String,
         name: formData['name'] as String,
@@ -777,9 +792,13 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
     if (confirmed == true) {
       if (widget.initialItem != null) {
         if (widget.initialItem!['type'] == 'tool') {
-          ref.read(toolsProvider.notifier).deleteTool(widget.initialItem!['id']);
+          ref
+              .read(toolsProvider.notifier)
+              .deleteTool(widget.initialItem!['id']);
         } else {
-          ref.read(plantsProvider.notifier).deletePlant(widget.initialItem!['id']);
+          ref
+              .read(plantsProvider.notifier)
+              .deletePlant(widget.initialItem!['id']);
         }
       }
       if (mounted) Navigator.pop(context);

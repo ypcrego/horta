@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../core/widgets/app_button.dart';
@@ -397,8 +398,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
         .length;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Inventário'),
+      appBar: CustomAppBar(
+        title: const Text('Estoque e Materiais'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(110),
           child: Column(
@@ -862,10 +863,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                           ),
                                         );
                                   },
-                                  icon: const Icon(
-                                    Icons.restore,
-                                    size: 16,
-                                  ),
+                                  icon: const Icon(Icons.restore, size: 16),
                                   label: const Text('Registrar devolução'),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor:

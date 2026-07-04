@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/status_chip.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../data/models/task.dart';
 import '../../../data/providers/auth_provider.dart';
@@ -61,7 +61,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
-      appBar: AppBar(
+      appBar: CustomAppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -73,16 +73,6 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
               ),
             ),
           ],
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go('/volunteer');
-            }
-          },
         ),
       ),
       body: Column(
@@ -205,10 +195,12 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
             ),
             child: Text(
               count.toString(),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: isSelected
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: isSelected
                     ? theme.colorScheme.onPrimary
                     : theme.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.bold,),
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -222,9 +214,11 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
         alpha: 0.5,
       ),
       selectedColor: theme.colorScheme.primary,
-      labelStyle: Theme.of(context).textTheme.bodySmall?.copyWith(color: isSelected
+      labelStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: isSelected
             ? theme.colorScheme.onPrimary
-            : theme.colorScheme.onSurfaceVariant,),
+            : theme.colorScheme.onSurfaceVariant,
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
@@ -234,8 +228,6 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
       ),
     );
   }
-
-
 
   Widget _buildTaskCard(BuildContext context, SharedTask task) {
     final theme = Theme.of(context);
@@ -422,11 +414,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
   Widget _getStatusIcon(TaskStatus status) {
     switch (status) {
       case TaskStatus.todo:
-        return const Icon(
-          Icons.error_outline,
-          size: 20,
-          color: Colors.grey,
-        );
+        return const Icon(Icons.error_outline, size: 20, color: Colors.grey);
       case TaskStatus.inProgress:
         return const Icon(Icons.access_time, size: 20, color: Colors.amber);
       case TaskStatus.done:
@@ -438,11 +426,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
       case TaskStatus.blockedProgress:
         return const Icon(Icons.error_outline, size: 20, color: Colors.red);
       case TaskStatus.missingMaterial:
-        return const Icon(
-          Icons.error_outline,
-          size: 20,
-          color: Colors.orange,
-        );
+        return const Icon(Icons.error_outline, size: 20, color: Colors.orange);
     }
   }
 

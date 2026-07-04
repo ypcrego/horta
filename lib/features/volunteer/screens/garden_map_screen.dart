@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/occurrence.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../shared/widgets/empty_state.dart';
 
@@ -206,7 +207,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
-      appBar: AppBar(
+      appBar: CustomAppBar(
         title: const Text('Mapa dos Canteiros'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
@@ -375,7 +376,12 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                               const SizedBox(height: 4),
                                               Text(
                                                 'Sem foto',
-                                                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white70,),
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      color: Colors.white70,
+                                                    ),
                                               ),
                                             ],
                                           ),
@@ -410,8 +416,13 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                                     ),
                                     child: Text(
                                       activeOccs.length.toString(),
-                                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold,
-                                        color: Colors.white,),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
                                       textAlign: TextAlign.center,
                                     ),
                                   ),
@@ -560,12 +571,16 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                       children: [
                         Text(
                           'Canteiro ${_selectedPlot!.number}',
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.white,
-                            fontWeight: FontWeight.bold,),
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
                         ),
                         Text(
                           _selectedPlot!.plant,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.white70,),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: Colors.white70),
                         ),
                       ],
                     ),
@@ -750,10 +765,13 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                         : () => setState(() => _actionCompleted = true),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _actionCompleted
-                          ? (theme.extension<AppColorsExtension>()?.success ?? Colors.green)
+                          ? (theme.extension<AppColorsExtension>()?.success ??
+                                Colors.green)
                           : theme.colorScheme.primary,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor: (theme.extension<AppColorsExtension>()?.success ?? Colors.green),
+                      disabledBackgroundColor:
+                          (theme.extension<AppColorsExtension>()?.success ??
+                          Colors.green),
                       disabledForegroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -854,8 +872,6 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
     );
   }
 
-
-
   String _getStatusLabel(PlotStatus status) {
     switch (status) {
       case PlotStatus.healthy:
@@ -904,9 +920,11 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
       case Severity.high:
         return theme.colorScheme.error.withValues(alpha: 0.15);
       case Severity.medium:
-        return (theme.extension<AppColorsExtension>()?.warning ?? Colors.orange).withValues(alpha: 0.15);
+        return (theme.extension<AppColorsExtension>()?.warning ?? Colors.orange)
+            .withValues(alpha: 0.15);
       case Severity.low:
-        return (theme.extension<AppColorsExtension>()?.success ?? Colors.green).withValues(alpha: 0.15);
+        return (theme.extension<AppColorsExtension>()?.success ?? Colors.green)
+            .withValues(alpha: 0.15);
     }
   }
 
@@ -915,7 +933,8 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
       case Severity.high:
         return theme.colorScheme.error;
       case Severity.medium:
-        return (theme.extension<AppColorsExtension>()?.warning ?? Colors.orange);
+        return (theme.extension<AppColorsExtension>()?.warning ??
+            Colors.orange);
       case Severity.low:
         return (theme.extension<AppColorsExtension>()?.success ?? Colors.green);
     }

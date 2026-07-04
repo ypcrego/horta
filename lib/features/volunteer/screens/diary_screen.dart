@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/diary_entry.dart';
 import '../../../data/models/occurrence.dart';
 import '../../../data/providers/diary_provider.dart';
@@ -497,7 +498,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: CustomAppBar(
           title: const Text('Diário Agrícola'),
           bottom: TabBar(
             tabs: [
@@ -659,8 +660,13 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                     const SizedBox(height: 4),
                                     Text(
                                       'Volume colhido: ${e.productionVolume} kg',
-                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,
-                                        color: Colors.amber,),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.amber,
+                                          ),
                                     ),
                                   ],
                                   const SizedBox(height: 8),
@@ -844,7 +850,9 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                       Chip(
                                         label: Text(
                                           'Canteiro ${o.plot}',
-                                          style: Theme.of(context).textTheme.bodySmall,
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.bodySmall,
                                         ),
                                         padding: EdgeInsets.zero,
                                         visualDensity: VisualDensity.compact,
@@ -854,10 +862,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                 ),
                                 if (!o.resolved) ...[
                                   IconButton(
-                                    icon: const Icon(
-                                      Icons.edit,
-                                      size: 18,
-                                    ),
+                                    icon: const Icon(Icons.edit, size: 18),
                                     padding: EdgeInsets.zero,
                                     constraints: const BoxConstraints(),
                                     onPressed: () => _showEditOccModal(o),

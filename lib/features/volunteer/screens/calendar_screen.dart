@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:table_calendar/table_calendar.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../data/models/event.dart';
 
@@ -101,7 +102,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         : null;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CustomAppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -385,7 +386,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                     isConfirmed
                         ? '✓ Você está confirmado — Cancelar'
                         : 'Confirmar presença',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold,),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
@@ -467,12 +470,16 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 children: [
                   Text(
                     '${parts[1]}/${parts[0].substring(2)}',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colorScheme.onPrimary.withAlpha(200),),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: colorScheme.onPrimary.withAlpha(200),
+                    ),
                   ),
                   Text(
                     parts[2],
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold,
-                      color: colorScheme.onPrimary,),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.onPrimary,
+                    ),
                   ),
                 ],
               ),
@@ -511,8 +518,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                         ),
                         child: Text(
                           _getEventLabel(event.type),
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: _getEventColor(event.type),
-                            fontWeight: FontWeight.bold,),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: _getEventColor(event.type),
+                                fontWeight: FontWeight.bold,
+                              ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -536,7 +546,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'Confirmado',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.green.shade700,),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: Colors.green.shade700,
+                    ),
                   ),
                 ],
               )
@@ -551,7 +563,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   minimumSize: const Size(0, 36),
                 ),
-                child: Text('Confirmar', style: Theme.of(context).textTheme.bodySmall),
+                child: Text(
+                  'Confirmar',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ),
           ],
         ),

@@ -153,18 +153,9 @@ class ProfileSelectorScreen extends ConsumerWidget {
           icon: Icons.dashboard,
           label: 'Painel de atividades do dia',
         ),
-        _FeatureItem(
-          icon: Icons.check_box,
-          label: 'Minhas tarefas (Kanban)',
-        ),
-        _FeatureItem(
-          icon: Icons.map,
-          label: 'Mapa interativo dos canteiros',
-        ),
-        _FeatureItem(
-          icon: Icons.inventory_2,
-          label: 'Consulta de inventário',
-        ),
+        _FeatureItem(icon: Icons.check_box, label: 'Minhas tarefas (Kanban)'),
+        _FeatureItem(icon: Icons.map, label: 'Mapa interativo dos canteiros'),
+        _FeatureItem(icon: Icons.inventory_2, label: 'Consulta de inventário'),
         _FeatureItem(icon: Icons.menu_book, label: 'Diário agrícola'),
         _FeatureItem(
           icon: Icons.chat_bubble_outline,
@@ -184,10 +175,7 @@ class ProfileSelectorScreen extends ConsumerWidget {
       iconBackgroundColor: Colors.orange[100]!,
       buttonColor: const Color(0xFF8B7355), // Coordinator secondary color
       features: const [
-        _FeatureItem(
-          icon: Icons.dashboard,
-          label: 'Painel gerencial com KPIs',
-        ),
+        _FeatureItem(icon: Icons.dashboard, label: 'Painel gerencial com KPIs'),
         _FeatureItem(
           icon: Icons.check_box,
           label: 'Gestão de tarefas da equipe',
@@ -196,20 +184,14 @@ class ProfileSelectorScreen extends ConsumerWidget {
           icon: Icons.calendar_month,
           label: 'Calendário de eventos e mutirões',
         ),
-        _FeatureItem(
-          icon: Icons.inventory_2,
-          label: 'Controle de inventário',
-        ),
-        _FeatureItem(
-          icon: Icons.group,
-          label: 'Histórico de voluntários',
-        ),
-        _FeatureItem(
-          icon: Icons.grass,
-          label: 'Fluxo botânico da horta',
-        ),
+        _FeatureItem(icon: Icons.inventory_2, label: 'Controle de inventário'),
+        _FeatureItem(icon: Icons.group, label: 'Histórico de voluntários'),
+        _FeatureItem(icon: Icons.grass, label: 'Fluxo botânico da horta'),
         _FeatureItem(icon: Icons.repeat, label: 'Atividades recorrentes'),
-        _FeatureItem(icon: Icons.notifications, label: 'Central de notificações'),
+        _FeatureItem(
+          icon: Icons.notifications,
+          label: 'Central de notificações',
+        ),
       ],
       onTap: () => _onSelect(context, UserRole.coordinator),
     );
@@ -270,7 +252,10 @@ class _ProfileCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
-                    child: Text(icon, style: Theme.of(context).textTheme.headlineSmall),
+                    child: Text(
+                      icon,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
                   ),
                 ),
                 Icon(

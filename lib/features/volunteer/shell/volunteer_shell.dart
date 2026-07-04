@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:horta_app/shared/widgets/more_menu_sheet.dart';
+import 'package:horta_app/shared/widgets/theme_toggle_button.dart';
 
 class VolunteerShell extends StatelessWidget {
   const VolunteerShell({super.key, required this.navigationShell});
@@ -22,44 +24,46 @@ class VolunteerShell extends StatelessWidget {
   void _showMoreBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.book),
-              title: const Text('Diário Agrícola'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/volunteer/diary');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.forum),
-              title: const Text('Fórum'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/volunteer/forum');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: const Text('Calendário'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/volunteer/calendar');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.person),
-              title: const Text('Meu Perfil'),
-              onTap: () {
-                Navigator.pop(context);
-                context.go('/volunteer/profile');
-              },
-            ),
-          ],
-        ),
+      isScrollControlled: true,
+      builder: (context) => MoreMenuBottomSheet(
+        items: [
+          MoreMenuItem(
+            icon: Icons.book,
+            title: 'Diário Agrícola',
+            subtitle: 'Registro de atividades',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/volunteer/diary');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.forum,
+            title: 'Fórum',
+            subtitle: 'Discussões e dúvidas',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/volunteer/forum');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.calendar_month,
+            title: 'Calendário',
+            subtitle: 'Eventos e mutirões',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/volunteer/calendar');
+            },
+          ),
+          MoreMenuItem(
+            icon: Icons.person,
+            title: 'Meu Perfil',
+            subtitle: 'Conquistas e histórico',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/volunteer/profile');
+            },
+          ),
+        ],
       ),
     );
   }
@@ -68,6 +72,7 @@ class VolunteerShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
+      floatingActionButton: const ThemeToggleButton(),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => _onTap(context, index),

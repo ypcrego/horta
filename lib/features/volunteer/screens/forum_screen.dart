@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/providers/forum_provider.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/forum_message.dart';
 
 class ForumScreen extends ConsumerStatefulWidget {
@@ -67,7 +68,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: CustomAppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

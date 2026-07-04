@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 
 import '../../../data/models/task.dart';
 import '../../../data/models/occurrence.dart';
@@ -17,7 +18,7 @@ class CoordinatorOverviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: CustomAppBar(
         title: const Text('Painel Gerencial'),
         centerTitle: false,
         actions: [
@@ -110,7 +111,12 @@ class _AlertsSection extends ConsumerWidget {
           Icon(icon, color: color, size: 20),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(message, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: color,)),
+            child: Text(
+              message,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: color),
+            ),
           ),
         ],
       ),
@@ -126,8 +132,9 @@ class _KpiGrid1 extends ConsumerWidget {
     final events = ref.watch(eventsProvider);
 
     final now = DateTime(2026, 6, 10);
-    final upcomingEvents =
-        events.where((e) => DateTime.parse(e.date).isAfter(now)).toList();
+    final upcomingEvents = events
+        .where((e) => DateTime.parse(e.date).isAfter(now))
+        .toList();
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -198,9 +205,12 @@ class _KpiGrid2 extends ConsumerWidget {
         : 0;
 
     final pestOcc = occurrences
-        .where((o) =>
-            !o.resolved &&
-            (o.type == OccurrenceType.praga || o.type == OccurrenceType.doenca))
+        .where(
+          (o) =>
+              !o.resolved &&
+              (o.type == OccurrenceType.praga ||
+                  o.type == OccurrenceType.doenca),
+        )
         .toList();
 
     final now = DateTime(2026, 6, 10);
@@ -239,7 +249,8 @@ class _KpiGrid2 extends ConsumerWidget {
                   ? DateFormat('dd/MM').format(DateTime.parse(nextEvent.date))
                   : '—',
               title: 'Próximo Evento',
-              trendValue: nextEvent?.title.substring(
+              trendValue:
+                  nextEvent?.title.substring(
                     0,
                     nextEvent.title.length > 12 ? 12 : nextEvent.title.length,
                   ) ??
@@ -291,9 +302,7 @@ class _TaskStatusBar extends ConsumerWidget {
           if (totalTasks > 0) ...[
             Container(
               height: 16,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-              ),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
               clipBehavior: Clip.antiAlias,
               child: Row(
                 children: [
@@ -322,7 +331,12 @@ class _TaskStatusBar extends ConsumerWidget {
             runSpacing: 8,
             children: [
               _buildLegend(context, Colors.grey, 'A Fazer', todoCount),
-              _buildLegend(context, Colors.orange, 'Em Andamento', inProgressCount),
+              _buildLegend(
+                context,
+                Colors.orange,
+                'Em Andamento',
+                inProgressCount,
+              ),
               _buildLegend(context, Colors.green, 'Concluídas', doneCount),
             ],
           ),
@@ -331,7 +345,12 @@ class _TaskStatusBar extends ConsumerWidget {
     );
   }
 
-  Widget _buildLegend(BuildContext context, Color color, String label, int count) {
+  Widget _buildLegend(
+    BuildContext context,
+    Color color,
+    String label,
+    int count,
+  ) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -341,11 +360,18 @@ class _TaskStatusBar extends ConsumerWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 8),
-        Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey,)),
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
+        ),
         const SizedBox(width: 4),
         Text(
           count.toString(),
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
       ],
     );
@@ -370,14 +396,17 @@ class _ActiveOccurrencesList extends ConsumerWidget {
       titleIconColor: Colors.red,
       child: Column(
         children: [
-          ...activeOccurrences.take(4).map(
+          ...activeOccurrences
+              .take(4)
+              .map(
                 (o) => Padding(
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainerHighest
-                          .withValues(alpha: 0.3),
+                      color: colorScheme.surfaceContainerHighest.withValues(
+                        alpha: 0.3,
+                      ),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -389,8 +418,9 @@ class _ActiveOccurrencesList extends ConsumerWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: _getSeverityColor(o.severity)
-                                .withValues(alpha: 0.1),
+                            color: _getSeverityColor(
+                              o.severity,
+                            ).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
@@ -501,7 +531,9 @@ class _ChartsSection extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 8.0),
                         child: Text(
                           titles[value.toInt()],
-                          style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey,),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: Colors.grey,
+                          ),
                         ),
                       );
                     }
@@ -516,7 +548,9 @@ class _ChartsSection extends StatelessWidget {
                   getTitlesWidget: (value, meta) {
                     return Text(
                       value.toInt().toString(),
-                      style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: Colors.grey,
+                      ),
                     );
                   },
                 ),
@@ -591,8 +625,10 @@ class _ChartsSection extends StatelessWidget {
                         value: e['value'] as double,
                         title: '${(e['value'] as double).toInt()}',
                         radius: 35,
-                        titleStyle: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold,
-                          color: Colors.white,),
+                        titleStyle: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
                     )
                     .toList(),
@@ -705,7 +741,9 @@ class _RecentActivity extends StatelessWidget {
                   foregroundColor: color,
                   child: Text(
                     initials,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold,),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),

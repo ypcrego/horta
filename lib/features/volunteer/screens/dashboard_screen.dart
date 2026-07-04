@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/status_chip.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/event.dart';
 import '../../../data/models/occurrence.dart';
 import '../../../data/models/task.dart';
@@ -60,7 +61,7 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
         .where((o) => !o.resolved && o.severity == Severity.high)
         .toList();
 
-    return AppBar(
+    return CustomAppBar(
       title: Row(
         children: [
           Container(
@@ -135,8 +136,12 @@ class _SummaryStrip extends ConsumerWidget {
     final tasks = ref.watch(tasksProvider);
     final events = ref.watch(eventsProvider);
 
-    final myTasks = tasks.where((t) => t.volunteer == currentVolunteer).toList();
-    final pendingTasks = myTasks.where((t) => t.status != TaskStatus.done).length;
+    final myTasks = tasks
+        .where((t) => t.volunteer == currentVolunteer)
+        .toList();
+    final pendingTasks = myTasks
+        .where((t) => t.status != TaskStatus.done)
+        .length;
     final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).length;
 
     final confirmedEvents = events
@@ -235,11 +240,7 @@ class _ActiveAlerts extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Icon(
-              Icons.warning,
-              size: 20,
-              color: theme.colorScheme.error,
-            ),
+            Icon(Icons.warning, size: 20, color: theme.colorScheme.error),
             const SizedBox(width: 8),
             Text(
               'Alertas ativos',
@@ -250,7 +251,9 @@ class _ActiveAlerts extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 12),
-        ...highSeverityOcc.take(2).map(
+        ...highSeverityOcc
+            .take(2)
+            .map(
               (o) => _buildAlertCard(
                 context: context,
                 occurrence: o,
@@ -376,7 +379,9 @@ class _MyTasks extends ConsumerWidget {
     final tasks = ref.watch(tasksProvider);
 
     final myPendingTasks = tasks
-        .where((t) => t.volunteer == currentVolunteer && t.status != TaskStatus.done)
+        .where(
+          (t) => t.volunteer == currentVolunteer && t.status != TaskStatus.done,
+        )
         .toList();
 
     final theme = Theme.of(context);
@@ -444,7 +449,9 @@ class _MyTasks extends ConsumerWidget {
             ),
           )
         else ...[
-          ...myPendingTasks.take(4).map(
+          ...myPendingTasks
+              .take(4)
+              .map(
                 (t) => Padding(
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: AppCard(
@@ -614,7 +621,9 @@ class _UpcomingEvents extends ConsumerWidget {
           )
         else
           ...nextEvents.map((e) {
-            final isConfirmed = e.confirmedVolunteers.contains(currentVolunteer);
+            final isConfirmed = e.confirmedVolunteers.contains(
+              currentVolunteer,
+            );
             final parts = e.date.split('-');
             final day = parts.length >= 3 ? parts[2] : '';
             final month = parts.length >= 2 ? parts[1] : '';
@@ -693,7 +702,8 @@ class _UpcomingEvents extends ConsumerWidget {
                                 child: Text(
                                   _getEventTypeLabel(e.type),
                                   style: theme.textTheme.labelSmall?.copyWith(
-                                    color: theme.colorScheme.onSecondaryContainer,
+                                    color:
+                                        theme.colorScheme.onSecondaryContainer,
                                     fontSize: 10,
                                   ),
                                 ),

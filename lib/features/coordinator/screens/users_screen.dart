@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/user_record.dart';
 import '../../../data/providers/users_provider.dart';
 import '../../../shared/widgets/summary_card.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 
 class CoordinatorUsersScreen extends ConsumerStatefulWidget {
   const CoordinatorUsersScreen({super.key});
@@ -68,8 +69,8 @@ class _CoordinatorUsersScreenState
         .where((u) => u.role == UserRecordRole.volunteer)
         .length;
 
-
     return Scaffold(
+      appBar: const CustomAppBar(titleText: 'Gestão de Usuários'),
       body: CustomScrollView(
         slivers: [
           SliverPadding(
@@ -113,7 +114,6 @@ class _CoordinatorUsersScreenState
                             () => _filterRole = UserRecordRole.volunteer,
                           ),
                         ),
-
                       ],
                     );
                   },
@@ -136,10 +136,7 @@ class _CoordinatorUsersScreenState
                           child: TextField(
                             decoration: InputDecoration(
                               hintText: 'Buscar por nome ou e-mail...',
-                              prefixIcon: const Icon(
-                                Icons.search,
-                                size: 18,
-                              ),
+                              prefixIcon: const Icon(Icons.search, size: 18),
                               isDense: true,
                               contentPadding: const EdgeInsets.symmetric(
                                 vertical: 12,
@@ -384,7 +381,6 @@ class _CoordinatorUsersScreenState
                                 ),
                                 SizedBox(height: 12),
                                 _RoleLegendItem(role: UserRecordRole.volunteer),
-
                               ],
                             );
                           }
@@ -419,7 +415,6 @@ class _CoordinatorUsersScreenState
   }
 }
 
-
 class _CreateUserForm extends StatefulWidget {
   final VoidCallback onClose;
   final ValueChanged<UserRecord> onSubmit;
@@ -435,7 +430,6 @@ class _CreateUserFormState extends State<_CreateUserForm> {
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   UserRecordRole _role = UserRecordRole.volunteer;
-
 
   String? _nameError;
   String? _emailError;
@@ -791,7 +785,6 @@ class _UserRow extends StatelessWidget {
       case UserRecordRole.volunteer:
         avatarColor = colorScheme.primary;
         break;
-
     }
 
     Widget buildAvatar() {
@@ -800,8 +793,10 @@ class _UserRow extends StatelessWidget {
         radius: 18,
         child: Text(
           user.avatar,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white,
-            fontWeight: FontWeight.bold,),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       );
     }
@@ -854,11 +849,7 @@ class _UserRow extends StatelessWidget {
                   Text(rc.label),
                   if (r == user.role) ...[
                     const Spacer(),
-                    Icon(
-                      Icons.check,
-                      size: 16,
-                      color: colorScheme.primary,
-                    ),
+                    Icon(Icons.check, size: 16, color: colorScheme.primary),
                   ],
                 ],
               ),
@@ -937,7 +928,10 @@ class _UserRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 minimumSize: Size.zero,
               ),
-              child: Text('Cancelar', style: Theme.of(context).textTheme.bodySmall),
+              child: Text(
+                'Cancelar',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
             ElevatedButton(
               onPressed: () => onDelete(user.id),
@@ -947,7 +941,10 @@ class _UserRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 minimumSize: Size.zero,
               ),
-              child: Text('Excluir', style: Theme.of(context).textTheme.bodySmall),
+              child: Text(
+                'Excluir',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
           ],
         );
@@ -1199,7 +1196,9 @@ _RoleConfig _getRoleConfig(UserRecordRole role, BuildContext context) {
         'Coordenador',
         'Acesso total: gerencia usuários, tarefas, eventos e relatórios.',
         isDark ? Colors.amber.shade300 : Colors.amber.shade700,
-        isDark ? Colors.amber.shade900.withValues(alpha: 0.4) : Colors.amber.shade100,
+        isDark
+            ? Colors.amber.shade900.withValues(alpha: 0.4)
+            : Colors.amber.shade100,
         Icons.shield,
       );
     case UserRecordRole.volunteer:
@@ -1207,9 +1206,10 @@ _RoleConfig _getRoleConfig(UserRecordRole role, BuildContext context) {
         'Voluntário',
         'Acesso operacional: tarefas, mapa, inventário e diário.',
         isDark ? Colors.green.shade300 : Colors.green.shade700,
-        isDark ? Colors.green.shade900.withValues(alpha: 0.4) : Colors.green.shade100,
+        isDark
+            ? Colors.green.shade900.withValues(alpha: 0.4)
+            : Colors.green.shade100,
         Icons.person,
       );
-
   }
 }

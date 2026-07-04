@@ -34,7 +34,9 @@ class SummaryCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? effectiveColor.withValues(alpha: 0.15) : colorScheme.surface,
+          color: isSelected
+              ? effectiveColor.withValues(alpha: 0.15)
+              : colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected

@@ -37,13 +37,17 @@ void main() {
     expect(container.read(eventsProvider).last.title, 'Updated Test Event');
 
     // Test toggle attendance (Join)
-    container.read(eventsProvider.notifier).toggleAttendance('test_event_1', 'user1');
+    container
+        .read(eventsProvider.notifier)
+        .toggleAttendance('test_event_1', 'user1');
     final afterJoin = container.read(eventsProvider).last;
     expect(afterJoin.confirmedVolunteers.contains('user1'), isTrue);
     expect(afterJoin.confirmed, 1);
 
     // Test toggle attendance (Leave)
-    container.read(eventsProvider.notifier).toggleAttendance('test_event_1', 'user1');
+    container
+        .read(eventsProvider.notifier)
+        .toggleAttendance('test_event_1', 'user1');
     final afterLeave = container.read(eventsProvider).last;
     expect(afterLeave.confirmedVolunteers.contains('user1'), isFalse);
     expect(afterLeave.confirmed, 0);

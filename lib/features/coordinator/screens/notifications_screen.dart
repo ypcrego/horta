@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/occurrence.dart';
+import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/static_notification.dart';
 import '../../../data/providers/notifications_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
@@ -104,6 +105,7 @@ class _CoordinatorNotificationsScreenState
         .length;
 
     return Scaffold(
+      appBar: const CustomAppBar(titleText: 'Notificações'),
       body: CustomScrollView(
         slivers: [
           SliverPadding(
@@ -176,7 +178,9 @@ class _CoordinatorNotificationsScreenState
                     ),
                     decoration: BoxDecoration(
                       color: Colors.red.withValues(alpha: 0.1),
-                      border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
+                      border: Border.all(
+                        color: Colors.red.withValues(alpha: 0.3),
+                      ),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
