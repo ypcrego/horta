@@ -1,28 +1,44 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../models/diary_entry.dart';
-import '../seed/seed_data.dart';
+import 'active_garden_provider.dart';
+import 'supabase_provider.dart';
 
 part 'diary_provider.g.dart';
 
 @riverpod
 class DiaryEntries extends _$DiaryEntries {
   @override
-  List<DiaryEntry> build() {
-    return SeedData.initialDiaryEntries;
+  FutureOr<List<DiaryEntry>> build() async {
+    final gardenId = ref.watch(activeGardenProvider);
+    if (gardenId == null) return [];
+
+    final supabase = ref.watch(supabaseClientProvider);
+    final response = await supabase
+        .from('diary_entries')
+        .select()
+        .eq('garden_id', gardenId);
+
+    return response.map((e) => DiaryEntry.fromJson(e)).toList();
   }
 
-  void add(DiaryEntry entry) {
-    state = [entry, ...state];
+  Future<void> add(DiaryEntry entry) async {
+    final supabase = ref.watch(supabaseClientProvider);
+    await supabase.from('diary_entries').insert(entry.toJson());
+    ref.invalidateSelf();
   }
 
-  void updateEntry(DiaryEntry entry) {
-    state = [
-      for (final e in state)
-        if (e.id == entry.id) entry else e,
-    ];
+  Future<void> updateEntry(DiaryEntry entry) async {
+    final supabase = ref.watch(supabaseClientProvider);
+    await supabase
+        .from('diary_entries')
+        .update(entry.toJson())
+        .eq('id', entry.id);
+    ref.invalidateSelf();
   }
 
-  void deleteEntry(String id) {
-    state = state.where((e) => e.id != id).toList();
+  Future<void> deleteEntry(String id) async {
+    final supabase = ref.watch(supabaseClientProvider);
+    await supabase.from('diary_entries').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 }

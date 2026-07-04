@@ -72,7 +72,7 @@ This plan outlines the strict, incremental implementation steps required to migr
 2. [x] **Garden State:** Create an `activeGardenProvider` using Riverpod's modern code generation (`@riverpod` / Notifier) to hold the selected `garden_id`.
 3. **Migrate Providers to Supabase:** For each provider below, change it to an `AsyncNotifier` (or `FutureProvider`), use `ref.watch(activeGardenProvider)` and `ref.watch(supabaseClientProvider)`, remove mock data, and query Supabase directly.
    - [x] `lib/data/providers/botanical_provider.dart`
-   - [ ] `lib/data/providers/diary_provider.dart`
+   - [x] `lib/data/providers/diary_provider.dart`
    - [ ] `lib/data/providers/events_provider.dart`
    - [ ] `lib/data/providers/forum_provider.dart`
    - [ ] `lib/data/providers/gamification_provider.dart`
