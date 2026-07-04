@@ -13,7 +13,7 @@ This plan outlines the strict, incremental implementation steps required to migr
 - [x] `lib/data/models/diary_entry.dart`
 - [x] `lib/data/models/event.dart`
 - [x] `lib/data/models/forum_message.dart`
-- [ ] `lib/data/models/inventory_request.dart`
+- [x] `lib/data/models/inventory_request.dart`
 - [ ] `lib/data/models/occurrence.dart`
 - [ ] `lib/data/models/plant.dart`
 - [ ] `lib/data/models/plot_cycle.dart`

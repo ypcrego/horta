@@ -1,49 +1,26 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'inventory_request.freezed.dart';
+part 'inventory_request.g.dart';
+
+@JsonEnum(fieldRename: FieldRename.snake)
 enum ReqStatus { pending, approved, denied, returned }
 
-class SharedInventoryRequest {
-  final String id;
-  final String toolId;
-  final String toolName;
-  final int qty;
-  final String reason;
-  final String returnDate;
-  final String requestedAt;
-  final String volunteer;
-  final ReqStatus status;
+@freezed
+sealed class SharedInventoryRequest with _$SharedInventoryRequest {
+  const factory SharedInventoryRequest({
+    required String id,
+    required String gardenId,
+    required String toolId,
+    required String toolName,
+    required int qty,
+    required String reason,
+    required String returnDate,
+    required String requestedAt,
+    required String volunteer,
+    required ReqStatus status,
+  }) = _SharedInventoryRequest;
 
-  const SharedInventoryRequest({
-    required this.id,
-    required this.toolId,
-    required this.toolName,
-    required this.qty,
-    required this.reason,
-    required this.returnDate,
-    required this.requestedAt,
-    required this.volunteer,
-    required this.status,
-  });
-
-  SharedInventoryRequest copyWith({
-    String? id,
-    String? toolId,
-    String? toolName,
-    int? qty,
-    String? reason,
-    String? returnDate,
-    String? requestedAt,
-    String? volunteer,
-    ReqStatus? status,
-  }) {
-    return SharedInventoryRequest(
-      id: id ?? this.id,
-      toolId: toolId ?? this.toolId,
-      toolName: toolName ?? this.toolName,
-      qty: qty ?? this.qty,
-      reason: reason ?? this.reason,
-      returnDate: returnDate ?? this.returnDate,
-      requestedAt: requestedAt ?? this.requestedAt,
-      volunteer: volunteer ?? this.volunteer,
-      status: status ?? this.status,
-    );
-  }
+  factory SharedInventoryRequest.fromJson(Map<String, dynamic> json) =>
+      _$SharedInventoryRequestFromJson(json);
 }

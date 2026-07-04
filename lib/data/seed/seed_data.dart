@@ -268,6 +268,7 @@ class SeedData {
   static const List<SharedInventoryRequest> initialInventoryRequests = [
     SharedInventoryRequest(
       id: "ir1",
+      gardenId: "g1",
       toolId: "1",
       toolName: "Enxada grande",
       qty: 2,
@@ -279,6 +280,7 @@ class SeedData {
     ),
     SharedInventoryRequest(
       id: "ir2",
+      gardenId: "g1",
       toolId: "4",
       toolName: "Mangueira 20m",
       qty: 1,
@@ -290,6 +292,7 @@ class SeedData {
     ),
     SharedInventoryRequest(
       id: "ir3",
+      gardenId: "g1",
       toolId: "2",
       toolName: "Regador 10L",
       qty: 2,

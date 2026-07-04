@@ -272,13 +272,14 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                         id: DateTime.now()
                                             .millisecondsSinceEpoch
                                             .toString(),
+                                        gardenId: 'g1',
                                         toolId: itemId,
                                         toolName: itemName,
                                         qty: quantity,
                                         reason: reason,
                                         returnDate: returnDate,
                                         requestedAt: 'Agora',
-                                        volunteer: 'Você',
+                                        volunteer: 'João Silva', // TODO: Get from auth provider
                                         status: ReqStatus.pending,
                                       ),
                                     );

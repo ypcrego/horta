@@ -15,6 +15,7 @@ void main() {
     // Test add
     const newRequest = SharedInventoryRequest(
       id: 'test_req_1',
+      gardenId: 'g1',
       toolId: 't1',
       toolName: 'Test Tool',
       qty: 5,
