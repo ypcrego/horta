@@ -30,7 +30,7 @@ class GamificationState {
 }
 
 @riverpod
-GamificationState gamification(GamificationRef ref, String userName) {
+GamificationState gamification(Ref ref, String userName) {
   final tasks = ref.watch(tasksProvider);
   final occurrences = ref.watch(occurrencesProvider);
   final events = ref.watch(eventsProvider);

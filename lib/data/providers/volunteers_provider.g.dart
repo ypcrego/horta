@@ -6,21 +6,58 @@ part of 'volunteers_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(Volunteers)
+const volunteersProvider = VolunteersProvider._();
+
+final class VolunteersProvider
+    extends $NotifierProvider<Volunteers, List<Volunteer>> {
+  const VolunteersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'volunteersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$volunteersHash();
+
+  @$internal
+  @override
+  Volunteers create() => Volunteers();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<Volunteer> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<Volunteer>>(value),
+    );
+  }
+}
+
 String _$volunteersHash() => r'0b97eae5845bbebf4fb628251cb20a41a054c723';
 
-/// See also [Volunteers].
-@ProviderFor(Volunteers)
-final volunteersProvider =
-    AutoDisposeNotifierProvider<Volunteers, List<Volunteer>>.internal(
-      Volunteers.new,
-      name: r'volunteersProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$volunteersHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-typedef _$Volunteers = AutoDisposeNotifier<List<Volunteer>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$Volunteers extends $Notifier<List<Volunteer>> {
+  List<Volunteer> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref = this.ref as $Ref<List<Volunteer>, List<Volunteer>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<Volunteer>, List<Volunteer>>,
+              List<Volunteer>,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}

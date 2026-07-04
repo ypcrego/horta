@@ -57,11 +57,11 @@ class MoreMenuBottomSheet extends StatelessWidget {
                   child: Ink(
                     decoration: BoxDecoration(
                       color: theme.colorScheme.surfaceContainerHighest
-                          .withOpacity(0.5),
+                          .withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(16.0),
                       border: Border.all(
-                        color: theme.colorScheme.outlineVariant.withOpacity(
-                          0.5,
+                        color: theme.colorScheme.outlineVariant.withValues(
+                          alpha: 0.5,
                         ),
                       ),
                     ),

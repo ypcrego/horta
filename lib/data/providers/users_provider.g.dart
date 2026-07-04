@@ -6,21 +6,57 @@ part of 'users_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(Users)
+const usersProvider = UsersProvider._();
+
+final class UsersProvider extends $NotifierProvider<Users, List<UserRecord>> {
+  const UsersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'usersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$usersHash();
+
+  @$internal
+  @override
+  Users create() => Users();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<UserRecord> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<UserRecord>>(value),
+    );
+  }
+}
+
 String _$usersHash() => r'fcf7fe5f4426bab8242a4df92ecd210fc0928de6';
 
-/// See also [Users].
-@ProviderFor(Users)
-final usersProvider =
-    AutoDisposeNotifierProvider<Users, List<UserRecord>>.internal(
-      Users.new,
-      name: r'usersProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$usersHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-typedef _$Users = AutoDisposeNotifier<List<UserRecord>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$Users extends $Notifier<List<UserRecord>> {
+  List<UserRecord> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref = this.ref as $Ref<List<UserRecord>, List<UserRecord>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<UserRecord>, List<UserRecord>>,
+              List<UserRecord>,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}

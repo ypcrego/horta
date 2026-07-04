@@ -6,21 +6,59 @@ part of 'occurrences_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(Occurrences)
+const occurrencesProvider = OccurrencesProvider._();
+
+final class OccurrencesProvider
+    extends $NotifierProvider<Occurrences, List<SharedOccurrence>> {
+  const OccurrencesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'occurrencesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$occurrencesHash();
+
+  @$internal
+  @override
+  Occurrences create() => Occurrences();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<SharedOccurrence> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<SharedOccurrence>>(value),
+    );
+  }
+}
+
 String _$occurrencesHash() => r'8c11970f2eda6053057abe384f3a133334c11d66';
 
-/// See also [Occurrences].
-@ProviderFor(Occurrences)
-final occurrencesProvider =
-    AutoDisposeNotifierProvider<Occurrences, List<SharedOccurrence>>.internal(
-      Occurrences.new,
-      name: r'occurrencesProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$occurrencesHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-typedef _$Occurrences = AutoDisposeNotifier<List<SharedOccurrence>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$Occurrences extends $Notifier<List<SharedOccurrence>> {
+  List<SharedOccurrence> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref =
+        this.ref as $Ref<List<SharedOccurrence>, List<SharedOccurrence>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<List<SharedOccurrence>, List<SharedOccurrence>>,
+              List<SharedOccurrence>,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}

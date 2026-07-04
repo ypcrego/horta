@@ -10,19 +10,19 @@ This plan outlines the strict, incremental implementation steps required to migr
 **Objective:** Add `garden_id` scoping to all operational models, enforce immutability with `freezed`, and implement robust JSON serialization for Supabase integration.
 
 **Files to Modify:**
-- `lib/data/models/diary_entry.dart`
-- `lib/data/models/event.dart`
-- `lib/data/models/forum_message.dart`
-- `lib/data/models/inventory_request.dart`
-- `lib/data/models/occurrence.dart`
-- `lib/data/models/plant.dart`
-- `lib/data/models/plot_cycle.dart`
-- `lib/data/models/recurring_activity.dart`
-- `lib/data/models/static_notification.dart`
-- `lib/data/models/task.dart`
-- `lib/data/models/tool.dart`
-- `lib/data/models/user.dart`
-- `lib/data/models/user_record.dart`
+- [x] `lib/data/models/diary_entry.dart`
+- [ ] `lib/data/models/event.dart`
+- [ ] `lib/data/models/forum_message.dart`
+- [ ] `lib/data/models/inventory_request.dart`
+- [ ] `lib/data/models/occurrence.dart`
+- [ ] `lib/data/models/plant.dart`
+- [ ] `lib/data/models/plot_cycle.dart`
+- [ ] `lib/data/models/recurring_activity.dart`
+- [ ] `lib/data/models/static_notification.dart`
+- [ ] `lib/data/models/task.dart`
+- [ ] `lib/data/models/tool.dart`
+- [ ] `lib/data/models/user.dart`
+- [ ] `lib/data/models/user_record.dart`
 
 **Implementation Steps:**
 1. Migrate all models to use the `freezed` package for immutability alongside `json_serializable`.

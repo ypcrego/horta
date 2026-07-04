@@ -6,146 +6,88 @@ part of 'gamification_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$gamificationHash() => r'd428c56ed995c8d677b0b500bc4869d117cc0d2c';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-/// See also [gamification].
 @ProviderFor(gamification)
-const gamificationProvider = GamificationFamily();
+const gamificationProvider = GamificationFamily._();
 
-/// See also [gamification].
-class GamificationFamily extends Family<GamificationState> {
-  /// See also [gamification].
-  const GamificationFamily();
+final class GamificationProvider
+    extends
+        $FunctionalProvider<
+          GamificationState,
+          GamificationState,
+          GamificationState
+        >
+    with $Provider<GamificationState> {
+  const GamificationProvider._({
+    required GamificationFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'gamificationProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// See also [gamification].
-  GamificationProvider call(String userName) {
-    return GamificationProvider(userName);
+  @override
+  String debugGetCreateSourceHash() => _$gamificationHash();
+
+  @override
+  String toString() {
+    return r'gamificationProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  GamificationProvider getProviderOverride(
-    covariant GamificationProvider provider,
-  ) {
-    return call(provider.userName);
+  $ProviderElement<GamificationState> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GamificationState create(Ref ref) {
+    final argument = this.argument as String;
+    return gamification(ref, argument);
   }
 
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'gamificationProvider';
-}
-
-/// See also [gamification].
-class GamificationProvider extends AutoDisposeProvider<GamificationState> {
-  /// See also [gamification].
-  GamificationProvider(String userName)
-    : this._internal(
-        (ref) => gamification(ref as GamificationRef, userName),
-        from: gamificationProvider,
-        name: r'gamificationProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$gamificationHash,
-        dependencies: GamificationFamily._dependencies,
-        allTransitiveDependencies:
-            GamificationFamily._allTransitiveDependencies,
-        userName: userName,
-      );
-
-  GamificationProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.userName,
-  }) : super.internal();
-
-  final String userName;
-
-  @override
-  Override overrideWith(
-    GamificationState Function(GamificationRef provider) create,
-  ) {
-    return ProviderOverride(
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GamificationState value) {
+    return $ProviderOverride(
       origin: this,
-      override: GamificationProvider._internal(
-        (ref) => create(ref as GamificationRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        userName: userName,
-      ),
+      providerOverride: $SyncValueProvider<GamificationState>(value),
     );
   }
 
   @override
-  AutoDisposeProviderElement<GamificationState> createElement() {
-    return _GamificationProviderElement(this);
-  }
-
-  @override
   bool operator ==(Object other) {
-    return other is GamificationProvider && other.userName == userName;
+    return other is GamificationProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, userName.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin GamificationRef on AutoDisposeProviderRef<GamificationState> {
-  /// The parameter `userName` of this provider.
-  String get userName;
-}
+String _$gamificationHash() => r'd428c56ed995c8d677b0b500bc4869d117cc0d2c';
 
-class _GamificationProviderElement
-    extends AutoDisposeProviderElement<GamificationState>
-    with GamificationRef {
-  _GamificationProviderElement(super.provider);
+final class GamificationFamily extends $Family
+    with $FunctionalFamilyOverride<GamificationState, String> {
+  const GamificationFamily._()
+    : super(
+        retry: null,
+        name: r'gamificationProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  GamificationProvider call(String userName) =>
+      GamificationProvider._(argument: userName, from: this);
 
   @override
-  String get userName => (origin as GamificationProvider).userName;
+  String toString() => r'gamificationProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
