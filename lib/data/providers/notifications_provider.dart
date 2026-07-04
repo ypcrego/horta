@@ -6,6 +6,7 @@ part 'notifications_provider.g.dart';
 const _initialStaticNotifications = [
   StaticNotification(
     id: 's1',
+    gardenId: 'g1',
     level: NotificationLevel.urgent,
     title: 'Estoque crítico: Sementes de cenoura',
     description: 'Apenas 2 pacotes restantes. Mínimo recomendado: 5 pacotes.',
@@ -14,6 +15,7 @@ const _initialStaticNotifications = [
   ),
   StaticNotification(
     id: 's2',
+    gardenId: 'g1',
     level: NotificationLevel.urgent,
     title: 'Tarefa vencida: Poda das árvores frutíferas',
     description:
@@ -23,6 +25,7 @@ const _initialStaticNotifications = [
   ),
   StaticNotification(
     id: 's3',
+    gardenId: 'g1',
     level: NotificationLevel.warning,
     title: 'Mutirão de 14/06 — confirmações insuficientes',
     description: '5 vagas em aberto de 20. Faltam 2 dias para o evento.',
@@ -31,6 +34,7 @@ const _initialStaticNotifications = [
   ),
   StaticNotification(
     id: 's4',
+    gardenId: 'g1',
     level: NotificationLevel.warning,
     title: 'Estoque baixo: Sementes de tomate',
     description:
@@ -40,6 +44,7 @@ const _initialStaticNotifications = [
   ),
   StaticNotification(
     id: 's5',
+    gardenId: 'g1',
     level: NotificationLevel.info,
     title: 'João Ferreira completou 40 horas voluntárias',
     description:
@@ -49,6 +54,7 @@ const _initialStaticNotifications = [
   ),
   StaticNotification(
     id: 's6',
+    gardenId: 'g1',
     level: NotificationLevel.info,
     title: 'Relatório mensal disponível',
     description:

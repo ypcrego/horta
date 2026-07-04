@@ -15,6 +15,7 @@ void main() {
     // Test add
     const newActivity = RecurringActivity(
       id: 'test_activity_1',
+      gardenId: 'g1',
       title: 'Test Activity',
       category: ActivityCategory.manutencao,
       frequency: Frequency.diaria,

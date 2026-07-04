@@ -43,6 +43,7 @@ class SeedData {
   static const List<SharedOccurrence> initialOccurrences = [
     SharedOccurrence(
       id: "o1",
+      gardenId: 'g1',
       type: OccurrenceType.praga,
       plot: "6",
       severity: Severity.high,
@@ -56,6 +57,7 @@ class SeedData {
     ),
     SharedOccurrence(
       id: "o2",
+      gardenId: 'g1',
       type: OccurrenceType.faltaAgua,
       plot: "1",
       severity: Severity.medium,
@@ -69,6 +71,7 @@ class SeedData {
     ),
     SharedOccurrence(
       id: "o3",
+      gardenId: 'g1',
       type: OccurrenceType.doenca,
       plot: "3",
       severity: Severity.medium,
@@ -164,6 +167,7 @@ class SeedData {
 
   static const List<SharedTask> initialTasks = [
     SharedTask(
+      gardenId: 'g1',
       id: "t1",
       title: "Irrigação dos canteiros 1-4",
       volunteer: "João Silva",
@@ -174,6 +178,7 @@ class SeedData {
       description: "Verificar umidade antes de irrigar.",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t2",
       title: "Verificar pragas nas alfaces",
       volunteer: "João Silva",
@@ -184,6 +189,7 @@ class SeedData {
       description: "Inspeção semanal obrigatória.",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t3",
       title: "Colher tomates maduros",
       volunteer: "João Silva",
@@ -194,6 +200,7 @@ class SeedData {
       description: "",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t4",
       title: "Aplicar adubo orgânico",
       volunteer: "Ana Lima",
@@ -204,6 +211,7 @@ class SeedData {
       description: "",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t5",
       title: "Poda das ervas aromáticas",
       volunteer: "Maria Souza",
@@ -214,6 +222,7 @@ class SeedData {
       description: "Cortar no máximo 1/3 da planta.",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t6",
       title: "Transplante de mudas de alface",
       volunteer: "Pedro Costa",
@@ -224,6 +233,7 @@ class SeedData {
       description: "",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t7",
       title: "Controle de pragas — pulgões",
       volunteer: "Ana Lima",
@@ -234,6 +244,7 @@ class SeedData {
       description: "Usar calda de alho diluída.",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t8",
       title: "Preparar canteiro para novas mudas",
       volunteer: "João Ferreira",
@@ -244,6 +255,7 @@ class SeedData {
       description: "",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t9",
       title: "Colheita de tomates cereja",
       volunteer: "Carlos Santos",
@@ -254,6 +266,7 @@ class SeedData {
       description: "",
     ),
     SharedTask(
+      gardenId: 'g1',
       id: "t10",
       title: "Limpeza das ferramentas",
       volunteer: "João Silva",
@@ -307,6 +320,7 @@ class SeedData {
   static const List<Tool> initialTools = [
     Tool(
       id: "1",
+      gardenId: "garden_1",
       name: "Enxada grande",
       status: ToolStatus.available,
       location: "Depósito A",
@@ -314,6 +328,7 @@ class SeedData {
     ),
     Tool(
       id: "2",
+      gardenId: "garden_1",
       name: "Regador 10L",
       status: ToolStatus.available,
       location: "Depósito A",
@@ -321,6 +336,7 @@ class SeedData {
     ),
     Tool(
       id: "3",
+      gardenId: "garden_1",
       name: "Tesoura de poda",
       status: ToolStatus.maintenance,
       location: "Depósito B",
@@ -328,6 +344,7 @@ class SeedData {
     ),
     Tool(
       id: "4",
+      gardenId: "garden_1",
       name: "Mangueira 20m",
       status: ToolStatus.inUse,
       location: "Depósito A",
@@ -337,6 +354,7 @@ class SeedData {
     ),
     Tool(
       id: "5",
+      gardenId: "garden_1",
       name: "Ancinho",
       status: ToolStatus.available,
       location: "Depósito A",
@@ -344,6 +362,7 @@ class SeedData {
     ),
     Tool(
       id: "6",
+      gardenId: "garden_1",
       name: "Pá de jardinagem",
       status: ToolStatus.available,
       location: "Depósito B",
@@ -351,6 +370,7 @@ class SeedData {
     ),
     Tool(
       id: "7",
+      gardenId: "garden_1",
       name: "Luvas de proteção",
       status: ToolStatus.available,
       location: "Armário 1",
@@ -358,6 +378,7 @@ class SeedData {
     ),
     Tool(
       id: "8",
+      gardenId: "garden_1",
       name: "Pulverizador 5L",
       status: ToolStatus.inUse,
       location: "Depósito B",
@@ -370,6 +391,7 @@ class SeedData {
   static const List<Plant> initialPlants = [
     Plant(
       id: "p1",
+      gardenId: 'global-garden-1',
       name: "Semente de alface",
       type: PlantType.seed,
       quantity: 8,
@@ -379,6 +401,7 @@ class SeedData {
     ),
     Plant(
       id: "p2",
+      gardenId: 'global-garden-1',
       name: "Semente de cenoura",
       type: PlantType.seed,
       quantity: 2,
@@ -388,6 +411,7 @@ class SeedData {
     ),
     Plant(
       id: "p3",
+      gardenId: 'global-garden-1',
       name: "Semente de coentro",
       type: PlantType.seed,
       quantity: 6,
@@ -397,6 +421,7 @@ class SeedData {
     ),
     Plant(
       id: "p4",
+      gardenId: 'global-garden-1',
       name: "Muda de rúcula",
       type: PlantType.seedling,
       quantity: 40,
@@ -406,6 +431,7 @@ class SeedData {
     ),
     Plant(
       id: "p5",
+      gardenId: 'global-garden-1',
       name: "Muda de brócolis",
       type: PlantType.seedling,
       quantity: 15,
@@ -415,6 +441,7 @@ class SeedData {
     ),
     Plant(
       id: "p6",
+      gardenId: 'global-garden-1',
       name: "Muda de couve",
       type: PlantType.seedling,
       quantity: 8,
@@ -424,6 +451,7 @@ class SeedData {
     ),
     Plant(
       id: "p7",
+      gardenId: 'global-garden-1',
       name: "Composto Orgânico Produzido",
       type: PlantType.insumo,
       quantity: 150,

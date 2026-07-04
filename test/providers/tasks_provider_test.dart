@@ -16,6 +16,7 @@ void main() {
     // Test add
     const newTask = SharedTask(
       id: 'test_task_1',
+      gardenId: 'g1',
       title: 'Test Task',
       volunteer: 'user1',
       plot: 'Plot 1',

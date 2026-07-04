@@ -1,51 +1,29 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'user_record.freezed.dart';
+part 'user_record.g.dart';
+
+@JsonEnum(fieldRename: FieldRename.snake)
 enum UserRecordRole { coordinator, volunteer }
 
+@JsonEnum(fieldRename: FieldRename.snake)
 enum UserRecordStatus { active, inactive, pending }
 
-class UserRecord {
-  final String id;
-  final String name;
-  final String email;
-  final String phone;
-  final UserRecordRole role;
-  final UserRecordStatus status;
-  final String joinDate;
-  final String lastAccess;
-  final String avatar;
+@freezed
+sealed class UserRecord with _$UserRecord {
+  const factory UserRecord({
+    required String id,
+    required String gardenId,
+    required String name,
+    required String email,
+    required String phone,
+    required UserRecordRole role,
+    required UserRecordStatus status,
+    required String joinDate,
+    required String lastAccess,
+    required String avatar,
+  }) = _UserRecord;
 
-  const UserRecord({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.role,
-    required this.status,
-    required this.joinDate,
-    required this.lastAccess,
-    required this.avatar,
-  });
-
-  UserRecord copyWith({
-    String? id,
-    String? name,
-    String? email,
-    String? phone,
-    UserRecordRole? role,
-    UserRecordStatus? status,
-    String? joinDate,
-    String? lastAccess,
-    String? avatar,
-  }) {
-    return UserRecord(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      email: email ?? this.email,
-      phone: phone ?? this.phone,
-      role: role ?? this.role,
-      status: status ?? this.status,
-      joinDate: joinDate ?? this.joinDate,
-      lastAccess: lastAccess ?? this.lastAccess,
-      avatar: avatar ?? this.avatar,
-    );
-  }
+  factory UserRecord.fromJson(Map<String, dynamic> json) =>
+      _$UserRecordFromJson(json);
 }

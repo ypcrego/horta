@@ -6,6 +6,7 @@ import '../../../data/providers/recurring_provider.dart';
 import '../../../shared/widgets/detail_row.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
 import '../../../shared/widgets/summary_card.dart';
+import 'package:uuid/uuid.dart';
 
 class CoordinatorRecurringScreen extends ConsumerStatefulWidget {
   const CoordinatorRecurringScreen({super.key});
@@ -367,8 +368,8 @@ class _CoordinatorRecurringScreenState
                               final newActivity = RecurringActivity(
                                 id: _isEditing
                                     ? activity!.id
-                                    : DateTime.now().millisecondsSinceEpoch
-                                          .toString(),
+                                    : const Uuid().v4(),
+                                gardenId: 'mock-garden-1',
                                 title: _title,
                                 category: _category,
                                 frequency: _frequency,

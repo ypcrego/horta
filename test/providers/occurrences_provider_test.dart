@@ -16,6 +16,7 @@ void main() {
     // Test add
     const newOccurrence = SharedOccurrence(
       id: 'test_occurrence_1',
+      gardenId: 'g1',
       description: 'Test Description',
       type: OccurrenceType.praga,
       severity: Severity.high,

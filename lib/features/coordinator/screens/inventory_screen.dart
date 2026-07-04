@@ -742,6 +742,7 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
 
       final tool = Tool(
         id: formData['id'] as String,
+        gardenId: 'garden_1',
         name: formData['name'] as String,
         status: formData['status'] as ToolStatus,
         location: formData['location'] as String,
@@ -761,6 +762,7 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
 
       final plant = Plant(
         id: formData['id'] as String,
+        gardenId: 'global-garden-1',
         name: formData['name'] as String,
         type: formData['type'] as PlantType,
         quantity: formData['quantity'] as int,

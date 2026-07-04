@@ -15,6 +15,7 @@ void main() {
     // Test add
     const newCycle = PlotCycle(
       id: 'test_cycle_1',
+      gardenId: 'default',
       plot: 'Canteiro Teste',
       plant: 'Planta Teste',
       stage: PlotStage.preparo,

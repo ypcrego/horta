@@ -1,51 +1,29 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'occurrence.freezed.dart';
+part 'occurrence.g.dart';
+
+@JsonEnum(fieldRename: FieldRename.snake)
 enum OccurrenceType { praga, doenca, dano, clima, manutencao, faltaAgua, outro }
 
+@JsonEnum(fieldRename: FieldRename.snake)
 enum Severity { low, medium, high }
 
-class SharedOccurrence {
-  final String id;
-  final OccurrenceType type;
-  final String plot;
-  final Severity severity;
-  final String description;
-  final String action;
-  final String author;
-  final String date;
-  final bool resolved;
+@freezed
+sealed class SharedOccurrence with _$SharedOccurrence {
+  const factory SharedOccurrence({
+    required String id,
+    required String gardenId,
+    required OccurrenceType type,
+    required String plot,
+    required Severity severity,
+    required String description,
+    required String action,
+    required String author,
+    required String date,
+    required bool resolved,
+  }) = _SharedOccurrence;
 
-  const SharedOccurrence({
-    required this.id,
-    required this.type,
-    required this.plot,
-    required this.severity,
-    required this.description,
-    required this.action,
-    required this.author,
-    required this.date,
-    required this.resolved,
-  });
-
-  SharedOccurrence copyWith({
-    String? id,
-    OccurrenceType? type,
-    String? plot,
-    Severity? severity,
-    String? description,
-    String? action,
-    String? author,
-    String? date,
-    bool? resolved,
-  }) {
-    return SharedOccurrence(
-      id: id ?? this.id,
-      type: type ?? this.type,
-      plot: plot ?? this.plot,
-      severity: severity ?? this.severity,
-      description: description ?? this.description,
-      action: action ?? this.action,
-      author: author ?? this.author,
-      date: date ?? this.date,
-      resolved: resolved ?? this.resolved,
-    );
-  }
+  factory SharedOccurrence.fromJson(Map<String, dynamic> json) =>
+      _$SharedOccurrenceFromJson(json);
 }

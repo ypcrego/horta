@@ -41,6 +41,7 @@ final recurringProvider =
 const _initialActivities = [
   RecurringActivity(
     id: '1',
+    gardenId: 'mock-garden-1',
     title: 'Irrigação dos canteiros 1-4',
     category: ActivityCategory.irrigacao,
     frequency: Frequency.diaria,
@@ -63,6 +64,7 @@ const _initialActivities = [
   ),
   RecurringActivity(
     id: '2',
+    gardenId: 'mock-garden-1',
     title: 'Irrigação dos canteiros 5-8',
     category: ActivityCategory.irrigacao,
     frequency: Frequency.diaria,
@@ -85,6 +87,7 @@ const _initialActivities = [
   ),
   RecurringActivity(
     id: '3',
+    gardenId: 'mock-garden-1',
     title: 'Limpeza dos corredores',
     category: ActivityCategory.limpeza,
     frequency: Frequency.semanal,
@@ -100,6 +103,7 @@ const _initialActivities = [
   ),
   RecurringActivity(
     id: '4',
+    gardenId: 'mock-garden-1',
     title: 'Adubação orgânica',
     category: ActivityCategory.adubacao,
     frequency: Frequency.quinzenal,
@@ -115,6 +119,7 @@ const _initialActivities = [
   ),
   RecurringActivity(
     id: '5',
+    gardenId: 'mock-garden-1',
     title: 'Monitoramento de pragas',
     category: ActivityCategory.monitoramento,
     frequency: Frequency.semanal,
@@ -130,6 +135,7 @@ const _initialActivities = [
   ),
   RecurringActivity(
     id: '6',
+    gardenId: 'mock-garden-1',
     title: 'Manutenção e limpeza das ferramentas',
     category: ActivityCategory.manutencao,
     frequency: Frequency.mensal,
@@ -145,6 +151,7 @@ const _initialActivities = [
   ),
   RecurringActivity(
     id: '7',
+    gardenId: 'mock-garden-1',
     title: 'Colheita de ervas aromáticas',
     category: ActivityCategory.colheita,
     frequency: Frequency.semanal,

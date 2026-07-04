@@ -16,6 +16,7 @@ void main() {
       // Test add
       const newTool = Tool(
         id: 'test_tool_1',
+        gardenId: 'global-garden-1',
         name: 'Test Tool',
         quantity: 5,
         status: ToolStatus.available,
@@ -46,6 +47,7 @@ void main() {
       // Test add
       const newPlant = Plant(
         id: 'test_plant_1',
+        gardenId: 'global-garden-1',
         name: 'Test Plant',
         type: PlantType.seed,
         quantity: 10,

@@ -1,41 +1,27 @@
-enum ToolStatus { available, inUse, maintenance }
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class Tool {
-  final String id;
-  final String name;
-  final ToolStatus status;
-  final String location;
-  final String? usedBy;
-  final String? lastUsed;
-  final int quantity;
+part 'tool.freezed.dart';
+part 'tool.g.dart';
 
-  const Tool({
-    required this.id,
-    required this.name,
-    required this.status,
-    required this.location,
-    this.usedBy,
-    this.lastUsed,
-    required this.quantity,
-  });
+@JsonEnum(fieldRename: FieldRename.snake)
+enum ToolStatus {
+  available,
+  inUse,
+  maintenance,
+}
 
-  Tool copyWith({
-    String? id,
-    String? name,
-    ToolStatus? status,
-    String? location,
+@freezed
+sealed class Tool with _$Tool {
+  const factory Tool({
+    required String id,
+    required String gardenId,
+    required String name,
+    required ToolStatus status,
+    required String location,
     String? usedBy,
     String? lastUsed,
-    int? quantity,
-  }) {
-    return Tool(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      status: status ?? this.status,
-      location: location ?? this.location,
-      usedBy: usedBy ?? this.usedBy,
-      lastUsed: lastUsed ?? this.lastUsed,
-      quantity: quantity ?? this.quantity,
-    );
-  }
+    required int quantity,
+  }) = _Tool;
+
+  factory Tool.fromJson(Map<String, dynamic> json) => _$ToolFromJson(json);
 }

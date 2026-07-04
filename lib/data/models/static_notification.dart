@@ -1,5 +1,12 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'static_notification.freezed.dart';
+part 'static_notification.g.dart';
+
+@JsonEnum(fieldRename: FieldRename.snake)
 enum NotificationLevel { urgent, warning, info }
 
+@JsonEnum(fieldRename: FieldRename.snake)
 enum NotificationCategory {
   inventory,
   task,
@@ -9,42 +16,19 @@ enum NotificationCategory {
   occurrence,
 }
 
-class StaticNotification {
-  final String id;
-  final NotificationLevel level;
-  final String title;
-  final String description;
-  final String time;
-  final NotificationCategory category;
-  final bool resolved;
+@freezed
+sealed class StaticNotification with _$StaticNotification {
+  const factory StaticNotification({
+    required String id,
+    required String gardenId,
+    required NotificationLevel level,
+    required String title,
+    required String description,
+    required String time,
+    required NotificationCategory category,
+    @Default(false) bool resolved,
+  }) = _StaticNotification;
 
-  const StaticNotification({
-    required this.id,
-    required this.level,
-    required this.title,
-    required this.description,
-    required this.time,
-    required this.category,
-    this.resolved = false,
-  });
-
-  StaticNotification copyWith({
-    String? id,
-    NotificationLevel? level,
-    String? title,
-    String? description,
-    String? time,
-    NotificationCategory? category,
-    bool? resolved,
-  }) {
-    return StaticNotification(
-      id: id ?? this.id,
-      level: level ?? this.level,
-      title: title ?? this.title,
-      description: description ?? this.description,
-      time: time ?? this.time,
-      category: category ?? this.category,
-      resolved: resolved ?? this.resolved,
-    );
-  }
+  factory StaticNotification.fromJson(Map<String, dynamic> json) =>
+      _$StaticNotificationFromJson(json);
 }

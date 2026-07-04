@@ -14,15 +14,15 @@ This plan outlines the strict, incremental implementation steps required to migr
 - [x] `lib/data/models/event.dart`
 - [x] `lib/data/models/forum_message.dart`
 - [x] `lib/data/models/inventory_request.dart`
-- [ ] `lib/data/models/occurrence.dart`
-- [ ] `lib/data/models/plant.dart`
-- [ ] `lib/data/models/plot_cycle.dart`
-- [ ] `lib/data/models/recurring_activity.dart`
-- [ ] `lib/data/models/static_notification.dart`
-- [ ] `lib/data/models/task.dart`
-- [ ] `lib/data/models/tool.dart`
-- [ ] `lib/data/models/user.dart`
-- [ ] `lib/data/models/user_record.dart`
+- [x] `lib/data/models/occurrence.dart`
+- [x] `lib/data/models/plant.dart`
+- [x] `lib/data/models/plot_cycle.dart`
+- [x] `lib/data/models/recurring_activity.dart`
+- [x] `lib/data/models/static_notification.dart`
+- [x] `lib/data/models/task.dart`
+- [x] `lib/data/models/tool.dart`
+- [x] `lib/data/models/user.dart`
+- [x] `lib/data/models/user_record.dart`
 
 **Implementation Steps:**
 1. Migrate all models to use the `freezed` package for immutability alongside `json_serializable`.

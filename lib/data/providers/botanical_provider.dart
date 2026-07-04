@@ -14,6 +14,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
     return [
       const PlotCycle(
         id: '1',
+        gardenId: 'default',
         plot: 'Canteiro 1',
         plant: 'Alface crespa',
         stage: PlotStage.colheita,
@@ -25,6 +26,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
       ),
       const PlotCycle(
         id: '2',
+        gardenId: 'default',
         plot: 'Canteiro 2',
         plant: 'Tomate cereja',
         stage: PlotStage.crescimento,
@@ -36,6 +38,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
       ),
       const PlotCycle(
         id: '3',
+        gardenId: 'default',
         plot: 'Canteiro 3',
         plant: 'Cenoura Nantes',
         stage: PlotStage.plantio,
@@ -47,6 +50,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
       ),
       const PlotCycle(
         id: '4',
+        gardenId: 'default',
         plot: 'Canteiro 4',
         plant: 'Coentro',
         stage: PlotStage.colheita,
@@ -58,6 +62,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
       ),
       const PlotCycle(
         id: '5',
+        gardenId: 'default',
         plot: 'Canteiro 5',
         plant: 'Brócolis',
         stage: PlotStage.crescimento,
@@ -69,6 +74,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
       ),
       const PlotCycle(
         id: '6',
+        gardenId: 'default',
         plot: 'Canteiro 6',
         plant: 'Rúcula',
         stage: PlotStage.preparo,
@@ -80,6 +86,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
       ),
       const PlotCycle(
         id: '7',
+        gardenId: 'default',
         plot: 'Canteiro 7',
         plant: 'Couve manteiga',
         stage: PlotStage.crescimento,
@@ -91,6 +98,7 @@ class BotanicalNotifier extends Notifier<List<PlotCycle>> {
       ),
       const PlotCycle(
         id: '8',
+        gardenId: 'default',
         plot: 'Canteiro 8',
         plant: '(vazio)',
         stage: PlotStage.pousio,

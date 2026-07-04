@@ -529,6 +529,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
 
       final newTask = SharedTask(
         id: widget.task?.id ?? DateTime.now().toIso8601String(),
+        gardenId: widget.task?.gardenId ?? 'g1',
         title: _title,
         volunteer: _volunteer,
         plot: _plot,

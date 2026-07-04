@@ -5,6 +5,7 @@ import '../../../data/providers/botanical_provider.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../data/seed/volunteer_names.dart';
+import 'package:uuid/uuid.dart';
 
 class CoordinatorBotanicalScreen extends ConsumerStatefulWidget {
   const CoordinatorBotanicalScreen({super.key});
@@ -791,7 +792,8 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
           notes: _notesCtrl.text.trim(),
         ) ??
         PlotCycle(
-          id: 'cycle_${DateTime.now().millisecondsSinceEpoch}',
+          id: const Uuid().v4(),
+          gardenId: 'default',
           plot: _plotCtrl.text.trim(),
           plant: _plantCtrl.text.trim(),
           stage: _stage,

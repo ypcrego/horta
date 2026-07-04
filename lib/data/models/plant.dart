@@ -1,41 +1,23 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'plant.freezed.dart';
+part 'plant.g.dart';
+
+@JsonEnum(fieldRename: FieldRename.snake)
 enum PlantType { seed, seedling, insumo }
 
-class Plant {
-  final String id;
-  final String name;
-  final PlantType type;
-  final int quantity;
-  final String unit;
-  final String location;
-  final String season;
+@freezed
+sealed class Plant with _$Plant {
+  const factory Plant({
+    required String id,
+    required String gardenId,
+    required String name,
+    required PlantType type,
+    required int quantity,
+    required String unit,
+    required String location,
+    required String season,
+  }) = _Plant;
 
-  const Plant({
-    required this.id,
-    required this.name,
-    required this.type,
-    required this.quantity,
-    required this.unit,
-    required this.location,
-    required this.season,
-  });
-
-  Plant copyWith({
-    String? id,
-    String? name,
-    PlantType? type,
-    int? quantity,
-    String? unit,
-    String? location,
-    String? season,
-  }) {
-    return Plant(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      type: type ?? this.type,
-      quantity: quantity ?? this.quantity,
-      unit: unit ?? this.unit,
-      location: location ?? this.location,
-      season: season ?? this.season,
-    );
-  }
+  factory Plant.fromJson(Map<String, dynamic> json) => _$PlantFromJson(json);
 }
