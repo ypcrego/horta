@@ -9,10 +9,12 @@ part of 'auth_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(Auth)
+@ProviderFor(auth)
 const authProvider = AuthProvider._();
 
-final class AuthProvider extends $NotifierProvider<Auth, User?> {
+final class AuthProvider
+    extends $FunctionalProvider<AsyncValue<User?>, User?, Stream<User?>>
+    with $FutureModifier<User?>, $StreamProvider<User?> {
   const AuthProvider._()
     : super(
         from: null,
@@ -29,34 +31,13 @@ final class AuthProvider extends $NotifierProvider<Auth, User?> {
 
   @$internal
   @override
-  Auth create() => Auth();
+  $StreamProviderElement<User?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
 
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(User? value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<User?>(value),
-    );
-  }
-}
-
-String _$authHash() => r'498a42ed61a540d3f2efa0bba86d3c679af76113';
-
-abstract class _$Auth extends $Notifier<User?> {
-  User? build();
-  @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
-    final ref = this.ref as $Ref<User?, User?>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<User?, User?>,
-              User?,
-              Object?,
-              Object?
-            >;
-    element.handleValue(ref, created);
+  Stream<User?> create(Ref ref) {
+    return auth(ref);
   }
 }
+
+String _$authHash() => r'6e01c361f425f0e526dc98d92a77d909e6884649';

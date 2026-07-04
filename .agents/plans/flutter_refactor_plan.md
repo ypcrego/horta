@@ -55,7 +55,7 @@ This plan outlines the strict, incremental implementation steps required to migr
 - `lib/features/auth/screens/profile_selector_screen.dart` (or create a new `garden_selector_screen.dart`)
 
 **Implementation Steps:**
-1. Refactor `auth_provider.dart` to listen to `Supabase.instance.client.auth.onAuthStateChange` and yield the actual Supabase user.
+1. [x] Refactor `auth_provider.dart` to listen to `Supabase.instance.client.auth.onAuthStateChange` and yield the actual Supabase user.
 2. Update the authentication UI flow: after login, prompt the user to select the garden they want to access (querying gardens they are a member of).
 3. Store the selected `garden_id` in the app state.
 4. Refactor `app_router.dart`'s redirect logic:
