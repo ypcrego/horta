@@ -56,9 +56,9 @@ This plan outlines the strict, incremental implementation steps required to migr
 
 **Implementation Steps:**
 1. [x] Refactor `auth_provider.dart` to listen to `Supabase.instance.client.auth.onAuthStateChange` and yield the actual Supabase user.
-2. Update the authentication UI flow: after login, prompt the user to select the garden they want to access (querying gardens they are a member of).
-3. Store the selected `garden_id` in the app state.
-4. Refactor `app_router.dart`'s redirect logic:
+2. [x] Update the authentication UI flow: after login, prompt the user to select the garden they want to access (querying gardens they are a member of).
+3. [x] Store the selected `garden_id` in the app state.
+4. [x] Refactor `app_router.dart`'s redirect logic:
    - If not logged in -> `/login`
    - If logged in but no active garden selected -> `/garden-select`
    - If logged in and garden selected -> Allow access to `/volunteer` or `/coordinator` shells.
@@ -68,19 +68,22 @@ This plan outlines the strict, incremental implementation steps required to migr
 **Objective:** Remove mock data entirely and wire the application to fetch data directly from Supabase using strict Dependency Injection and scoped by the active garden.
 
 **Implementation Steps:**
-1. **Dependency Injection:** Create a `supabaseClientProvider` (e.g., `@riverpod SupabaseClient supabaseClient(SupabaseClientRef ref) => Supabase.instance.client;`) rather than calling the singleton directly inside feature providers.
-2. **Garden State:** Create an `activeGardenProvider` using Riverpod's modern code generation (`@riverpod` / Notifier) to hold the selected `garden_id`.
-3. Rip out the mock data arrays from all feature providers.
-4. Update each provider to use `ref.watch(activeGardenProvider)` and `ref.watch(supabaseClientProvider)`. If the garden ID is null, yield an empty state.
-5. Wire the providers to query Supabase directly via the injected client:
-   ```dart
-   final supabase = ref.watch(supabaseClientProvider);
-   final data = await supabase
-       .from('tasks')
-       .select()
-       .eq('garden_id', activeGardenId);
-   ```
-6. Leverage Riverpod's automatic re-evaluation to refetch data whenever `activeGardenProvider` changes.
+1. [x] **Dependency Injection:** Create a `supabaseClientProvider` (e.g., `@riverpod SupabaseClient supabaseClient(SupabaseClientRef ref) => Supabase.instance.client;`) rather than calling the singleton directly inside feature providers.
+2. [x] **Garden State:** Create an `activeGardenProvider` using Riverpod's modern code generation (`@riverpod` / Notifier) to hold the selected `garden_id`.
+3. **Migrate Providers to Supabase:** For each provider below, change it to an `AsyncNotifier` (or `FutureProvider`), use `ref.watch(activeGardenProvider)` and `ref.watch(supabaseClientProvider)`, remove mock data, and query Supabase directly.
+   - [x] `lib/data/providers/botanical_provider.dart`
+   - [ ] `lib/data/providers/diary_provider.dart`
+   - [ ] `lib/data/providers/events_provider.dart`
+   - [ ] `lib/data/providers/forum_provider.dart`
+   - [ ] `lib/data/providers/gamification_provider.dart`
+   - [ ] `lib/data/providers/inventory_items_provider.dart`
+   - [ ] `lib/data/providers/inventory_requests_provider.dart`
+   - [ ] `lib/data/providers/notifications_provider.dart`
+   - [ ] `lib/data/providers/occurrences_provider.dart`
+   - [ ] `lib/data/providers/recurring_provider.dart`
+   - [ ] `lib/data/providers/tasks_provider.dart`
+   - [ ] `lib/data/providers/users_provider.dart`
+   - [ ] `lib/data/providers/volunteers_provider.dart`
 
 > [!CAUTION]
 > Do NOT execute any code changes yet. Await human approval on this plan before proceeding to Phase 1.

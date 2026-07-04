@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../features/auth/screens/login_screen.dart';
-import '../../features/auth/screens/profile_selector_screen.dart';
+import '../../features/auth/screens/garden_selector_screen.dart';
 import '../../features/volunteer/shell/volunteer_shell.dart';
 import '../../features/volunteer/screens/dashboard_screen.dart';
 import '../../features/volunteer/screens/task_management_screen.dart';
@@ -23,25 +23,37 @@ import '../../features/coordinator/screens/recurring_screen.dart';
 import '../../features/coordinator/screens/notifications_screen.dart';
 import '../../features/coordinator/screens/users_screen.dart';
 import '../../data/providers/auth_provider.dart';
+import '../../data/providers/active_garden_provider.dart';
 
 part 'app_router.g.dart';
 
 @riverpod
 GoRouter appRouter(Ref ref) {
   final authState = ref.watch(authProvider);
+  final activeGardenId = ref.watch(activeGardenProvider);
 
   return GoRouter(
     initialLocation: '/login',
     redirect: (context, state) {
       final isLoggedIn = authState != null;
       final isLoggingIn = state.matchedLocation == '/login';
+      final hasSelectedGarden = activeGardenId != null;
+      final isSelectingGarden = state.matchedLocation == '/garden-select';
 
       if (!isLoggedIn) {
         return isLoggingIn ? null : '/login';
       }
 
-      if (isLoggingIn) {
-        return '/profile-select';
+      if (!hasSelectedGarden) {
+        return isSelectingGarden ? null : '/garden-select';
+      }
+
+      if (isLoggingIn || isSelectingGarden) {
+        // If logged in and has garden, but trying to access login/select, redirect to appropriate shell
+        // We will default to volunteer here, but ideally we route based on their role in the selected garden.
+        // For now, let them proceed. If they just logged in, they should go to /volunteer or /coordinator
+        // The garden selector screen redirects them appropriately on selection.
+        return '/volunteer'; 
       }
 
       if (state.matchedLocation == '/volunteer') {
@@ -57,8 +69,8 @@ GoRouter appRouter(Ref ref) {
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
-        path: '/profile-select',
-        builder: (context, state) => const ProfileSelectorScreen(),
+        path: '/garden-select',
+        builder: (context, state) => const GardenSelectorScreen(),
       ),
       // Placeholders for shells (Phase 5 and 6)
       // Volunteer Shell

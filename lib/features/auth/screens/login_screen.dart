@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' hide User;
 import '../../../data/models/user.dart';
-import '../../../data/providers/auth_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -68,13 +68,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!mounted) return;
 
     try {
-      final user = _mockUsers.firstWhere(
-        (u) =>
-            u.email.toLowerCase() == email.toLowerCase() &&
-            u.password == password,
+      await Supabase.instance.client.auth.signInWithPassword(
+        email: email,
+        password: password,
       );
-      ref.read(authProvider.notifier).login(user);
-      // The router will automatically redirect to /profile-select
+      // The router will automatically redirect to /garden-select
     } catch (_) {
       setState(() {
         _error = 'E-mail ou senha incorretos. Tente novamente.';
