@@ -190,7 +190,6 @@ class _TaskCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final users = ref.watch(usersProvider).value ?? [];
 
     Widget? background;
     Widget? secondaryBackground;
@@ -230,14 +229,14 @@ class _TaskCard extends ConsumerWidget {
       );
     }
 
-    final volunteerName =
-        users.where((u) => u.id == task.volunteerId).firstOrNull?.name ??
-        'Desconhecido';
-    final initials = volunteerName
-        .split(' ')
-        .map((e) => e.isNotEmpty ? e[0] : '')
-        .take(2)
-        .join();
+    final volunteerName = task.volunteerName;
+    final initials = volunteerName != 'Não atribuído'
+        ? volunteerName
+            .split(' ')
+            .map((e) => e.isNotEmpty ? e[0] : '')
+            .take(2)
+            .join()
+        : '?';
 
     return Dismissible(
       key: ValueKey('task_${task.id}_${task.status}'),
