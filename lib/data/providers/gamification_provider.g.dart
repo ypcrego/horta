@@ -66,7 +66,7 @@ final class GamificationProvider
   }
 }
 
-String _$gamificationHash() => r'd1eb52f2fb9d74d805d5812b9e59012f6fafcc2a';
+String _$gamificationHash() => r'36f9fdd48afff65f3b99ae754dd38680faab8032';
 
 final class GamificationFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<GamificationState>, String> {
@@ -79,8 +79,8 @@ final class GamificationFamily extends $Family
         isAutoDispose: true,
       );
 
-  GamificationProvider call(String userName) =>
-      GamificationProvider._(argument: userName, from: this);
+  GamificationProvider call(String userId) =>
+      GamificationProvider._(argument: userId, from: this);
 
   @override
   String toString() => r'gamificationProvider';

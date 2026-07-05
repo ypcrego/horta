@@ -33,7 +33,7 @@ final class TasksProvider
   Tasks create() => Tasks();
 }
 
-String _$tasksHash() => r'c642fd1087e8e4aedbf4490511fdcfe2a6f8478a';
+String _$tasksHash() => r'e79d8c0feb160f33d9f577a79837d8b16a95d258';
 
 abstract class _$Tasks extends $AsyncNotifier<List<SharedTask>> {
   FutureOr<List<SharedTask>> build();

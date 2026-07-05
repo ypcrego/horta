@@ -11,7 +11,7 @@ sealed class User with _$User {
     required String id,
     required String name,
     required String email,
-    required UserRole role,
+    UserRole? role,
     @Default('') String avatarUrl,
     @Default('') String avatar,
     String? password,

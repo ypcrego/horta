@@ -15,7 +15,7 @@ class Occurrences extends _$Occurrences {
     final client = ref.watch(supabaseClientProvider);
     final response = await client
         .from('occurrences')
-        .select()
+        .select('*, plots(*), users(*)')
         .eq('garden_id', gardenId)
         .order('date', ascending: false);
 

@@ -15,7 +15,7 @@ class Tasks extends _$Tasks {
     final client = ref.watch(supabaseClientProvider);
     final response = await client
         .from('tasks')
-        .select()
+        .select('*, plots(*), users(*)')
         .eq('garden_id', gardenId);
 
     return response.map((json) => SharedTask.fromJson(json)).toList();

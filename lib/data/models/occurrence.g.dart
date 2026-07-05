@@ -18,6 +18,12 @@ _SharedOccurrence _$SharedOccurrenceFromJson(Map<String, dynamic> json) =>
       authorId: json['author_id'] as String?,
       date: json['date'] as String,
       resolved: json['resolved'] as bool,
+      plots: json['plots'] == null
+          ? null
+          : Plot.fromJson(json['plots'] as Map<String, dynamic>),
+      users: json['users'] == null
+          ? null
+          : User.fromJson(json['users'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$SharedOccurrenceToJson(_SharedOccurrence instance) =>
@@ -32,6 +38,8 @@ Map<String, dynamic> _$SharedOccurrenceToJson(_SharedOccurrence instance) =>
       'author_id': instance.authorId,
       'date': instance.date,
       'resolved': instance.resolved,
+      'plots': instance.plots,
+      'users': instance.users,
     };
 
 const _$OccurrenceTypeEnumMap = {

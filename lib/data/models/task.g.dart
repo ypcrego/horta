@@ -16,6 +16,12 @@ _SharedTask _$SharedTaskFromJson(Map<String, dynamic> json) => _SharedTask(
   status: $enumDecode(_$TaskStatusEnumMap, json['status']),
   priority: $enumDecode(_$TaskPriorityEnumMap, json['priority']),
   description: json['description'] as String?,
+  plots: json['plots'] == null
+      ? null
+      : Plot.fromJson(json['plots'] as Map<String, dynamic>),
+  users: json['users'] == null
+      ? null
+      : User.fromJson(json['users'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SharedTaskToJson(_SharedTask instance) =>
@@ -29,6 +35,8 @@ Map<String, dynamic> _$SharedTaskToJson(_SharedTask instance) =>
       'status': _$TaskStatusEnumMap[instance.status]!,
       'priority': _$TaskPriorityEnumMap[instance.priority]!,
       'description': instance.description,
+      'plots': instance.plots,
+      'users': instance.users,
     };
 
 const _$TaskStatusEnumMap = {

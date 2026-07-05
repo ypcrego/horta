@@ -359,7 +359,7 @@ class _TaskCard extends ConsumerWidget {
                             const SizedBox(width: 4),
                             Flexible(
                               child: Text(
-                                task.plotId ?? '',
+                                task.plots?.number.toString() ?? task.plotId ?? '',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   fontWeight: FontWeight.w500,
                                 ),

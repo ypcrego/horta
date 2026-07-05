@@ -67,7 +67,7 @@ class _CoordinatorNotificationsScreenState
             title: '$typeLabel — Canteiro ${o.plotId}',
             description:
                 '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
-            time: 'Reportado por ${o.authorId} · ${o.date}',
+            time: 'Reportado por ${o.authorName} · ${o.date}',
             categoryLabel: 'Ocorrência do voluntário',
             categoryIcon: Icons.bug_report,
             resolved: o.resolved,

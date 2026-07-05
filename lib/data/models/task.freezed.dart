@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SharedTask {
 
- String get id; String get gardenId; String get title; String? get volunteerId; String? get plotId; String? get dueDate; TaskStatus get status; TaskPriority get priority; String? get description;
+ String get id; String get gardenId; String get title; String? get volunteerId; String? get plotId; String? get dueDate; TaskStatus get status; TaskPriority get priority; String? get description; Plot? get plots; User? get users;
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $SharedTaskCopyWith<SharedTask> get copyWith => _$SharedTaskCopyWithImpl<SharedT
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SharedTask&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SharedTask&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.description, description) || other.description == description)&&(identical(other.plots, plots) || other.plots == plots)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,title,volunteerId,plotId,dueDate,status,priority,description);
+int get hashCode => Object.hash(runtimeType,id,gardenId,title,volunteerId,plotId,dueDate,status,priority,description,plots,users);
 
 @override
 String toString() {
-  return 'SharedTask(id: $id, gardenId: $gardenId, title: $title, volunteerId: $volunteerId, plotId: $plotId, dueDate: $dueDate, status: $status, priority: $priority, description: $description)';
+  return 'SharedTask(id: $id, gardenId: $gardenId, title: $title, volunteerId: $volunteerId, plotId: $plotId, dueDate: $dueDate, status: $status, priority: $priority, description: $description, plots: $plots, users: $users)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $SharedTaskCopyWith<$Res>  {
   factory $SharedTaskCopyWith(SharedTask value, $Res Function(SharedTask) _then) = _$SharedTaskCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description
+ String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description, Plot? plots, User? users
 });
 
 
-
+$PlotCopyWith<$Res>? get plots;$UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -65,7 +65,7 @@ class _$SharedTaskCopyWithImpl<$Res>
 
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = freezed,Object? status = null,Object? priority = null,Object? description = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = freezed,Object? status = null,Object? priority = null,Object? description = freezed,Object? plots = freezed,Object? users = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -76,10 +76,36 @@ as String?,dueDate: freezed == dueDate ? _self.dueDate : dueDate // ignore: cast
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TaskStatus,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
 as TaskPriority,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as Plot?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
+/// Create a copy of SharedTask
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlotCopyWith<$Res>? get plots {
+    if (_self.plots == null) {
+    return null;
+  }
 
+  return $PlotCopyWith<$Res>(_self.plots!, (value) {
+    return _then(_self.copyWith(plots: value));
+  });
+}/// Create a copy of SharedTask
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
+
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 
@@ -158,10 +184,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description,  Plot? plots,  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SharedTask() when $default != null:
-return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description);case _:
+return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description,_that.plots,_that.users);case _:
   return orElse();
 
 }
@@ -179,10 +205,10 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description,  Plot? plots,  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _SharedTask():
-return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description);}
+return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description,_that.plots,_that.users);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -196,10 +222,10 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description,  Plot? plots,  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _SharedTask() when $default != null:
-return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description);case _:
+return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description,_that.plots,_that.users);case _:
   return null;
 
 }
@@ -210,8 +236,8 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 /// @nodoc
 @JsonSerializable()
 
-class _SharedTask implements SharedTask {
-  const _SharedTask({required this.id, required this.gardenId, required this.title, this.volunteerId, this.plotId, this.dueDate, required this.status, required this.priority, this.description});
+class _SharedTask extends SharedTask {
+  const _SharedTask({required this.id, required this.gardenId, required this.title, this.volunteerId, this.plotId, this.dueDate, required this.status, required this.priority, this.description, this.plots, this.users}): super._();
   factory _SharedTask.fromJson(Map<String, dynamic> json) => _$SharedTaskFromJson(json);
 
 @override final  String id;
@@ -223,6 +249,8 @@ class _SharedTask implements SharedTask {
 @override final  TaskStatus status;
 @override final  TaskPriority priority;
 @override final  String? description;
+@override final  Plot? plots;
+@override final  User? users;
 
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
@@ -237,16 +265,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharedTask&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharedTask&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.status, status) || other.status == status)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.description, description) || other.description == description)&&(identical(other.plots, plots) || other.plots == plots)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,title,volunteerId,plotId,dueDate,status,priority,description);
+int get hashCode => Object.hash(runtimeType,id,gardenId,title,volunteerId,plotId,dueDate,status,priority,description,plots,users);
 
 @override
 String toString() {
-  return 'SharedTask(id: $id, gardenId: $gardenId, title: $title, volunteerId: $volunteerId, plotId: $plotId, dueDate: $dueDate, status: $status, priority: $priority, description: $description)';
+  return 'SharedTask(id: $id, gardenId: $gardenId, title: $title, volunteerId: $volunteerId, plotId: $plotId, dueDate: $dueDate, status: $status, priority: $priority, description: $description, plots: $plots, users: $users)';
 }
 
 
@@ -257,11 +285,11 @@ abstract mixin class _$SharedTaskCopyWith<$Res> implements $SharedTaskCopyWith<$
   factory _$SharedTaskCopyWith(_SharedTask value, $Res Function(_SharedTask) _then) = __$SharedTaskCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description
+ String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description, Plot? plots, User? users
 });
 
 
-
+@override $PlotCopyWith<$Res>? get plots;@override $UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -274,7 +302,7 @@ class __$SharedTaskCopyWithImpl<$Res>
 
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = freezed,Object? status = null,Object? priority = null,Object? description = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = freezed,Object? status = null,Object? priority = null,Object? description = freezed,Object? plots = freezed,Object? users = freezed,}) {
   return _then(_SharedTask(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -285,11 +313,37 @@ as String?,dueDate: freezed == dueDate ? _self.dueDate : dueDate // ignore: cast
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TaskStatus,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
 as TaskPriority,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as Plot?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
 
+/// Create a copy of SharedTask
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlotCopyWith<$Res>? get plots {
+    if (_self.plots == null) {
+    return null;
+  }
 
+  return $PlotCopyWith<$Res>(_self.plots!, (value) {
+    return _then(_self.copyWith(plots: value));
+  });
+}/// Create a copy of SharedTask
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
+
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 // dart format on
