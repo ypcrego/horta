@@ -13,8 +13,12 @@ _PlotCycle _$PlotCycleFromJson(Map<String, dynamic> json) => _PlotCycle(
   catalogId: json['catalog_id'] as String?,
   volunteerId: json['volunteer_id'] as String?,
   stage: $enumDecode(_$PlotStageEnumMap, json['stage']),
-  plantedDate: json['planted_date'] as String?,
-  estimatedHarvest: json['estimated_harvest'] as String?,
+  plantedDate: json['planted_date'] == null
+      ? null
+      : DateTime.parse(json['planted_date'] as String),
+  estimatedHarvest: json['estimated_harvest'] == null
+      ? null
+      : DateTime.parse(json['estimated_harvest'] as String),
   progress: (json['progress'] as num?)?.toInt() ?? 0,
   notes: json['notes'] as String?,
   plots: json['plots'] == null
@@ -38,8 +42,8 @@ Map<String, dynamic> _$PlotCycleToJson(_PlotCycle instance) =>
       'catalog_id': instance.catalogId,
       'volunteer_id': instance.volunteerId,
       'stage': _$PlotStageEnumMap[instance.stage]!,
-      'planted_date': instance.plantedDate,
-      'estimated_harvest': instance.estimatedHarvest,
+      'planted_date': instance.plantedDate?.toIso8601String(),
+      'estimated_harvest': instance.estimatedHarvest?.toIso8601String(),
       'progress': instance.progress,
       'notes': instance.notes,
       'plots': instance.plots,

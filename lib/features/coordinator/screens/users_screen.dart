@@ -510,8 +510,8 @@ class _CreateUserFormState extends ConsumerState<_CreateUserForm> {
           : _phoneController.text.trim(),
       role: _role,
       status: UserRecordStatus.pending,
-      joinDate: DateTime.now().toUtc().toIso8601String(),
-      lastAccess: 'Nunca',
+      joinDate: DateTime.now().toUtc(),
+      lastAccess: DateTime.now().toUtc(),
       avatar: initials,
       gardenId: gardenId,
     );
@@ -1069,9 +1069,7 @@ class _UserRow extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
-                          user.joinDate.isEmpty
-                              ? 'desde —'
-                              : 'desde ${user.joinDate.toRelativeTime()}',
+                          'desde ${user.joinDate.toRelativeTime()}',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),
@@ -1143,10 +1141,7 @@ class _UserRow extends StatelessWidget {
                   buildStatus(),
                   const SizedBox(height: 2),
                   Text(
-                    user.lastAccess.isEmpty ||
-                            user.lastAccess.toLowerCase() == 'nunca'
-                        ? 'Nunca'
-                        : user.lastAccess.toRelativeTime(),
+                    user.lastAccess.toRelativeTime(),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 10,
                       color: colorScheme.onSurfaceVariant,
@@ -1209,10 +1204,7 @@ class _UserRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  user.lastAccess.isEmpty ||
-                          user.lastAccess.toLowerCase() == 'nunca'
-                      ? 'Acesso: Nunca'
-                      : 'Acesso: ${user.lastAccess.toRelativeTime()}',
+                  'Acesso: ${user.lastAccess.toRelativeTime()}',
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontSize: 11,
                     color: colorScheme.onSurfaceVariant,

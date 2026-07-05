@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$StaticNotification {
 
- String get id; String get gardenId; NotificationLevel get level; String get title; String get description; String get time; NotificationCategory get category; bool get resolved;
+ String get id; String get gardenId; NotificationLevel get level; String get title; String get description; DateTime get createdAt; NotificationCategory get category; bool get resolved;
 /// Create a copy of StaticNotification
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $StaticNotificationCopyWith<StaticNotification> get copyWith => _$StaticNotifica
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StaticNotification&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.level, level) || other.level == level)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.time, time) || other.time == time)&&(identical(other.category, category) || other.category == category)&&(identical(other.resolved, resolved) || other.resolved == resolved));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StaticNotification&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.level, level) || other.level == level)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.category, category) || other.category == category)&&(identical(other.resolved, resolved) || other.resolved == resolved));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,level,title,description,time,category,resolved);
+int get hashCode => Object.hash(runtimeType,id,gardenId,level,title,description,createdAt,category,resolved);
 
 @override
 String toString() {
-  return 'StaticNotification(id: $id, gardenId: $gardenId, level: $level, title: $title, description: $description, time: $time, category: $category, resolved: $resolved)';
+  return 'StaticNotification(id: $id, gardenId: $gardenId, level: $level, title: $title, description: $description, createdAt: $createdAt, category: $category, resolved: $resolved)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $StaticNotificationCopyWith<$Res>  {
   factory $StaticNotificationCopyWith(StaticNotification value, $Res Function(StaticNotification) _then) = _$StaticNotificationCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, NotificationLevel level, String title, String description, String time, NotificationCategory category, bool resolved
+ String id, String gardenId, NotificationLevel level, String title, String description, DateTime createdAt, NotificationCategory category, bool resolved
 });
 
 
@@ -65,15 +65,15 @@ class _$StaticNotificationCopyWithImpl<$Res>
 
 /// Create a copy of StaticNotification
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? level = null,Object? title = null,Object? description = null,Object? time = null,Object? category = null,Object? resolved = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? level = null,Object? title = null,Object? description = null,Object? createdAt = null,Object? category = null,Object? resolved = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as NotificationLevel,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,time: null == time ? _self.time : time // ignore: cast_nullable_to_non_nullable
-as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as NotificationCategory,resolved: null == resolved ? _self.resolved : resolved // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -157,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  NotificationLevel level,  String title,  String description,  String time,  NotificationCategory category,  bool resolved)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  NotificationLevel level,  String title,  String description,  DateTime createdAt,  NotificationCategory category,  bool resolved)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StaticNotification() when $default != null:
-return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.description,_that.time,_that.category,_that.resolved);case _:
+return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.description,_that.createdAt,_that.category,_that.resolved);case _:
   return orElse();
 
 }
@@ -178,10 +178,10 @@ return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.descriptio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  NotificationLevel level,  String title,  String description,  String time,  NotificationCategory category,  bool resolved)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  NotificationLevel level,  String title,  String description,  DateTime createdAt,  NotificationCategory category,  bool resolved)  $default,) {final _that = this;
 switch (_that) {
 case _StaticNotification():
-return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.description,_that.time,_that.category,_that.resolved);}
+return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.description,_that.createdAt,_that.category,_that.resolved);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,10 +195,10 @@ return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.descriptio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  NotificationLevel level,  String title,  String description,  String time,  NotificationCategory category,  bool resolved)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  NotificationLevel level,  String title,  String description,  DateTime createdAt,  NotificationCategory category,  bool resolved)?  $default,) {final _that = this;
 switch (_that) {
 case _StaticNotification() when $default != null:
-return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.description,_that.time,_that.category,_that.resolved);case _:
+return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.description,_that.createdAt,_that.category,_that.resolved);case _:
   return null;
 
 }
@@ -210,7 +210,7 @@ return $default(_that.id,_that.gardenId,_that.level,_that.title,_that.descriptio
 @JsonSerializable()
 
 class _StaticNotification implements StaticNotification {
-  const _StaticNotification({required this.id, required this.gardenId, required this.level, required this.title, required this.description, required this.time, required this.category, this.resolved = false});
+  const _StaticNotification({required this.id, required this.gardenId, required this.level, required this.title, required this.description, required this.createdAt, required this.category, this.resolved = false});
   factory _StaticNotification.fromJson(Map<String, dynamic> json) => _$StaticNotificationFromJson(json);
 
 @override final  String id;
@@ -218,7 +218,7 @@ class _StaticNotification implements StaticNotification {
 @override final  NotificationLevel level;
 @override final  String title;
 @override final  String description;
-@override final  String time;
+@override final  DateTime createdAt;
 @override final  NotificationCategory category;
 @override@JsonKey() final  bool resolved;
 
@@ -235,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StaticNotification&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.level, level) || other.level == level)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.time, time) || other.time == time)&&(identical(other.category, category) || other.category == category)&&(identical(other.resolved, resolved) || other.resolved == resolved));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StaticNotification&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.level, level) || other.level == level)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.category, category) || other.category == category)&&(identical(other.resolved, resolved) || other.resolved == resolved));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,level,title,description,time,category,resolved);
+int get hashCode => Object.hash(runtimeType,id,gardenId,level,title,description,createdAt,category,resolved);
 
 @override
 String toString() {
-  return 'StaticNotification(id: $id, gardenId: $gardenId, level: $level, title: $title, description: $description, time: $time, category: $category, resolved: $resolved)';
+  return 'StaticNotification(id: $id, gardenId: $gardenId, level: $level, title: $title, description: $description, createdAt: $createdAt, category: $category, resolved: $resolved)';
 }
 
 
@@ -255,7 +255,7 @@ abstract mixin class _$StaticNotificationCopyWith<$Res> implements $StaticNotifi
   factory _$StaticNotificationCopyWith(_StaticNotification value, $Res Function(_StaticNotification) _then) = __$StaticNotificationCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, NotificationLevel level, String title, String description, String time, NotificationCategory category, bool resolved
+ String id, String gardenId, NotificationLevel level, String title, String description, DateTime createdAt, NotificationCategory category, bool resolved
 });
 
 
@@ -272,15 +272,15 @@ class __$StaticNotificationCopyWithImpl<$Res>
 
 /// Create a copy of StaticNotification
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? level = null,Object? title = null,Object? description = null,Object? time = null,Object? category = null,Object? resolved = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? level = null,Object? title = null,Object? description = null,Object? createdAt = null,Object? category = null,Object? resolved = null,}) {
   return _then(_StaticNotification(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as NotificationLevel,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,time: null == time ? _self.time : time // ignore: cast_nullable_to_non_nullable
-as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as NotificationCategory,resolved: null == resolved ? _self.resolved : resolved // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

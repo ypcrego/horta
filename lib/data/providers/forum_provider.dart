@@ -43,7 +43,7 @@ class Forum extends _$Forum {
         gardenId: json['garden_id'] as String,
         author: authorName,
         content: json['content'] as String,
-        timestamp: json['created_at'] as String, // Format in UI or here? Using created_at directly.
+        createdAt: DateTime.parse(json['created_at'] as String),
         likes: likesCount,
         replies: json['replies_count'] as int? ?? 0,
         isLiked: isLiked,

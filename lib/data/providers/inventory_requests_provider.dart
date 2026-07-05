@@ -16,7 +16,7 @@ class InventoryRequests extends _$InventoryRequests {
 
     final response = await supabase
         .from('inventory_requests')
-        .select('*, users(*)')
+        .select('*, users(*), tools(*)')
         .eq('garden_id', gardenId);
 
     return (response as List)
@@ -26,7 +26,10 @@ class InventoryRequests extends _$InventoryRequests {
 
   Future<void> add(SharedInventoryRequest request) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('inventory_requests').insert(request.toJson());
+    final json = request.toJson();
+    json.remove('tools');
+    json.remove('users');
+    await supabase.from('inventory_requests').insert(json);
     
     // Optimistic UI update
     final currentState = state.value ?? [];

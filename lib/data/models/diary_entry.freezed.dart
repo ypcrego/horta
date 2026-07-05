@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DiaryEntry {
 
- String get id; String get gardenId; String? get plotId; ActivityType get activity; String get observations; String? get productionVolume; String? get authorId; String get date;@JsonKey(includeToJson: false) Plot? get plots;@JsonKey(includeToJson: false) User? get users;
+ String get id; String get gardenId; String? get plotId; ActivityType get activity; String get observations; String? get productionVolume; String? get authorId; DateTime get date;@JsonKey(includeToJson: false) Plot? get plots;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of DiaryEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $DiaryEntryCopyWith<$Res>  {
   factory $DiaryEntryCopyWith(DiaryEntry value, $Res Function(DiaryEntry) _then) = _$DiaryEntryCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, String date,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
+ String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, DateTime date,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 
@@ -75,7 +75,7 @@ as ActivityType,observations: null == observations ? _self.observations : observ
 as String,productionVolume: freezed == productionVolume ? _self.productionVolume : productionVolume // ignore: cast_nullable_to_non_nullable
 as String?,authorId: freezed == authorId ? _self.authorId : authorId // ignore: cast_nullable_to_non_nullable
 as String?,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as DateTime,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
 as Plot?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as User?,
   ));
@@ -183,7 +183,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  DateTime date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DiaryEntry() when $default != null:
 return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date,_that.plots,_that.users);case _:
@@ -204,7 +204,7 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observ
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  DateTime date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _DiaryEntry():
 return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date,_that.plots,_that.users);}
@@ -221,7 +221,7 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observ
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  DateTime date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _DiaryEntry() when $default != null:
 return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date,_that.plots,_that.users);case _:
@@ -246,7 +246,7 @@ class _DiaryEntry extends DiaryEntry {
 @override final  String observations;
 @override final  String? productionVolume;
 @override final  String? authorId;
-@override final  String date;
+@override final  DateTime date;
 @override@JsonKey(includeToJson: false) final  Plot? plots;
 @override@JsonKey(includeToJson: false) final  User? users;
 
@@ -283,7 +283,7 @@ abstract mixin class _$DiaryEntryCopyWith<$Res> implements $DiaryEntryCopyWith<$
   factory _$DiaryEntryCopyWith(_DiaryEntry value, $Res Function(_DiaryEntry) _then) = __$DiaryEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, String date,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
+ String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, DateTime date,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 
@@ -310,7 +310,7 @@ as ActivityType,observations: null == observations ? _self.observations : observ
 as String,productionVolume: freezed == productionVolume ? _self.productionVolume : productionVolume // ignore: cast_nullable_to_non_nullable
 as String?,authorId: freezed == authorId ? _self.authorId : authorId // ignore: cast_nullable_to_non_nullable
 as String?,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as DateTime,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
 as Plot?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as User?,
   ));

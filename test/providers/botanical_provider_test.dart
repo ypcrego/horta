@@ -13,14 +13,14 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    const newCycle = PlotCycle(
+    final newCycle = PlotCycle(
       id: 'test_cycle_1',
       gardenId: 'default',
       plotId: 'Canteiro Teste',
       catalogId: 'Tomate',
       stage: PlotStage.preparo,
-      plantedDate: '2026-01-01',
-      estimatedHarvest: '2026-02-01',
+      plantedDate: DateTime(2026, 1, 1),
+      estimatedHarvest: DateTime(2026, 2, 1),
       progress: 10,
       volunteerId: 'User1',
       notes: 'Test notes',

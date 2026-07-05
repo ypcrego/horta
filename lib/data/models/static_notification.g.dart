@@ -13,7 +13,7 @@ _StaticNotification _$StaticNotificationFromJson(Map<String, dynamic> json) =>
       level: $enumDecode(_$NotificationLevelEnumMap, json['level']),
       title: json['title'] as String,
       description: json['description'] as String,
-      time: json['time'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
       category: $enumDecode(_$NotificationCategoryEnumMap, json['category']),
       resolved: json['resolved'] as bool? ?? false,
     );
@@ -25,7 +25,7 @@ Map<String, dynamic> _$StaticNotificationToJson(_StaticNotification instance) =>
       'level': _$NotificationLevelEnumMap[instance.level]!,
       'title': instance.title,
       'description': instance.description,
-      'time': instance.time,
+      'created_at': instance.createdAt.toIso8601String(),
       'category': _$NotificationCategoryEnumMap[instance.category]!,
       'resolved': instance.resolved,
     };

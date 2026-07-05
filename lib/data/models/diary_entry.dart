@@ -29,7 +29,7 @@ sealed class DiaryEntry with _$DiaryEntry {
     required String observations,
     String? productionVolume,
     String? authorId,
-    required String date,
+    required DateTime date,
     @JsonKey(includeToJson: false) Plot? plots,
     @JsonKey(includeToJson: false) User? users,
   }) = _DiaryEntry;

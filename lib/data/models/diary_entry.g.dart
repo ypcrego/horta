@@ -14,7 +14,7 @@ _DiaryEntry _$DiaryEntryFromJson(Map<String, dynamic> json) => _DiaryEntry(
   observations: json['observations'] as String,
   productionVolume: json['production_volume'] as String?,
   authorId: json['author_id'] as String?,
-  date: json['date'] as String,
+  date: DateTime.parse(json['date'] as String),
   plots: json['plots'] == null
       ? null
       : Plot.fromJson(json['plots'] as Map<String, dynamic>),
@@ -32,7 +32,7 @@ Map<String, dynamic> _$DiaryEntryToJson(_DiaryEntry instance) =>
       'observations': instance.observations,
       'production_volume': instance.productionVolume,
       'author_id': instance.authorId,
-      'date': instance.date,
+      'date': instance.date.toIso8601String(),
     };
 
 const _$ActivityTypeEnumMap = {

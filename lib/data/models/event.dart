@@ -14,7 +14,7 @@ sealed class SharedEvent with _$SharedEvent {
     required String id,
     required String gardenId,
     required String title,
-    required String startTime,
+    required DateTime startTime,
     required String location,
     required int capacity,
     @Default(0) int confirmed,

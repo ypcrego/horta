@@ -10,7 +10,7 @@ import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../data/providers/users_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import 'package:uuid/uuid.dart';
-import 'package:intl/intl.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 class CoordinatorTasksScreen extends ConsumerStatefulWidget {
   const CoordinatorTasksScreen({super.key});
@@ -136,7 +136,8 @@ class _CoordinatorTasksScreenState
                 _searchQuery.toLowerCase(),
               );
               final matchesVolunteer =
-                  _selectedVolunteerId == null || t.volunteerId == _selectedVolunteerId;
+                  _selectedVolunteerId == null ||
+                  t.volunteerId == _selectedVolunteerId;
               return matchesSearch && matchesVolunteer;
             }).toList();
 
@@ -250,10 +251,10 @@ class _TaskCard extends ConsumerWidget {
     final volunteerName = task.volunteerName;
     final initials = volunteerName != 'Não atribuído'
         ? volunteerName
-            .split(' ')
-            .map((e) => e.isNotEmpty ? e[0] : '')
-            .take(2)
-            .join()
+              .split(' ')
+              .map((e) => e.isNotEmpty ? e[0] : '')
+              .take(2)
+              .join()
         : '?';
 
     return Dismissible(
@@ -379,9 +380,9 @@ class _TaskCard extends ConsumerWidget {
                                 task.plots?.number != null
                                     ? 'Canteiro ${task.plots!.number}'
                                     : (task.plotId != null &&
-                                            task.plotId!.length == 36
-                                        ? 'Local não definido'
-                                        : task.plotId ?? ''),
+                                              task.plotId!.length == 36
+                                          ? 'Local não definido'
+                                          : task.plotId ?? ''),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -391,7 +392,7 @@ class _TaskCard extends ConsumerWidget {
                             ),
                             const SizedBox(width: 16),
                           ],
-                          if (task.dueDate?.isNotEmpty ?? false) ...[
+                          if (task.dueDate != null) ...[
                             Icon(
                               Icons.calendar_today_outlined,
                               size: 14,
@@ -399,7 +400,7 @@ class _TaskCard extends ConsumerWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              task.dueDate ?? '',
+                              task.dueDate!.toShortDate(),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
@@ -538,7 +539,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   late String _title;
   String? _volunteerId;
   late String _plot;
-  late String _dueDate;
+  DateTime? _dueDate;
   late TaskPriority _priority;
   late TaskStatus _status;
   late String _description;
@@ -549,7 +550,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     _title = widget.task?.title ?? '';
     _volunteerId = widget.task?.volunteerId;
     _plot = widget.task?.plotId ?? '';
-    _dueDate = widget.task?.dueDate ?? '';
+    _dueDate = widget.task?.dueDate;
     _priority = widget.task?.priority ?? TaskPriority.medium;
     _status = widget.task?.status ?? TaskStatus.todo;
     _description = widget.task?.description ?? '';
@@ -560,15 +561,17 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     if (_formKey.currentState!.validate()) {
       print('2. Form is valid');
       _formKey.currentState!.save();
-      print('3. Form saved. Title: $_title, Volunteer: $_volunteerId, Plot: $_plot, Due: $_dueDate');
-      
+      print(
+        '3. Form saved. Title: $_title, Volunteer: $_volunteerId, Plot: $_plot, Due: $_dueDate',
+      );
+
       final gardenId = ref.read(activeGardenProvider);
       print('4. Active Garden ID: $gardenId');
       if (gardenId == null) {
         print('ERROR: gardenId is null. Aborting save.');
         return;
       }
-      
+
       setState(() => _isLoading = true);
       print('5. Set isLoading to true');
 
@@ -601,16 +604,18 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                widget.task == null ? 'Tarefa criada com sucesso!' : 'Tarefa atualizada!'
-              )
-            )
+                widget.task == null
+                    ? 'Tarefa criada com sucesso!'
+                    : 'Tarefa atualizada!',
+              ),
+            ),
           );
         }
       } catch (e) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Erro ao salvar tarefa: $e'))
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Erro ao salvar tarefa: $e')));
         }
       } finally {
         if (mounted) {
@@ -730,11 +735,9 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: TextFormField(
-                      readOnly: true,
+                      readOnly: true, // Prevents keyboard from popping up
                       key: ValueKey(_dueDate),
-                      initialValue: _dueDate.isNotEmpty 
-                          ? DateFormat('dd/MM/yyyy').format(DateTime.parse(_dueDate))
-                          : '',
+                      initialValue: _dueDate?.toShortDate() ?? '',
                       decoration: const InputDecoration(
                         labelText: 'Data Limite',
                         border: OutlineInputBorder(),
@@ -742,25 +745,27 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                         suffixIcon: Icon(Icons.calendar_today, size: 20),
                       ),
                       onTap: () async {
-                        final initial = _dueDate.isNotEmpty 
-                            ? (DateTime.tryParse(_dueDate) ?? DateTime.now()) 
-                            : DateTime.now();
+                        FocusScope.of(context).unfocus();
+
+                        final initial = _dueDate ?? DateTime.now();
                         final picked = await showDatePicker(
                           context: context,
                           initialDate: initial,
-                          firstDate: DateTime.now().subtract(const Duration(days: 365)),
-                          lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+                          firstDate: DateTime.now().subtract(
+                            const Duration(days: 365),
+                          ),
+                          lastDate: DateTime.now().add(
+                            const Duration(days: 365 * 5),
+                          ),
                         );
+
                         if (picked != null) {
                           setState(() {
-                            // Supabase requires YYYY-MM-DD for TIMESTAMPTZ/DATE
-                            _dueDate = DateFormat('yyyy-MM-dd').format(picked);
+                            _dueDate = picked;
                           });
                         }
                       },
-                      onSaved: (val) {
-                         // State is already updated in onTap, no need to save from value
-                      },
+                      onSaved: (val) {},
                     ),
                   ),
                 ],
@@ -813,15 +818,15 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   Expanded(
                     child: FilledButton(
                       onPressed: _isLoading ? null : _save,
-                      child: _isLoading 
-                        ? const SizedBox(
-                            width: 20, 
-                            height: 20, 
-                            child: CircularProgressIndicator(strokeWidth: 2)
-                          )
-                        : Text(
-                            widget.task == null ? 'Criar Tarefa' : 'Salvar',
-                          ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(
+                              widget.task == null ? 'Criar Tarefa' : 'Salvar',
+                            ),
                     ),
                   ),
                 ],

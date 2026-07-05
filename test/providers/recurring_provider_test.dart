@@ -13,7 +13,7 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    const newActivity = RecurringActivity(
+    final newActivity = RecurringActivity(
       id: 'test_activity_1',
       gardenId: 'g1',
       title: 'Test Activity',
@@ -25,8 +25,8 @@ void main() {
       volunteerId: 'User1',
       location: 'Canteiro 1',
       active: true,
-      nextOccurrence: 'Amanhã',
-      lastDone: 'Hoje',
+      nextOccurrence: DateTime(2023, 10, 28),
+      lastDone: DateTime(2023, 10, 27),
       notes: 'Test Notes',
     );
 

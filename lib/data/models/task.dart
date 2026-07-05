@@ -19,7 +19,7 @@ sealed class SharedTask with _$SharedTask {
     required String title,
     String? volunteerId,
     String? plotId,
-    String? dueDate,
+    DateTime? dueDate,
     required TaskStatus status,
     required TaskPriority priority,
     String? description,

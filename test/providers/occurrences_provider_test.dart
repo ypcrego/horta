@@ -14,7 +14,7 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    const newOccurrence = SharedOccurrence(
+    final newOccurrence = SharedOccurrence(
       id: 'test_occurrence_1',
       gardenId: 'g1',
       description: 'Test Description',
@@ -22,7 +22,7 @@ void main() {
       severity: Severity.high,
       action: 'Test Action',
       authorId: 'User1',
-      date: '2023-10-27',
+      date: DateTime(2023, 10, 27),
       plotId: 'Canteiro 1',
       resolved: false,
     );

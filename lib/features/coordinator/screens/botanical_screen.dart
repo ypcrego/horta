@@ -7,6 +7,8 @@ import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../data/seed/volunteer_names.dart';
+import '../../../shared/extensions/string_extensions.dart';
+import 'package:jiffy/jiffy.dart';
 
 class CoordinatorBotanicalScreen extends ConsumerStatefulWidget {
   const CoordinatorBotanicalScreen({super.key});
@@ -443,8 +445,8 @@ class _CoordinatorBotanicalScreenState
               const SizedBox(height: 24),
 
               // Details
-              _buildDetailRow('Plantado em', cycle.plantedDate ?? '—'),
-              _buildDetailRow('Colheita prevista', cycle.estimatedHarvest ?? '—'),
+              _buildDetailRow('Plantado em', cycle.plantedDate?.toShortDate() ?? '—'),
+              _buildDetailRow('Colheita prevista', cycle.estimatedHarvest?.toShortDate() ?? '—'),
               _buildDetailRow('Responsável', cycle.volunteerId ?? 'N/A'),
 
               if (cycle.notes?.isNotEmpty ?? false) ...[
@@ -760,8 +762,8 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
     final c = widget.initialCycle;
     _plotCtrl = TextEditingController(text: c?.plot ?? '');
     _plantCtrl = TextEditingController(text: c?.plant ?? '');
-    _plantedDateCtrl = TextEditingController(text: c?.plantedDate ?? '');
-    _harvestCtrl = TextEditingController(text: c?.estimatedHarvest ?? '');
+    _plantedDateCtrl = TextEditingController(text: c?.plantedDate?.toShortDate() ?? '');
+    _harvestCtrl = TextEditingController(text: c?.estimatedHarvest?.toShortDate() ?? '');
     _notesCtrl = TextEditingController(text: c?.notes ?? '');
     _stage = c?.stage ?? PlotStage.preparo;
     _volunteer = c?.volunteer ?? widget.volunteers.first;
@@ -790,8 +792,8 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
           plotId: _plotCtrl.text.trim(),
           catalogId: _plantCtrl.text.trim(),
           stage: _stage,
-          plantedDate: _plantedDateCtrl.text.trim(),
-          estimatedHarvest: _harvestCtrl.text.trim(),
+          plantedDate: _plantedDateCtrl.text.trim().isNotEmpty ? Jiffy.parse(_plantedDateCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
+          estimatedHarvest: _harvestCtrl.text.trim().isNotEmpty ? Jiffy.parse(_harvestCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
           progress: _progress.toInt(),
           volunteerId: _volunteer,
           notes: _notesCtrl.text.trim(),
@@ -803,8 +805,8 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
           plotId: _plotCtrl.text.trim(),
           catalogId: _plantCtrl.text.trim(),
           stage: _stage,
-          plantedDate: _plantedDateCtrl.text.trim(),
-          estimatedHarvest: _harvestCtrl.text.trim(),
+          plantedDate: _plantedDateCtrl.text.trim().isNotEmpty ? Jiffy.parse(_plantedDateCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
+          estimatedHarvest: _harvestCtrl.text.trim().isNotEmpty ? Jiffy.parse(_harvestCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
           progress: _progress.toInt(),
           volunteerId: _volunteer,
           notes: _notesCtrl.text.trim(),

@@ -5,6 +5,8 @@ import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../data/providers/supabase_provider.dart';
 import '../../../data/models/event.dart';
+import 'package:horta_app/shared/extensions/string_extensions.dart';
+import 'package:jiffy/jiffy.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
@@ -24,7 +26,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   // Resolve the current user's name from Supabase auth metadata at build time.
   // Fallback to empty string so no events are incorrectly filtered-in.
   String get _currentVolunteer =>
-      ref.read(supabaseClientProvider).auth.currentUser?.userMetadata?['name'] as String? ?? '';
+      ref.read(supabaseClientProvider).auth.currentUser?.userMetadata?['name']
+          as String? ??
+      '';
 
   @override
   void initState() {
@@ -35,13 +39,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
   List<SharedEvent> _getEventsForDay(List<SharedEvent> events, DateTime day) {
     return events.where((e) {
-      final parts = e.startTime.split('T')[0].split('-');
-      if (parts.length != 3) return false;
-      final year = int.tryParse(parts[0]);
-      final month = int.tryParse(parts[1]);
-      final dayOfMonth = int.tryParse(parts[2]);
-      if (year == null || month == null || dayOfMonth == null) return false;
-      return year == day.year && month == day.month && dayOfMonth == day.day;
+      return e.startTime.year == day.year &&
+          e.startTime.month == day.month &&
+          e.startTime.day == day.day;
     }).toList();
   }
 
@@ -90,15 +90,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         .toList();
 
     final upcoming = events.where((e) {
-      final parts = e.startTime.split('T')[0].split('-');
-      if (parts.length != 3) return false;
-      final eventDate = DateTime(
-        int.parse(parts[0]),
-        int.parse(parts[1]),
-        int.parse(parts[2]),
-      );
-      return eventDate.isAfter(_today) || eventDate.isAtSameMomentAs(_today);
-    }).toList()..sort((a, b) => a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]));
+      return e.startTime.isAfter(_today) ||
+          e.startTime.isAtSameMomentAs(_today);
+    }).toList()..sort((a, b) => a.startTime.compareTo(b.startTime));
 
     // Resolve selected event to ensure we show the latest state
     final resolvedSelectedEvent = _selectedEvent != null
@@ -258,19 +252,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final bool isConfirmed = event.confirmedVolunteers.contains(
       _currentVolunteer,
     );
-    final eventDateParts = event.startTime.split('T')[0].split('-');
     final isFuture =
-        eventDateParts.length == 3 &&
-        (DateTime(
-              int.parse(eventDateParts[0]),
-              int.parse(eventDateParts[1]),
-              int.parse(eventDateParts[2]),
-            ).isAfter(_today) ||
-            DateTime(
-              int.parse(eventDateParts[0]),
-              int.parse(eventDateParts[1]),
-              int.parse(eventDateParts[2]),
-            ).isAtSameMomentAs(_today));
+        event.startTime.isAfter(_today) ||
+        event.startTime.isAtSameMomentAs(_today);
 
     return Card(
       margin: EdgeInsets.zero,
@@ -327,7 +311,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             const SizedBox(height: 16),
             _buildDetailRow(
               Icons.access_time,
-              '${event.startTime.split('T')[0].split('-').reversed.join('/')} às ${event.startTime.split('T').length > 1 ? event.startTime.split('T')[1].substring(0, 5) : ''}',
+              '${event.startTime.toShortDate()} às ${event.startTime.toShortTime()}',
               theme,
               colorScheme,
             ),
@@ -435,17 +419,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final bool isConfirmed = event.confirmedVolunteers.contains(
       _currentVolunteer,
     );
-    final parts = event.startTime.split('T')[0].split('-');
-
     return InkWell(
       onTap: () {
         setState(() {
           _selectedEvent = event;
-          _selectedDay = DateTime(
-            int.parse(parts[0]),
-            int.parse(parts[1]),
-            int.parse(parts[2]),
-          );
+          _selectedDay = event.startTime;
           _focusedDay = _selectedDay!;
         });
       },
@@ -473,13 +451,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               child: Column(
                 children: [
                   Text(
-                    '${parts[1]}/${parts[0].substring(2)}',
+                    Jiffy.parseFromDateTime(event.startTime).format(pattern: 'MM/yy'),
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: colorScheme.onPrimary.withAlpha(200),
                     ),
                   ),
                   Text(
-                    parts[2],
+                    Jiffy.parseFromDateTime(event.startTime).format(pattern: 'dd'),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colorScheme.onPrimary,
@@ -503,7 +481,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${event.startTime.split('T').length > 1 ? event.startTime.split('T')[1].substring(0, 5) : ''} · ${event.location}',
+                    '${event.startTime.toLocal().toString().split(' ')[1].substring(0, 5)} · ${event.location}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),

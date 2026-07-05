@@ -126,7 +126,7 @@ class _KpiGrid1 extends ConsumerWidget {
 
     final now = DateTime(2026, 6, 10);
     final upcomingEvents = events
-        .where((e) => DateTime.parse(e.startTime.split('T')[0]).isAfter(now))
+        .where((e) => e.startTime.isAfter(now))
         .toList();
 
     return LayoutBuilder(
@@ -210,13 +210,11 @@ class _KpiGrid2 extends ConsumerWidget {
     final upcomingEvents =
         events
             .where(
-              (e) => DateTime.parse(e.startTime.split('T')[0]).isAfter(now),
+              (e) => e.startTime.isAfter(now),
             )
             .toList()
           ..sort(
-            (a, b) => DateTime.parse(
-              a.startTime.split('T')[0],
-            ).compareTo(DateTime.parse(b.startTime.split('T')[0])),
+            (a, b) => a.startTime.compareTo(b.startTime),
           );
     final nextEvent = upcomingEvents.isNotEmpty ? upcomingEvents.first : null;
 

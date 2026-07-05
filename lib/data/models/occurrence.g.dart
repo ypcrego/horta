@@ -16,7 +16,7 @@ _SharedOccurrence _$SharedOccurrenceFromJson(Map<String, dynamic> json) =>
       description: json['description'] as String,
       action: json['action'] as String,
       authorId: json['author_id'] as String?,
-      date: json['date'] as String,
+      date: DateTime.parse(json['date'] as String),
       resolved: json['resolved'] as bool,
       plots: json['plots'] == null
           ? null
@@ -36,7 +36,7 @@ Map<String, dynamic> _$SharedOccurrenceToJson(_SharedOccurrence instance) =>
       'description': instance.description,
       'action': instance.action,
       'author_id': instance.authorId,
-      'date': instance.date,
+      'date': instance.date.toIso8601String(),
       'resolved': instance.resolved,
     };
 

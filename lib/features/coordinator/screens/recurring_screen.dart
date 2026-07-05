@@ -8,6 +8,7 @@ import '../../../shared/widgets/detail_row.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
 import '../../../shared/widgets/summary_card.dart';
 import 'package:uuid/uuid.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 class CoordinatorRecurringScreen extends ConsumerStatefulWidget {
   const CoordinatorRecurringScreen({super.key});
@@ -384,8 +385,8 @@ class _CoordinatorRecurringScreenState
                                 active: _active,
                                 nextOccurrence: _isEditing
                                     ? activity!.nextOccurrence
-                                    : 'Calculando...',
-                                lastDone: _isEditing ? activity!.lastDone : '—',
+                                    : null,
+                                lastDone: _isEditing ? activity!.lastDone : null,
                                 notes: _notes,
                               );
 
@@ -594,9 +595,9 @@ class _CoordinatorRecurringScreenState
                   value: activity.active ? 'Ativa' : 'Pausada',
                 ),
                 const SizedBox(height: 8),
-                DetailRow(label: 'Próxima vez', value: activity.nextOccurrence ?? ''),
+                DetailRow(label: 'Próxima vez', value: activity.nextOccurrence?.toShortDate() ?? ''),
                 const SizedBox(height: 8),
-                DetailRow(label: 'Última vez', value: activity.lastDone ?? ''),
+                DetailRow(label: 'Última vez', value: activity.lastDone?.toShortDate() ?? ''),
                 const SizedBox(height: 16),
                 Text(
                   'Dias da semana',
@@ -716,7 +717,7 @@ class _CoordinatorRecurringScreenState
                     final amanhaCount = activities
                         .where(
                           (a) =>
-                              a.active && (a.nextOccurrence?.contains('Amanhã') ?? false),
+                              a.active && (a.nextOccurrence?.toRelativeTime().toLowerCase().contains('amanhã') ?? false),
                         )
                         .length;
 

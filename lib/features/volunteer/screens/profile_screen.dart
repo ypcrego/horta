@@ -12,6 +12,8 @@ import 'package:horta_app/data/models/task.dart';
 import 'package:horta_app/data/models/occurrence.dart';
 import 'package:horta_app/data/models/event.dart';
 import 'package:horta_app/core/theme/app_colors.dart';
+import 'package:horta_app/shared/extensions/string_extensions.dart';
+import 'package:jiffy/jiffy.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -753,9 +755,6 @@ class _EventTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final parts = event.startTime.split('T')[0].split('-');
-    final month = parts.length > 1 ? parts[1] : '';
-    final day = parts.length > 2 ? parts[2] : parts[0];
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -775,13 +774,13 @@ class _EventTile extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  month,
+                  Jiffy.parseFromDateTime(event.startTime.toLocal()).format(pattern: 'MM'),
                   style: Theme.of(
                     context,
                   ).textTheme.labelSmall?.copyWith(color: Colors.white70),
                 ),
                 Text(
-                  day,
+                  Jiffy.parseFromDateTime(event.startTime.toLocal()).format(pattern: 'dd'),
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -803,7 +802,7 @@ class _EventTile extends StatelessWidget {
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 Text(
-                  '${event.startTime.split('T').length > 1 ? event.startTime.split('T')[1].substring(0, 5) : ''} · ${event.location}',
+                  '${event.startTime.toLocal().toString().split(' ')[1].substring(0, 5)} · ${event.location}',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -871,7 +870,7 @@ class _OccurrenceTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  occurrence.date,
+                  occurrence.date.toRelativeTime(),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),

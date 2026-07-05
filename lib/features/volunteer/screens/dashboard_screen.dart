@@ -557,14 +557,14 @@ class _UpcomingEvents extends ConsumerWidget {
     final upcomingEvents =
         events.where((e) {
           try {
-            final d = DateTime.parse(e.startTime.split('T')[0]);
+            final d = e.startTime;
             return d.isAfter(today) || d.isAtSameMomentAs(today);
           } catch (_) {
             return false;
           }
         }).toList()..sort(
           (a, b) =>
-              a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]),
+              a.startTime.compareTo(b.startTime),
         );
     final nextEvents = upcomingEvents.take(3).toList();
 
@@ -659,7 +659,7 @@ class _UpcomingEvents extends ConsumerWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${e.startTime.split('T').length > 1 ? e.startTime.split('T')[1].substring(0, 5) : ''} · ${e.location}',
+                            '${e.startTime.toShortTime()} · ${e.location}',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),

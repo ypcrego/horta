@@ -13,15 +13,14 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    const newRequest = SharedInventoryRequest(
+    final newRequest = SharedInventoryRequest(
       id: 'test_req_1',
       gardenId: 'g1',
       toolId: 't1',
-      toolName: 'Test Tool',
       qty: 5,
       reason: 'For testing',
-      returnDate: '2026-10-10',
-      requestedAt: '2026-10-09',
+      returnDate: DateTime(2026, 10, 10),
+      requestedAt: DateTime(2026, 10, 9),
       volunteerId: 'User1',
       status: ReqStatus.pending,
     );

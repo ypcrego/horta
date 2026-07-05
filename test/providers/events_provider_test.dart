@@ -14,12 +14,12 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    const newEvent = SharedEvent(
+    final newEvent = SharedEvent(
       id: 'test_event_1',
       gardenId: 'g1',
       title: 'Test Event',
       type: EventType.plantio,
-      startTime: '2026-10-10T09:00:00Z',
+      startTime: DateTime.parse('2026-10-10T09:00:00Z'),
       location: 'Horta',
       description: 'Test Description',
       confirmed: 0,

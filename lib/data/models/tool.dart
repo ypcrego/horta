@@ -17,7 +17,7 @@ sealed class Tool with _$Tool {
     required ToolStatus status,
     required String location,
     @JsonKey(name: 'used_by_id') String? usedById,
-    String? lastUsed,
+    DateTime? lastUsed,
     required int quantity,
     @JsonKey(includeToJson: false) User? users,
   }) = _Tool;

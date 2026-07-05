@@ -22,7 +22,7 @@ sealed class SharedOccurrence with _$SharedOccurrence {
     required String description,
     required String action,
     String? authorId,
-    required String date,
+    required DateTime date,
     required bool resolved,
     @JsonKey(includeToJson: false) Plot? plots,
     @JsonKey(includeToJson: false) User? users,

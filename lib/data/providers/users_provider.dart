@@ -36,8 +36,8 @@ class Users extends _$Users {
           (e) => e.name == json['status'],
           orElse: () => UserRecordStatus.pending,
         ),
-        joinDate: json['join_date'] as String? ?? '',
-        lastAccess: user['last_access'] as String? ?? '',
+        joinDate: json['join_date'] != null ? DateTime.parse(json['join_date'] as String) : DateTime.now(),
+        lastAccess: user['last_access'] != null ? DateTime.parse(user['last_access'] as String) : DateTime.now(),
         avatar: user['avatar_url'] as String? ?? '',
       );
     }).toList();

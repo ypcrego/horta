@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'tool.dart';
 import 'user.dart';
 
 part 'inventory_request.freezed.dart';
@@ -14,18 +15,19 @@ sealed class SharedInventoryRequest with _$SharedInventoryRequest {
     required String id,
     required String gardenId,
     String? toolId,
-    @Default('') String toolName,
     required int qty,
     String? reason,
-    String? returnDate,
-    required String requestedAt,
+    DateTime? returnDate,
+    required DateTime requestedAt,
     String? volunteerId,
     required ReqStatus status,
     @JsonKey(includeToJson: false) User? users,
+    @JsonKey(includeToJson: false) Tool? tools,
   }) = _SharedInventoryRequest;
 
   factory SharedInventoryRequest.fromJson(Map<String, dynamic> json) =>
       _$SharedInventoryRequestFromJson(json);
 
   String get volunteerName => users?.name ?? volunteerId ?? 'Desconhecido';
+  String get toolName => tools?.name ?? 'Desconhecido';
 }

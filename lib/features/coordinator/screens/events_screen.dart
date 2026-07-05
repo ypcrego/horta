@@ -123,7 +123,7 @@ class _CoordinatorEventsScreenState
           data: (events) {
             final eventsByDay = <int, List<SharedEvent>>{};
             for (final e in events) {
-              final d = DateTime.parse(e.startTime.split('T')[0]);
+              final d = e.startTime;
               if (d.year == year && d.month == month) {
                 eventsByDay.putIfAbsent(d.day, () => []).add(e);
               }
@@ -132,12 +132,12 @@ class _CoordinatorEventsScreenState
             final upcomingEvents = events
                 .where((e) => e.status == EventStatus.scheduled)
                 .toList()
-              ..sort((a, b) => a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]));
+              ..sort((a, b) => a.startTime.compareTo(b.startTime));
 
             final historyEvents = events
                 .where((e) => e.status == EventStatus.completed || e.status == EventStatus.cancelled)
                 .toList()
-              ..sort((a, b) => b.startTime.split('T')[0].compareTo(a.startTime.split('T')[0])); // sort descending
+              ..sort((a, b) => b.startTime.compareTo(a.startTime)); // sort descending
 
             // Resolve selected event to get latest data
             final resolvedSelected = _selectedEvent != null
@@ -532,7 +532,7 @@ class _CoordinatorEventsScreenState
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              '${e.startTime.split('T').length > 1 ? e.startTime.split('T')[1].substring(0, 5) : ''} · ${e.location}',
+                              '${e.startTime.toShortTime()} · ${e.location}',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -614,16 +614,15 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
     _descriptionController = TextEditingController(text: ev?.description ?? '');
     
     if (ev != null) {
-      _date = DateTime.parse(ev.startTime.split('T')[0]);
+      _date = ev.startTime;
     } else if (widget.initialDate != null) {
       _date = widget.initialDate!;
     } else {
       _date = DateTime(2026, 6, 10);
     }
 
-    if (ev != null && ev.startTime.split('T').length > 1) {
-      final parts = ev.startTime.split('T')[1].split(':');
-      _time = TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
+    if (ev != null) {
+      _time = TimeOfDay.fromDateTime(ev.startTime);
     } else {
       _time = const TimeOfDay(hour: 9, minute: 0);
     }
@@ -657,7 +656,13 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
         id: widget.initialEvent?.id ?? const Uuid().v4(),
         gardenId: widget.initialEvent?.gardenId ?? gardenId,
         title: _titleController.text.trim(),
-        startTime: '${DateFormat('yyyy-MM-dd').format(_date)}T${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}:00Z',
+        startTime: DateTime.utc(
+          _date.year,
+          _date.month,
+          _date.day,
+          _time.hour,
+          _time.minute,
+        ),
         location: _locationController.text.trim(),
         capacity: int.tryParse(_capacityController.text) ?? 15,
         confirmed: widget.initialEvent?.confirmed ?? 0,

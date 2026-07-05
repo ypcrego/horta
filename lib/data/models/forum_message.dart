@@ -10,7 +10,7 @@ sealed class ForumMessage with _$ForumMessage {
     required String gardenId,
     required String author,
     required String content,
-    required String timestamp,
+    required DateTime createdAt,
     required int likes,
     required int replies,
     @Default(false) bool isLiked,

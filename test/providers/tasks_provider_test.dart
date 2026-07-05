@@ -14,13 +14,13 @@ void main() {
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
-    const newTask = SharedTask(
+    final newTask = SharedTask(
       id: 'test_task_1',
       gardenId: 'g1',
       title: 'Test Task',
       volunteerId: 'user1',
       plotId: 'Plot 1',
-      dueDate: '2026-10-10',
+      dueDate: DateTime(2026, 10, 10),
       status: TaskStatus.todo,
       priority: TaskPriority.high,
       description: 'Test Description',

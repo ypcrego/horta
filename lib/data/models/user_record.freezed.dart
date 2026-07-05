@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserRecord {
 
- String get id; String get gardenId; String get name; String get email; String get phone; UserRecordRole get role; UserRecordStatus get status; String get joinDate; String get lastAccess; String get avatar;
+ String get id; String get gardenId; String get name; String get email; String get phone; UserRecordRole get role; UserRecordStatus get status; DateTime get joinDate; DateTime get lastAccess; String get avatar;
 /// Create a copy of UserRecord
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $UserRecordCopyWith<$Res>  {
   factory $UserRecordCopyWith(UserRecord value, $Res Function(UserRecord) _then) = _$UserRecordCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String name, String email, String phone, UserRecordRole role, UserRecordStatus status, String joinDate, String lastAccess, String avatar
+ String id, String gardenId, String name, String email, String phone, UserRecordRole role, UserRecordStatus status, DateTime joinDate, DateTime lastAccess, String avatar
 });
 
 
@@ -75,8 +75,8 @@ as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRecordRole,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as UserRecordStatus,joinDate: null == joinDate ? _self.joinDate : joinDate // ignore: cast_nullable_to_non_nullable
-as String,lastAccess: null == lastAccess ? _self.lastAccess : lastAccess // ignore: cast_nullable_to_non_nullable
-as String,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
+as DateTime,lastAccess: null == lastAccess ? _self.lastAccess : lastAccess // ignore: cast_nullable_to_non_nullable
+as DateTime,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -159,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  String email,  String phone,  UserRecordRole role,  UserRecordStatus status,  String joinDate,  String lastAccess,  String avatar)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  String email,  String phone,  UserRecordRole role,  UserRecordStatus status,  DateTime joinDate,  DateTime lastAccess,  String avatar)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserRecord() when $default != null:
 return $default(_that.id,_that.gardenId,_that.name,_that.email,_that.phone,_that.role,_that.status,_that.joinDate,_that.lastAccess,_that.avatar);case _:
@@ -180,7 +180,7 @@ return $default(_that.id,_that.gardenId,_that.name,_that.email,_that.phone,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  String email,  String phone,  UserRecordRole role,  UserRecordStatus status,  String joinDate,  String lastAccess,  String avatar)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  String email,  String phone,  UserRecordRole role,  UserRecordStatus status,  DateTime joinDate,  DateTime lastAccess,  String avatar)  $default,) {final _that = this;
 switch (_that) {
 case _UserRecord():
 return $default(_that.id,_that.gardenId,_that.name,_that.email,_that.phone,_that.role,_that.status,_that.joinDate,_that.lastAccess,_that.avatar);}
@@ -197,7 +197,7 @@ return $default(_that.id,_that.gardenId,_that.name,_that.email,_that.phone,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String name,  String email,  String phone,  UserRecordRole role,  UserRecordStatus status,  String joinDate,  String lastAccess,  String avatar)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String name,  String email,  String phone,  UserRecordRole role,  UserRecordStatus status,  DateTime joinDate,  DateTime lastAccess,  String avatar)?  $default,) {final _that = this;
 switch (_that) {
 case _UserRecord() when $default != null:
 return $default(_that.id,_that.gardenId,_that.name,_that.email,_that.phone,_that.role,_that.status,_that.joinDate,_that.lastAccess,_that.avatar);case _:
@@ -222,8 +222,8 @@ class _UserRecord implements UserRecord {
 @override final  String phone;
 @override final  UserRecordRole role;
 @override final  UserRecordStatus status;
-@override final  String joinDate;
-@override final  String lastAccess;
+@override final  DateTime joinDate;
+@override final  DateTime lastAccess;
 @override final  String avatar;
 
 /// Create a copy of UserRecord
@@ -259,7 +259,7 @@ abstract mixin class _$UserRecordCopyWith<$Res> implements $UserRecordCopyWith<$
   factory _$UserRecordCopyWith(_UserRecord value, $Res Function(_UserRecord) _then) = __$UserRecordCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String name, String email, String phone, UserRecordRole role, UserRecordStatus status, String joinDate, String lastAccess, String avatar
+ String id, String gardenId, String name, String email, String phone, UserRecordRole role, UserRecordStatus status, DateTime joinDate, DateTime lastAccess, String avatar
 });
 
 
@@ -286,8 +286,8 @@ as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRecordRole,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as UserRecordStatus,joinDate: null == joinDate ? _self.joinDate : joinDate // ignore: cast_nullable_to_non_nullable
-as String,lastAccess: null == lastAccess ? _self.lastAccess : lastAccess // ignore: cast_nullable_to_non_nullable
-as String,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
+as DateTime,lastAccess: null == lastAccess ? _self.lastAccess : lastAccess // ignore: cast_nullable_to_non_nullable
+as DateTime,avatar: null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

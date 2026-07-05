@@ -159,7 +159,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        message.timestamp.toRelativeTime(),
+                        message.createdAt.toRelativeTime(),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),

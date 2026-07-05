@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ForumMessage {
 
- String get id; String get gardenId; String get author; String get content; String get timestamp; int get likes; int get replies; bool get isLiked;
+ String get id; String get gardenId; String get author; String get content; DateTime get createdAt; int get likes; int get replies; bool get isLiked;
 /// Create a copy of ForumMessage
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ForumMessageCopyWith<ForumMessage> get copyWith => _$ForumMessageCopyWithImpl<F
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForumMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.author, author) || other.author == author)&&(identical(other.content, content) || other.content == content)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.isLiked, isLiked) || other.isLiked == isLiked));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForumMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.author, author) || other.author == author)&&(identical(other.content, content) || other.content == content)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.isLiked, isLiked) || other.isLiked == isLiked));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,author,content,timestamp,likes,replies,isLiked);
+int get hashCode => Object.hash(runtimeType,id,gardenId,author,content,createdAt,likes,replies,isLiked);
 
 @override
 String toString() {
-  return 'ForumMessage(id: $id, gardenId: $gardenId, author: $author, content: $content, timestamp: $timestamp, likes: $likes, replies: $replies, isLiked: $isLiked)';
+  return 'ForumMessage(id: $id, gardenId: $gardenId, author: $author, content: $content, createdAt: $createdAt, likes: $likes, replies: $replies, isLiked: $isLiked)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ForumMessageCopyWith<$Res>  {
   factory $ForumMessageCopyWith(ForumMessage value, $Res Function(ForumMessage) _then) = _$ForumMessageCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String author, String content, String timestamp, int likes, int replies, bool isLiked
+ String id, String gardenId, String author, String content, DateTime createdAt, int likes, int replies, bool isLiked
 });
 
 
@@ -65,14 +65,14 @@ class _$ForumMessageCopyWithImpl<$Res>
 
 /// Create a copy of ForumMessage
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? author = null,Object? content = null,Object? timestamp = null,Object? likes = null,Object? replies = null,Object? isLiked = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? author = null,Object? content = null,Object? createdAt = null,Object? likes = null,Object? replies = null,Object? isLiked = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
 as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
-as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
-as String,likes: null == likes ? _self.likes : likes // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,likes: null == likes ? _self.likes : likes // ignore: cast_nullable_to_non_nullable
 as int,replies: null == replies ? _self.replies : replies // ignore: cast_nullable_to_non_nullable
 as int,isLiked: null == isLiked ? _self.isLiked : isLiked // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -157,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String author,  String content,  String timestamp,  int likes,  int replies,  bool isLiked)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String author,  String content,  DateTime createdAt,  int likes,  int replies,  bool isLiked)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ForumMessage() when $default != null:
-return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.timestamp,_that.likes,_that.replies,_that.isLiked);case _:
+return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.createdAt,_that.likes,_that.replies,_that.isLiked);case _:
   return orElse();
 
 }
@@ -178,10 +178,10 @@ return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.timesta
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String author,  String content,  String timestamp,  int likes,  int replies,  bool isLiked)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String author,  String content,  DateTime createdAt,  int likes,  int replies,  bool isLiked)  $default,) {final _that = this;
 switch (_that) {
 case _ForumMessage():
-return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.timestamp,_that.likes,_that.replies,_that.isLiked);}
+return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.createdAt,_that.likes,_that.replies,_that.isLiked);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,10 +195,10 @@ return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.timesta
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String author,  String content,  String timestamp,  int likes,  int replies,  bool isLiked)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String author,  String content,  DateTime createdAt,  int likes,  int replies,  bool isLiked)?  $default,) {final _that = this;
 switch (_that) {
 case _ForumMessage() when $default != null:
-return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.timestamp,_that.likes,_that.replies,_that.isLiked);case _:
+return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.createdAt,_that.likes,_that.replies,_that.isLiked);case _:
   return null;
 
 }
@@ -210,14 +210,14 @@ return $default(_that.id,_that.gardenId,_that.author,_that.content,_that.timesta
 @JsonSerializable()
 
 class _ForumMessage implements ForumMessage {
-  const _ForumMessage({required this.id, required this.gardenId, required this.author, required this.content, required this.timestamp, required this.likes, required this.replies, this.isLiked = false});
+  const _ForumMessage({required this.id, required this.gardenId, required this.author, required this.content, required this.createdAt, required this.likes, required this.replies, this.isLiked = false});
   factory _ForumMessage.fromJson(Map<String, dynamic> json) => _$ForumMessageFromJson(json);
 
 @override final  String id;
 @override final  String gardenId;
 @override final  String author;
 @override final  String content;
-@override final  String timestamp;
+@override final  DateTime createdAt;
 @override final  int likes;
 @override final  int replies;
 @override@JsonKey() final  bool isLiked;
@@ -235,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForumMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.author, author) || other.author == author)&&(identical(other.content, content) || other.content == content)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.isLiked, isLiked) || other.isLiked == isLiked));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForumMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.author, author) || other.author == author)&&(identical(other.content, content) || other.content == content)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.isLiked, isLiked) || other.isLiked == isLiked));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,author,content,timestamp,likes,replies,isLiked);
+int get hashCode => Object.hash(runtimeType,id,gardenId,author,content,createdAt,likes,replies,isLiked);
 
 @override
 String toString() {
-  return 'ForumMessage(id: $id, gardenId: $gardenId, author: $author, content: $content, timestamp: $timestamp, likes: $likes, replies: $replies, isLiked: $isLiked)';
+  return 'ForumMessage(id: $id, gardenId: $gardenId, author: $author, content: $content, createdAt: $createdAt, likes: $likes, replies: $replies, isLiked: $isLiked)';
 }
 
 
@@ -255,7 +255,7 @@ abstract mixin class _$ForumMessageCopyWith<$Res> implements $ForumMessageCopyWi
   factory _$ForumMessageCopyWith(_ForumMessage value, $Res Function(_ForumMessage) _then) = __$ForumMessageCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String author, String content, String timestamp, int likes, int replies, bool isLiked
+ String id, String gardenId, String author, String content, DateTime createdAt, int likes, int replies, bool isLiked
 });
 
 
@@ -272,14 +272,14 @@ class __$ForumMessageCopyWithImpl<$Res>
 
 /// Create a copy of ForumMessage
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? author = null,Object? content = null,Object? timestamp = null,Object? likes = null,Object? replies = null,Object? isLiked = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? author = null,Object? content = null,Object? createdAt = null,Object? likes = null,Object? replies = null,Object? isLiked = null,}) {
   return _then(_ForumMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
 as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
-as String,timestamp: null == timestamp ? _self.timestamp : timestamp // ignore: cast_nullable_to_non_nullable
-as String,likes: null == likes ? _self.likes : likes // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,likes: null == likes ? _self.likes : likes // ignore: cast_nullable_to_non_nullable
 as int,replies: null == replies ? _self.replies : replies // ignore: cast_nullable_to_non_nullable
 as int,isLiked: null == isLiked ? _self.isLiked : isLiked // ignore: cast_nullable_to_non_nullable
 as bool,

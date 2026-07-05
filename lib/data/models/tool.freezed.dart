@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Tool {
 
- String get id; String get gardenId; String get name; ToolStatus get status; String get location;@JsonKey(name: 'used_by_id') String? get usedById; String? get lastUsed; int get quantity;@JsonKey(includeToJson: false) User? get users;
+ String get id; String get gardenId; String get name; ToolStatus get status; String get location;@JsonKey(name: 'used_by_id') String? get usedById; DateTime? get lastUsed; int get quantity;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of Tool
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $ToolCopyWith<$Res>  {
   factory $ToolCopyWith(Tool value, $Res Function(Tool) _then) = _$ToolCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String name, ToolStatus status, String location,@JsonKey(name: 'used_by_id') String? usedById, String? lastUsed, int quantity,@JsonKey(includeToJson: false) User? users
+ String id, String gardenId, String name, ToolStatus status, String location,@JsonKey(name: 'used_by_id') String? usedById, DateTime? lastUsed, int quantity,@JsonKey(includeToJson: false) User? users
 });
 
 
@@ -74,7 +74,7 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as ToolStatus,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as String,usedById: freezed == usedById ? _self.usedById : usedById // ignore: cast_nullable_to_non_nullable
 as String?,lastUsed: freezed == lastUsed ? _self.lastUsed : lastUsed // ignore: cast_nullable_to_non_nullable
-as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as DateTime?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as int,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as User?,
   ));
@@ -170,7 +170,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  String? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  DateTime? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Tool() when $default != null:
 return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedById,_that.lastUsed,_that.quantity,_that.users);case _:
@@ -191,7 +191,7 @@ return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  String? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  DateTime? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _Tool():
 return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedById,_that.lastUsed,_that.quantity,_that.users);}
@@ -208,7 +208,7 @@ return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  String? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  DateTime? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _Tool() when $default != null:
 return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedById,_that.lastUsed,_that.quantity,_that.users);case _:
@@ -232,7 +232,7 @@ class _Tool extends Tool {
 @override final  ToolStatus status;
 @override final  String location;
 @override@JsonKey(name: 'used_by_id') final  String? usedById;
-@override final  String? lastUsed;
+@override final  DateTime? lastUsed;
 @override final  int quantity;
 @override@JsonKey(includeToJson: false) final  User? users;
 
@@ -269,7 +269,7 @@ abstract mixin class _$ToolCopyWith<$Res> implements $ToolCopyWith<$Res> {
   factory _$ToolCopyWith(_Tool value, $Res Function(_Tool) _then) = __$ToolCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String name, ToolStatus status, String location,@JsonKey(name: 'used_by_id') String? usedById, String? lastUsed, int quantity,@JsonKey(includeToJson: false) User? users
+ String id, String gardenId, String name, ToolStatus status, String location,@JsonKey(name: 'used_by_id') String? usedById, DateTime? lastUsed, int quantity,@JsonKey(includeToJson: false) User? users
 });
 
 
@@ -295,7 +295,7 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as ToolStatus,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as String,usedById: freezed == usedById ? _self.usedById : usedById // ignore: cast_nullable_to_non_nullable
 as String?,lastUsed: freezed == lastUsed ? _self.lastUsed : lastUsed // ignore: cast_nullable_to_non_nullable
-as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as DateTime?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as int,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as User?,
   ));

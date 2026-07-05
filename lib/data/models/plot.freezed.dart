@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Plot {
 
- String get id; String get gardenId; int get number; String? get catalogId; String get status; String? get plantedDate; String? get assigneeId; String? get imageUrl;
+ String get id; String get gardenId; int get number; String? get catalogId; String get status; DateTime? get plantedDate; String? get assigneeId; String? get imageUrl;
 /// Create a copy of Plot
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $PlotCopyWith<$Res>  {
   factory $PlotCopyWith(Plot value, $Res Function(Plot) _then) = _$PlotCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, int number, String? catalogId, String status, String? plantedDate, String? assigneeId, String? imageUrl
+ String id, String gardenId, int number, String? catalogId, String status, DateTime? plantedDate, String? assigneeId, String? imageUrl
 });
 
 
@@ -73,7 +73,7 @@ as String,number: null == number ? _self.number : number // ignore: cast_nullabl
 as int,catalogId: freezed == catalogId ? _self.catalogId : catalogId // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,plantedDate: freezed == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
-as String?,assigneeId: freezed == assigneeId ? _self.assigneeId : assigneeId // ignore: cast_nullable_to_non_nullable
+as DateTime?,assigneeId: freezed == assigneeId ? _self.assigneeId : assigneeId // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -157,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  int number,  String? catalogId,  String status,  String? plantedDate,  String? assigneeId,  String? imageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  int number,  String? catalogId,  String status,  DateTime? plantedDate,  String? assigneeId,  String? imageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Plot() when $default != null:
 return $default(_that.id,_that.gardenId,_that.number,_that.catalogId,_that.status,_that.plantedDate,_that.assigneeId,_that.imageUrl);case _:
@@ -178,7 +178,7 @@ return $default(_that.id,_that.gardenId,_that.number,_that.catalogId,_that.statu
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  int number,  String? catalogId,  String status,  String? plantedDate,  String? assigneeId,  String? imageUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  int number,  String? catalogId,  String status,  DateTime? plantedDate,  String? assigneeId,  String? imageUrl)  $default,) {final _that = this;
 switch (_that) {
 case _Plot():
 return $default(_that.id,_that.gardenId,_that.number,_that.catalogId,_that.status,_that.plantedDate,_that.assigneeId,_that.imageUrl);}
@@ -195,7 +195,7 @@ return $default(_that.id,_that.gardenId,_that.number,_that.catalogId,_that.statu
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  int number,  String? catalogId,  String status,  String? plantedDate,  String? assigneeId,  String? imageUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  int number,  String? catalogId,  String status,  DateTime? plantedDate,  String? assigneeId,  String? imageUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _Plot() when $default != null:
 return $default(_that.id,_that.gardenId,_that.number,_that.catalogId,_that.status,_that.plantedDate,_that.assigneeId,_that.imageUrl);case _:
@@ -218,7 +218,7 @@ class _Plot implements Plot {
 @override final  int number;
 @override final  String? catalogId;
 @override final  String status;
-@override final  String? plantedDate;
+@override final  DateTime? plantedDate;
 @override final  String? assigneeId;
 @override final  String? imageUrl;
 
@@ -255,7 +255,7 @@ abstract mixin class _$PlotCopyWith<$Res> implements $PlotCopyWith<$Res> {
   factory _$PlotCopyWith(_Plot value, $Res Function(_Plot) _then) = __$PlotCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, int number, String? catalogId, String status, String? plantedDate, String? assigneeId, String? imageUrl
+ String id, String gardenId, int number, String? catalogId, String status, DateTime? plantedDate, String? assigneeId, String? imageUrl
 });
 
 
@@ -280,7 +280,7 @@ as String,number: null == number ? _self.number : number // ignore: cast_nullabl
 as int,catalogId: freezed == catalogId ? _self.catalogId : catalogId // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,plantedDate: freezed == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
-as String?,assigneeId: freezed == assigneeId ? _self.assigneeId : assigneeId // ignore: cast_nullable_to_non_nullable
+as DateTime?,assigneeId: freezed == assigneeId ? _self.assigneeId : assigneeId // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

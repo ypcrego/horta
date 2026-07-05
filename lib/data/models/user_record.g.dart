@@ -14,8 +14,8 @@ _UserRecord _$UserRecordFromJson(Map<String, dynamic> json) => _UserRecord(
   phone: json['phone'] as String,
   role: $enumDecode(_$UserRecordRoleEnumMap, json['role']),
   status: $enumDecode(_$UserRecordStatusEnumMap, json['status']),
-  joinDate: json['join_date'] as String,
-  lastAccess: json['last_access'] as String,
+  joinDate: DateTime.parse(json['join_date'] as String),
+  lastAccess: DateTime.parse(json['last_access'] as String),
   avatar: json['avatar'] as String,
 );
 
@@ -28,8 +28,8 @@ Map<String, dynamic> _$UserRecordToJson(_UserRecord instance) =>
       'phone': instance.phone,
       'role': _$UserRecordRoleEnumMap[instance.role]!,
       'status': _$UserRecordStatusEnumMap[instance.status]!,
-      'join_date': instance.joinDate,
-      'last_access': instance.lastAccess,
+      'join_date': instance.joinDate.toIso8601String(),
+      'last_access': instance.lastAccess.toIso8601String(),
       'avatar': instance.avatar,
     };
 

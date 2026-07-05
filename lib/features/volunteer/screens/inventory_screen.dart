@@ -13,6 +13,8 @@ import '../../../data/providers/inventory_items_provider.dart';
 import '../../../data/providers/inventory_requests_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import '../../../data/providers/supabase_provider.dart';
+import '../../../shared/extensions/string_extensions.dart';
+import 'package:jiffy/jiffy.dart';
 
 class InventoryScreen extends ConsumerStatefulWidget {
   const InventoryScreen({super.key});
@@ -55,7 +57,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
   }) {
     int quantity = editRequest?.qty ?? 1;
     String reason = editRequest?.reason ?? '';
-    String returnDate = editRequest?.returnDate ?? '';
+    String returnDateStr = editRequest?.returnDate != null
+        ? Jiffy.parseFromDateTime(editRequest!.returnDate!.toLocal()).format(pattern: 'dd/MM/yyyy')
+        : '';
 
     showModalBottomSheet(
       context: context,
@@ -200,13 +204,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             TextField(
                               onChanged: (val) {
                                 setModalState(() {
-                                  returnDate = val;
+                                  returnDateStr = val;
                                 });
                               },
                               decoration: InputDecoration(
-                                hintText: returnDate.isEmpty
+                                hintText: returnDateStr.isEmpty
                                     ? 'DD/MM/AAAA'
-                                    : returnDate,
+                                    : returnDateStr,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
@@ -261,19 +265,36 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                   final provider = ref.read(
                                     inventoryRequestsProvider.notifier,
                                   );
-                                  if (editRequest != null) {
-                                    provider.updateRequest(
-                                      editRequest.copyWith(
-                                        qty: quantity,
-                                        reason: reason,
-                                        returnDate: returnDate,
+                                    DateTime? parsedDate;
+                                    if (returnDateStr.isNotEmpty) {
+                                      try {
+                                        final parts = returnDateStr.split('/');
+                                        if (parts.length == 3) {
+                                          parsedDate = DateTime(int.parse(parts[2]), int.parse(parts[1]), int.parse(parts[0]));
+                                        }
+                                      } catch (e) {
+                                        // Ignore invalid dates
+                                      }
+                                    }
+                                    if (editRequest != null) {
+                                      provider.updateRequest(
+                                        editRequest.copyWith(
+                                          qty: quantity,
+                                          reason: reason,
+                                          returnDate: parsedDate,
                                       ),
                                     );
                                   } else {
-                                    final gardenId = ref.read(activeGardenProvider);
+                                    final gardenId = ref.read(
+                                      activeGardenProvider,
+                                    );
                                     if (gardenId == null) return;
                                     // Use the authenticated user's UUID as the volunteer id.
-                                    final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
+                                    final userId = ref
+                                        .read(supabaseClientProvider)
+                                        .auth
+                                        .currentUser!
+                                        .id;
 
                                     provider.add(
                                       SharedInventoryRequest(
@@ -281,11 +302,10 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                         id: const Uuid().v4(),
                                         gardenId: gardenId,
                                         toolId: itemId,
-                                        toolName: itemName,
                                         qty: quantity,
                                         reason: reason,
-                                        returnDate: returnDate,
-                                        requestedAt: 'Agora',
+                                        returnDate: parsedDate,
+                                        requestedAt: DateTime.now(),
                                         volunteerId: userId,
                                         status: ReqStatus.pending,
                                       ),
@@ -432,6 +452,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
               const SizedBox(height: 12),
               TabBar(
                 controller: _tabController,
+                isScrollable: true,
+                tabAlignment: TabAlignment.center,
                 indicatorColor: theme.colorScheme.primary,
                 labelColor: theme.colorScheme.primary,
                 unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
@@ -440,32 +462,37 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                 tabs: [
                   const Tab(
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.build, size: 16),
                         SizedBox(width: 8),
-                        Text('Ferramentas'),
+                        Flexible(child: Text('Ferramentas')),
                       ],
                     ),
                   ),
                   const Tab(
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.eco, size: 16),
                         SizedBox(width: 8),
-                        Text('Plantas'),
+                        Flexible(child: Text('Plantas')),
                       ],
                     ),
                   ),
                   Tab(
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const Icon(Icons.inventory_2, size: 16),
                         const SizedBox(width: 8),
-                        Text(
-                          'Pedidos${pendingCount > 0 ? ' ($pendingCount)' : ''}',
+                        Flexible(
+                          child: Text(
+                            'Pedidos${pendingCount > 0 ? ' ($pendingCount)' : ''}',
+                          ),
                         ),
                       ],
                     ),
@@ -769,9 +796,9 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                     style: theme.textTheme.titleMedium
                                         ?.copyWith(fontWeight: FontWeight.w600),
                                   ),
-                                  const SizedBox(height: 2),
+                                  const SizedBox(height: 4),
                                   Text(
-                                    '${req.qty} unid. · ${req.requestedAt}',
+                                    '${req.qty} unid. · ${req.requestedAt.toRelativeTime()}',
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: theme.colorScheme.onSurfaceVariant,
                                     ),
@@ -796,7 +823,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             ),
                           ),
                         ),
-                        if (req.returnDate?.isNotEmpty ?? false)
+                        if (req.returnDate != null)
                           Padding(
                             padding: const EdgeInsets.only(top: 12.0),
                             child: Row(
@@ -808,7 +835,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  'Devolução prevista: ${req.returnDate}',
+                                  'Devolução prevista: ${req.returnDate!.toRelativeTime()}',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),

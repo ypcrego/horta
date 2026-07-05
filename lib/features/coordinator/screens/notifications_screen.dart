@@ -83,7 +83,7 @@ class _CoordinatorNotificationsScreenState
             level: n.level,
             title: n.title,
             description: n.description,
-            time: n.time.toRelativeTime(),
+            time: n.createdAt.toRelativeTime(),
             categoryLabel: _getCategoryLabel(n.category),
             categoryIcon: _getCategoryIcon(n.category),
             resolved: n.resolved,

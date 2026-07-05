@@ -12,7 +12,9 @@ _Plot _$PlotFromJson(Map<String, dynamic> json) => _Plot(
   number: (json['number'] as num).toInt(),
   catalogId: json['catalog_id'] as String?,
   status: json['status'] as String,
-  plantedDate: json['planted_date'] as String?,
+  plantedDate: json['planted_date'] == null
+      ? null
+      : DateTime.parse(json['planted_date'] as String),
   assigneeId: json['assignee_id'] as String?,
   imageUrl: json['image_url'] as String?,
 );
@@ -23,7 +25,7 @@ Map<String, dynamic> _$PlotToJson(_Plot instance) => <String, dynamic>{
   'number': instance.number,
   'catalog_id': instance.catalogId,
   'status': instance.status,
-  'planted_date': instance.plantedDate,
+  'planted_date': instance.plantedDate?.toIso8601String(),
   'assignee_id': instance.assigneeId,
   'image_url': instance.imageUrl,
 };

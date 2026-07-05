@@ -312,7 +312,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                               ),
                             ],
                           ),
-                        if (task.dueDate?.isNotEmpty ?? false)
+                        if (task.dueDate != null)
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [

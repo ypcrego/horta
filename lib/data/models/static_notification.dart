@@ -22,7 +22,7 @@ sealed class StaticNotification with _$StaticNotification {
     required NotificationLevel level,
     required String title,
     required String description,
-    required String time,
+    required DateTime createdAt,
     required NotificationCategory category,
     @Default(false) bool resolved,
   }) = _StaticNotification;

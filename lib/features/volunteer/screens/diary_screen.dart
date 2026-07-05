@@ -142,7 +142,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                       ? null
                       : productionVolume,
                   authorId: entry?.authorId ?? userId,
-                  date: entry?.date ?? 'Agora',
+                  date: entry?.date ?? DateTime.now(),
                 );
 
                 if (entry == null) {
@@ -306,7 +306,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                   description: description,
                   action: action,
                   authorId: occ?.authorId ?? userId,
-                  date: occ?.date ?? 'Agora',
+                  date: occ?.date ?? DateTime.now(),
                   resolved: occ?.resolved ?? false,
                 );
 

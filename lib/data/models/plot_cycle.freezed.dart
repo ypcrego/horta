@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlotCycle {
 
- String get id; String get gardenId; String? get plotId; String? get catalogId; String? get volunteerId; PlotStage get stage; String? get plantedDate; String? get estimatedHarvest; int get progress; String? get notes; Plot? get plots; BotanicalCatalog? get botanicalCatalog; User? get users;
+ String get id; String get gardenId; String? get plotId; String? get catalogId; String? get volunteerId; PlotStage get stage; DateTime? get plantedDate; DateTime? get estimatedHarvest; int get progress; String? get notes; Plot? get plots; BotanicalCatalog? get botanicalCatalog; User? get users;
 /// Create a copy of PlotCycle
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $PlotCycleCopyWith<$Res>  {
   factory $PlotCycleCopyWith(PlotCycle value, $Res Function(PlotCycle) _then) = _$PlotCycleCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, String? plantedDate, String? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
+ String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, DateTime? plantedDate, DateTime? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
 });
 
 
@@ -74,8 +74,8 @@ as String?,catalogId: freezed == catalogId ? _self.catalogId : catalogId // igno
 as String?,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
 as String?,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
 as PlotStage,plantedDate: freezed == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
-as String?,estimatedHarvest: freezed == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
-as String?,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
+as DateTime?,estimatedHarvest: freezed == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
+as DateTime?,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as int,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
 as Plot?,botanicalCatalog: freezed == botanicalCatalog ? _self.botanicalCatalog : botanicalCatalog // ignore: cast_nullable_to_non_nullable
@@ -198,7 +198,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  String? plantedDate,  String? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlotCycle() when $default != null:
 return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);case _:
@@ -219,7 +219,7 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volun
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  String? plantedDate,  String? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _PlotCycle():
 return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);}
@@ -236,7 +236,7 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volun
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  String? plantedDate,  String? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _PlotCycle() when $default != null:
 return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);case _:
@@ -260,8 +260,8 @@ class _PlotCycle extends PlotCycle {
 @override final  String? catalogId;
 @override final  String? volunteerId;
 @override final  PlotStage stage;
-@override final  String? plantedDate;
-@override final  String? estimatedHarvest;
+@override final  DateTime? plantedDate;
+@override final  DateTime? estimatedHarvest;
 @override@JsonKey() final  int progress;
 @override final  String? notes;
 @override final  Plot? plots;
@@ -301,7 +301,7 @@ abstract mixin class _$PlotCycleCopyWith<$Res> implements $PlotCycleCopyWith<$Re
   factory _$PlotCycleCopyWith(_PlotCycle value, $Res Function(_PlotCycle) _then) = __$PlotCycleCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, String? plantedDate, String? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
+ String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, DateTime? plantedDate, DateTime? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
 });
 
 
@@ -327,8 +327,8 @@ as String?,catalogId: freezed == catalogId ? _self.catalogId : catalogId // igno
 as String?,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
 as String?,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
 as PlotStage,plantedDate: freezed == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
-as String?,estimatedHarvest: freezed == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
-as String?,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
+as DateTime?,estimatedHarvest: freezed == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
+as DateTime?,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as int,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
 as Plot?,botanicalCatalog: freezed == botanicalCatalog ? _self.botanicalCatalog : botanicalCatalog // ignore: cast_nullable_to_non_nullable

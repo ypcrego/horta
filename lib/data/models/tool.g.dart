@@ -13,7 +13,9 @@ _Tool _$ToolFromJson(Map<String, dynamic> json) => _Tool(
   status: $enumDecode(_$ToolStatusEnumMap, json['status']),
   location: json['location'] as String,
   usedById: json['used_by_id'] as String?,
-  lastUsed: json['last_used'] as String?,
+  lastUsed: json['last_used'] == null
+      ? null
+      : DateTime.parse(json['last_used'] as String),
   quantity: (json['quantity'] as num).toInt(),
   users: json['users'] == null
       ? null
@@ -27,7 +29,7 @@ Map<String, dynamic> _$ToolToJson(_Tool instance) => <String, dynamic>{
   'status': _$ToolStatusEnumMap[instance.status]!,
   'location': instance.location,
   'used_by_id': instance.usedById,
-  'last_used': instance.lastUsed,
+  'last_used': instance.lastUsed?.toIso8601String(),
   'quantity': instance.quantity,
 };
 

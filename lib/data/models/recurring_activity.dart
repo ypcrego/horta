@@ -31,8 +31,8 @@ sealed class RecurringActivity with _$RecurringActivity {
     String? volunteerId,
     required String location,
     required bool active,
-    String? nextOccurrence,
-    String? lastDone,
+    DateTime? nextOccurrence,
+    DateTime? lastDone,
     String? notes,
   }) = _RecurringActivity;
 

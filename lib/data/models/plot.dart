@@ -11,7 +11,7 @@ sealed class Plot with _$Plot {
     required int number,
     String? catalogId,
     required String status,
-    String? plantedDate,
+    DateTime? plantedDate,
     String? assigneeId,
     String? imageUrl,
   }) = _Plot;

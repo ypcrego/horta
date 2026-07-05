@@ -12,16 +12,20 @@ _SharedInventoryRequest _$SharedInventoryRequestFromJson(
   id: json['id'] as String,
   gardenId: json['garden_id'] as String,
   toolId: json['tool_id'] as String?,
-  toolName: json['tool_name'] as String? ?? '',
   qty: (json['qty'] as num).toInt(),
   reason: json['reason'] as String?,
-  returnDate: json['return_date'] as String?,
-  requestedAt: json['requested_at'] as String,
+  returnDate: json['return_date'] == null
+      ? null
+      : DateTime.parse(json['return_date'] as String),
+  requestedAt: DateTime.parse(json['requested_at'] as String),
   volunteerId: json['volunteer_id'] as String?,
   status: $enumDecode(_$ReqStatusEnumMap, json['status']),
   users: json['users'] == null
       ? null
       : User.fromJson(json['users'] as Map<String, dynamic>),
+  tools: json['tools'] == null
+      ? null
+      : Tool.fromJson(json['tools'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SharedInventoryRequestToJson(
@@ -30,11 +34,10 @@ Map<String, dynamic> _$SharedInventoryRequestToJson(
   'id': instance.id,
   'garden_id': instance.gardenId,
   'tool_id': instance.toolId,
-  'tool_name': instance.toolName,
   'qty': instance.qty,
   'reason': instance.reason,
-  'return_date': instance.returnDate,
-  'requested_at': instance.requestedAt,
+  'return_date': instance.returnDate?.toIso8601String(),
+  'requested_at': instance.requestedAt.toIso8601String(),
   'volunteer_id': instance.volunteerId,
   'status': _$ReqStatusEnumMap[instance.status]!,
 };

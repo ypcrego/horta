@@ -17,8 +17,8 @@ sealed class UserRecord with _$UserRecord {
     required String phone,
     required UserRecordRole role,
     required UserRecordStatus status,
-    required String joinDate,
-    required String lastAccess,
+    required DateTime joinDate,
+    required DateTime lastAccess,
     required String avatar,
   }) = _UserRecord;
 
