@@ -264,7 +264,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 children: [
                                   Icon(
                                     Icons.error_outline,
-                                    color: theme.colorScheme.error,
+                                    color: theme.colorScheme.onErrorContainer,
                                     size: 16,
                                   ),
                                   const SizedBox(width: 8),
@@ -273,7 +273,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       _error!,
                                       style: theme.textTheme.bodySmall
                                           ?.copyWith(
-                                            color: theme.colorScheme.error,
+                                            color: theme.colorScheme.onErrorContainer,
                                           ),
                                     ),
                                   ),

@@ -90,3 +90,12 @@ INSERT INTO public.notifications (garden_id, level, title, description, category
 INSERT INTO public.notifications (garden_id, level, title, description, category, resolved) VALUES ('11111111-1111-1111-1111-111111111111', 'info', 'João Ferreira completou 40 horas voluntárias', 'Marco importante atingido! Considere reconhecer a contribuição.', 'volunteer', false);
 INSERT INTO public.notifications (garden_id, level, title, description, category, resolved) VALUES ('11111111-1111-1111-1111-111111111111', 'info', 'Relatório mensal disponível', 'Dados de maio consolidados: 70kg colhidos, 35 voluntários ativos.', 'botanical', false);
 
+-- Associate Volunteer to Garden (Dynamically finding the user by email)
+INSERT INTO public.garden_members (user_id, garden_id, role, status)
+SELECT id, '11111111-1111-1111-1111-111111111111', 'volunteer', 'active'
+FROM auth.users WHERE email = 'voluntario@horta.org';
+
+-- Associate Coordinator to Garden (Dynamically finding the user by email)
+INSERT INTO public.garden_members (user_id, garden_id, role, status)
+SELECT id, '11111111-1111-1111-1111-111111111111', 'coordinator', 'active'
+FROM auth.users WHERE email = 'coordenador@horta.org';

@@ -5,8 +5,49 @@ import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 import 'data/providers/theme_provider.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
+    runApp(
+      const MaterialApp(
+        home: Scaffold(
+          body: Padding(
+            padding: EdgeInsets.all(24.0),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.error_outline, color: Colors.red, size: 64),
+                  SizedBox(height: 16),
+                  Text(
+                    'Configuration Error',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 16),
+                  Text(
+                    'Missing Supabase credentials. Please ensure you have created a .env.dev.json file '
+                    'from .env.example.json and are running the app with --dart-define-from-file=.env.dev.json',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return;
+  }
+
+  await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseAnonKey);
+
   await initializeDateFormatting('pt_BR', null);
   runApp(const ProviderScope(child: HortaApp()));
 }

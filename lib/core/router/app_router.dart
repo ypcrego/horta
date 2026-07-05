@@ -35,7 +35,7 @@ GoRouter appRouter(Ref ref) {
   return GoRouter(
     initialLocation: '/login',
     redirect: (context, state) {
-      final isLoggedIn = authState != null;
+      final isLoggedIn = authState.value != null;
       final isLoggingIn = state.matchedLocation == '/login';
       final hasSelectedGarden = activeGardenId != null;
       final isSelectingGarden = state.matchedLocation == '/garden-select';

@@ -349,3 +349,10 @@ CREATE POLICY "Members can view notifications" ON public.notifications FOR SELEC
 CREATE POLICY "Coordinators can insert notifications" ON public.notifications FOR INSERT WITH CHECK (public.has_garden_role(garden_id, 'coordinator'));
 CREATE POLICY "Coordinators can update notifications" ON public.notifications FOR UPDATE USING (public.has_garden_role(garden_id, 'coordinator')) WITH CHECK (public.has_garden_role(garden_id, 'coordinator'));
 CREATE POLICY "Coordinators can delete notifications" ON public.notifications FOR DELETE USING (public.has_garden_role(garden_id, 'coordinator'));
+
+-- API Role Permissions
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated;
