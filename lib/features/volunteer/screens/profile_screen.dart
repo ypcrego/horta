@@ -24,15 +24,9 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
-      appBar: CustomAppBar(
+      appBar: const CustomAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () => context.push('/volunteer/settings'),
-          ),
-        ],
       ),
       body: const SingleChildScrollView(
         child: Column(

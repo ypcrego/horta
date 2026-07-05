@@ -57,7 +57,7 @@ GoRouter appRouter(Ref ref) {
         return isSelectingGarden ? null : '/garden-select';
       }
 
-      if (isLoggingIn || isSelectingGarden) {
+      if (isLoggingIn) {
         if (activeRole == 'coordinator') {
           return '/coordinator';
         }
@@ -236,7 +236,14 @@ GoRouter appRouter(Ref ref) {
     ],
   );
 
-  ref.listen(authProvider, (_, __) => router.refresh());
+  ref.listen(authProvider, (_, next) {
+    if (next.value == null) {
+      // User logged out. Clear cached session state.
+      ref.read(activeGardenProvider.notifier).setGardenId(null);
+      ref.read(activeRoleProvider.notifier).setRole(null);
+    }
+    router.refresh();
+  });
   ref.listen(activeGardenProvider, (_, __) => router.refresh());
   ref.listen(activeRoleProvider, (_, __) => router.refresh());
 

@@ -45,8 +45,15 @@ class _GardenSelectorScreenState extends ConsumerState<GardenSelectorScreen> {
           .eq('user_id', userId)
           .eq('status', 'active'); // Assuming they must be active members
 
+      final memberships = List<Map<String, dynamic>>.from(response);
+
+      if (memberships.length == 1 && mounted) {
+        _onSelectGarden(memberships.first);
+        return;
+      }
+
       setState(() {
-        _memberships = List<Map<String, dynamic>>.from(response);
+        _memberships = memberships;
         _isLoading = false;
       });
     } catch (e) {
@@ -62,9 +69,9 @@ class _GardenSelectorScreenState extends ConsumerState<GardenSelectorScreen> {
     final gardenId = gardenData['id'] as String;
     final roleStr = membership['role'] as String;
 
-    // 1. Store the selected garden_id and role in the app state
-    ref.read(activeGardenProvider.notifier).setGardenId(gardenId);
+    // 1. Store the selected role and garden_id in the app state
     ref.read(activeRoleProvider.notifier).setRole(roleStr);
+    ref.read(activeGardenProvider.notifier).setGardenId(gardenId);
 
     // 2. Navigate based on the role
     if (roleStr == 'volunteer') {

@@ -62,6 +62,15 @@ class VolunteerShell extends StatelessWidget {
               context.push('/volunteer/profile');
             },
           ),
+          MoreMenuItem(
+            icon: Icons.settings,
+            title: 'Configurações',
+            subtitle: 'Preferências do aplicativo',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/volunteer/settings');
+            },
+          ),
         ],
       ),
     );
