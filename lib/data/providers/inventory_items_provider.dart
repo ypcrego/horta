@@ -18,7 +18,8 @@ class Tools extends _$Tools {
     final response = await supabase
         .from('tools')
         .select('*, users(*)')
-        .eq('garden_id', gardenId);
+        .eq('garden_id', gardenId)
+        .order('name');
 
     return (response as List).map((json) => Tool.fromJson(json)).toList();
   }
@@ -30,9 +31,21 @@ class Tools extends _$Tools {
   }
 
   Future<void> updateTool(Tool tool) async {
-    final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('tools').update(tool.toJson()).eq('id', tool.id);
-    ref.invalidateSelf();
+    // Optimistic UI update
+    final previousState = state;
+    state = state.whenData((tools) => [
+          for (final t in tools)
+            if (t.id == tool.id) tool else t,
+        ]);
+
+    try {
+      final supabase = ref.read(supabaseClientProvider);
+      await supabase.from('tools').update(tool.toJson()).eq('id', tool.id);
+    } catch (e) {
+      // Revert if it fails
+      state = previousState;
+      rethrow;
+    }
   }
 
   Future<void> deleteTool(String id) async {
@@ -54,7 +67,8 @@ class Plants extends _$Plants {
     final response = await supabase
         .from('seed_inventory')
         .select('*, botanical_catalog(*)')
-        .eq('garden_id', gardenId);
+        .eq('garden_id', gardenId)
+        .order('id'); // botanical_catalog doesn't have a direct name field on the seed_inventory table, let's order by id for now or perhaps created_at
 
     return (response as List).map((json) => Plant.fromJson(json)).toList();
   }
@@ -66,9 +80,21 @@ class Plants extends _$Plants {
   }
 
   Future<void> updatePlant(Plant plant) async {
-    final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('seed_inventory').update(plant.toJson()).eq('id', plant.id);
-    ref.invalidateSelf();
+    // Optimistic UI update
+    final previousState = state;
+    state = state.whenData((plants) => [
+          for (final p in plants)
+            if (p.id == plant.id) plant else p,
+        ]);
+
+    try {
+      final supabase = ref.read(supabaseClientProvider);
+      await supabase.from('seed_inventory').update(plant.toJson()).eq('id', plant.id);
+    } catch (e) {
+      // Revert if it fails
+      state = previousState;
+      rethrow;
+    }
   }
 
   Future<void> deletePlant(String id) async {

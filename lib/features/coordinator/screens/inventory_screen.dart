@@ -102,6 +102,9 @@ class _CoordinatorInventoryScreenState
       return true;
     }).toList();
 
+    // Sort alphabetically to maintain consistent order
+    filtered.sort((a, b) => a['name'].toString().toLowerCase().compareTo(b['name'].toString().toLowerCase()));
+
     return Column(
       children: [
         // Summary Cards
