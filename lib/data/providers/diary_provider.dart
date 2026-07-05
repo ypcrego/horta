@@ -15,7 +15,7 @@ class DiaryEntries extends _$DiaryEntries {
     final supabase = ref.watch(supabaseClientProvider);
     final response = await supabase
         .from('diary_entries')
-        .select()
+        .select('*, plots(*), users(*)')
         .eq('garden_id', gardenId);
 
     return response.map((e) => DiaryEntry.fromJson(e)).toList();

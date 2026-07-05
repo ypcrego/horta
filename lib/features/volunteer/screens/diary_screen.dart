@@ -632,8 +632,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                                 ),
                                               ),
                                               TextSpan(
-                                                text:
-                                                    ' — Canteiro ${e.plotId}',
+                                                text: e.plots?.number != null
+                                                    ? ' — Canteiro ${e.plots!.number}'
+                                                    : (e.plotId != null && e.plotId!.length == 36
+                                                        ? ' — Local não definido'
+                                                        : ' — Canteiro ${e.plotId ?? ''}'),
                                                 style: TextStyle(
                                                   color: theme
                                                       .colorScheme
@@ -692,7 +695,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                   ),
                                   const SizedBox(height: 12),
                                   Text(
-                                    '${e.authorId} · ${e.date}',
+                                    '${e.authorName} · ${e.date}',
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: theme.colorScheme.onSurfaceVariant,
                                     ),
@@ -865,7 +868,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                       ),
                                       Chip(
                                         label: Text(
-                                          'Canteiro ${o.plotId}',
+                                          o.plots?.number != null
+                                              ? 'Canteiro ${o.plots!.number}'
+                                              : (o.plotId != null && o.plotId!.length == 36
+                                                  ? 'Local não definido'
+                                                  : 'Canteiro ${o.plotId ?? ''}'),
                                           style: Theme.of(
                                             context,
                                           ).textTheme.bodySmall,
@@ -935,7 +942,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  '${o.authorId} · ${o.date}',
+                                  '${o.authorName} · ${o.date}',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),

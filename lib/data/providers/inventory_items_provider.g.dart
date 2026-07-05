@@ -32,7 +32,7 @@ final class ToolsProvider extends $AsyncNotifierProvider<Tools, List<Tool>> {
   Tools create() => Tools();
 }
 
-String _$toolsHash() => r'ce880809f3223ddfccab5a98c85aa12de54506e5';
+String _$toolsHash() => r'131bd6514100edaec31261ba109345d474c28a74';
 
 abstract class _$Tools extends $AsyncNotifier<List<Tool>> {
   FutureOr<List<Tool>> build();
@@ -76,7 +76,7 @@ final class PlantsProvider extends $AsyncNotifierProvider<Plants, List<Plant>> {
   Plants create() => Plants();
 }
 
-String _$plantsHash() => r'b2e20530e5611e0535b7b55920c6463afcb9a3a6';
+String _$plantsHash() => r'506bb5a6c9bc861322250f2773583822bb7a3a7b';
 
 abstract class _$Plants extends $AsyncNotifier<List<Plant>> {
   FutureOr<List<Plant>> build();

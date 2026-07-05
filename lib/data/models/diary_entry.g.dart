@@ -15,6 +15,12 @@ _DiaryEntry _$DiaryEntryFromJson(Map<String, dynamic> json) => _DiaryEntry(
   productionVolume: json['production_volume'] as String?,
   authorId: json['author_id'] as String?,
   date: json['date'] as String,
+  plots: json['plots'] == null
+      ? null
+      : Plot.fromJson(json['plots'] as Map<String, dynamic>),
+  users: json['users'] == null
+      ? null
+      : User.fromJson(json['users'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$DiaryEntryToJson(_DiaryEntry instance) =>

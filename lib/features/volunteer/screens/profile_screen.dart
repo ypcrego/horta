@@ -526,7 +526,11 @@ class _TaskHistorySection extends ConsumerWidget {
                   ),
                 ),
                 subtitle: Text(
-                  '${t.plotId} · vence ${t.dueDate}',
+                  t.plots?.number != null
+                      ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate}'
+                      : (t.plotId != null && t.plotId!.length == 36
+                          ? 'Local não definido · vence ${t.dueDate}'
+                          : 'Canteiro ${t.plotId ?? ''} · vence ${t.dueDate}'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 trailing: Text(
@@ -593,8 +597,13 @@ class _OccurrenceHistorySection extends ConsumerWidget {
                   ),
                 ),
                 title: Text(
-                  '${o.type.name.toUpperCase()} — Canteiro ${o.plotId}',
+                  o.plots?.number != null
+                      ? '${o.type.name.toUpperCase()} — Canteiro ${o.plots!.number}'
+                      : (o.plotId != null && o.plotId!.length == 36
+                          ? '${o.type.name.toUpperCase()} — Local não definido'
+                          : '${o.type.name.toUpperCase()} — Canteiro ${o.plotId ?? ''}'),
                   style: Theme.of(
+
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
@@ -837,7 +846,11 @@ class _OccurrenceTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plotId}',
+                  occurrence.plots?.number != null
+                      ? '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plots!.number}'
+                      : (occurrence.plotId != null && occurrence.plotId!.length == 36
+                          ? '${occurrence.type.name.toUpperCase()} — Local não definido'
+                          : '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plotId ?? ''}'),
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),

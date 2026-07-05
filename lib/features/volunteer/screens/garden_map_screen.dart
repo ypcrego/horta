@@ -865,7 +865,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
           ],
           const SizedBox(height: 4),
           Text(
-            'Registrado por ${occ.authorId} · ${occ.date}',
+            'Registrado por ${occ.authorName} · ${occ.date}',
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

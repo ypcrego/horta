@@ -321,7 +321,11 @@ class _ActiveAlerts extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plotId}',
+                      occurrence.plots?.number != null
+                          ? '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plots!.number}'
+                          : (occurrence.plotId != null && occurrence.plotId!.length == 36
+                              ? '${_getOccurrenceLabel(occurrence.type)} — Local não definido'
+                              : '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plotId ?? ''}'),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: textColor,
                         fontWeight: FontWeight.w600,
@@ -482,7 +486,11 @@ class _MyTasks extends ConsumerWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                '${t.plotId} · vence ${t.dueDate}',
+                                t.plots?.number != null
+                                    ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate}'
+                                    : (t.plotId != null && t.plotId!.length == 36
+                                        ? 'Local não definido · vence ${t.dueDate}'
+                                        : 'Canteiro ${t.plotId ?? ''} · vence ${t.dueDate}'),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),

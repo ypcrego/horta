@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DiaryEntry {
 
- String get id; String get gardenId; String? get plotId; ActivityType get activity; String get observations; String? get productionVolume; String? get authorId; String get date;
+ String get id; String get gardenId; String? get plotId; ActivityType get activity; String get observations; String? get productionVolume; String? get authorId; String get date;@JsonKey(includeToJson: false) Plot? get plots;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of DiaryEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $DiaryEntryCopyWith<DiaryEntry> get copyWith => _$DiaryEntryCopyWithImpl<DiaryEn
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiaryEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.observations, observations) || other.observations == observations)&&(identical(other.productionVolume, productionVolume) || other.productionVolume == productionVolume)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.date, date) || other.date == date));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiaryEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.observations, observations) || other.observations == observations)&&(identical(other.productionVolume, productionVolume) || other.productionVolume == productionVolume)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.date, date) || other.date == date)&&(identical(other.plots, plots) || other.plots == plots)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,plotId,activity,observations,productionVolume,authorId,date);
+int get hashCode => Object.hash(runtimeType,id,gardenId,plotId,activity,observations,productionVolume,authorId,date,plots,users);
 
 @override
 String toString() {
-  return 'DiaryEntry(id: $id, gardenId: $gardenId, plotId: $plotId, activity: $activity, observations: $observations, productionVolume: $productionVolume, authorId: $authorId, date: $date)';
+  return 'DiaryEntry(id: $id, gardenId: $gardenId, plotId: $plotId, activity: $activity, observations: $observations, productionVolume: $productionVolume, authorId: $authorId, date: $date, plots: $plots, users: $users)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $DiaryEntryCopyWith<$Res>  {
   factory $DiaryEntryCopyWith(DiaryEntry value, $Res Function(DiaryEntry) _then) = _$DiaryEntryCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, String date
+ String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, String date,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 
-
+$PlotCopyWith<$Res>? get plots;$UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -65,7 +65,7 @@ class _$DiaryEntryCopyWithImpl<$Res>
 
 /// Create a copy of DiaryEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? plotId = freezed,Object? activity = null,Object? observations = null,Object? productionVolume = freezed,Object? authorId = freezed,Object? date = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? plotId = freezed,Object? activity = null,Object? observations = null,Object? productionVolume = freezed,Object? authorId = freezed,Object? date = null,Object? plots = freezed,Object? users = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -75,10 +75,36 @@ as ActivityType,observations: null == observations ? _self.observations : observ
 as String,productionVolume: freezed == productionVolume ? _self.productionVolume : productionVolume // ignore: cast_nullable_to_non_nullable
 as String?,authorId: freezed == authorId ? _self.authorId : authorId // ignore: cast_nullable_to_non_nullable
 as String?,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String,
+as String,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as Plot?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
+/// Create a copy of DiaryEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlotCopyWith<$Res>? get plots {
+    if (_self.plots == null) {
+    return null;
+  }
 
+  return $PlotCopyWith<$Res>(_self.plots!, (value) {
+    return _then(_self.copyWith(plots: value));
+  });
+}/// Create a copy of DiaryEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
+
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 
@@ -157,10 +183,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DiaryEntry() when $default != null:
-return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date);case _:
+return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date,_that.plots,_that.users);case _:
   return orElse();
 
 }
@@ -178,10 +204,10 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observ
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _DiaryEntry():
-return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date);}
+return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date,_that.plots,_that.users);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,10 +221,10 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observ
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  ActivityType activity,  String observations,  String? productionVolume,  String? authorId,  String date, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _DiaryEntry() when $default != null:
-return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date);case _:
+return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observations,_that.productionVolume,_that.authorId,_that.date,_that.plots,_that.users);case _:
   return null;
 
 }
@@ -209,8 +235,8 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.activity,_that.observ
 /// @nodoc
 @JsonSerializable()
 
-class _DiaryEntry implements DiaryEntry {
-  const _DiaryEntry({required this.id, required this.gardenId, this.plotId, required this.activity, required this.observations, this.productionVolume, this.authorId, required this.date});
+class _DiaryEntry extends DiaryEntry {
+  const _DiaryEntry({required this.id, required this.gardenId, this.plotId, required this.activity, required this.observations, this.productionVolume, this.authorId, required this.date, @JsonKey(includeToJson: false) this.plots, @JsonKey(includeToJson: false) this.users}): super._();
   factory _DiaryEntry.fromJson(Map<String, dynamic> json) => _$DiaryEntryFromJson(json);
 
 @override final  String id;
@@ -221,6 +247,8 @@ class _DiaryEntry implements DiaryEntry {
 @override final  String? productionVolume;
 @override final  String? authorId;
 @override final  String date;
+@override@JsonKey(includeToJson: false) final  Plot? plots;
+@override@JsonKey(includeToJson: false) final  User? users;
 
 /// Create a copy of DiaryEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +263,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiaryEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.observations, observations) || other.observations == observations)&&(identical(other.productionVolume, productionVolume) || other.productionVolume == productionVolume)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.date, date) || other.date == date));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiaryEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.activity, activity) || other.activity == activity)&&(identical(other.observations, observations) || other.observations == observations)&&(identical(other.productionVolume, productionVolume) || other.productionVolume == productionVolume)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.date, date) || other.date == date)&&(identical(other.plots, plots) || other.plots == plots)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,plotId,activity,observations,productionVolume,authorId,date);
+int get hashCode => Object.hash(runtimeType,id,gardenId,plotId,activity,observations,productionVolume,authorId,date,plots,users);
 
 @override
 String toString() {
-  return 'DiaryEntry(id: $id, gardenId: $gardenId, plotId: $plotId, activity: $activity, observations: $observations, productionVolume: $productionVolume, authorId: $authorId, date: $date)';
+  return 'DiaryEntry(id: $id, gardenId: $gardenId, plotId: $plotId, activity: $activity, observations: $observations, productionVolume: $productionVolume, authorId: $authorId, date: $date, plots: $plots, users: $users)';
 }
 
 
@@ -255,11 +283,11 @@ abstract mixin class _$DiaryEntryCopyWith<$Res> implements $DiaryEntryCopyWith<$
   factory _$DiaryEntryCopyWith(_DiaryEntry value, $Res Function(_DiaryEntry) _then) = __$DiaryEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, String date
+ String id, String gardenId, String? plotId, ActivityType activity, String observations, String? productionVolume, String? authorId, String date,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 
-
+@override $PlotCopyWith<$Res>? get plots;@override $UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -272,7 +300,7 @@ class __$DiaryEntryCopyWithImpl<$Res>
 
 /// Create a copy of DiaryEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? plotId = freezed,Object? activity = null,Object? observations = null,Object? productionVolume = freezed,Object? authorId = freezed,Object? date = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? plotId = freezed,Object? activity = null,Object? observations = null,Object? productionVolume = freezed,Object? authorId = freezed,Object? date = null,Object? plots = freezed,Object? users = freezed,}) {
   return _then(_DiaryEntry(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -282,11 +310,37 @@ as ActivityType,observations: null == observations ? _self.observations : observ
 as String,productionVolume: freezed == productionVolume ? _self.productionVolume : productionVolume // ignore: cast_nullable_to_non_nullable
 as String?,authorId: freezed == authorId ? _self.authorId : authorId // ignore: cast_nullable_to_non_nullable
 as String?,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
-as String,
+as String,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as Plot?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
 
+/// Create a copy of DiaryEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlotCopyWith<$Res>? get plots {
+    if (_self.plots == null) {
+    return null;
+  }
 
+  return $PlotCopyWith<$Res>(_self.plots!, (value) {
+    return _then(_self.copyWith(plots: value));
+  });
+}/// Create a copy of DiaryEntry
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
+
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 // dart format on

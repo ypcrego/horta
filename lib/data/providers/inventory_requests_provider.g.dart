@@ -37,7 +37,7 @@ final class InventoryRequestsProvider
   InventoryRequests create() => InventoryRequests();
 }
 
-String _$inventoryRequestsHash() => r'22d9013540385a0635c23de65d7e5b74440805a0';
+String _$inventoryRequestsHash() => r'8a8b432ea69e2e622630412d2c56396b78c6b113';
 
 abstract class _$InventoryRequests
     extends $AsyncNotifier<List<SharedInventoryRequest>> {
