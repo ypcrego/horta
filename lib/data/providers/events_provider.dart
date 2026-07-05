@@ -39,6 +39,15 @@ class Events extends _$Events {
     ref.invalidateSelf();
   }
 
+  Future<void> finalizeEvent(String id) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase
+        .from('events')
+        .update({'status': EventStatus.completed.name})
+        .eq('id', id);
+    ref.invalidateSelf();
+  }
+
   Future<void> deleteEvent(String id) async {
     final supabase = ref.watch(supabaseClientProvider);
     await supabase.from('events').delete().eq('id', id);

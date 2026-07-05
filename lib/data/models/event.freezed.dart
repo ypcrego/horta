@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SharedEvent {
 
- String get id; String get gardenId; String get title; String get startTime; String get location; int get capacity; int get confirmed; List<String> get confirmedVolunteers; EventType get type; String? get description;
+ String get id; String get gardenId; String get title; String get startTime; String get location; int get capacity; int get confirmed; List<String> get confirmedVolunteers; EventType get type; String? get description; EventStatus get status;
 /// Create a copy of SharedEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $SharedEventCopyWith<SharedEvent> get copyWith => _$SharedEventCopyWithImpl<Shar
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SharedEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.location, location) || other.location == location)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.confirmed, confirmed) || other.confirmed == confirmed)&&const DeepCollectionEquality().equals(other.confirmedVolunteers, confirmedVolunteers)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SharedEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.location, location) || other.location == location)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.confirmed, confirmed) || other.confirmed == confirmed)&&const DeepCollectionEquality().equals(other.confirmedVolunteers, confirmedVolunteers)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,title,startTime,location,capacity,confirmed,const DeepCollectionEquality().hash(confirmedVolunteers),type,description);
+int get hashCode => Object.hash(runtimeType,id,gardenId,title,startTime,location,capacity,confirmed,const DeepCollectionEquality().hash(confirmedVolunteers),type,description,status);
 
 @override
 String toString() {
-  return 'SharedEvent(id: $id, gardenId: $gardenId, title: $title, startTime: $startTime, location: $location, capacity: $capacity, confirmed: $confirmed, confirmedVolunteers: $confirmedVolunteers, type: $type, description: $description)';
+  return 'SharedEvent(id: $id, gardenId: $gardenId, title: $title, startTime: $startTime, location: $location, capacity: $capacity, confirmed: $confirmed, confirmedVolunteers: $confirmedVolunteers, type: $type, description: $description, status: $status)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $SharedEventCopyWith<$Res>  {
   factory $SharedEventCopyWith(SharedEvent value, $Res Function(SharedEvent) _then) = _$SharedEventCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String title, String startTime, String location, int capacity, int confirmed, List<String> confirmedVolunteers, EventType type, String? description
+ String id, String gardenId, String title, String startTime, String location, int capacity, int confirmed, List<String> confirmedVolunteers, EventType type, String? description, EventStatus status
 });
 
 
@@ -65,7 +65,7 @@ class _$SharedEventCopyWithImpl<$Res>
 
 /// Create a copy of SharedEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? startTime = null,Object? location = null,Object? capacity = null,Object? confirmed = null,Object? confirmedVolunteers = null,Object? type = null,Object? description = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? startTime = null,Object? location = null,Object? capacity = null,Object? confirmed = null,Object? confirmedVolunteers = null,Object? type = null,Object? description = freezed,Object? status = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -77,7 +77,8 @@ as int,confirmed: null == confirmed ? _self.confirmed : confirmed // ignore: cas
 as int,confirmedVolunteers: null == confirmedVolunteers ? _self.confirmedVolunteers : confirmedVolunteers // ignore: cast_nullable_to_non_nullable
 as List<String>,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as EventType,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as EventStatus,
   ));
 }
 
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String startTime,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String startTime,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String? description,  EventStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SharedEvent() when $default != null:
-return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description);case _:
+return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description,_that.status);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.locati
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String startTime,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String? description)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String startTime,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String? description,  EventStatus status)  $default,) {final _that = this;
 switch (_that) {
 case _SharedEvent():
-return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description);}
+return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description,_that.status);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -197,10 +198,10 @@ return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.locati
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String startTime,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String? description)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String startTime,  String location,  int capacity,  int confirmed,  List<String> confirmedVolunteers,  EventType type,  String? description,  EventStatus status)?  $default,) {final _that = this;
 switch (_that) {
 case _SharedEvent() when $default != null:
-return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description);case _:
+return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.location,_that.capacity,_that.confirmed,_that.confirmedVolunteers,_that.type,_that.description,_that.status);case _:
   return null;
 
 }
@@ -212,7 +213,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.locati
 @JsonSerializable()
 
 class _SharedEvent implements SharedEvent {
-  const _SharedEvent({required this.id, required this.gardenId, required this.title, required this.startTime, required this.location, required this.capacity, this.confirmed = 0, final  List<String> confirmedVolunteers = const [], required this.type, this.description}): _confirmedVolunteers = confirmedVolunteers;
+  const _SharedEvent({required this.id, required this.gardenId, required this.title, required this.startTime, required this.location, required this.capacity, this.confirmed = 0, final  List<String> confirmedVolunteers = const [], required this.type, this.description, this.status = EventStatus.scheduled}): _confirmedVolunteers = confirmedVolunteers;
   factory _SharedEvent.fromJson(Map<String, dynamic> json) => _$SharedEventFromJson(json);
 
 @override final  String id;
@@ -231,6 +232,7 @@ class _SharedEvent implements SharedEvent {
 
 @override final  EventType type;
 @override final  String? description;
+@override@JsonKey() final  EventStatus status;
 
 /// Create a copy of SharedEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -245,16 +247,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharedEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.location, location) || other.location == location)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.confirmed, confirmed) || other.confirmed == confirmed)&&const DeepCollectionEquality().equals(other._confirmedVolunteers, _confirmedVolunteers)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharedEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.title, title) || other.title == title)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.location, location) || other.location == location)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.confirmed, confirmed) || other.confirmed == confirmed)&&const DeepCollectionEquality().equals(other._confirmedVolunteers, _confirmedVolunteers)&&(identical(other.type, type) || other.type == type)&&(identical(other.description, description) || other.description == description)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,title,startTime,location,capacity,confirmed,const DeepCollectionEquality().hash(_confirmedVolunteers),type,description);
+int get hashCode => Object.hash(runtimeType,id,gardenId,title,startTime,location,capacity,confirmed,const DeepCollectionEquality().hash(_confirmedVolunteers),type,description,status);
 
 @override
 String toString() {
-  return 'SharedEvent(id: $id, gardenId: $gardenId, title: $title, startTime: $startTime, location: $location, capacity: $capacity, confirmed: $confirmed, confirmedVolunteers: $confirmedVolunteers, type: $type, description: $description)';
+  return 'SharedEvent(id: $id, gardenId: $gardenId, title: $title, startTime: $startTime, location: $location, capacity: $capacity, confirmed: $confirmed, confirmedVolunteers: $confirmedVolunteers, type: $type, description: $description, status: $status)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$SharedEventCopyWith<$Res> implements $SharedEventCopyWith
   factory _$SharedEventCopyWith(_SharedEvent value, $Res Function(_SharedEvent) _then) = __$SharedEventCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String title, String startTime, String location, int capacity, int confirmed, List<String> confirmedVolunteers, EventType type, String? description
+ String id, String gardenId, String title, String startTime, String location, int capacity, int confirmed, List<String> confirmedVolunteers, EventType type, String? description, EventStatus status
 });
 
 
@@ -282,7 +284,7 @@ class __$SharedEventCopyWithImpl<$Res>
 
 /// Create a copy of SharedEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? startTime = null,Object? location = null,Object? capacity = null,Object? confirmed = null,Object? confirmedVolunteers = null,Object? type = null,Object? description = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? startTime = null,Object? location = null,Object? capacity = null,Object? confirmed = null,Object? confirmedVolunteers = null,Object? type = null,Object? description = freezed,Object? status = null,}) {
   return _then(_SharedEvent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -294,7 +296,8 @@ as int,confirmed: null == confirmed ? _self.confirmed : confirmed // ignore: cas
 as int,confirmedVolunteers: null == confirmedVolunteers ? _self._confirmedVolunteers : confirmedVolunteers // ignore: cast_nullable_to_non_nullable
 as List<String>,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as EventType,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as EventStatus,
   ));
 }
 

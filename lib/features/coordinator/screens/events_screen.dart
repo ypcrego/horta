@@ -11,6 +11,8 @@ import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
+import '../../../data/providers/active_garden_provider.dart';
+import 'package:uuid/uuid.dart';
 
 class CoordinatorEventsScreen extends ConsumerStatefulWidget {
   const CoordinatorEventsScreen({super.key});
@@ -104,7 +106,7 @@ class _CoordinatorEventsScreenState
 
     final upcomingEvents =
         events
-            .where((e) => DateTime.parse(e.startTime.split('T')[0]).compareTo(_today) >= 0)
+            .where((e) => DateTime.parse(e.startTime.split('T')[0]).compareTo(_today) >= 0 && e.status != EventStatus.completed)
             .toList()
           ..sort((a, b) => a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]));
 
@@ -323,13 +325,24 @@ class _CoordinatorEventsScreenState
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          StatusBadge(
-                            label: _getEventTypeConfig(
-                              resolvedSelected.type,
-                            ).label,
-                            color: _getEventTypeConfig(
-                              resolvedSelected.type,
-                            ).color,
+                          Row(
+                            children: [
+                              StatusBadge(
+                                label: _getEventTypeConfig(
+                                  resolvedSelected.type,
+                                ).label,
+                                color: _getEventTypeConfig(
+                                  resolvedSelected.type,
+                                ).color,
+                              ),
+                              if (resolvedSelected.status == EventStatus.completed) ...[
+                                const SizedBox(width: 8),
+                                const StatusBadge(
+                                  label: 'Concluído',
+                                  color: Colors.green,
+                                ),
+                              ],
+                            ],
                           ),
                           Row(
                             children: [
@@ -400,6 +413,22 @@ class _CoordinatorEventsScreenState
                           resolvedSelected.description ?? '',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                      if (resolvedSelected.status != EventStatus.completed) ...[
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton.icon(
+                            onPressed: () {
+                              ref.read(eventsProvider.notifier).finalizeEvent(resolvedSelected.id);
+                              setState(() {
+                                _selectedEvent = null;
+                              });
+                            },
+                            icon: const Icon(Icons.check_circle_outline),
+                            label: const Text('Finalizar Evento'),
                           ),
                         ),
                       ],
@@ -652,6 +681,7 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
       confirmedVolunteers: widget.initialEvent?.confirmedVolunteers ?? [],
       type: _type,
       description: _descriptionController.text.trim(),
+      status: widget.initialEvent?.status ?? EventStatus.scheduled,
     );
 
     if (widget.initialEvent != null) {

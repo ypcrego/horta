@@ -6,6 +6,8 @@ part 'event.g.dart';
 
 enum EventType { plantio, colheita, manutencao, educacao, reuniao, visita }
 
+enum EventStatus { scheduled, completed, cancelled }
+
 @freezed
 sealed class SharedEvent with _$SharedEvent {
   const factory SharedEvent({
@@ -19,6 +21,7 @@ sealed class SharedEvent with _$SharedEvent {
     @Default([]) List<String> confirmedVolunteers,
     required EventType type,
     String? description,
+    @Default(EventStatus.scheduled) EventStatus status,
   }) = _SharedEvent;
 
   factory SharedEvent.fromJson(Map<String, dynamic> json) =>

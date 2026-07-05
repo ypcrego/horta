@@ -21,6 +21,9 @@ _SharedEvent _$SharedEventFromJson(Map<String, dynamic> json) => _SharedEvent(
       const [],
   type: $enumDecode(_$EventTypeEnumMap, json['type']),
   description: json['description'] as String?,
+  status:
+      $enumDecodeNullable(_$EventStatusEnumMap, json['status']) ??
+      EventStatus.scheduled,
 );
 
 Map<String, dynamic> _$SharedEventToJson(_SharedEvent instance) =>
@@ -35,6 +38,7 @@ Map<String, dynamic> _$SharedEventToJson(_SharedEvent instance) =>
       'confirmed_volunteers': instance.confirmedVolunteers,
       'type': _$EventTypeEnumMap[instance.type]!,
       'description': instance.description,
+      'status': _$EventStatusEnumMap[instance.status]!,
     };
 
 const _$EventTypeEnumMap = {
@@ -44,4 +48,10 @@ const _$EventTypeEnumMap = {
   EventType.educacao: 'educacao',
   EventType.reuniao: 'reuniao',
   EventType.visita: 'visita',
+};
+
+const _$EventStatusEnumMap = {
+  EventStatus.scheduled: 'scheduled',
+  EventStatus.completed: 'completed',
+  EventStatus.cancelled: 'cancelled',
 };
