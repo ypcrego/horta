@@ -582,7 +582,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
           title: _title,
           volunteerId: _volunteerId,
           plotId: _plot.isEmpty ? null : _plot,
-          dueDate: _dueDate.isEmpty ? null : _dueDate,
+          dueDate: _dueDate,
           status: _status,
           priority: _priority,
           description: _description.isEmpty ? null : _description,
