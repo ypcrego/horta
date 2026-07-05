@@ -67,10 +67,18 @@ GoRouter appRouter(Ref ref) {
       return null;
     },
     routes: [
+      GoRoute(
+        path: '/',
+        redirect: (context, state) => '/login',
+      ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/garden-select',
         builder: (context, state) => const GardenSelectorScreen(),
+      ),
+      GoRoute(
+        path: '/volunteer',
+        redirect: (context, state) => '/volunteer/dashboard',
       ),
       // Placeholders for shells (Phase 5 and 6)
       // Volunteer Shell

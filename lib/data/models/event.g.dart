@@ -13,12 +13,14 @@ _SharedEvent _$SharedEventFromJson(Map<String, dynamic> json) => _SharedEvent(
   startTime: json['start_time'] as String,
   location: json['location'] as String,
   capacity: (json['capacity'] as num).toInt(),
-  confirmed: (json['confirmed'] as num).toInt(),
-  confirmedVolunteers: (json['confirmed_volunteers'] as List<dynamic>)
-      .map((e) => e as String)
-      .toList(),
+  confirmed: (json['confirmed'] as num?)?.toInt() ?? 0,
+  confirmedVolunteers:
+      (json['confirmed_volunteers'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
   type: $enumDecode(_$EventTypeEnumMap, json['type']),
-  description: json['description'] as String,
+  description: json['description'] as String?,
 );
 
 Map<String, dynamic> _$SharedEventToJson(_SharedEvent instance) =>

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SharedTask {
 
- String get id; String get gardenId; String get title; String? get volunteerId; String? get plotId; String get dueDate; TaskStatus get status; TaskPriority get priority; String get description;
+ String get id; String get gardenId; String get title; String? get volunteerId; String? get plotId; String? get dueDate; TaskStatus get status; TaskPriority get priority; String? get description;
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $SharedTaskCopyWith<$Res>  {
   factory $SharedTaskCopyWith(SharedTask value, $Res Function(SharedTask) _then) = _$SharedTaskCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String title, String? volunteerId, String? plotId, String dueDate, TaskStatus status, TaskPriority priority, String description
+ String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description
 });
 
 
@@ -65,18 +65,18 @@ class _$SharedTaskCopyWithImpl<$Res>
 
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = null,Object? status = null,Object? priority = null,Object? description = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = freezed,Object? status = null,Object? priority = null,Object? description = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
 as String?,plotId: freezed == plotId ? _self.plotId : plotId // ignore: cast_nullable_to_non_nullable
-as String?,dueDate: null == dueDate ? _self.dueDate : dueDate // ignore: cast_nullable_to_non_nullable
-as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String?,dueDate: freezed == dueDate ? _self.dueDate : dueDate // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TaskStatus,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
-as TaskPriority,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,
+as TaskPriority,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -158,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String dueDate,  TaskStatus status,  TaskPriority priority,  String description)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SharedTask() when $default != null:
 return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description);case _:
@@ -179,7 +179,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String dueDate,  TaskStatus status,  TaskPriority priority,  String description)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description)  $default,) {final _that = this;
 switch (_that) {
 case _SharedTask():
 return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description);}
@@ -196,7 +196,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String dueDate,  TaskStatus status,  TaskPriority priority,  String description)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description)?  $default,) {final _that = this;
 switch (_that) {
 case _SharedTask() when $default != null:
 return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description);case _:
@@ -211,7 +211,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 @JsonSerializable()
 
 class _SharedTask implements SharedTask {
-  const _SharedTask({required this.id, required this.gardenId, required this.title, this.volunteerId, this.plotId, required this.dueDate, required this.status, required this.priority, required this.description});
+  const _SharedTask({required this.id, required this.gardenId, required this.title, this.volunteerId, this.plotId, this.dueDate, required this.status, required this.priority, this.description});
   factory _SharedTask.fromJson(Map<String, dynamic> json) => _$SharedTaskFromJson(json);
 
 @override final  String id;
@@ -219,10 +219,10 @@ class _SharedTask implements SharedTask {
 @override final  String title;
 @override final  String? volunteerId;
 @override final  String? plotId;
-@override final  String dueDate;
+@override final  String? dueDate;
 @override final  TaskStatus status;
 @override final  TaskPriority priority;
-@override final  String description;
+@override final  String? description;
 
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
@@ -257,7 +257,7 @@ abstract mixin class _$SharedTaskCopyWith<$Res> implements $SharedTaskCopyWith<$
   factory _$SharedTaskCopyWith(_SharedTask value, $Res Function(_SharedTask) _then) = __$SharedTaskCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String title, String? volunteerId, String? plotId, String dueDate, TaskStatus status, TaskPriority priority, String description
+ String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description
 });
 
 
@@ -274,18 +274,18 @@ class __$SharedTaskCopyWithImpl<$Res>
 
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = null,Object? status = null,Object? priority = null,Object? description = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? volunteerId = freezed,Object? plotId = freezed,Object? dueDate = freezed,Object? status = null,Object? priority = null,Object? description = freezed,}) {
   return _then(_SharedTask(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
 as String?,plotId: freezed == plotId ? _self.plotId : plotId // ignore: cast_nullable_to_non_nullable
-as String?,dueDate: null == dueDate ? _self.dueDate : dueDate // ignore: cast_nullable_to_non_nullable
-as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String?,dueDate: freezed == dueDate ? _self.dueDate : dueDate // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TaskStatus,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
-as TaskPriority,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,
+as TaskPriority,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

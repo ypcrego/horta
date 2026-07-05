@@ -60,9 +60,9 @@ class _CoordinatorRecurringScreenState
       );
     }
     _duration = activity.duration;
-    _volunteer = activity.volunteer;
+    _volunteer = activity.volunteer ?? '';
     _location = activity.location;
-    _notes = activity.notes;
+    _notes = activity.notes ?? '';
     _active = activity.active;
   }
 
@@ -581,7 +581,7 @@ class _CoordinatorRecurringScreenState
                 const SizedBox(height: 8),
                 DetailRow(
                   label: 'Responsável',
-                  value: activity.volunteer.isEmpty ? '—' : activity.volunteer,
+                  value: (activity.volunteer?.isEmpty ?? true) ? '—' : activity.volunteer!,
                 ),
                 const SizedBox(height: 8),
                 DetailRow(
@@ -594,9 +594,9 @@ class _CoordinatorRecurringScreenState
                   value: activity.active ? 'Ativa' : 'Pausada',
                 ),
                 const SizedBox(height: 8),
-                DetailRow(label: 'Próxima vez', value: activity.nextOccurrence),
+                DetailRow(label: 'Próxima vez', value: activity.nextOccurrence ?? ''),
                 const SizedBox(height: 8),
-                DetailRow(label: 'Última vez', value: activity.lastDone),
+                DetailRow(label: 'Última vez', value: activity.lastDone ?? ''),
                 const SizedBox(height: 16),
                 Text(
                   'Dias da semana',
@@ -634,7 +634,7 @@ class _CoordinatorRecurringScreenState
                     );
                   }).toList(),
                 ),
-                if (activity.notes.isNotEmpty) ...[
+                if (activity.notes?.isNotEmpty ?? false) ...[
                   const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(12),
@@ -645,7 +645,7 @@ class _CoordinatorRecurringScreenState
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      activity.notes,
+                      activity.notes ?? '',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
@@ -716,7 +716,7 @@ class _CoordinatorRecurringScreenState
                     final amanhaCount = activities
                         .where(
                           (a) =>
-                              a.active && a.nextOccurrence.contains('Amanhã'),
+                              a.active && (a.nextOccurrence?.contains('Amanhã') ?? false),
                         )
                         .length;
 
@@ -927,10 +927,10 @@ class _CoordinatorRecurringScreenState
                                                 ),
                                                 if (activity
                                                     .volunteer
-                                                    .isNotEmpty)
+                                                    ?.isNotEmpty ?? false)
                                                   IconDetailRow(
                                                     icon: Icons.person,
-                                                    text: activity.volunteer,
+                                                    text: activity.volunteer ?? '',
                                                   ),
                                                 if (activity
                                                     .location

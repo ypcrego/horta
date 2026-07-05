@@ -18,12 +18,12 @@ _RecurringActivity _$RecurringActivityFromJson(Map<String, dynamic> json) =>
           .toList(),
       time: json['time'] as String,
       duration: json['duration'] as String,
-      volunteer: json['volunteer'] as String,
+      volunteer: json['volunteer_id'] as String?,
       location: json['location'] as String,
       active: json['active'] as bool,
-      nextOccurrence: json['next_occurrence'] as String,
-      lastDone: json['last_done'] as String,
-      notes: json['notes'] as String,
+      nextOccurrence: json['next_occurrence'] as String?,
+      lastDone: json['last_done'] as String?,
+      notes: json['notes'] as String?,
     );
 
 Map<String, dynamic> _$RecurringActivityToJson(_RecurringActivity instance) =>
@@ -36,7 +36,7 @@ Map<String, dynamic> _$RecurringActivityToJson(_RecurringActivity instance) =>
       'weekdays': instance.weekdays.map((e) => _$WeekdayEnumMap[e]!).toList(),
       'time': instance.time,
       'duration': instance.duration,
-      'volunteer': instance.volunteer,
+      'volunteer_id': instance.volunteer,
       'location': instance.location,
       'active': instance.active,
       'next_occurrence': instance.nextOccurrence,

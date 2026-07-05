@@ -12,10 +12,10 @@ _SharedTask _$SharedTaskFromJson(Map<String, dynamic> json) => _SharedTask(
   title: json['title'] as String,
   volunteerId: json['volunteer_id'] as String?,
   plotId: json['plot_id'] as String?,
-  dueDate: json['due_date'] as String,
+  dueDate: json['due_date'] as String?,
   status: $enumDecode(_$TaskStatusEnumMap, json['status']),
   priority: $enumDecode(_$TaskPriorityEnumMap, json['priority']),
-  description: json['description'] as String,
+  description: json['description'] as String?,
 );
 
 Map<String, dynamic> _$SharedTaskToJson(_SharedTask instance) =>

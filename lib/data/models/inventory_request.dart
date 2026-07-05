@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../core/utils/json_converters.dart';
 
 part 'inventory_request.freezed.dart';
 part 'inventory_request.g.dart';
@@ -10,11 +11,11 @@ sealed class SharedInventoryRequest with _$SharedInventoryRequest {
   const factory SharedInventoryRequest({
     required String id,
     required String gardenId,
-    required String toolId,
-    required String toolName,
+    String? toolId,
+    @Default('') String toolName,
     required int qty,
-    required String reason,
-    required String returnDate,
+    String? reason,
+    String? returnDate,
     required String requestedAt,
     String? volunteerId,
     required ReqStatus status,

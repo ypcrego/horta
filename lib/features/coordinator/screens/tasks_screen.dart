@@ -300,10 +300,10 @@ class _TaskCard extends ConsumerWidget {
                     _buildPriorityBadge(task.priority),
                   ],
                 ),
-                if (task.description.isNotEmpty) ...[
+                if (task.description?.isNotEmpty ?? false) ...[
                   const SizedBox(height: 8),
                   Text(
-                    task.description,
+                    task.description ?? '',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -359,7 +359,7 @@ class _TaskCard extends ConsumerWidget {
                           ),
                           const SizedBox(width: 16),
                         ],
-                        if (task.dueDate.isNotEmpty) ...[
+                        if (task.dueDate?.isNotEmpty ?? false) ...[
                           Icon(
                             Icons.calendar_today_outlined,
                             size: 14,
@@ -367,7 +367,7 @@ class _TaskCard extends ConsumerWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            task.dueDate,
+                            task.dueDate ?? '',
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w500,
                             ),

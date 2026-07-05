@@ -392,10 +392,10 @@ class _CoordinatorEventsScreenState
                             theme.colorScheme.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      if (resolvedSelected.description.isNotEmpty) ...[
+                      if (resolvedSelected.description?.isNotEmpty ?? false) ...[
                         const SizedBox(height: 12),
                         Text(
-                          resolvedSelected.description,
+                          resolvedSelected.description ?? '',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

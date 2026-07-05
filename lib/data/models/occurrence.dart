@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../core/utils/json_converters.dart';
 
 part 'occurrence.freezed.dart';
 part 'occurrence.g.dart';
@@ -15,11 +16,11 @@ sealed class SharedOccurrence with _$SharedOccurrence {
     required String id,
     required String gardenId,
     required OccurrenceType type,
-    required String plot,
+    @JsonKey(name: 'plot_id') String? plot,
     required Severity severity,
     required String description,
     required String action,
-    required String author,
+    @JsonKey(name: 'author_id') String? author,
     required String date,
     required bool resolved,
   }) = _SharedOccurrence;

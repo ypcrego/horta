@@ -36,7 +36,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           if (context.canPop()) {
             context.pop();
           } else {
-            context.go('/profile-select');
+            context.go('/');
           }
         },
       ),

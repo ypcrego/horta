@@ -25,7 +25,7 @@ class Forum extends _$Forum {
           content,
           created_at,
           replies_count,
-          users ( name ),
+          users!forum_messages_author_id_fkey ( name ),
           forum_likes ( user_id )
         ''')
         .eq('garden_id', gardenId)

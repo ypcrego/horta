@@ -783,13 +783,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            req.reason,
+                            req.reason ?? '',
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.onSurface,
                             ),
                           ),
                         ),
-                        if (req.returnDate.isNotEmpty)
+                        if (req.returnDate?.isNotEmpty ?? false)
                           Padding(
                             padding: const EdgeInsets.only(top: 12.0),
                             child: Row(
@@ -817,7 +817,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 child: OutlinedButton(
                                   onPressed: () => _showRequestModal(
                                     context: context,
-                                    itemId: req.toolId,
+                                    itemId: req.toolId ?? '',
                                     itemName: req.toolName,
                                     location: '',
                                     maxQty: 99,

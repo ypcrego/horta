@@ -454,7 +454,7 @@ class _ActiveOccurrencesList extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          o.author,
+                          o.author ?? '',
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),

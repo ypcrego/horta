@@ -785,7 +785,7 @@ class _QuickActions extends StatelessWidget {
                 Icons.location_on,
                 'Mapa dos Canteiros',
                 'Ver status e registrar',
-                () => context.go('/volunteer/map'),
+                () => context.go('/volunteer/garden'),
               ),
             ),
             const SizedBox(width: 12),

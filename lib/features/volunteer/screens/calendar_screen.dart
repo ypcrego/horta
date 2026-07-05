@@ -353,10 +353,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 minHeight: 8,
               ),
             ),
-            if (event.description.isNotEmpty) ...[
+            if (event.description?.isNotEmpty ?? false) ...[
               const SizedBox(height: 16),
               Text(
-                event.description,
+                event.description ?? '',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),

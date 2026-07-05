@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RecurringActivity {
 
- String get id; String get gardenId; String get title; ActivityCategory get category; Frequency get frequency; List<Weekday> get weekdays; String get time; String get duration; String get volunteer; String get location; bool get active; String get nextOccurrence; String get lastDone; String get notes;
+ String get id; String get gardenId; String get title; ActivityCategory get category; Frequency get frequency; List<Weekday> get weekdays; String get time; String get duration;@JsonKey(name: 'volunteer_id') String? get volunteer; String get location; bool get active;@JsonKey(name: 'next_occurrence') String? get nextOccurrence;@JsonKey(name: 'last_done') String? get lastDone; String? get notes;
 /// Create a copy of RecurringActivity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $RecurringActivityCopyWith<$Res>  {
   factory $RecurringActivityCopyWith(RecurringActivity value, $Res Function(RecurringActivity) _then) = _$RecurringActivityCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String title, ActivityCategory category, Frequency frequency, List<Weekday> weekdays, String time, String duration, String volunteer, String location, bool active, String nextOccurrence, String lastDone, String notes
+ String id, String gardenId, String title, ActivityCategory category, Frequency frequency, List<Weekday> weekdays, String time, String duration,@JsonKey(name: 'volunteer_id') String? volunteer, String location, bool active,@JsonKey(name: 'next_occurrence') String? nextOccurrence,@JsonKey(name: 'last_done') String? lastDone, String? notes
 });
 
 
@@ -65,7 +65,7 @@ class _$RecurringActivityCopyWithImpl<$Res>
 
 /// Create a copy of RecurringActivity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? category = null,Object? frequency = null,Object? weekdays = null,Object? time = null,Object? duration = null,Object? volunteer = null,Object? location = null,Object? active = null,Object? nextOccurrence = null,Object? lastDone = null,Object? notes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? category = null,Object? frequency = null,Object? weekdays = null,Object? time = null,Object? duration = null,Object? volunteer = freezed,Object? location = null,Object? active = null,Object? nextOccurrence = freezed,Object? lastDone = freezed,Object? notes = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -75,13 +75,13 @@ as ActivityCategory,frequency: null == frequency ? _self.frequency : frequency /
 as Frequency,weekdays: null == weekdays ? _self.weekdays : weekdays // ignore: cast_nullable_to_non_nullable
 as List<Weekday>,time: null == time ? _self.time : time // ignore: cast_nullable_to_non_nullable
 as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as String,volunteer: null == volunteer ? _self.volunteer : volunteer // ignore: cast_nullable_to_non_nullable
-as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String,volunteer: freezed == volunteer ? _self.volunteer : volunteer // ignore: cast_nullable_to_non_nullable
+as String?,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as String,active: null == active ? _self.active : active // ignore: cast_nullable_to_non_nullable
-as bool,nextOccurrence: null == nextOccurrence ? _self.nextOccurrence : nextOccurrence // ignore: cast_nullable_to_non_nullable
-as String,lastDone: null == lastDone ? _self.lastDone : lastDone // ignore: cast_nullable_to_non_nullable
-as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String,
+as bool,nextOccurrence: freezed == nextOccurrence ? _self.nextOccurrence : nextOccurrence // ignore: cast_nullable_to_non_nullable
+as String?,lastDone: freezed == lastDone ? _self.lastDone : lastDone // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -163,7 +163,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  ActivityCategory category,  Frequency frequency,  List<Weekday> weekdays,  String time,  String duration,  String volunteer,  String location,  bool active,  String nextOccurrence,  String lastDone,  String notes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  ActivityCategory category,  Frequency frequency,  List<Weekday> weekdays,  String time,  String duration, @JsonKey(name: 'volunteer_id')  String? volunteer,  String location,  bool active, @JsonKey(name: 'next_occurrence')  String? nextOccurrence, @JsonKey(name: 'last_done')  String? lastDone,  String? notes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RecurringActivity() when $default != null:
 return $default(_that.id,_that.gardenId,_that.title,_that.category,_that.frequency,_that.weekdays,_that.time,_that.duration,_that.volunteer,_that.location,_that.active,_that.nextOccurrence,_that.lastDone,_that.notes);case _:
@@ -184,7 +184,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.category,_that.frequen
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  ActivityCategory category,  Frequency frequency,  List<Weekday> weekdays,  String time,  String duration,  String volunteer,  String location,  bool active,  String nextOccurrence,  String lastDone,  String notes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  ActivityCategory category,  Frequency frequency,  List<Weekday> weekdays,  String time,  String duration, @JsonKey(name: 'volunteer_id')  String? volunteer,  String location,  bool active, @JsonKey(name: 'next_occurrence')  String? nextOccurrence, @JsonKey(name: 'last_done')  String? lastDone,  String? notes)  $default,) {final _that = this;
 switch (_that) {
 case _RecurringActivity():
 return $default(_that.id,_that.gardenId,_that.title,_that.category,_that.frequency,_that.weekdays,_that.time,_that.duration,_that.volunteer,_that.location,_that.active,_that.nextOccurrence,_that.lastDone,_that.notes);}
@@ -201,7 +201,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.category,_that.frequen
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  ActivityCategory category,  Frequency frequency,  List<Weekday> weekdays,  String time,  String duration,  String volunteer,  String location,  bool active,  String nextOccurrence,  String lastDone,  String notes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  ActivityCategory category,  Frequency frequency,  List<Weekday> weekdays,  String time,  String duration, @JsonKey(name: 'volunteer_id')  String? volunteer,  String location,  bool active, @JsonKey(name: 'next_occurrence')  String? nextOccurrence, @JsonKey(name: 'last_done')  String? lastDone,  String? notes)?  $default,) {final _that = this;
 switch (_that) {
 case _RecurringActivity() when $default != null:
 return $default(_that.id,_that.gardenId,_that.title,_that.category,_that.frequency,_that.weekdays,_that.time,_that.duration,_that.volunteer,_that.location,_that.active,_that.nextOccurrence,_that.lastDone,_that.notes);case _:
@@ -216,7 +216,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.category,_that.frequen
 @JsonSerializable()
 
 class _RecurringActivity implements RecurringActivity {
-  const _RecurringActivity({required this.id, required this.gardenId, required this.title, required this.category, required this.frequency, required final  List<Weekday> weekdays, required this.time, required this.duration, required this.volunteer, required this.location, required this.active, required this.nextOccurrence, required this.lastDone, required this.notes}): _weekdays = weekdays;
+  const _RecurringActivity({required this.id, required this.gardenId, required this.title, required this.category, required this.frequency, required final  List<Weekday> weekdays, required this.time, required this.duration, @JsonKey(name: 'volunteer_id') this.volunteer, required this.location, required this.active, @JsonKey(name: 'next_occurrence') this.nextOccurrence, @JsonKey(name: 'last_done') this.lastDone, this.notes}): _weekdays = weekdays;
   factory _RecurringActivity.fromJson(Map<String, dynamic> json) => _$RecurringActivityFromJson(json);
 
 @override final  String id;
@@ -233,12 +233,12 @@ class _RecurringActivity implements RecurringActivity {
 
 @override final  String time;
 @override final  String duration;
-@override final  String volunteer;
+@override@JsonKey(name: 'volunteer_id') final  String? volunteer;
 @override final  String location;
 @override final  bool active;
-@override final  String nextOccurrence;
-@override final  String lastDone;
-@override final  String notes;
+@override@JsonKey(name: 'next_occurrence') final  String? nextOccurrence;
+@override@JsonKey(name: 'last_done') final  String? lastDone;
+@override final  String? notes;
 
 /// Create a copy of RecurringActivity
 /// with the given fields replaced by the non-null parameter values.
@@ -273,7 +273,7 @@ abstract mixin class _$RecurringActivityCopyWith<$Res> implements $RecurringActi
   factory _$RecurringActivityCopyWith(_RecurringActivity value, $Res Function(_RecurringActivity) _then) = __$RecurringActivityCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String title, ActivityCategory category, Frequency frequency, List<Weekday> weekdays, String time, String duration, String volunteer, String location, bool active, String nextOccurrence, String lastDone, String notes
+ String id, String gardenId, String title, ActivityCategory category, Frequency frequency, List<Weekday> weekdays, String time, String duration,@JsonKey(name: 'volunteer_id') String? volunteer, String location, bool active,@JsonKey(name: 'next_occurrence') String? nextOccurrence,@JsonKey(name: 'last_done') String? lastDone, String? notes
 });
 
 
@@ -290,7 +290,7 @@ class __$RecurringActivityCopyWithImpl<$Res>
 
 /// Create a copy of RecurringActivity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? category = null,Object? frequency = null,Object? weekdays = null,Object? time = null,Object? duration = null,Object? volunteer = null,Object? location = null,Object? active = null,Object? nextOccurrence = null,Object? lastDone = null,Object? notes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? title = null,Object? category = null,Object? frequency = null,Object? weekdays = null,Object? time = null,Object? duration = null,Object? volunteer = freezed,Object? location = null,Object? active = null,Object? nextOccurrence = freezed,Object? lastDone = freezed,Object? notes = freezed,}) {
   return _then(_RecurringActivity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -300,13 +300,13 @@ as ActivityCategory,frequency: null == frequency ? _self.frequency : frequency /
 as Frequency,weekdays: null == weekdays ? _self._weekdays : weekdays // ignore: cast_nullable_to_non_nullable
 as List<Weekday>,time: null == time ? _self.time : time // ignore: cast_nullable_to_non_nullable
 as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as String,volunteer: null == volunteer ? _self.volunteer : volunteer // ignore: cast_nullable_to_non_nullable
-as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String,volunteer: freezed == volunteer ? _self.volunteer : volunteer // ignore: cast_nullable_to_non_nullable
+as String?,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as String,active: null == active ? _self.active : active // ignore: cast_nullable_to_non_nullable
-as bool,nextOccurrence: null == nextOccurrence ? _self.nextOccurrence : nextOccurrence // ignore: cast_nullable_to_non_nullable
-as String,lastDone: null == lastDone ? _self.lastDone : lastDone // ignore: cast_nullable_to_non_nullable
-as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String,
+as bool,nextOccurrence: freezed == nextOccurrence ? _self.nextOccurrence : nextOccurrence // ignore: cast_nullable_to_non_nullable
+as String?,lastDone: freezed == lastDone ? _self.lastDone : lastDone // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

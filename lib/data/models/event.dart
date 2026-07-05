@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../core/utils/json_converters.dart';
 
 part 'event.freezed.dart';
 part 'event.g.dart';
@@ -14,10 +15,10 @@ sealed class SharedEvent with _$SharedEvent {
     required String startTime,
     required String location,
     required int capacity,
-    required int confirmed,
-    required List<String> confirmedVolunteers,
+    @Default(0) int confirmed,
+    @Default([]) List<String> confirmedVolunteers,
     required EventType type,
-    required String description,
+    String? description,
   }) = _SharedEvent;
 
   factory SharedEvent.fromJson(Map<String, dynamic> json) =>

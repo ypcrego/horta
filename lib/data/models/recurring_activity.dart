@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../core/utils/json_converters.dart';
 
 part 'recurring_activity.freezed.dart';
 part 'recurring_activity.g.dart';
@@ -30,12 +31,12 @@ sealed class RecurringActivity with _$RecurringActivity {
     required List<Weekday> weekdays,
     required String time,
     required String duration,
-    required String volunteer,
+    @JsonKey(name: 'volunteer_id') String? volunteer,
     required String location,
     required bool active,
-    required String nextOccurrence,
-    required String lastDone,
-    required String notes,
+    @JsonKey(name: 'next_occurrence') String? nextOccurrence,
+    @JsonKey(name: 'last_done') String? lastDone,
+    String? notes,
   }) = _RecurringActivity;
 
   factory RecurringActivity.fromJson(Map<String, dynamic> json) =>

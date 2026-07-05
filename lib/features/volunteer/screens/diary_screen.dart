@@ -487,7 +487,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
       if (_diarySearch.isEmpty) return true;
       final q = _diarySearch.toLowerCase();
       return e.observations.toLowerCase().contains(q) ||
-          e.plotNumber.contains(q);
+          (e.plotNumber?.contains(q) ?? false);
     }).toList();
 
     final filteredOccs = allOccs.where((o) {
@@ -495,7 +495,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
       if (_occFilterType != null && o.type != _occFilterType) return false;
       if (_occSearch.isEmpty) return true;
       final q = _occSearch.toLowerCase();
-      return o.description.toLowerCase().contains(q) || o.plot.contains(q);
+      return o.description.toLowerCase().contains(q) || (o.plot?.contains(q) ?? false);
     }).toList();
 
     return DefaultTabController(

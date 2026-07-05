@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SharedOccurrence {
 
- String get id; String get gardenId; OccurrenceType get type; String get plot; Severity get severity; String get description; String get action; String get author; String get date; bool get resolved;
+ String get id; String get gardenId; OccurrenceType get type;@JsonKey(name: 'plot_id') String? get plot; Severity get severity; String get description; String get action;@JsonKey(name: 'author_id') String? get author; String get date; bool get resolved;
 /// Create a copy of SharedOccurrence
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $SharedOccurrenceCopyWith<$Res>  {
   factory $SharedOccurrenceCopyWith(SharedOccurrence value, $Res Function(SharedOccurrence) _then) = _$SharedOccurrenceCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, OccurrenceType type, String plot, Severity severity, String description, String action, String author, String date, bool resolved
+ String id, String gardenId, OccurrenceType type,@JsonKey(name: 'plot_id') String? plot, Severity severity, String description, String action,@JsonKey(name: 'author_id') String? author, String date, bool resolved
 });
 
 
@@ -65,17 +65,17 @@ class _$SharedOccurrenceCopyWithImpl<$Res>
 
 /// Create a copy of SharedOccurrence
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? type = null,Object? plot = null,Object? severity = null,Object? description = null,Object? action = null,Object? author = null,Object? date = null,Object? resolved = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? type = null,Object? plot = freezed,Object? severity = null,Object? description = null,Object? action = null,Object? author = freezed,Object? date = null,Object? resolved = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as OccurrenceType,plot: null == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
-as String,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
+as OccurrenceType,plot: freezed == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
+as String?,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
 as Severity,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,action: null == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
-as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
-as String,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,author: freezed == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
+as String?,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as String,resolved: null == resolved ? _self.resolved : resolved // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -159,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type,  String plot,  Severity severity,  String description,  String action,  String author,  String date,  bool resolved)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type, @JsonKey(name: 'plot_id')  String? plot,  Severity severity,  String description,  String action, @JsonKey(name: 'author_id')  String? author,  String date,  bool resolved)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SharedOccurrence() when $default != null:
 return $default(_that.id,_that.gardenId,_that.type,_that.plot,_that.severity,_that.description,_that.action,_that.author,_that.date,_that.resolved);case _:
@@ -180,7 +180,7 @@ return $default(_that.id,_that.gardenId,_that.type,_that.plot,_that.severity,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type,  String plot,  Severity severity,  String description,  String action,  String author,  String date,  bool resolved)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type, @JsonKey(name: 'plot_id')  String? plot,  Severity severity,  String description,  String action, @JsonKey(name: 'author_id')  String? author,  String date,  bool resolved)  $default,) {final _that = this;
 switch (_that) {
 case _SharedOccurrence():
 return $default(_that.id,_that.gardenId,_that.type,_that.plot,_that.severity,_that.description,_that.action,_that.author,_that.date,_that.resolved);}
@@ -197,7 +197,7 @@ return $default(_that.id,_that.gardenId,_that.type,_that.plot,_that.severity,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  OccurrenceType type,  String plot,  Severity severity,  String description,  String action,  String author,  String date,  bool resolved)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  OccurrenceType type, @JsonKey(name: 'plot_id')  String? plot,  Severity severity,  String description,  String action, @JsonKey(name: 'author_id')  String? author,  String date,  bool resolved)?  $default,) {final _that = this;
 switch (_that) {
 case _SharedOccurrence() when $default != null:
 return $default(_that.id,_that.gardenId,_that.type,_that.plot,_that.severity,_that.description,_that.action,_that.author,_that.date,_that.resolved);case _:
@@ -212,17 +212,17 @@ return $default(_that.id,_that.gardenId,_that.type,_that.plot,_that.severity,_th
 @JsonSerializable()
 
 class _SharedOccurrence implements SharedOccurrence {
-  const _SharedOccurrence({required this.id, required this.gardenId, required this.type, required this.plot, required this.severity, required this.description, required this.action, required this.author, required this.date, required this.resolved});
+  const _SharedOccurrence({required this.id, required this.gardenId, required this.type, @JsonKey(name: 'plot_id') this.plot, required this.severity, required this.description, required this.action, @JsonKey(name: 'author_id') this.author, required this.date, required this.resolved});
   factory _SharedOccurrence.fromJson(Map<String, dynamic> json) => _$SharedOccurrenceFromJson(json);
 
 @override final  String id;
 @override final  String gardenId;
 @override final  OccurrenceType type;
-@override final  String plot;
+@override@JsonKey(name: 'plot_id') final  String? plot;
 @override final  Severity severity;
 @override final  String description;
 @override final  String action;
-@override final  String author;
+@override@JsonKey(name: 'author_id') final  String? author;
 @override final  String date;
 @override final  bool resolved;
 
@@ -259,7 +259,7 @@ abstract mixin class _$SharedOccurrenceCopyWith<$Res> implements $SharedOccurren
   factory _$SharedOccurrenceCopyWith(_SharedOccurrence value, $Res Function(_SharedOccurrence) _then) = __$SharedOccurrenceCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, OccurrenceType type, String plot, Severity severity, String description, String action, String author, String date, bool resolved
+ String id, String gardenId, OccurrenceType type,@JsonKey(name: 'plot_id') String? plot, Severity severity, String description, String action,@JsonKey(name: 'author_id') String? author, String date, bool resolved
 });
 
 
@@ -276,17 +276,17 @@ class __$SharedOccurrenceCopyWithImpl<$Res>
 
 /// Create a copy of SharedOccurrence
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? type = null,Object? plot = null,Object? severity = null,Object? description = null,Object? action = null,Object? author = null,Object? date = null,Object? resolved = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? type = null,Object? plot = freezed,Object? severity = null,Object? description = null,Object? action = null,Object? author = freezed,Object? date = null,Object? resolved = null,}) {
   return _then(_SharedOccurrence(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as OccurrenceType,plot: null == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
-as String,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
+as OccurrenceType,plot: freezed == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
+as String?,severity: null == severity ? _self.severity : severity // ignore: cast_nullable_to_non_nullable
 as Severity,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,action: null == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
-as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
-as String,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,author: freezed == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
+as String?,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as String,resolved: null == resolved ? _self.resolved : resolved // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

@@ -275,10 +275,10 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                         ),
                       ],
                     ),
-                    if (task.description.isNotEmpty) ...[
+                    if (task.description?.isNotEmpty ?? false) ...[
                       const SizedBox(height: 8),
                       Text(
-                        task.description,
+                        task.description ?? '',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -307,7 +307,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                               ),
                             ],
                           ),
-                        if (task.dueDate.isNotEmpty)
+                        if (task.dueDate?.isNotEmpty ?? false)
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [

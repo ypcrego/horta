@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../../core/utils/json_converters.dart';
 
 part 'task.freezed.dart';
 part 'task.g.dart';
@@ -15,10 +16,10 @@ sealed class SharedTask with _$SharedTask {
     required String title,
     String? volunteerId,
     String? plotId,
-    required String dueDate,
+    String? dueDate,
     required TaskStatus status,
     required TaskPriority priority,
-    required String description,
+    String? description,
   }) = _SharedTask;
 
   factory SharedTask.fromJson(Map<String, dynamic> json) =>
