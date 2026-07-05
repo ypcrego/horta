@@ -230,7 +230,9 @@ class _TaskCard extends ConsumerWidget {
       );
     }
 
-    final volunteerName = users.where((u) => u.id == task.volunteerId).firstOrNull?.name ?? 'Desconhecido';
+    final volunteerName =
+        users.where((u) => u.id == task.volunteerId).firstOrNull?.name ??
+        'Desconhecido';
     final initials = volunteerName
         .split(' ')
         .map((e) => e.isNotEmpty ? e[0] : '')
@@ -345,38 +347,44 @@ class _TaskCard extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        if (task.plotId?.isNotEmpty ?? false) ...[
-                          Icon(
-                            Icons.map_outlined,
-                            size: 14,
-                            color: theme.colorScheme.primary,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            task.plotId ?? '',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontWeight: FontWeight.w500,
+                    Expanded(
+                      child: Row(
+                        children: [
+                          if (task.plotId?.isNotEmpty ?? false) ...[
+                            Icon(
+                              Icons.map_outlined,
+                              size: 14,
+                              color: theme.colorScheme.primary,
                             ),
-                          ),
-                          const SizedBox(width: 16),
-                        ],
-                        if (task.dueDate?.isNotEmpty ?? false) ...[
-                          Icon(
-                            Icons.calendar_today_outlined,
-                            size: 14,
-                            color: theme.colorScheme.primary,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            task.dueDate ?? '',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontWeight: FontWeight.w500,
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                task.plotId ?? '',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                          ),
+                            const SizedBox(width: 16),
+                          ],
+                          if (task.dueDate?.isNotEmpty ?? false) ...[
+                            Icon(
+                              Icons.calendar_today_outlined,
+                              size: 14,
+                              color: theme.colorScheme.primary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              task.dueDate ?? '',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                     Row(
                       children: [
@@ -553,7 +561,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   @override
   Widget build(BuildContext context) {
     final users = ref.watch(usersProvider).value ?? [];
-    
+
     // Ensure _volunteerId exists in the list to prevent dropdown error
     if (_volunteerId != null && !users.any((u) => u.id == _volunteerId)) {
       _volunteerId = null;
@@ -602,7 +610,10 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                           .map(
                             (u) => DropdownMenuItem<String?>(
                               value: u.id,
-                              child: Text(u.name, overflow: TextOverflow.ellipsis),
+                              child: Text(
+                                u.name,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           )
                           .toList(),

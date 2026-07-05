@@ -216,9 +216,16 @@ class _KpiGrid2 extends ConsumerWidget {
 
     final now = DateTime(2026, 6, 10);
     final upcomingEvents =
-        events.where((e) => DateTime.parse(e.startTime.split('T')[0]).isAfter(now)).toList()..sort(
-          (a, b) => DateTime.parse(a.startTime.split('T')[0]).compareTo(DateTime.parse(b.startTime.split('T')[0])),
-        );
+        events
+            .where(
+              (e) => DateTime.parse(e.startTime.split('T')[0]).isAfter(now),
+            )
+            .toList()
+          ..sort(
+            (a, b) => DateTime.parse(
+              a.startTime.split('T')[0],
+            ).compareTo(DateTime.parse(b.startTime.split('T')[0])),
+          );
     final nextEvent = upcomingEvents.isNotEmpty ? upcomingEvents.first : null;
 
     return LayoutBuilder(
@@ -247,7 +254,9 @@ class _KpiGrid2 extends ConsumerWidget {
               icon: Icons.access_time,
               iconColor: Colors.orange,
               value: nextEvent != null
-                  ? DateFormat('dd/MM').format(DateTime.parse(nextEvent.startTime.split('T')[0]))
+                  ? DateFormat(
+                      'dd/MM',
+                    ).format(DateTime.parse(nextEvent.startTime.split('T')[0]))
                   : '—',
               title: 'Próximo Evento',
               trendValue:
@@ -454,10 +463,16 @@ class _ActiveOccurrencesList extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        Text(
-                          o.authorId ?? '',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
+                        const SizedBox(width: 8),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 80),
+                          child: Text(
+                            o.authorId ?? '',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],

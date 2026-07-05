@@ -90,7 +90,8 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                 controller: _scrollController,
                 padding: const EdgeInsets.all(16.0),
                 itemCount: messages.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 16),
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 16),
                 itemBuilder: (context, index) {
                   final message = messages[index];
                   return _buildMessageCard(message, colorScheme, theme);
@@ -138,11 +139,15 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        message.author,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
+                      Flexible(
+                        child: Text(
+                          message.author,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 8),
