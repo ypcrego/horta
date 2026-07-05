@@ -443,7 +443,7 @@ class _CoordinatorInventoryScreenState
   }
 
   Widget _buildRequestsTab(BuildContext context) {
-    final requests = ref.watch(inventoryRequestsProvider);
+    final requests = ref.watch(inventoryRequestsProvider).value ?? [];
     final theme = Theme.of(context);
 
     if (requests.isEmpty) {
@@ -462,8 +462,8 @@ class _CoordinatorInventoryScreenState
         final req = requests[index];
         final isPending = req.status == ReqStatus.pending;
 
-        Color statusColor;
-        String statusLabel;
+        Color statusColor = Colors.grey;
+        String statusLabel = '';
         switch (req.status) {
           case ReqStatus.pending:
             statusColor = Colors.orange;

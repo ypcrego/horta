@@ -1,5 +1,4 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/inventory_request.dart';
 import 'supabase_provider.dart';
 import 'active_garden_provider.dart';

@@ -46,32 +46,48 @@ class _CoordinatorUsersScreenState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final users = ref.watch(usersProvider);
-
-    final filteredUsers = users.where((u) {
-      if (_filterRole != null && u.role != _filterRole) return false;
-      if (_filterStatus != null && u.status != _filterStatus) return false;
-      if (_searchQuery.isNotEmpty) {
-        final query = _searchQuery.toLowerCase();
-        if (!u.name.toLowerCase().contains(query) &&
-            !u.email.toLowerCase().contains(query)) {
-          return false;
-        }
-      }
-      return true;
-    }).toList();
-
-    final allCount = users.length;
-    final coordinatorCount = users
-        .where((u) => u.role == UserRecordRole.coordinator)
-        .length;
-    final volunteerCount = users
-        .where((u) => u.role == UserRecordRole.volunteer)
-        .length;
+    final usersAsync = ref.watch(usersProvider);
 
     return Scaffold(
       appBar: const CustomAppBar(titleText: 'Gestão de Usuários'),
-      body: CustomScrollView(
+      body: usersAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stack) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                const SizedBox(height: 16),
+                Text('Erro ao carregar usuários:\n$error', textAlign: TextAlign.center),
+              ],
+            ),
+          ),
+        ),
+        data: (users) {
+          final filteredUsers = users.where((u) {
+            if (_filterRole != null && u.role != _filterRole) return false;
+            if (_filterStatus != null && u.status != _filterStatus) return false;
+            if (_searchQuery.isNotEmpty) {
+              final query = _searchQuery.toLowerCase();
+              if (!u.name.toLowerCase().contains(query) &&
+                  !u.email.toLowerCase().contains(query)) {
+                return false;
+              }
+            }
+            return true;
+          }).toList();
+
+          final allCount = users.length;
+          final coordinatorCount = users
+              .where((u) => u.role == UserRecordRole.coordinator)
+              .length;
+          final volunteerCount = users
+              .where((u) => u.role == UserRecordRole.volunteer)
+              .length;
+
+          return CustomScrollView(
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.all(16.0),
@@ -410,6 +426,8 @@ class _CoordinatorUsersScreenState
           ),
           const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
         ],
+          );
+        },
       ),
     );
   }

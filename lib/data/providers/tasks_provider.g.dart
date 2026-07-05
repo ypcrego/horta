@@ -12,7 +12,8 @@ part of 'tasks_provider.dart';
 @ProviderFor(Tasks)
 const tasksProvider = TasksProvider._();
 
-final class TasksProvider extends $NotifierProvider<Tasks, List<SharedTask>> {
+final class TasksProvider
+    extends $AsyncNotifierProvider<Tasks, List<SharedTask>> {
   const TasksProvider._()
     : super(
         from: null,
@@ -30,30 +31,23 @@ final class TasksProvider extends $NotifierProvider<Tasks, List<SharedTask>> {
   @$internal
   @override
   Tasks create() => Tasks();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<SharedTask> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<SharedTask>>(value),
-    );
-  }
 }
 
-String _$tasksHash() => r'73f109f12b284cc8e19934e753f31e4e3a4b99c3';
+String _$tasksHash() => r'c642fd1087e8e4aedbf4490511fdcfe2a6f8478a';
 
-abstract class _$Tasks extends $Notifier<List<SharedTask>> {
-  List<SharedTask> build();
+abstract class _$Tasks extends $AsyncNotifier<List<SharedTask>> {
+  FutureOr<List<SharedTask>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<List<SharedTask>, List<SharedTask>>;
+    final ref =
+        this.ref as $Ref<AsyncValue<List<SharedTask>>, List<SharedTask>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<SharedTask>, List<SharedTask>>,
-              List<SharedTask>,
+              AnyNotifier<AsyncValue<List<SharedTask>>, List<SharedTask>>,
+              AsyncValue<List<SharedTask>>,
               Object?,
               Object?
             >;

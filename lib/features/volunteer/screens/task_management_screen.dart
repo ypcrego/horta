@@ -26,7 +26,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
     final user = ref.watch(authProvider).value;
     final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
 
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
     final myTasks = tasks
         .where((t) => t.volunteer == currentVolunteer)
         .toList();

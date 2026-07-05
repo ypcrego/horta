@@ -1,168 +1,54 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../models/recurring_activity.dart';
+import 'active_garden_provider.dart';
+import 'supabase_provider.dart';
 
-class RecurringNotifier extends Notifier<List<RecurringActivity>> {
+part 'recurring_provider.g.dart';
+
+@riverpod
+class RecurringActivities extends _$RecurringActivities {
   @override
-  List<RecurringActivity> build() {
-    return _initialActivities;
+  Future<List<RecurringActivity>> build() async {
+    final gardenId = ref.watch(activeGardenProvider);
+    if (gardenId == null) return [];
+
+    final client = ref.watch(supabaseClientProvider);
+    final response = await client
+        .from('recurring_activities')
+        .select()
+        .eq('garden_id', gardenId);
+
+    return response.map((json) => RecurringActivity.fromJson(json)).toList();
   }
 
-  void addActivity(RecurringActivity activity) {
-    state = [...state, activity];
+  Future<void> addActivity(RecurringActivity activity) async {
+    final client = ref.read(supabaseClientProvider);
+    await client.from('recurring_activities').insert(activity.toJson());
+    ref.invalidateSelf();
   }
 
-  void updateActivity(RecurringActivity updatedActivity) {
-    state = [
-      for (final activity in state)
-        if (activity.id == updatedActivity.id) updatedActivity else activity,
-    ];
+  Future<void> updateActivity(RecurringActivity activity) async {
+    final client = ref.read(supabaseClientProvider);
+    await client
+        .from('recurring_activities')
+        .update(activity.toJson())
+        .eq('id', activity.id);
+    ref.invalidateSelf();
   }
 
-  void deleteActivity(String id) {
-    state = state.where((activity) => activity.id != id).toList();
+  Future<void> deleteActivity(String id) async {
+    final client = ref.read(supabaseClientProvider);
+    await client.from('recurring_activities').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 
-  void toggleActive(String id) {
-    state = [
-      for (final activity in state)
-        if (activity.id == id)
-          activity.copyWith(active: !activity.active)
-        else
-          activity,
-    ];
+  Future<void> toggleActive(String id) async {
+    final currentActivities = state.value;
+    if (currentActivities == null) return;
+    
+    final activity = currentActivities.firstWhere((a) => a.id == id);
+    final updatedActivity = activity.copyWith(active: !activity.active);
+    
+    await updateActivity(updatedActivity);
   }
 }
-
-final recurringProvider =
-    NotifierProvider<RecurringNotifier, List<RecurringActivity>>(() {
-      return RecurringNotifier();
-    });
-
-const _initialActivities = [
-  RecurringActivity(
-    id: '1',
-    gardenId: 'mock-garden-1',
-    title: 'Irrigação dos canteiros 1-4',
-    category: ActivityCategory.irrigacao,
-    frequency: Frequency.diaria,
-    weekdays: [
-      Weekday.seg,
-      Weekday.ter,
-      Weekday.qua,
-      Weekday.qui,
-      Weekday.sex,
-      Weekday.sab,
-    ],
-    time: '07:00',
-    duration: '45 min',
-    volunteer: 'Ana Lima',
-    location: 'Canteiros 1-4',
-    active: true,
-    nextOccurrence: 'Amanhã, 07:00',
-    lastDone: 'Hoje, 07:00',
-    notes: 'Verificar umidade do solo antes de iniciar.',
-  ),
-  RecurringActivity(
-    id: '2',
-    gardenId: 'mock-garden-1',
-    title: 'Irrigação dos canteiros 5-8',
-    category: ActivityCategory.irrigacao,
-    frequency: Frequency.diaria,
-    weekdays: [
-      Weekday.seg,
-      Weekday.ter,
-      Weekday.qua,
-      Weekday.qui,
-      Weekday.sex,
-      Weekday.sab,
-    ],
-    time: '07:45',
-    duration: '45 min',
-    volunteer: 'Carlos Santos',
-    location: 'Canteiros 5-8',
-    active: true,
-    nextOccurrence: 'Amanhã, 07:45',
-    lastDone: 'Hoje, 07:45',
-    notes: 'Canteiro 6 precisa de mais água (solo argiloso).',
-  ),
-  RecurringActivity(
-    id: '3',
-    gardenId: 'mock-garden-1',
-    title: 'Limpeza dos corredores',
-    category: ActivityCategory.limpeza,
-    frequency: Frequency.semanal,
-    weekdays: [Weekday.sab],
-    time: '09:00',
-    duration: '1h 30min',
-    volunteer: 'Maria Souza',
-    location: 'Área geral da horta',
-    active: true,
-    nextOccurrence: 'Sáb 13/06, 09:00',
-    lastDone: 'Sáb 06/06',
-    notes: 'Incluir limpeza da área de compostagem.',
-  ),
-  RecurringActivity(
-    id: '4',
-    gardenId: 'mock-garden-1',
-    title: 'Adubação orgânica',
-    category: ActivityCategory.adubacao,
-    frequency: Frequency.quinzenal,
-    weekdays: [Weekday.qua],
-    time: '08:00',
-    duration: '2h',
-    volunteer: 'Carlos Santos',
-    location: 'Todos os canteiros',
-    active: true,
-    nextOccurrence: 'Qua 17/06, 08:00',
-    lastDone: 'Qua 03/06',
-    notes: 'Usar composto maduro do próprio sistema.',
-  ),
-  RecurringActivity(
-    id: '5',
-    gardenId: 'mock-garden-1',
-    title: 'Monitoramento de pragas',
-    category: ActivityCategory.monitoramento,
-    frequency: Frequency.semanal,
-    weekdays: [Weekday.ter, Weekday.sex],
-    time: '08:30',
-    duration: '30 min',
-    volunteer: 'Ana Lima',
-    location: 'Todos os canteiros',
-    active: true,
-    nextOccurrence: 'Sex 12/06, 08:30',
-    lastDone: 'Ter 09/06',
-    notes: 'Registrar qualquer ocorrência no diário agrícola.',
-  ),
-  RecurringActivity(
-    id: '6',
-    gardenId: 'mock-garden-1',
-    title: 'Manutenção e limpeza das ferramentas',
-    category: ActivityCategory.manutencao,
-    frequency: Frequency.mensal,
-    weekdays: [Weekday.seg],
-    time: '09:00',
-    duration: '2h',
-    volunteer: 'Pedro Costa',
-    location: 'Depósito',
-    active: true,
-    nextOccurrence: 'Seg 06/07, 09:00',
-    lastDone: 'Seg 09/06',
-    notes: 'Verificar necessidade de substituição de peças.',
-  ),
-  RecurringActivity(
-    id: '7',
-    gardenId: 'mock-garden-1',
-    title: 'Colheita de ervas aromáticas',
-    category: ActivityCategory.colheita,
-    frequency: Frequency.semanal,
-    weekdays: [Weekday.qua, Weekday.sab],
-    time: '08:00',
-    duration: '1h',
-    volunteer: 'Ana Lima',
-    location: 'Canteiro 7',
-    active: false,
-    nextOccurrence: '—',
-    lastDone: 'Sáb 06/06',
-    notes: 'Temporariamente pausada. Canteiro em período de crescimento.',
-  ),
-];

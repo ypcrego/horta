@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/recurring_activity.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/recurring_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/detail_row.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
 import '../../../shared/widgets/summary_card.dart';
@@ -365,11 +366,13 @@ class _CoordinatorRecurringScreenState
                             if (_formKey.currentState!.validate()) {
                               _formKey.currentState!.save();
 
+                              final gardenId = ref.read(activeGardenProvider);
+                              if (gardenId == null) return;
                               final newActivity = RecurringActivity(
                                 id: _isEditing
                                     ? activity!.id
                                     : const Uuid().v4(),
-                                gardenId: 'mock-garden-1',
+                                gardenId: gardenId,
                                 title: _title,
                                 category: _category,
                                 frequency: _frequency,
@@ -388,11 +391,11 @@ class _CoordinatorRecurringScreenState
 
                               if (_isEditing) {
                                 ref
-                                    .read(recurringProvider.notifier)
+                                    .read(recurringActivitiesProvider.notifier)
                                     .updateActivity(newActivity);
                               } else {
                                 ref
-                                    .read(recurringProvider.notifier)
+                                    .read(recurringActivitiesProvider.notifier)
                                     .addActivity(newActivity);
                               }
 
@@ -474,7 +477,10 @@ class _CoordinatorRecurringScreenState
                                       ),
                                       onPressed: () {
                                         ref
-                                            .read(recurringProvider.notifier)
+                                            .read(
+                                              recurringActivitiesProvider
+                                                  .notifier,
+                                            )
                                             .deleteActivity(activity.id);
                                         Navigator.pop(context);
                                       },
@@ -650,7 +656,7 @@ class _CoordinatorRecurringScreenState
                 FilledButton.tonal(
                   onPressed: () {
                     ref
-                        .read(recurringProvider.notifier)
+                        .read(recurringActivitiesProvider.notifier)
                         .toggleActive(activity.id);
                     Navigator.pop(context);
                   },
@@ -668,11 +674,7 @@ class _CoordinatorRecurringScreenState
 
   @override
   Widget build(BuildContext context) {
-    final activities = ref.watch(recurringProvider);
-
-    final filteredActivities = _filterCategory == null
-        ? activities
-        : activities.where((a) => a.category == _filterCategory).toList();
+    final activitiesAsync = ref.watch(recurringActivitiesProvider);
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -684,248 +686,278 @@ class _CoordinatorRecurringScreenState
           ),
         ],
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Summary Grid
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
+      body: activitiesAsync.when(
+        data: (activities) {
+          final filteredActivities = _filterCategory == null
+              ? activities
+              : activities.where((a) => a.category == _filterCategory).toList();
 
-                final activeCount = activities.where((a) => a.active).length;
-                final pausedCount = activities.where((a) => !a.active).length;
-                final diariaCount = activities
-                    .where((a) => a.active && a.frequency == Frequency.diaria)
-                    .length;
-                final amanhaCount = activities
-                    .where(
-                      (a) => a.active && a.nextOccurrence.contains('Amanhã'),
-                    )
-                    .length;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Summary Grid
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
 
-                return GridView.count(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  childAspectRatio: 1.8,
-                  children: [
-                    SummaryCard(
-                      value: activeCount.toString(),
-                      subtitle: 'Atividades ativas',
-                      valueColor: Colors.green,
-                    ),
-                    SummaryCard(
-                      value: pausedCount.toString(),
-                      subtitle: 'Pausadas',
-                      valueColor: Colors.grey,
-                    ),
-                    SummaryCard(
-                      value: diariaCount.toString(),
-                      subtitle: 'Ocorrem todo dia',
-                    ),
-                    SummaryCard(
-                      value: amanhaCount.toString(),
-                      subtitle: 'Amanhã',
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
+                    final activeCount = activities
+                        .where((a) => a.active)
+                        .length;
+                    final pausedCount = activities
+                        .where((a) => !a.active)
+                        .length;
+                    final diariaCount = activities
+                        .where(
+                          (a) => a.active && a.frequency == Frequency.diaria,
+                        )
+                        .length;
+                    final amanhaCount = activities
+                        .where(
+                          (a) =>
+                              a.active && a.nextOccurrence.contains('Amanhã'),
+                        )
+                        .length;
 
-          // Filter Chips
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              children: [
-                FilterChip(
-                  label: const Text('Todas'),
-                  selected: _filterCategory == null,
-                  onSelected: (selected) {
-                    if (selected) {
-                      setState(() => _filterCategory = null);
-                    }
+                    return GridView.count(
+                      crossAxisCount: crossAxisCount,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      childAspectRatio: 1.8,
+                      children: [
+                        SummaryCard(
+                          value: activeCount.toString(),
+                          subtitle: 'Atividades ativas',
+                          valueColor: Colors.green,
+                        ),
+                        SummaryCard(
+                          value: pausedCount.toString(),
+                          subtitle: 'Pausadas',
+                          valueColor: Colors.grey,
+                        ),
+                        SummaryCard(
+                          value: diariaCount.toString(),
+                          subtitle: 'Ocorrem todo dia',
+                        ),
+                        SummaryCard(
+                          value: amanhaCount.toString(),
+                          subtitle: 'Amanhã',
+                        ),
+                      ],
+                    );
                   },
                 ),
-                const SizedBox(width: 8),
-                ...ActivityCategory.values.map((category) {
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8.0),
-                    child: FilterChip(
-                      label: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            _getCategoryIcon(category),
-                            size: 16,
-                            color: _filterCategory == category
-                                ? null
-                                : _getCategoryColor(category),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(_getCategoryLabel(category)),
-                        ],
-                      ),
-                      selected: _filterCategory == category,
+              ),
+
+              // Filter Chips
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    FilterChip(
+                      label: const Text('Todas'),
+                      selected: _filterCategory == null,
                       onSelected: (selected) {
-                        setState(() {
-                          _filterCategory = selected ? category : null;
-                        });
+                        if (selected) {
+                          setState(() => _filterCategory = null);
+                        }
                       },
                     ),
-                  );
-                }),
-              ],
-            ),
-          ),
-
-          // List
-          Expanded(
-            child: filteredActivities.isEmpty
-                ? const Center(child: Text('Nenhuma atividade encontrada.'))
-                : ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: filteredActivities.length,
-                    itemBuilder: (context, index) {
-                      final activity = filteredActivities[index];
-                      return Card(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        clipBehavior: Clip.antiAlias,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            color: Theme.of(context).colorScheme.outlineVariant,
+                    const SizedBox(width: 8),
+                    ...ActivityCategory.values.map((category) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8.0),
+                        child: FilterChip(
+                          label: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                _getCategoryIcon(category),
+                                size: 16,
+                                color: _filterCategory == category
+                                    ? null
+                                    : _getCategoryColor(category),
+                              ),
+                              const SizedBox(width: 4),
+                              Text(_getCategoryLabel(category)),
+                            ],
                           ),
-                          borderRadius: BorderRadius.circular(12),
+                          selected: _filterCategory == category,
+                          onSelected: (selected) {
+                            setState(() {
+                              _filterCategory = selected ? category : null;
+                            });
+                          },
                         ),
-                        child: Opacity(
-                          opacity: activity.active ? 1.0 : 0.6,
-                          child: InkWell(
-                            onTap: () => _showDetails(activity),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CircleAvatar(
-                                    backgroundColor: _getCategoryColor(
-                                      activity.category,
-                                    ).withValues(alpha: 0.2),
-                                    child: Icon(
-                                      _getCategoryIcon(activity.category),
-                                      color: _getCategoryColor(
-                                        activity.category,
+                      );
+                    }),
+                  ],
+                ),
+              ),
+
+              // List
+              Expanded(
+                child: filteredActivities.isEmpty
+                    ? const Center(child: Text('Nenhuma atividade encontrada.'))
+                    : ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: filteredActivities.length,
+                        itemBuilder: (context, index) {
+                          final activity = filteredActivities[index];
+                          return Card(
+                            margin: const EdgeInsets.only(bottom: 12),
+                            clipBehavior: Clip.antiAlias,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              side: BorderSide(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.outlineVariant,
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Opacity(
+                              opacity: activity.active ? 1.0 : 0.6,
+                              child: InkWell(
+                                onTap: () => _showDetails(activity),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      CircleAvatar(
+                                        backgroundColor: _getCategoryColor(
+                                          activity.category,
+                                        ).withValues(alpha: 0.2),
+                                        child: Icon(
+                                          _getCategoryIcon(activity.category),
+                                          color: _getCategoryColor(
+                                            activity.category,
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 16),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
+                                      const SizedBox(width: 16),
+                                      Expanded(
+                                        child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            Expanded(
-                                              child: Text(
-                                                activity.title,
-                                                style: Theme.of(
-                                                  context,
-                                                ).textTheme.titleMedium,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Icon(
-                                              activity.active
-                                                  ? Icons.toggle_on
-                                                  : Icons.toggle_off,
-                                              color: activity.active
-                                                  ? Theme.of(
+                                            Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    activity.title,
+                                                    style: Theme.of(
                                                       context,
-                                                    ).colorScheme.primary
-                                                  : Theme.of(context)
-                                                        .colorScheme
-                                                        .onSurfaceVariant,
-                                            ),
-                                          ],
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Wrap(
-                                          spacing: 8,
-                                          runSpacing: 4,
-                                          children: [
-                                            Text(
-                                              _getFrequencyLabel(
-                                                activity.frequency,
-                                              ),
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                    color: Theme.of(
-                                                      context,
-                                                    ).colorScheme.primary,
-                                                    fontWeight: FontWeight.bold,
+                                                    ).textTheme.titleMedium,
                                                   ),
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Icon(
+                                                  activity.active
+                                                      ? Icons.toggle_on
+                                                      : Icons.toggle_off,
+                                                  color: activity.active
+                                                      ? Theme.of(
+                                                          context,
+                                                        ).colorScheme.primary
+                                                      : Theme.of(context)
+                                                            .colorScheme
+                                                            .onSurfaceVariant,
+                                                ),
+                                              ],
                                             ),
-                                            Text(
-                                              _getCategoryLabel(
-                                                activity.category,
-                                              ),
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                    color: _getCategoryColor(
-                                                      activity.category,
-                                                    ),
-                                                    fontWeight: FontWeight.bold,
+                                            const SizedBox(height: 4),
+                                            Wrap(
+                                              spacing: 8,
+                                              runSpacing: 4,
+                                              children: [
+                                                Text(
+                                                  _getFrequencyLabel(
+                                                    activity.frequency,
                                                   ),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall
+                                                      ?.copyWith(
+                                                        color: Theme.of(
+                                                          context,
+                                                        ).colorScheme.primary,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                ),
+                                                Text(
+                                                  _getCategoryLabel(
+                                                    activity.category,
+                                                  ),
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall
+                                                      ?.copyWith(
+                                                        color:
+                                                            _getCategoryColor(
+                                                              activity.category,
+                                                            ),
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                ),
+                                              ],
+                                            ),
+                                            const SizedBox(height: 8),
+                                            Wrap(
+                                              spacing: 16,
+                                              runSpacing: 4,
+                                              children: [
+                                                IconDetailRow(
+                                                  icon: Icons.access_time,
+                                                  text:
+                                                      '${activity.time} · ${activity.duration}',
+                                                ),
+                                                if (activity
+                                                    .volunteer
+                                                    .isNotEmpty)
+                                                  IconDetailRow(
+                                                    icon: Icons.person,
+                                                    text: activity.volunteer,
+                                                  ),
+                                                if (activity
+                                                    .location
+                                                    .isNotEmpty)
+                                                  IconDetailRow(
+                                                    icon: Icons.location_on,
+                                                    text: activity.location,
+                                                  ),
+                                              ],
                                             ),
                                           ],
                                         ),
-                                        const SizedBox(height: 8),
-                                        Wrap(
-                                          spacing: 16,
-                                          runSpacing: 4,
-                                          children: [
-                                            IconDetailRow(
-                                              icon: Icons.access_time,
-                                              text:
-                                                  '${activity.time} · ${activity.duration}',
-                                            ),
-                                            if (activity.volunteer.isNotEmpty)
-                                              IconDetailRow(
-                                                icon: Icons.person,
-                                                text: activity.volunteer,
-                                              ),
-                                            if (activity.location.isNotEmpty)
-                                              IconDetailRow(
-                                                icon: Icons.location_on,
-                                                text: activity.location,
-                                              ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-          ),
-        ],
+                          );
+                        },
+                      ),
+              ),
+            ],
+          );
+        },
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stack) => Center(child: Text('Erro: $error')),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showActivityForm(),

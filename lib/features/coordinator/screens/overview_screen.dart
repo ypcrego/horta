@@ -194,7 +194,7 @@ class _KpiGrid2 extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
@@ -285,7 +285,7 @@ class _TaskStatusBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
 
     final todoCount = tasks.where((t) => t.status == TaskStatus.todo).length;
     final inProgressCount = tasks

@@ -384,7 +384,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
     final theme = Theme.of(context);
     final allTools = ref.watch(toolsProvider).value ?? [];
     final allPlants = ref.watch(plantsProvider).value ?? [];
-    final allRequests = ref.watch(inventoryRequestsProvider);
+    final allRequests = ref.watch(inventoryRequestsProvider).value ?? [];
 
     final filteredTools = allTools.where((t) {
       return t.name.toLowerCase().contains(_searchQuery);

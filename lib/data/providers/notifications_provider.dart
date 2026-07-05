@@ -1,7 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/static_notification.dart';
-import 'supabase_provider.dart';
+import 'package:horta_app/data/providers/supabase_provider.dart';
 import 'active_garden_provider.dart';
 
 part 'notifications_provider.g.dart';

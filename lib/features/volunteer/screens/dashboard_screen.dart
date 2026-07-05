@@ -133,7 +133,7 @@ class _SummaryStrip extends ConsumerWidget {
     final user = ref.watch(authProvider).value;
     final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
 
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
     final myTasks = tasks
@@ -376,7 +376,7 @@ class _MyTasks extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
 
     final myPendingTasks = tasks
         .where(

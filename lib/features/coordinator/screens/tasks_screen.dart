@@ -26,7 +26,7 @@ class _CoordinatorTasksScreenState
 
   @override
   Widget build(BuildContext context) {
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
 
     final filteredTasks = tasks.where((t) {
       final matchesSearch = t.title.toLowerCase().contains(

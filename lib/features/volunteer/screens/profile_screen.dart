@@ -65,7 +65,13 @@ class _ProfileHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final gamification = ref.watch(gamificationProvider(userName));
+    final gamification = ref.watch(gamificationProvider(userName)).value ??
+        const GamificationState(
+          xp: 0,
+          title: 'Carregando...',
+          completionRate: 0,
+          badges: [],
+        );
     final theme = Theme.of(context);
 
     return Container(
@@ -148,7 +154,7 @@ class _StatsGrid extends ConsumerWidget {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
 
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
@@ -219,8 +225,14 @@ class _CompletionRateSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final gamification = ref.watch(gamificationProvider(userName));
-    final tasks = ref.watch(tasksProvider);
+    final gamification = ref.watch(gamificationProvider(userName)).value ??
+        const GamificationState(
+          xp: 0,
+          title: 'Carregando...',
+          completionRate: 0,
+          badges: [],
+        );
+    final tasks = ref.watch(tasksProvider).value ?? [];
 
     final myTasks = tasks.where((t) => t.volunteer == userName).toList();
     final doneTasks = myTasks
@@ -296,7 +308,13 @@ class _BadgesSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final gamification = ref.watch(gamificationProvider(userName));
+    final gamification = ref.watch(gamificationProvider(userName)).value ??
+        const GamificationState(
+          xp: 0,
+          title: 'Carregando...',
+          completionRate: 0,
+          badges: [],
+        );
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (gamification.badges.isEmpty) return const SizedBox.shrink();
@@ -453,7 +471,7 @@ class _TaskHistorySection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final tasks = ref.watch(tasksProvider);
+    final tasks = ref.watch(tasksProvider).value ?? [];
     final myTasks = tasks.where((t) => t.volunteer == userName).toList();
     final theme = Theme.of(context);
 

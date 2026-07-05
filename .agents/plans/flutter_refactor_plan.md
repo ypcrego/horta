@@ -80,10 +80,10 @@ This plan outlines the strict, incremental implementation steps required to migr
    - [x] `lib/data/providers/inventory_requests_provider.dart`
    - [x] `lib/data/providers/notifications_provider.dart`
    - [x] `lib/data/providers/occurrences_provider.dart`
-   - [ ] `lib/data/providers/recurring_provider.dart`
-   - [ ] `lib/data/providers/tasks_provider.dart`
-   - [ ] `lib/data/providers/users_provider.dart`
-   - [ ] `lib/data/providers/volunteers_provider.dart`
+   - [x] `lib/data/providers/recurring_provider.dart`
+   - [x] `lib/data/providers/tasks_provider.dart`
+   - [x] `lib/data/providers/users_provider.dart`
+   - [x] `lib/data/providers/volunteers_provider.dart`
 
 > [!CAUTION]
 > Do NOT execute any code changes yet. Await human approval on this plan before proceeding to Phase 1.

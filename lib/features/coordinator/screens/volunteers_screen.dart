@@ -24,167 +24,190 @@ class _CoordinatorVolunteersScreenState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final volunteers = ref.watch(volunteersProvider);
-
-    final sortedVolunteers = volunteers.where((v) {
-      if (_search.isEmpty) return true;
-      final q = _search.toLowerCase();
-      return v.name.toLowerCase().contains(q) ||
-          v.role.toLowerCase().contains(q);
-    }).toList();
-
-    sortedVolunteers.sort((a, b) {
-      int cmp = 0;
-      switch (_sortKey) {
-        case _SortKey.totalHours:
-          cmp = a.totalHours.compareTo(b.totalHours);
-          break;
-        case _SortKey.monthHours:
-          cmp = a.monthHours.compareTo(b.monthHours);
-          break;
-        case _SortKey.events:
-          cmp = a.events.compareTo(b.events);
-          break;
-        case _SortKey.name:
-          cmp = a.name.compareTo(b.name);
-          break;
-      }
-      return _sortAsc ? cmp : -cmp;
-    });
-
-    final totalHours = volunteers.fold<int>(0, (sum, v) => sum + v.totalHours);
-    final totalEvents = volunteers.fold<int>(0, (sum, v) => sum + v.events);
-    final totalTasks = volunteers.fold<int>(0, (sum, v) => sum + v.tasks);
-
     return Scaffold(
       appBar: const CustomAppBar(title: Text('Voluntários')),
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Summary row
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    clipBehavior: Clip.none,
-                    child: Row(
-                      children: [
-                        _buildSummaryCard(
-                          theme,
-                          'Voluntários',
-                          volunteers.length.toString(),
-                        ),
-                        const SizedBox(width: 12),
-                        _buildSummaryCard(
-                          theme,
-                          'Horas totais',
-                          totalHours.toString(),
-                        ),
-                        const SizedBox(width: 12),
-                        _buildSummaryCard(
-                          theme,
-                          'Participações',
-                          totalEvents.toString(),
-                        ),
-                        const SizedBox(width: 12),
-                        _buildSummaryCard(
-                          theme,
-                          'Tarefas',
-                          totalTasks.toString(),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
+      body: ref
+          .watch(volunteersProvider)
+          .when(
+            data: (volunteers) {
+              final sortedVolunteers = volunteers.where((v) {
+                if (_search.isEmpty) return true;
+                final q = _search.toLowerCase();
+                return v.name.toLowerCase().contains(q) ||
+                    v.role.toLowerCase().contains(q);
+              }).toList();
 
-                  // Controls
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          decoration: const InputDecoration(
-                            prefixIcon: Icon(Icons.search, size: 18),
-                            hintText: 'Buscar voluntário...',
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 12,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(8),
-                              ),
+              sortedVolunteers.sort((a, b) {
+                int cmp = 0;
+                switch (_sortKey) {
+                  case _SortKey.totalHours:
+                    cmp = a.totalHours.compareTo(b.totalHours);
+                    break;
+                  case _SortKey.monthHours:
+                    cmp = a.monthHours.compareTo(b.monthHours);
+                    break;
+                  case _SortKey.events:
+                    cmp = a.events.compareTo(b.events);
+                    break;
+                  case _SortKey.name:
+                    cmp = a.name.compareTo(b.name);
+                    break;
+                }
+                return _sortAsc ? cmp : -cmp;
+              });
+
+              final totalHours = volunteers.fold<int>(
+                0,
+                (sum, v) => sum + v.totalHours,
+              );
+              final totalEvents = volunteers.fold<int>(
+                0,
+                (sum, v) => sum + v.events,
+              );
+              final totalTasks = volunteers.fold<int>(
+                0,
+                (sum, v) => sum + v.tasks,
+              );
+
+              return CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Summary row
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            clipBehavior: Clip.none,
+                            child: Row(
+                              children: [
+                                _buildSummaryCard(
+                                  theme,
+                                  'Voluntários',
+                                  volunteers.length.toString(),
+                                ),
+                                const SizedBox(width: 12),
+                                _buildSummaryCard(
+                                  theme,
+                                  'Horas totais',
+                                  totalHours.toString(),
+                                ),
+                                const SizedBox(width: 12),
+                                _buildSummaryCard(
+                                  theme,
+                                  'Participações',
+                                  totalEvents.toString(),
+                                ),
+                                const SizedBox(width: 12),
+                                _buildSummaryCard(
+                                  theme,
+                                  'Tarefas',
+                                  totalTasks.toString(),
+                                ),
+                              ],
                             ),
                           ),
-                          onChanged: (val) => setState(() => _search = val),
-                        ),
+                          const SizedBox(height: 16),
+
+                          // Controls
+                          Row(
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  decoration: const InputDecoration(
+                                    prefixIcon: Icon(Icons.search, size: 18),
+                                    hintText: 'Buscar voluntário...',
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(8),
+                                      ),
+                                    ),
+                                  ),
+                                  onChanged: (val) =>
+                                      setState(() => _search = val),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              FilledButton.icon(
+                                icon: const Icon(Icons.add, size: 16),
+                                label: Text(
+                                  'Adicionar',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                onPressed: () => _openForm(),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                Text(
+                                  'Ordenar: ',
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(color: Colors.grey),
+                                ),
+                                const SizedBox(width: 8),
+                                _buildSortBtn(
+                                  _SortKey.totalHours,
+                                  'Total horas',
+                                  theme,
+                                ),
+                                const SizedBox(width: 8),
+                                _buildSortBtn(
+                                  _SortKey.monthHours,
+                                  'Este mês',
+                                  theme,
+                                ),
+                                const SizedBox(width: 8),
+                                _buildSortBtn(
+                                  _SortKey.events,
+                                  'Eventos',
+                                  theme,
+                                ),
+                                const SizedBox(width: 8),
+                                _buildSortBtn(_SortKey.name, 'Nome', theme),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
-                      FilledButton.icon(
-                        icon: const Icon(Icons.add, size: 16),
-                        label: Text(
-                          'Adicionar',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        onPressed: () => _openForm(),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        Text(
-                          'Ordenar: ',
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodySmall?.copyWith(color: Colors.grey),
-                        ),
-                        const SizedBox(width: 8),
-                        _buildSortBtn(
-                          _SortKey.totalHours,
-                          'Total horas',
-                          theme,
-                        ),
-                        const SizedBox(width: 8),
-                        _buildSortBtn(_SortKey.monthHours, 'Este mês', theme),
-                        const SizedBox(width: 8),
-                        _buildSortBtn(_SortKey.events, 'Eventos', theme),
-                        const SizedBox(width: 8),
-                        _buildSortBtn(_SortKey.name, 'Nome', theme),
-                      ],
                     ),
                   ),
+
+                  if (sortedVolunteers.isEmpty)
+                    const SliverFillRemaining(
+                      child: Center(
+                        child: Text(
+                          'Nenhum voluntário encontrado',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      sliver: SliverList(
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          final vol = sortedVolunteers[index];
+                          return _buildVolunteerCard(vol, index, theme);
+                        }, childCount: sortedVolunteers.length),
+                      ),
+                    ),
+
+                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
                 ],
-              ),
-            ),
+              );
+            },
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (err, stack) => Center(child: Text('Erro: $err')),
           ),
-
-          if (sortedVolunteers.isEmpty)
-            const SliverFillRemaining(
-              child: Center(
-                child: Text(
-                  'Nenhum voluntário encontrado',
-                  style: TextStyle(color: Colors.grey),
-                ),
-              ),
-            )
-          else
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  final vol = sortedVolunteers[index];
-                  return _buildVolunteerCard(vol, index, theme);
-                }, childCount: sortedVolunteers.length),
-              ),
-            ),
-
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
-        ],
-      ),
     );
   }
 

@@ -1,5 +1,4 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/tool.dart';
 import '../models/plant.dart';
 import 'supabase_provider.dart';

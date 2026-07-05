@@ -1,28 +1,44 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../models/task.dart';
-import '../seed/seed_data.dart';
+import 'active_garden_provider.dart';
+import 'package:horta_app/data/providers/supabase_provider.dart';
 
 part 'tasks_provider.g.dart';
 
 @riverpod
 class Tasks extends _$Tasks {
   @override
-  List<SharedTask> build() {
-    return SeedData.initialTasks;
+  Future<List<SharedTask>> build() async {
+    final gardenId = ref.watch(activeGardenProvider);
+    if (gardenId == null) return [];
+
+    final client = ref.watch(supabaseClientProvider);
+    final response = await client
+        .from('tasks')
+        .select()
+        .eq('garden_id', gardenId);
+
+    return response.map((json) => SharedTask.fromJson(json)).toList();
   }
 
-  void add(SharedTask task) {
-    state = [...state, task];
+  Future<void> add(SharedTask task) async {
+    final client = ref.read(supabaseClientProvider);
+    await client.from('tasks').insert(task.toJson());
+    ref.invalidateSelf();
   }
 
-  void updateTask(SharedTask task) {
-    state = [
-      for (final t in state)
-        if (t.id == task.id) task else t,
-    ];
+  Future<void> updateTask(SharedTask task) async {
+    final client = ref.read(supabaseClientProvider);
+    await client
+        .from('tasks')
+        .update(task.toJson())
+        .eq('id', task.id);
+    ref.invalidateSelf();
   }
 
-  void deleteTask(String id) {
-    state = state.where((t) => t.id != id).toList();
+  Future<void> deleteTask(String id) async {
+    final client = ref.read(supabaseClientProvider);
+    await client.from('tasks').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 }

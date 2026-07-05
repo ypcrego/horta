@@ -12,7 +12,8 @@ part of 'users_provider.dart';
 @ProviderFor(Users)
 const usersProvider = UsersProvider._();
 
-final class UsersProvider extends $NotifierProvider<Users, List<UserRecord>> {
+final class UsersProvider
+    extends $AsyncNotifierProvider<Users, List<UserRecord>> {
   const UsersProvider._()
     : super(
         from: null,
@@ -30,30 +31,23 @@ final class UsersProvider extends $NotifierProvider<Users, List<UserRecord>> {
   @$internal
   @override
   Users create() => Users();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<UserRecord> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<UserRecord>>(value),
-    );
-  }
 }
 
-String _$usersHash() => r'fcf7fe5f4426bab8242a4df92ecd210fc0928de6';
+String _$usersHash() => r'5c2f66eb16889120089d50787bb3de5a92d06cc8';
 
-abstract class _$Users extends $Notifier<List<UserRecord>> {
-  List<UserRecord> build();
+abstract class _$Users extends $AsyncNotifier<List<UserRecord>> {
+  FutureOr<List<UserRecord>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<List<UserRecord>, List<UserRecord>>;
+    final ref =
+        this.ref as $Ref<AsyncValue<List<UserRecord>>, List<UserRecord>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<UserRecord>, List<UserRecord>>,
-              List<UserRecord>,
+              AnyNotifier<AsyncValue<List<UserRecord>>, List<UserRecord>>,
+              AsyncValue<List<UserRecord>>,
               Object?,
               Object?
             >;
