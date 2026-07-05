@@ -35,7 +35,7 @@ final class RecurringActivitiesProvider
 }
 
 String _$recurringActivitiesHash() =>
-    r'788a6ae1553030bbc861bcf069e9c344fc9c7e24';
+    r'b80edd1187ceca9face9f239572776335e55efc9';
 
 abstract class _$RecurringActivities
     extends $AsyncNotifier<List<RecurringActivity>> {

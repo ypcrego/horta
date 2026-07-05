@@ -33,7 +33,7 @@ final class UsersProvider
   Users create() => Users();
 }
 
-String _$usersHash() => r'5c2f66eb16889120089d50787bb3de5a92d06cc8';
+String _$usersHash() => r'1057ac938ff6c2fec39ec74c2ac5b01decd4be91';
 
 abstract class _$Users extends $AsyncNotifier<List<UserRecord>> {
   FutureOr<List<UserRecord>> build();

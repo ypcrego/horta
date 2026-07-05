@@ -105,7 +105,11 @@ class _CoordinatorInventoryScreenState
     }).toList();
 
     // Sort alphabetically to maintain consistent order
-    filtered.sort((a, b) => a['name'].toString().toLowerCase().compareTo(b['name'].toString().toLowerCase()));
+    filtered.sort(
+      (a, b) => a['name'].toString().toLowerCase().compareTo(
+        b['name'].toString().toLowerCase(),
+      ),
+    );
 
     return Column(
       children: [
@@ -149,83 +153,127 @@ class _CoordinatorInventoryScreenState
         // Toolbar
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Row(
+          child: Column(
             children: [
-              Expanded(
-                flex: 2,
-                child: TextField(
-                  decoration: const InputDecoration(
-                    prefixIcon: Icon(Icons.search, size: 18),
-                    hintText: 'Buscar...',
-                    contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.search, size: 18),
+                        hintText: 'Buscar...',
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                      ),
+                      onChanged: (val) => setState(() => _search = val),
                     ),
                   ),
-                  onChanged: (val) => setState(() => _search = val),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                flex: 3,
-                child: DropdownMenu<String>(
-                  initialSelection: _filterCategory,
-                  onSelected: (val) {
-                    if (val != null) setState(() => _filterCategory = val);
-                  },
-                  dropdownMenuEntries: const [
-                    DropdownMenuEntry(value: 'Todos', label: 'Todas'),
-                    DropdownMenuEntry(
-                      value: 'Ferramentas',
-                      label: 'Ferramentas',
+                  const SizedBox(width: 8),
+                  FilledButton.icon(
+                    icon: const Icon(Icons.add, size: 16),
+                    label: Text(
+                      'Novo Item',
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
-                    DropdownMenuEntry(value: 'Sementes', label: 'Sementes'),
-                    DropdownMenuEntry(value: 'Mudas', label: 'Mudas'),
-                    DropdownMenuEntry(value: 'Insumos', label: 'Insumos'),
-                  ],
-                  expandedInsets: EdgeInsets.zero,
-                  inputDecorationTheme: const InputDecorationTheme(
-                    contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    onPressed: () => _openItemForm(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      isExpanded: true,
+                      initialValue: _filterCategory,
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 0,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                      ),
+                      items: const [
+                        DropdownMenuItem(
+                          value: 'Todos',
+                          child: Text('Todas', overflow: TextOverflow.ellipsis),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Ferramentas',
+                          child: Text(
+                            'Ferramentas',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Sementes',
+                          child: Text('Sementes', overflow: TextOverflow.ellipsis),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Mudas',
+                          child: Text('Mudas', overflow: TextOverflow.ellipsis),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Insumos',
+                          child: Text('Insumos', overflow: TextOverflow.ellipsis),
+                        ),
+                      ],
+                      onChanged: (val) {
+                        if (val != null) setState(() => _filterCategory = val);
+                      },
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                flex: 3,
-                child: DropdownMenu<String>(
-                  initialSelection: _filterStatus,
-                  onSelected: (val) {
-                    if (val != null) setState(() => _filterStatus = val);
-                  },
-                  dropdownMenuEntries: const [
-                    DropdownMenuEntry(value: 'Todos', label: 'Todos'),
-                    DropdownMenuEntry(value: 'OK', label: 'OK'),
-                    DropdownMenuEntry(value: 'Baixo', label: 'Baixo'),
-                    DropdownMenuEntry(value: 'Manutenção', label: 'Manutenção'),
-                  ],
-                  expandedInsets: EdgeInsets.zero,
-                  inputDecorationTheme: const InputDecorationTheme(
-                    contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      isExpanded: true,
+                      initialValue: _filterStatus,
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 0,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                        ),
+                      ),
+                      items: const [
+                        DropdownMenuItem(
+                          value: 'Todos',
+                          child: Text('Todos', overflow: TextOverflow.ellipsis),
+                        ),
+                        DropdownMenuItem(
+                          value: 'OK',
+                          child: Text('OK', overflow: TextOverflow.ellipsis),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Baixo',
+                          child: Text('Baixo', overflow: TextOverflow.ellipsis),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Manutenção',
+                          child: Text(
+                            'Manutenção',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                      onChanged: (val) {
+                        if (val != null) setState(() => _filterStatus = val);
+                      },
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              FilledButton.icon(
-                icon: const Icon(Icons.add, size: 16),
-                label: Text(
-                  'Novo Item',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                ),
-                onPressed: () => _openItemForm(),
+                ],
               ),
             ],
           ),

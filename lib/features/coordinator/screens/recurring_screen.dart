@@ -4,6 +4,7 @@ import '../../../data/models/recurring_activity.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/recurring_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
+import '../../../data/providers/users_provider.dart';
 import '../../../shared/widgets/detail_row.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
 import '../../../shared/widgets/summary_card.dart';
@@ -298,13 +299,41 @@ class _CoordinatorRecurringScreenState
                           ],
                         ),
                         const SizedBox(height: 16),
-                        TextFormField(
-                          initialValue: _volunteer,
-                          decoration: const InputDecoration(
-                            labelText: 'Responsável',
-                            border: OutlineInputBorder(),
-                          ),
-                          onSaved: (value) => _volunteer = value ?? '',
+                        Consumer(
+                          builder: (context, ref, child) {
+                            final usersAsync = ref.watch(usersProvider);
+                            return usersAsync.when(
+                              data: (users) {
+                                return DropdownButtonFormField<String>(
+                                  value: _volunteer.isEmpty 
+                                      ? '' 
+                                      : (users.any((u) => u.id == _volunteer) ? _volunteer : ''),
+                                  decoration: const InputDecoration(
+                                    labelText: 'Responsável',
+                                    border: OutlineInputBorder(),
+                                  ),
+                                  items: [
+                                    const DropdownMenuItem<String>(
+                                      value: '',
+                                      child: Text('Nenhum'),
+                                    ),
+                                    ...users.map((user) {
+                                      return DropdownMenuItem<String>(
+                                        value: user.id,
+                                        child: Text(user.name),
+                                      );
+                                    }),
+                                  ],
+                                  onChanged: (value) {
+                                    setStateModal(() => _volunteer = value ?? '');
+                                  },
+                                  onSaved: (value) => _volunteer = value ?? '',
+                                );
+                              },
+                              loading: () => const Center(child: CircularProgressIndicator()),
+                              error: (err, stack) => const Text('Erro ao carregar usuários'),
+                            );
+                          },
                         ),
                         const SizedBox(height: 16),
                         TextFormField(
@@ -582,7 +611,9 @@ class _CoordinatorRecurringScreenState
                 const SizedBox(height: 8),
                 DetailRow(
                   label: 'Responsável',
-                  value: (activity.volunteerId?.isEmpty ?? true) ? '—' : activity.volunteerId!,
+                  value: (activity.volunteerName?.isNotEmpty ?? false)
+                      ? activity.volunteerName!
+                      : (activity.volunteerId?.isEmpty ?? true) ? '—' : activity.volunteerId!,
                 ),
                 const SizedBox(height: 8),
                 DetailRow(
@@ -931,7 +962,7 @@ class _CoordinatorRecurringScreenState
                                                     ?.isNotEmpty ?? false)
                                                   IconDetailRow(
                                                     icon: Icons.person,
-                                                    text: activity.volunteerId ?? '',
+                                                    text: activity.volunteerName ?? activity.volunteerId ?? '',
                                                   ),
                                                 if (activity
                                                     .location

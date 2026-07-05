@@ -15,10 +15,10 @@ class RecurringActivities extends _$RecurringActivities {
     final client = ref.watch(supabaseClientProvider);
     final response = await client
         .from('recurring_activities')
-        .select()
+        .select('*, users (name)')
         .eq('garden_id', gardenId);
 
-    return response.map((json) => RecurringActivity.fromJson(json)).toList();
+    return response.map((json) => RecurringActivity.fromSupabaseJoin(json)).toList();
   }
 
   Future<void> addActivity(RecurringActivity activity) async {

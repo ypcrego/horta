@@ -19,6 +19,7 @@ _RecurringActivity _$RecurringActivityFromJson(Map<String, dynamic> json) =>
       time: json['time'] as String,
       duration: json['duration'] as String,
       volunteerId: json['volunteer_id'] as String?,
+      volunteerName: json['volunteer_name'] as String?,
       location: json['location'] as String,
       active: json['active'] as bool,
       nextOccurrence: json['next_occurrence'] == null
@@ -41,6 +42,7 @@ Map<String, dynamic> _$RecurringActivityToJson(_RecurringActivity instance) =>
       'time': instance.time,
       'duration': instance.duration,
       'volunteer_id': instance.volunteerId,
+      'volunteer_name': instance.volunteerName,
       'location': instance.location,
       'active': instance.active,
       'next_occurrence': instance.nextOccurrence?.toIso8601String(),

@@ -69,7 +69,7 @@ class _CoordinatorTasksScreenState
                       const SizedBox(width: 8),
                       Expanded(
                         flex: 1,
-                        child: DropdownButtonFormField<String?>(
+                        child: DropdownButtonFormField<String>(
                           isExpanded: true,
                           decoration: InputDecoration(
                             contentPadding: const EdgeInsets.symmetric(
@@ -80,15 +80,14 @@ class _CoordinatorTasksScreenState
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          hint: const Text('Voluntário'),
-                          value: _selectedVolunteerId,
+                          value: _selectedVolunteerId ?? '',
                           items: [
-                            const DropdownMenuItem<String?>(
-                              value: null,
+                            const DropdownMenuItem<String>(
+                              value: '',
                               child: Text('Todos'),
                             ),
                             ...users.map(
-                              (u) => DropdownMenuItem<String?>(
+                              (u) => DropdownMenuItem<String>(
                                 value: u.id,
                                 child: Text(
                                   u.name,
@@ -98,7 +97,7 @@ class _CoordinatorTasksScreenState
                             ),
                           ],
                           onChanged: (val) {
-                            setState(() => _selectedVolunteerId = val);
+                            setState(() => _selectedVolunteerId = val == '' ? null : val);
                           },
                         ),
                       ),

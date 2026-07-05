@@ -33,7 +33,7 @@ final class VolunteersProvider
   Volunteers create() => Volunteers();
 }
 
-String _$volunteersHash() => r'76c481e9948af279038406c6a00b7b4b1d97fdde';
+String _$volunteersHash() => r'7173c9f769cc75de894c0b037e1b07100055c790';
 
 abstract class _$Volunteers extends $AsyncNotifier<List<Volunteer>> {
   FutureOr<List<Volunteer>> build();
