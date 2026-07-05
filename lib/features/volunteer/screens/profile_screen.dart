@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:horta_app/data/providers/auth_provider.dart';
 import 'package:horta_app/shared/widgets/custom_app_bar.dart';
 import 'package:horta_app/data/providers/gamification_provider.dart';
@@ -24,7 +26,10 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
-          IconButton(icon: const Icon(Icons.settings), onPressed: () {}),
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () => context.push('/volunteer/settings'),
+          ),
         ],
       ),
       body: const SingleChildScrollView(

@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/providers/auth_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
+import '../../../data/providers/active_role_provider.dart';
 import '../../../data/providers/supabase_provider.dart';
 
 class GardenSelectorScreen extends ConsumerStatefulWidget {
@@ -61,8 +62,9 @@ class _GardenSelectorScreenState extends ConsumerState<GardenSelectorScreen> {
     final gardenId = gardenData['id'] as String;
     final roleStr = membership['role'] as String;
 
-    // 1. Store the selected garden_id in the app state
+    // 1. Store the selected garden_id and role in the app state
     ref.read(activeGardenProvider.notifier).setGardenId(gardenId);
+    ref.read(activeRoleProvider.notifier).setRole(roleStr);
 
     // 2. Navigate based on the role
     if (roleStr == 'volunteer') {

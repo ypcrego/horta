@@ -5,6 +5,8 @@ import 'package:jiffy/jiffy.dart';
 import 'core/theme/app_theme.dart';
 import 'core/router/app_router.dart';
 import 'data/providers/theme_provider.dart';
+import 'data/providers/shared_preferences_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -51,7 +53,15 @@ void main() async {
 
   await initializeDateFormatting('pt_BR', null);
   await Jiffy.setLocale('pt_br');
-  runApp(const ProviderScope(child: HortaApp()));
+  
+  final prefs = await SharedPreferences.getInstance();
+
+  runApp(ProviderScope(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+    ],
+    child: const HortaApp(),
+  ));
 }
 
 class HortaApp extends ConsumerWidget {

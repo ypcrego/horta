@@ -24,6 +24,14 @@ import '../../features/coordinator/screens/notifications_screen.dart';
 import '../../features/coordinator/screens/users_screen.dart';
 import '../../data/providers/auth_provider.dart';
 import '../../data/providers/active_garden_provider.dart';
+import '../../data/providers/active_role_provider.dart';
+import '../../features/settings/screens/settings_screen.dart';
+import '../../features/settings/screens/edit_profile_screen.dart';
+import '../../features/settings/screens/change_email_screen.dart';
+import '../../features/settings/screens/change_password_screen.dart';
+import '../../features/settings/screens/edit_profile_screen.dart';
+import '../../features/settings/screens/change_email_screen.dart';
+import '../../features/settings/screens/change_password_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -34,6 +42,7 @@ GoRouter appRouter(Ref ref) {
     redirect: (context, state) {
       final authState = ref.read(authProvider);
       final activeGardenId = ref.read(activeGardenProvider);
+      final activeRole = ref.read(activeRoleProvider);
 
       final isLoggedIn = authState.value != null;
       final isLoggingIn = state.matchedLocation == '/login';
@@ -49,10 +58,9 @@ GoRouter appRouter(Ref ref) {
       }
 
       if (isLoggingIn || isSelectingGarden) {
-        // If logged in and has garden, but trying to access login/select, redirect to appropriate shell
-        // We will default to volunteer here, but ideally we route based on their role in the selected garden.
-        // For now, let them proceed. If they just logged in, they should go to /volunteer or /coordinator
-        // The garden selector screen redirects them appropriately on selection.
+        if (activeRole == 'coordinator') {
+          return '/coordinator';
+        }
         return '/volunteer'; 
       }
 
@@ -138,6 +146,10 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => const ProfileScreen(),
       ),
       GoRoute(
+        path: '/volunteer/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
         path: '/coordinator',
         redirect: (context, state) => '/coordinator/overview',
       ),
@@ -205,11 +217,28 @@ GoRouter appRouter(Ref ref) {
         path: '/coordinator/users',
         builder: (context, state) => const CoordinatorUsersScreen(),
       ),
+      GoRoute(
+        path: '/coordinator/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/settings/edit-profile',
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: '/settings/change-email',
+        builder: (context, state) => const ChangeEmailScreen(),
+      ),
+      GoRoute(
+        path: '/settings/change-password',
+        builder: (context, state) => const ChangePasswordScreen(),
+      ),
     ],
   );
 
   ref.listen(authProvider, (_, __) => router.refresh());
   ref.listen(activeGardenProvider, (_, __) => router.refresh());
+  ref.listen(activeRoleProvider, (_, __) => router.refresh());
 
   return router;
 }

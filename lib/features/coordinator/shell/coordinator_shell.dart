@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horta_app/shared/widgets/more_menu_sheet.dart';
-import 'package:horta_app/shared/widgets/theme_toggle_button.dart';
 
 class CoordinatorShell extends StatelessWidget {
   const CoordinatorShell({super.key, required this.navigationShell});
@@ -81,6 +80,15 @@ class CoordinatorShell extends StatelessWidget {
               context.push('/coordinator/users');
             },
           ),
+          MoreMenuItem(
+            icon: Icons.settings,
+            title: 'Configurações',
+            subtitle: 'Conta e preferências',
+            onTap: () {
+              Navigator.pop(context);
+              context.push('/coordinator/settings');
+            },
+          ),
         ],
       ),
     );
@@ -90,7 +98,6 @@ class CoordinatorShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
-      floatingActionButton: const ThemeToggleButton(),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => _onTap(context, index),

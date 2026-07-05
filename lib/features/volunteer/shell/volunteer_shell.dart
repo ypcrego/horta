@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horta_app/shared/widgets/more_menu_sheet.dart';
-import 'package:horta_app/shared/widgets/theme_toggle_button.dart';
 
 class VolunteerShell extends StatelessWidget {
   const VolunteerShell({super.key, required this.navigationShell});
@@ -72,7 +71,6 @@ class VolunteerShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
-      floatingActionButton: const ThemeToggleButton(),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => _onTap(context, index),
