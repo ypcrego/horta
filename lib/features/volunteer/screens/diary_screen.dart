@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/diary_entry.dart';
 import '../../../data/models/occurrence.dart';
@@ -131,9 +132,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                 final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
 
                 final newEntry = DiaryEntry(
-                  // Empty id for new entries — provider strips it before INSERT
-                  // so the database generates the real UUID.
-                  id: entry?.id ?? '',
+                  // Generate UUID on the client side for new entries.
+                  id: entry?.id ?? const Uuid().v4(),
                   gardenId: entry?.gardenId ?? gardenId,
                   plotId: plotId,
                   activity: activity,
@@ -297,9 +297,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                 final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
 
                 final newOcc = SharedOccurrence(
-                  // Empty id for new occurrences — provider strips it before INSERT
-                  // so the database generates the real UUID.
-                  id: occ?.id ?? '',
+                  // Generate UUID on the client side for new occurrences.
+                  id: occ?.id ?? const Uuid().v4(),
                   gardenId: gardenId,
                   type: type,
                   plotId: plotId,

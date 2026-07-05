@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 import 'package:intl/intl.dart';
 import '../../../shared/extensions/string_extensions.dart';
 
@@ -640,9 +641,8 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
     if (gardenId == null) return;
 
     final newEvent = SharedEvent(
-      // Empty id for new events — provider strips it before INSERT
-      // so the database generates the real UUID via gen_random_uuid().
-      id: widget.initialEvent?.id ?? '',
+      // Generate UUID on the client side for new events
+      id: widget.initialEvent?.id ?? const Uuid().v4(),
       gardenId: widget.initialEvent?.gardenId ?? gardenId,
       title: _titleController.text.trim(),
       startTime: '${DateFormat('yyyy-MM-dd').format(_date)}T${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}:00Z',

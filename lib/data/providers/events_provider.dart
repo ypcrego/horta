@@ -23,10 +23,11 @@ class Events extends _$Events {
 
   Future<void> add(SharedEvent event) async {
     final supabase = ref.watch(supabaseClientProvider);
-    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
-    final payload = event.toJson()..remove('id');
-    await supabase.from('events').insert(payload);
-    ref.invalidateSelf();
+    await supabase.from('events').insert(event.toJson());
+    
+    // Optimistic UI update
+    final currentState = state.value ?? [];
+    state = AsyncData([...currentState, event]);
   }
 
   Future<void> updateEvent(SharedEvent event) async {

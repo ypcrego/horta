@@ -24,10 +24,11 @@ class Occurrences extends _$Occurrences {
 
   Future<void> add(SharedOccurrence occurrence) async {
     final client = ref.read(supabaseClientProvider);
-    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
-    final payload = occurrence.toJson()..remove('id');
-    await client.from('occurrences').insert(payload);
-    ref.invalidateSelf();
+    await client.from('occurrences').insert(occurrence.toJson());
+    
+    // Optimistic UI update
+    final currentState = state.value ?? [];
+    state = AsyncData([occurrence, ...currentState]);
   }
 
   Future<void> updateOccurrence(SharedOccurrence occurrence) async {

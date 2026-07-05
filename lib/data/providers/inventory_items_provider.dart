@@ -26,10 +26,11 @@ class Tools extends _$Tools {
 
   Future<void> add(Tool tool) async {
     final supabase = ref.read(supabaseClientProvider);
-    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
-    final payload = tool.toJson()..remove('id');
-    await supabase.from('tools').insert(payload);
-    ref.invalidateSelf();
+    await supabase.from('tools').insert(tool.toJson());
+    
+    // Optimistic UI update
+    final currentState = state.value ?? [];
+    state = AsyncData([...currentState, tool]);
   }
 
   Future<void> updateTool(Tool tool) async {
@@ -77,10 +78,11 @@ class Plants extends _$Plants {
 
   Future<void> add(Plant plant) async {
     final supabase = ref.read(supabaseClientProvider);
-    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
-    final payload = plant.toJson()..remove('id');
-    await supabase.from('seed_inventory').insert(payload);
-    ref.invalidateSelf();
+    await supabase.from('seed_inventory').insert(plant.toJson());
+    
+    // Optimistic UI update
+    final currentState = state.value ?? [];
+    state = AsyncData([...currentState, plant]);
   }
 
   Future<void> updatePlant(Plant plant) async {

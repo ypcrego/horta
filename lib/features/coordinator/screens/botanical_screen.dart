@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 import '../../../data/models/plot_cycle.dart';
 import '../../../data/providers/botanical_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
@@ -796,9 +797,8 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
           notes: _notesCtrl.text.trim(),
         ) ??
         PlotCycle(
-          // Empty id for new cycles — provider strips it before INSERT
-          // so the database generates the real UUID via gen_random_uuid().
-          id: '',
+          // Generate UUID on the client side
+          id: const Uuid().v4(),
           gardenId: gardenId,
           plotId: _plotCtrl.text.trim(),
           catalogId: _plantCtrl.text.trim(),

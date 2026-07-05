@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 import '../../../data/models/user_record.dart';
 import '../../../data/providers/users_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
@@ -479,9 +480,8 @@ class _CreateUserFormState extends ConsumerState<_CreateUserForm> {
     if (gardenId == null) return;
 
     final newUser = UserRecord(
-      // Empty id — users are created via Supabase Auth; this form triggers
-      // an invitation flow where the DB assigns the real UUID.
-      id: '',
+      // Generate UUID on the client side
+      id: const Uuid().v4(),
       name: name,
       email: _emailController.text.trim(),
       phone: _phoneController.text.trim().isEmpty

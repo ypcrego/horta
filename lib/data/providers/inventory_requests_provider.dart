@@ -26,10 +26,11 @@ class InventoryRequests extends _$InventoryRequests {
 
   Future<void> add(SharedInventoryRequest request) async {
     final supabase = ref.read(supabaseClientProvider);
-    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
-    final payload = request.toJson()..remove('id');
-    await supabase.from('inventory_requests').insert(payload);
-    ref.invalidateSelf();
+    await supabase.from('inventory_requests').insert(request.toJson());
+    
+    // Optimistic UI update
+    final currentState = state.value ?? [];
+    state = AsyncData([...currentState, request]);
   }
 
   Future<void> updateRequest(SharedInventoryRequest request) async {

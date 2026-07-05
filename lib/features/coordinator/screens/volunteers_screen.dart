@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 import '../../../data/providers/volunteers_provider.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
@@ -753,9 +754,8 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
           joinDate: _joinDateCtrl.text.trim(),
         ) ??
         Volunteer(
-          // Empty id — volunteers are created via Supabase Auth.
-          // This local object is used for UI preview only.
-          id: '',
+          // Generate UUID on the client side for UI preview.
+          id: const Uuid().v4(),
           name: _nameCtrl.text.trim(),
           role: _roleCtrl.text.trim(),
           email: _emailCtrl.text.trim(),

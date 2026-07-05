@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/empty_state.dart';
@@ -276,9 +277,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
 
                                     provider.add(
                                       SharedInventoryRequest(
-                                        // Empty id — provider strips it before INSERT
-                                        // so the database generates the real UUID.
-                                        id: '',
+                                        // Generate UUID on the client side
+                                        id: const Uuid().v4(),
                                         gardenId: gardenId,
                                         toolId: itemId,
                                         toolName: itemName,
