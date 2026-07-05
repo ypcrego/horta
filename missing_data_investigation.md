@@ -37,4 +37,4 @@ During the audit, I found that the following entities were completely omitted fr
 - [x] **Model & Provider Updates:** Update data models (e.g. `PlotCycle`, `Tool`) to align with the database columns (using `String?` for nullables) and fix the `Plants` provider to query `seed_inventory` instead of `plants`.
 - [x] **Seeding Script Update:** Fix `bin/generate_seed.dart` to insert `plots` and `botanical_catalog`, and to map the UUIDs properly for tasks and plot cycles.
 - [x] **Volunteer Seeder:** Create the `bin/seed_users.dart` script to properly seed the mock users into Supabase Auth.
-- [ ] **UI Refactoring:** Update `TaskManagementScreen` to filter by UUID instead of string names.
+- [x] **UI Refactoring:** Update `TaskManagementScreen`, `DashboardScreen`, `ProfileScreen`, and `CoordinatorTasksScreen` to filter by UUID instead of string names and remove hardcoded dropdown references.

@@ -24,11 +24,11 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(authProvider).value;
-    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final currentVolunteerId = user?.id;
 
     final tasks = ref.watch(tasksProvider).value ?? [];
     final myTasks = tasks
-        .where((t) => t.volunteerId == currentVolunteer)
+        .where((t) => t.volunteerId == currentVolunteerId)
         .toList();
 
     final filtered = myTasks.where((t) {

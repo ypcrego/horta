@@ -131,13 +131,13 @@ class _SummaryStrip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final currentVolunteerId = user?.id;
 
     final tasks = ref.watch(tasksProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
     final myTasks = tasks
-        .where((t) => t.volunteerId == currentVolunteer)
+        .where((t) => t.volunteerId == currentVolunteerId)
         .toList();
     final pendingTasks = myTasks
         .where((t) => t.status != TaskStatus.done)
@@ -145,7 +145,7 @@ class _SummaryStrip extends ConsumerWidget {
     final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).length;
 
     final confirmedEvents = events
-        .where((e) => e.confirmedVolunteers.contains(currentVolunteer))
+        .where((e) => e.confirmedVolunteers.contains(currentVolunteerId))
         .length;
 
     return Row(
@@ -218,11 +218,11 @@ class _ActiveAlerts extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final currentVolunteerId = user?.id;
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
 
     final activeOccurrences = occurrences
-        .where((o) => !o.resolved && o.authorId == currentVolunteer)
+        .where((o) => !o.resolved && o.authorId == currentVolunteerId)
         .toList();
     final highSeverityOcc = occurrences
         .where((o) => !o.resolved && o.severity == Severity.high)
@@ -375,12 +375,12 @@ class _MyTasks extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final currentVolunteerId = user?.id;
     final tasks = ref.watch(tasksProvider).value ?? [];
 
     final myPendingTasks = tasks
         .where(
-          (t) => t.volunteerId == currentVolunteer && t.status != TaskStatus.done,
+          (t) => t.volunteerId == currentVolunteerId && t.status != TaskStatus.done,
         )
         .toList();
 
@@ -557,7 +557,7 @@ class _UpcomingEvents extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final currentVolunteerId = user?.id;
     final events = ref.watch(eventsProvider).value ?? [];
 
     final today = DateTime(2026, 6, 10);
@@ -621,8 +621,8 @@ class _UpcomingEvents extends ConsumerWidget {
           )
         else
           ...nextEvents.map((e) {
-            final isConfirmed = e.confirmedVolunteers.contains(
-              currentVolunteer,
+            final isConfirmed = currentVolunteerId != null && e.confirmedVolunteers.contains(
+              currentVolunteerId,
             );
             final parts = e.startTime.split('T')[0].split('-');
             final day = parts.length >= 3 ? parts[2] : '';

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../core/utils/json_converters.dart';
+
 
 part 'inventory_request.freezed.dart';
 part 'inventory_request.g.dart';

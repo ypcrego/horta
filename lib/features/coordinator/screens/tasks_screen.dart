@@ -7,7 +7,7 @@ import '../../../data/providers/tasks_provider.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
-import '../../../data/seed/volunteer_names.dart';
+import '../../../data/providers/users_provider.dart';
 
 class CoordinatorTasksScreen extends ConsumerStatefulWidget {
   const CoordinatorTasksScreen({super.key});
@@ -20,20 +20,19 @@ class CoordinatorTasksScreen extends ConsumerStatefulWidget {
 class _CoordinatorTasksScreenState
     extends ConsumerState<CoordinatorTasksScreen> {
   String _searchQuery = '';
-  String _selectedVolunteer = 'Todos';
-
-  static const _volunteers = ['Todos', ...SeedVolunteers.names];
+  String? _selectedVolunteerId;
 
   @override
   Widget build(BuildContext context) {
     final tasks = ref.watch(tasksProvider).value ?? [];
+    final users = ref.watch(usersProvider).value ?? [];
 
     final filteredTasks = tasks.where((t) {
       final matchesSearch = t.title.toLowerCase().contains(
         _searchQuery.toLowerCase(),
       );
       final matchesVolunteer =
-          _selectedVolunteer == 'Todos' || t.volunteerId == _selectedVolunteer;
+          _selectedVolunteerId == null || t.volunteerId == _selectedVolunteerId;
       return matchesSearch && matchesVolunteer;
     }).toList();
 
@@ -89,7 +88,7 @@ class _CoordinatorTasksScreenState
                       const SizedBox(width: 8),
                       Expanded(
                         flex: 1,
-                        child: DropdownButtonFormField<String>(
+                        child: DropdownButtonFormField<String?>(
                           decoration: InputDecoration(
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -100,22 +99,24 @@ class _CoordinatorTasksScreenState
                             ),
                           ),
                           isExpanded: true,
-                          initialValue: _selectedVolunteer,
-                          items: _volunteers
-                              .map(
-                                (v) => DropdownMenuItem(
-                                  value: v,
-                                  child: Text(
-                                    v,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
+                          initialValue: _selectedVolunteerId,
+                          items: [
+                            const DropdownMenuItem<String?>(
+                              value: null,
+                              child: Text('Todos'),
+                            ),
+                            ...users.map(
+                              (u) => DropdownMenuItem<String?>(
+                                value: u.id,
+                                child: Text(
+                                  u.name,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                              )
-                              .toList(),
+                              ),
+                            ),
+                          ],
                           onChanged: (val) {
-                            if (val != null) {
-                              setState(() => _selectedVolunteer = val);
-                            }
+                            setState(() => _selectedVolunteerId = val);
                           },
                         ),
                       ),
@@ -189,6 +190,7 @@ class _TaskCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final users = ref.watch(usersProvider).value ?? [];
 
     Widget? background;
     Widget? secondaryBackground;
@@ -228,7 +230,8 @@ class _TaskCard extends ConsumerWidget {
       );
     }
 
-    final initials = (task.volunteerId ?? '')
+    final volunteerName = users.where((u) => u.id == task.volunteerId).firstOrNull?.name ?? 'Desconhecido';
+    final initials = volunteerName
         .split(' ')
         .map((e) => e.isNotEmpty ? e[0] : '')
         .take(2)
@@ -328,7 +331,7 @@ class _TaskCard extends ConsumerWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        task.volunteerId ?? '',
+                        volunteerName,
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
@@ -502,20 +505,18 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   final _formKey = GlobalKey<FormState>();
 
   late String _title;
-  late String _volunteer;
+  String? _volunteerId;
   late String _plot;
   late String _dueDate;
   late TaskPriority _priority;
   late TaskStatus _status;
   late String _description;
 
-  static const _volunteers = SeedVolunteers.names;
-
   @override
   void initState() {
     super.initState();
     _title = widget.task?.title ?? '';
-    _volunteer = widget.task?.volunteerId ?? _volunteers.first;
+    _volunteerId = widget.task?.volunteerId;
     _plot = widget.task?.plotId ?? '';
     _dueDate = widget.task?.dueDate ?? '';
     _priority = widget.task?.priority ?? TaskPriority.medium;
@@ -531,7 +532,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
         id: widget.task?.id ?? DateTime.now().toIso8601String(),
         gardenId: widget.task?.gardenId ?? 'g1',
         title: _title,
-        volunteerId: _volunteer,
+        volunteerId: _volunteerId,
         plotId: _plot,
         dueDate: _dueDate,
         status: _status,
@@ -551,6 +552,17 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
 
   @override
   Widget build(BuildContext context) {
+    final users = ref.watch(usersProvider).value ?? [];
+    
+    // Ensure _volunteerId exists in the list to prevent dropdown error
+    if (_volunteerId != null && !users.any((u) => u.id == _volunteerId)) {
+      _volunteerId = null;
+    }
+    // Set default to first user if none is selected and list is not empty
+    if (_volunteerId == null && users.isNotEmpty) {
+      _volunteerId = users.first.id;
+    }
+
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -580,21 +592,25 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
               Row(
                 children: [
                   Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: _volunteer,
+                    child: DropdownButtonFormField<String?>(
+                      initialValue: _volunteerId,
                       decoration: const InputDecoration(
                         labelText: 'Voluntário',
                         border: OutlineInputBorder(),
                       ),
-                      items: _volunteers
+                      items: users
                           .map(
-                            (v) => DropdownMenuItem(
-                              value: v,
-                              child: Text(v, overflow: TextOverflow.ellipsis),
+                            (u) => DropdownMenuItem<String?>(
+                              value: u.id,
+                              child: Text(u.name, overflow: TextOverflow.ellipsis),
                             ),
                           )
                           .toList(),
-                      onChanged: (val) => setState(() => _volunteer = val!),
+                      onChanged: (val) {
+                        if (val != null) {
+                          setState(() => _volunteerId = val);
+                        }
+                      },
                     ),
                   ),
                   const SizedBox(width: 16),

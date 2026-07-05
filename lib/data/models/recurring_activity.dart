@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../core/utils/json_converters.dart';
+
 
 part 'recurring_activity.freezed.dart';
 part 'recurring_activity.g.dart';

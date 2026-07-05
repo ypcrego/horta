@@ -65,7 +65,8 @@ class _ProfileHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final gamification = ref.watch(gamificationProvider(userName)).value ??
+    final userId = user?.id ?? '';
+    final gamification = ref.watch(gamificationProvider(userId)).value ??
         const GamificationState(
           xp: 0,
           title: 'Carregando...',
@@ -152,21 +153,21 @@ class _StatsGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final userId = user?.id ?? '';
 
     final tasks = ref.watch(tasksProvider).value ?? [];
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
-    final myTasks = tasks.where((t) => t.volunteerId == userName).toList();
+    final myTasks = tasks.where((t) => t.volunteerId == userId).toList();
     final doneTasks = myTasks
         .where((t) => t.status == TaskStatus.done)
         .toList();
     final myOccurrences = occurrences
-        .where((o) => o.authorId == userName)
+        .where((o) => o.authorId == userId)
         .toList();
     final myEvents = events
-        .where((e) => e.confirmedVolunteers.contains(userName))
+        .where((e) => e.confirmedVolunteers.contains(userId))
         .toList();
 
     final theme = Theme.of(context);
@@ -224,8 +225,8 @@ class _CompletionRateSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final gamification = ref.watch(gamificationProvider(userName)).value ??
+    final userId = user?.id ?? '';
+    final gamification = ref.watch(gamificationProvider(userId)).value ??
         const GamificationState(
           xp: 0,
           title: 'Carregando...',
@@ -234,7 +235,7 @@ class _CompletionRateSection extends ConsumerWidget {
         );
     final tasks = ref.watch(tasksProvider).value ?? [];
 
-    final myTasks = tasks.where((t) => t.volunteerId == userName).toList();
+    final myTasks = tasks.where((t) => t.volunteerId == userId).toList();
     final doneTasks = myTasks
         .where((t) => t.status == TaskStatus.done)
         .toList();
@@ -307,8 +308,8 @@ class _BadgesSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final gamification = ref.watch(gamificationProvider(userName)).value ??
+    final userId = user?.id ?? '';
+    final gamification = ref.watch(gamificationProvider(userId)).value ??
         const GamificationState(
           xp: 0,
           title: 'Carregando...',
@@ -355,10 +356,10 @@ class _UpcomingEventsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final userId = user?.id ?? '';
     final events = ref.watch(eventsProvider).value ?? [];
     final upcomingEvents = events
-        .where((e) => e.confirmedVolunteers.contains(userName))
+        .where((e) => e.confirmedVolunteers.contains(userId))
         .toList();
     final theme = Theme.of(context);
 
@@ -418,10 +419,10 @@ class _ActiveOccurrencesSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final userId = user?.id ?? '';
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final activeOccurrences = occurrences
-        .where((o) => o.authorId == userName && !o.resolved)
+        .where((o) => o.authorId == userId && !o.resolved)
         .toList();
 
     if (activeOccurrences.isEmpty) return const SizedBox.shrink();
@@ -470,9 +471,9 @@ class _TaskHistorySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final userId = user?.id ?? '';
     final tasks = ref.watch(tasksProvider).value ?? [];
-    final myTasks = tasks.where((t) => t.volunteerId == userName).toList();
+    final myTasks = tasks.where((t) => t.volunteerId == userId).toList();
     final theme = Theme.of(context);
 
     return Card(
@@ -553,10 +554,10 @@ class _OccurrenceHistorySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final userId = user?.id ?? '';
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final myOccurrences = occurrences
-        .where((o) => o.authorId == userName)
+        .where((o) => o.authorId == userId)
         .toList();
     final theme = Theme.of(context);
 

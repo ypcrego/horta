@@ -29,7 +29,7 @@ class GamificationState {
 }
 
 @riverpod
-Future<GamificationState> gamification(Ref ref, String userName) async {
+Future<GamificationState> gamification(Ref ref, String userId) async {
   final supabase = ref.watch(supabaseClientProvider);
   final gardenId = ref.watch(activeGardenProvider);
 
@@ -47,14 +47,14 @@ Future<GamificationState> gamification(Ref ref, String userName) async {
       .from('tasks')
       .select('id')
       .eq('garden_id', gardenId)
-      .eq('volunteer', userName)
+      .eq('volunteer_id', userId)
       .count(CountOption.exact);
 
   final doneTasksCountFuture = supabase
       .from('tasks')
       .select('id')
       .eq('garden_id', gardenId)
-      .eq('volunteer', userName)
+      .eq('volunteer_id', userId)
       .eq('status', 'done')
       .count(CountOption.exact);
 
@@ -62,14 +62,14 @@ Future<GamificationState> gamification(Ref ref, String userName) async {
       .from('occurrences')
       .select('id')
       .eq('garden_id', gardenId)
-      .eq('author', userName)
+      .eq('author_id', userId)
       .count(CountOption.exact);
 
   final eventsCountFuture = supabase
       .from('events')
       .select('id')
       .eq('garden_id', gardenId)
-      .contains('confirmed_volunteers', [userName])
+      .contains('confirmed_volunteers', [userId])
       .count(CountOption.exact);
 
   final results = await Future.wait([
