@@ -4,13 +4,16 @@ import 'package:uuid/uuid.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/diary_entry.dart';
 import '../../../data/models/occurrence.dart';
+
 import '../../../data/providers/diary_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
+import '../../../data/providers/plots_provider.dart';
 import '../../../data/providers/supabase_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../shared/widgets/form_modal.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 class DiaryScreen extends ConsumerStatefulWidget {
   const DiaryScreen({super.key});
@@ -37,7 +40,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   }
 
   void _showDiaryModal(DiaryEntry? entry) {
-    String plotId = entry?.plotId ?? '1';
+    final plots = ref.read(plotsProvider).value ?? [];
+    String? plotId = entry?.plotId;
     ActivityType activity = entry?.activity ?? ActivityType.irrigacao;
     String observations = entry?.observations ?? '';
     String productionVolume = entry?.productionVolume ?? '';
@@ -58,27 +62,34 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: DropdownButtonFormField<String>(
+                        child: DropdownButtonFormField<String?>(
+                          isExpanded: true,
                           decoration: const InputDecoration(
                             labelText: 'Canteiro',
                             border: OutlineInputBorder(),
                           ),
-                          initialValue: plotId,
-                          items: List.generate(12, (i) => (i + 1).toString())
-                              .followedBy(['Geral', 'Depósito'])
-                              .map(
-                                (p) =>
-                                    DropdownMenuItem(value: p, child: Text(p)),
-                              )
-                              .toList(),
+                          value: (plotId != null && plots.any((p) => p.id == plotId)) ? plotId : null,
+                          items: [
+                            const DropdownMenuItem<String?>(
+                              value: null,
+                              child: Text('Geral / Nenhum'),
+                            ),
+                            ...plots.map(
+                              (p) => DropdownMenuItem<String?>(
+                                value: p.id,
+                                child: Text('Canteiro ${p.number}'),
+                              ),
+                            )
+                          ],
                           onChanged: (v) {
-                            if (v != null) setModalState(() => plotId = v);
+                            setModalState(() => plotId = v);
                           },
                         ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
                         child: DropdownButtonFormField<ActivityType>(
+                          isExpanded: true,
                           decoration: const InputDecoration(
                             labelText: 'Atividade',
                             border: OutlineInputBorder(),
@@ -183,8 +194,9 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   }
 
   void _showOccModal(SharedOccurrence? occ) {
+    final plots = ref.read(plotsProvider).value ?? [];
     OccurrenceType type = occ?.type ?? OccurrenceType.praga;
-    String plotId = occ?.plotId ?? '1';
+    String? plotId = occ?.plotId;
     Severity severity = occ?.severity ?? Severity.medium;
     String description = occ?.description ?? '';
     String action = occ?.action ?? '';
@@ -206,6 +218,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<OccurrenceType>(
+                          isExpanded: true,
                           decoration: const InputDecoration(
                             labelText: 'Tipo',
                             border: OutlineInputBorder(),
@@ -225,6 +238,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                       const SizedBox(width: 16),
                       Expanded(
                         child: DropdownButtonFormField<Severity>(
+                          isExpanded: true,
                           decoration: const InputDecoration(
                             labelText: 'Gravidade',
                             border: OutlineInputBorder(),
@@ -252,18 +266,27 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  DropdownButtonFormField<String>(
+                  DropdownButtonFormField<String?>(
+                    isExpanded: true,
                     decoration: const InputDecoration(
                       labelText: 'Canteiro',
                       border: OutlineInputBorder(),
                     ),
-                    initialValue: plotId,
-                    items: List.generate(12, (i) => (i + 1).toString())
-                        .followedBy(['Geral', 'Depósito'])
-                        .map((p) => DropdownMenuItem(value: p, child: Text(p)))
-                        .toList(),
+                    value: (plotId != null && plots.any((p) => p.id == plotId)) ? plotId : null,
+                    items: [
+                      const DropdownMenuItem<String?>(
+                        value: null,
+                        child: Text('Geral / Nenhum'),
+                      ),
+                      ...plots.map(
+                        (p) => DropdownMenuItem<String?>(
+                          value: p.id,
+                          child: Text('Canteiro ${p.number}'),
+                        ),
+                      )
+                    ],
                     onChanged: (v) {
-                      if (v != null) setModalState(() => plotId = v);
+                      setModalState(() => plotId = v);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -634,9 +657,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                               TextSpan(
                                                 text: e.plots?.number != null
                                                     ? ' — Canteiro ${e.plots!.number}'
-                                                    : (e.plotId != null && e.plotId!.length == 36
-                                                        ? ' — Local não definido'
-                                                        : ' — Canteiro ${e.plotId ?? ''}'),
+                                                    : (e.plotId != null ? ' — Canteiro ${e.plotId}' : ''),
                                                 style: TextStyle(
                                                   color: theme
                                                       .colorScheme
@@ -695,7 +716,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                   ),
                                   const SizedBox(height: 12),
                                   Text(
-                                    '${e.authorName} · ${e.date}',
+                                    '${e.authorName} · ${e.date.toRelativeTime()}',
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: theme.colorScheme.onSurfaceVariant,
                                     ),
@@ -750,31 +771,31 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: DropdownButtonFormField<OccurrenceType?>(
-                      decoration: const InputDecoration(
-                        border: OutlineInputBorder(),
-                        contentPadding: EdgeInsets.symmetric(horizontal: 12),
-                      ),
-                      initialValue: _occFilterType,
-                      items: [
-                        const DropdownMenuItem(
-                          value: null,
-                          child: Text('Todas'),
-                        ),
-                        ...OccurrenceType.values.map(
-                          (t) => DropdownMenuItem(
-                            value: t,
-                            child: Text(_getOccLabel(t)),
-                          ),
-                        ),
-                      ],
-                      onChanged: (v) => setState(() => _occFilterType = v),
+                  DropdownButtonFormField<OccurrenceType?>(
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12),
                     ),
+                    initialValue: _occFilterType,
+                    items: [
+                      const DropdownMenuItem(
+                        value: null,
+                        child: Text('Todas'),
+                      ),
+                      ...OccurrenceType.values.map(
+                        (t) => DropdownMenuItem(
+                          value: t,
+                          child: Text(_getOccLabel(t)),
+                        ),
+                      ),
+                    ],
+                    onChanged: (v) => setState(() => _occFilterType = v),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(height: 12),
                   SegmentedButton<bool>(
                     segments: [
                       ButtonSegment(
@@ -870,9 +891,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                         label: Text(
                                           o.plots?.number != null
                                               ? 'Canteiro ${o.plots!.number}'
-                                              : (o.plotId != null && o.plotId!.length == 36
-                                                  ? 'Local não definido'
-                                                  : 'Canteiro ${o.plotId ?? ''}'),
+                                              : (o.plotId != null ? 'Canteiro ${o.plotId}' : 'Local não definido'),
                                           style: Theme.of(
                                             context,
                                           ).textTheme.bodySmall,
@@ -941,10 +960,12 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  '${o.authorName} · ${o.date}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
+                                Expanded(
+                                  child: Text(
+                                    '${o.authorName} · ${o.date.toRelativeTime()}',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
                                   ),
                                 ),
                                 ElevatedButton(

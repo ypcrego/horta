@@ -469,11 +469,10 @@ class _MyTasks extends ConsumerWidget {
                               const SizedBox(height: 2),
                               Text(
                                 t.plots?.number != null
-                                    ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate}'
-                                    : (t.plotId != null &&
-                                              t.plotId!.length == 36
-                                          ? 'Local não definido · vence ${t.dueDate}'
-                                          : 'Canteiro ${t.plotId ?? ''} · vence ${t.dueDate}'),
+                                    ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'
+                                    : (t.plotId != null
+                                          ? 'Canteiro ${t.plotId} · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'
+                                          : 'Local não definido · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),

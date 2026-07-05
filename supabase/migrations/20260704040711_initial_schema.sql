@@ -335,8 +335,8 @@ CREATE POLICY "Coordinators can update inventory requests" ON public.inventory_r
 -- Occurrences
 CREATE POLICY "Members can view occurrences" ON public.occurrences FOR SELECT USING (public.is_garden_member(garden_id));
 CREATE POLICY "Members can insert occurrences" ON public.occurrences FOR INSERT WITH CHECK (public.is_garden_member(garden_id));
-CREATE POLICY "Coordinators can update occurrences" ON public.occurrences FOR UPDATE USING (public.has_garden_role(garden_id, 'coordinator')) WITH CHECK (public.has_garden_role(garden_id, 'coordinator'));
-CREATE POLICY "Coordinators can delete occurrences" ON public.occurrences FOR DELETE USING (public.has_garden_role(garden_id, 'coordinator'));
+CREATE POLICY "Authors and coordinators can update occurrences" ON public.occurrences FOR UPDATE USING (  author_id = auth.uid() OR   public.has_garden_role(garden_id, 'coordinator')) WITH CHECK (  author_id = auth.uid() OR   public.has_garden_role(garden_id, 'coordinator'));
+CREATE POLICY "Authors and coordinators can delete occurrences" ON public.occurrences FOR DELETE USING (  author_id = auth.uid() OR   public.has_garden_role(garden_id, 'coordinator'));
 
 -- Recurring Activities
 CREATE POLICY "Members can view recurring activities" ON public.recurring_activities FOR SELECT USING (public.is_garden_member(garden_id));

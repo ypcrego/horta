@@ -22,26 +22,40 @@ class DiaryEntries extends _$DiaryEntries {
   }
 
   Future<void> add(DiaryEntry entry) async {
-    final supabase = ref.watch(supabaseClientProvider);
-    await supabase.from('diary_entries').insert(entry.toJson());
+    final supabase = ref.read(supabaseClientProvider);
+    final response = await supabase
+        .from('diary_entries')
+        .insert(entry.toJson())
+        .select('*, plots(*), users(*)')
+        .single();
     
-    // Optimistic UI update
+    final insertedEntry = DiaryEntry.fromJson(response);
     final currentState = state.value ?? [];
-    state = AsyncData([...currentState, entry]);
+    state = AsyncData([...currentState, insertedEntry]);
   }
 
   Future<void> updateEntry(DiaryEntry entry) async {
-    final supabase = ref.watch(supabaseClientProvider);
-    await supabase
-        .from('diary_entries')
-        .update(entry.toJson())
-        .eq('id', entry.id);
-    ref.invalidateSelf();
+    try {
+      final supabase = ref.read(supabaseClientProvider);
+      await supabase
+          .from('diary_entries')
+          .update(entry.toJson())
+          .eq('id', entry.id);
+      ref.invalidateSelf();
+    } catch (e, st) {
+      print('Error in updateEntry: $e\n$st');
+      rethrow;
+    }
   }
 
   Future<void> deleteEntry(String id) async {
-    final supabase = ref.watch(supabaseClientProvider);
-    await supabase.from('diary_entries').delete().eq('id', id);
-    ref.invalidateSelf();
+    try {
+      final supabase = ref.read(supabaseClientProvider);
+      await supabase.from('diary_entries').delete().eq('id', id);
+      ref.invalidateSelf();
+    } catch (e, st) {
+      print('Error in deleteEntry: $e\n$st');
+      rethrow;
+    }
   }
 }

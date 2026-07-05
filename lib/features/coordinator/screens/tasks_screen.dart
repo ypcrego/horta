@@ -8,6 +8,7 @@ import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../data/providers/users_provider.dart';
+import '../../../data/providers/plots_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import 'package:uuid/uuid.dart';
 import '../../../shared/extensions/string_extensions.dart';
@@ -399,7 +400,7 @@ class _TaskCard extends ConsumerWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              task.dueDate!.toShortDate(),
+                              task.dueDate!.toRelativeTime(),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 fontWeight: FontWeight.w500,
                               ),
@@ -556,23 +557,13 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   }
 
   Future<void> _save() async {
-    print('1. _save() called');
     if (_formKey.currentState!.validate()) {
-      print('2. Form is valid');
       _formKey.currentState!.save();
-      print(
-        '3. Form saved. Title: $_title, Volunteer: $_volunteerId, Plot: $_plot, Due: $_dueDate',
-      );
 
       final gardenId = ref.read(activeGardenProvider);
-      print('4. Active Garden ID: $gardenId');
-      if (gardenId == null) {
-        print('ERROR: gardenId is null. Aborting save.');
-        return;
-      }
+      if (gardenId == null) return;
 
       setState(() => _isLoading = true);
-      print('5. Set isLoading to true');
 
       try {
         final newTask = SharedTask(
@@ -586,16 +577,11 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
           priority: _priority,
           description: _description.isEmpty ? null : _description,
         );
-        print('6. Created SharedTask object: ${newTask.toJson()}');
 
         if (widget.task == null) {
-          print('7. Calling tasksProvider.add()...');
           await ref.read(tasksProvider.notifier).add(newTask);
-          print('8. tasksProvider.add() finished successfully.');
         } else {
-          print('7. Calling tasksProvider.updateTask()...');
           await ref.read(tasksProvider.notifier).updateTask(newTask);
-          print('8. tasksProvider.updateTask() finished successfully.');
         }
 
         if (mounted) {
@@ -722,13 +708,46 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
               Row(
                 children: [
                   Expanded(
-                    child: TextFormField(
-                      initialValue: _plot,
-                      decoration: const InputDecoration(
-                        labelText: 'Local / Canteiro',
-                        border: OutlineInputBorder(),
-                      ),
-                      onSaved: (val) => _plot = val?.trim() ?? '',
+                    child: Builder(
+                      builder: (context) {
+                        final plotsAsync = ref.watch(plotsProvider);
+                        return plotsAsync.when(
+                          loading: () => const LinearProgressIndicator(),
+                          error: (_, __) => const Text('Erro ao carregar canteiros'),
+                          data: (plotList) {
+                            // Validate _plot is a known plot ID; reset if not.
+                            if (_plot.isNotEmpty &&
+                                !plotList.any((p) => p.id == _plot)) {
+                              WidgetsBinding.instance.addPostFrameCallback(
+                                (_) => setState(() => _plot = ''),
+                              );
+                            }
+                            return DropdownButtonFormField<String?>(
+                              isExpanded: true,
+                              value: _plot.isEmpty ? null : _plot,
+                              decoration: const InputDecoration(
+                                labelText: 'Local / Canteiro',
+                                border: OutlineInputBorder(),
+                              ),
+                              hint: const Text('Nenhum canteiro'),
+                              items: [
+                                const DropdownMenuItem<String?>(
+                                  value: null,
+                                  child: Text('Nenhum canteiro'),
+                                ),
+                                ...plotList.map(
+                                  (p) => DropdownMenuItem<String?>(
+                                    value: p.id,
+                                    child: Text('Canteiro ${p.number}'),
+                                  ),
+                                ),
+                              ],
+                              onChanged: (val) =>
+                                  setState(() => _plot = val ?? ''),
+                            );
+                          },
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(width: 16),

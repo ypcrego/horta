@@ -528,10 +528,10 @@ class _TaskHistorySection extends ConsumerWidget {
                 ),
                 subtitle: Text(
                   t.plots?.number != null
-                      ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate}'
-                      : (t.plotId != null && t.plotId!.length == 36
-                          ? 'Local não definido · vence ${t.dueDate}'
-                          : 'Canteiro ${t.plotId ?? ''} · vence ${t.dueDate}'),
+                      ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'
+                      : (t.plotId != null
+                          ? 'Canteiro ${t.plotId} · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'
+                          : 'Local não definido · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 trailing: Text(
@@ -617,7 +617,7 @@ class _OccurrenceHistorySection extends ConsumerWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${o.date} · ${o.resolved ? 'Resolvida' : 'Em aberto'}',
+                      '${o.date.toRelativeTime()} · ${o.resolved ? 'Resolvida' : 'Em aberto'}',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),

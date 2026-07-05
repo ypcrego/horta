@@ -24,25 +24,39 @@ class Occurrences extends _$Occurrences {
 
   Future<void> add(SharedOccurrence occurrence) async {
     final client = ref.read(supabaseClientProvider);
-    await client.from('occurrences').insert(occurrence.toJson());
+    final response = await client
+        .from('occurrences')
+        .insert(occurrence.toJson())
+        .select('*, plots(*), users(*)')
+        .single();
     
-    // Optimistic UI update
+    final insertedOcc = SharedOccurrence.fromJson(response);
     final currentState = state.value ?? [];
-    state = AsyncData([occurrence, ...currentState]);
+    state = AsyncData([insertedOcc, ...currentState]);
   }
 
   Future<void> updateOccurrence(SharedOccurrence occurrence) async {
-    final client = ref.read(supabaseClientProvider);
-    await client
-        .from('occurrences')
-        .update(occurrence.toJson())
-        .eq('id', occurrence.id);
-    ref.invalidateSelf();
+    try {
+      final client = ref.read(supabaseClientProvider);
+      await client
+          .from('occurrences')
+          .update(occurrence.toJson())
+          .eq('id', occurrence.id);
+      ref.invalidateSelf();
+    } catch (e, st) {
+      print('Error in updateOccurrence: $e\n$st');
+      rethrow;
+    }
   }
 
   Future<void> deleteOccurrence(String id) async {
-    final client = ref.read(supabaseClientProvider);
-    await client.from('occurrences').delete().eq('id', id);
-    ref.invalidateSelf();
+    try {
+      final client = ref.read(supabaseClientProvider);
+      await client.from('occurrences').delete().eq('id', id);
+      ref.invalidateSelf();
+    } catch (e, st) {
+      print('Error in deleteOccurrence: $e\n$st');
+      rethrow;
+    }
   }
 }

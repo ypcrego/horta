@@ -8,6 +8,7 @@ import '../../../shared/widgets/empty_state.dart';
 import '../../../data/models/task.dart';
 import '../../../data/providers/auth_provider.dart';
 import '../../../data/providers/tasks_provider.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 class TaskManagementScreen extends ConsumerStatefulWidget {
   const TaskManagementScreen({super.key});
@@ -323,7 +324,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                'Vence em ${task.dueDate}',
+                                'Vence ${task.dueDate!.toRelativeTime()}',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
