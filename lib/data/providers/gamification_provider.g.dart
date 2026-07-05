@@ -66,7 +66,7 @@ final class GamificationProvider
   }
 }
 
-String _$gamificationHash() => r'8b2087bbff8d3a2cd7bce6bb1612047957e90ff4';
+String _$gamificationHash() => r'd1eb52f2fb9d74d805d5812b9e59012f6fafcc2a';
 
 final class GamificationFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<GamificationState>, String> {

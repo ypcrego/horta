@@ -1,88 +1,55 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/static_notification.dart';
+import 'supabase_provider.dart';
+import 'active_garden_provider.dart';
 
 part 'notifications_provider.g.dart';
-
-const _initialStaticNotifications = [
-  StaticNotification(
-    id: 's1',
-    gardenId: 'g1',
-    level: NotificationLevel.urgent,
-    title: 'Estoque crítico: Sementes de cenoura',
-    description: 'Apenas 2 pacotes restantes. Mínimo recomendado: 5 pacotes.',
-    time: '1h atrás',
-    category: NotificationCategory.inventory,
-  ),
-  StaticNotification(
-    id: 's2',
-    gardenId: 'g1',
-    level: NotificationLevel.urgent,
-    title: 'Tarefa vencida: Poda das árvores frutíferas',
-    description:
-        'Responsável: João Ferreira. Data limite era 08/06/2026. Não iniciada.',
-    time: '2h atrás',
-    category: NotificationCategory.task,
-  ),
-  StaticNotification(
-    id: 's3',
-    gardenId: 'g1',
-    level: NotificationLevel.warning,
-    title: 'Mutirão de 14/06 — confirmações insuficientes',
-    description: '5 vagas em aberto de 20. Faltam 2 dias para o evento.',
-    time: '3h atrás',
-    category: NotificationCategory.event,
-  ),
-  StaticNotification(
-    id: 's4',
-    gardenId: 'g1',
-    level: NotificationLevel.warning,
-    title: 'Estoque baixo: Sementes de tomate',
-    description:
-        '3 pacotes restantes (mínimo: 4). Repor antes do próximo ciclo.',
-    time: '5h atrás',
-    category: NotificationCategory.inventory,
-  ),
-  StaticNotification(
-    id: 's5',
-    gardenId: 'g1',
-    level: NotificationLevel.info,
-    title: 'João Ferreira completou 40 horas voluntárias',
-    description:
-        'Marco importante atingido! Considere reconhecer a contribuição.',
-    time: '1 dia atrás',
-    category: NotificationCategory.volunteer,
-  ),
-  StaticNotification(
-    id: 's6',
-    gardenId: 'g1',
-    level: NotificationLevel.info,
-    title: 'Relatório mensal disponível',
-    description:
-        'Dados de maio consolidados: 70kg colhidos, 35 voluntários ativos.',
-    time: '2 dias atrás',
-    category: NotificationCategory.botanical,
-  ),
-];
 
 @riverpod
 class Notifications extends _$Notifications {
   @override
-  List<StaticNotification> build() {
-    return _initialStaticNotifications;
+  Future<List<StaticNotification>> build() async {
+    final supabase = ref.watch(supabaseClientProvider);
+    final gardenId = ref.watch(activeGardenProvider);
+
+    if (gardenId == null) return [];
+
+    final response = await supabase
+        .from('static_notifications')
+        .select()
+        .eq('garden_id', gardenId)
+        .order('id', ascending: true); // Adding simple order
+
+    return (response as List)
+        .map((json) => StaticNotification.fromJson(json))
+        .toList();
   }
 
-  void resolve(String id) {
-    state = [
-      for (final n in state)
-        if (n.id == id) n.copyWith(resolved: true) else n,
-    ];
+  Future<void> resolve(String id) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase
+        .from('static_notifications')
+        .update({'resolved': true})
+        .eq('id', id);
+    ref.invalidateSelf();
   }
 
-  void remove(String id) {
-    state = state.where((n) => n.id != id).toList();
+  Future<void> remove(String id) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('static_notifications').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 
-  void resolveAll() {
-    state = [for (final n in state) n.copyWith(resolved: true)];
+  Future<void> resolveAll() async {
+    final supabase = ref.read(supabaseClientProvider);
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) return;
+    
+    await supabase
+        .from('static_notifications')
+        .update({'resolved': true})
+        .eq('garden_id', gardenId);
+    ref.invalidateSelf();
   }
 }

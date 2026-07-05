@@ -13,7 +13,7 @@ part of 'notifications_provider.dart';
 const notificationsProvider = NotificationsProvider._();
 
 final class NotificationsProvider
-    extends $NotifierProvider<Notifications, List<StaticNotification>> {
+    extends $AsyncNotifierProvider<Notifications, List<StaticNotification>> {
   const NotificationsProvider._()
     : super(
         from: null,
@@ -31,31 +31,31 @@ final class NotificationsProvider
   @$internal
   @override
   Notifications create() => Notifications();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<StaticNotification> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<StaticNotification>>(value),
-    );
-  }
 }
 
-String _$notificationsHash() => r'dded574c5dffbadd6fd720207820463c45854267';
+String _$notificationsHash() => r'66448075775f9ff1a1633bc2a01ba8bc7cfcc763';
 
-abstract class _$Notifications extends $Notifier<List<StaticNotification>> {
-  List<StaticNotification> build();
+abstract class _$Notifications
+    extends $AsyncNotifier<List<StaticNotification>> {
+  FutureOr<List<StaticNotification>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
     final ref =
-        this.ref as $Ref<List<StaticNotification>, List<StaticNotification>>;
+        this.ref
+            as $Ref<
+              AsyncValue<List<StaticNotification>>,
+              List<StaticNotification>
+            >;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<StaticNotification>, List<StaticNotification>>,
-              List<StaticNotification>,
+              AnyNotifier<
+                AsyncValue<List<StaticNotification>>,
+                List<StaticNotification>
+              >,
+              AsyncValue<List<StaticNotification>>,
               Object?,
               Object?
             >;

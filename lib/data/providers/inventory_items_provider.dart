@@ -1,52 +1,80 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/tool.dart';
 import '../models/plant.dart';
-import '../seed/seed_data.dart';
+import 'supabase_provider.dart';
+import 'active_garden_provider.dart';
 
 part 'inventory_items_provider.g.dart';
 
 @riverpod
 class Tools extends _$Tools {
   @override
-  List<Tool> build() {
-    return SeedData.initialTools;
+  Future<List<Tool>> build() async {
+    final supabase = ref.watch(supabaseClientProvider);
+    final gardenId = ref.watch(activeGardenProvider);
+    
+    if (gardenId == null) return [];
+
+    final response = await supabase
+        .from('tools')
+        .select()
+        .eq('garden_id', gardenId);
+
+    return (response as List).map((json) => Tool.fromJson(json)).toList();
   }
 
-  void add(Tool tool) {
-    state = [...state, tool];
+  Future<void> add(Tool tool) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('tools').insert(tool.toJson());
+    ref.invalidateSelf();
   }
 
-  void updateTool(Tool tool) {
-    state = [
-      for (final t in state)
-        if (t.id == tool.id) tool else t,
-    ];
+  Future<void> updateTool(Tool tool) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('tools').update(tool.toJson()).eq('id', tool.id);
+    ref.invalidateSelf();
   }
 
-  void deleteTool(String id) {
-    state = state.where((t) => t.id != id).toList();
+  Future<void> deleteTool(String id) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('tools').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 }
 
 @riverpod
 class Plants extends _$Plants {
   @override
-  List<Plant> build() {
-    return SeedData.initialPlants;
+  Future<List<Plant>> build() async {
+    final supabase = ref.watch(supabaseClientProvider);
+    final gardenId = ref.watch(activeGardenProvider);
+
+    if (gardenId == null) return [];
+
+    final response = await supabase
+        .from('plants')
+        .select()
+        .eq('garden_id', gardenId);
+
+    return (response as List).map((json) => Plant.fromJson(json)).toList();
   }
 
-  void add(Plant plant) {
-    state = [...state, plant];
+  Future<void> add(Plant plant) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('plants').insert(plant.toJson());
+    ref.invalidateSelf();
   }
 
-  void updatePlant(Plant plant) {
-    state = [
-      for (final p in state)
-        if (p.id == plant.id) plant else p,
-    ];
+  Future<void> updatePlant(Plant plant) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('plants').update(plant.toJson()).eq('id', plant.id);
+    ref.invalidateSelf();
   }
 
-  void deletePlant(String id) {
-    state = state.where((p) => p.id != id).toList();
+  Future<void> deletePlant(String id) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('plants').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 }

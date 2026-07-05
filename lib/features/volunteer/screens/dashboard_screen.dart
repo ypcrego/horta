@@ -54,7 +54,7 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final theme = Theme.of(context);
 
     final highSeverityOcc = occurrences
@@ -219,7 +219,7 @@ class _ActiveAlerts extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
 
     final activeOccurrences = occurrences
         .where((o) => !o.resolved && o.author == currentVolunteer)

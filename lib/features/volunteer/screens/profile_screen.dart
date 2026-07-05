@@ -149,7 +149,7 @@ class _StatsGrid extends ConsumerWidget {
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
 
     final tasks = ref.watch(tasksProvider);
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
     final myTasks = tasks.where((t) => t.volunteer == userName).toList();
@@ -401,7 +401,7 @@ class _ActiveOccurrencesSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final activeOcc = occurrences
         .where((o) => o.author == userName && !o.resolved)
         .toList();
@@ -536,7 +536,7 @@ class _OccurrenceHistorySection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final myOccurrences = occurrences
         .where((o) => o.author == userName)
         .toList();

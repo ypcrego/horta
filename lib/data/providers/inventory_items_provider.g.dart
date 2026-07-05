@@ -12,7 +12,7 @@ part of 'inventory_items_provider.dart';
 @ProviderFor(Tools)
 const toolsProvider = ToolsProvider._();
 
-final class ToolsProvider extends $NotifierProvider<Tools, List<Tool>> {
+final class ToolsProvider extends $AsyncNotifierProvider<Tools, List<Tool>> {
   const ToolsProvider._()
     : super(
         from: null,
@@ -30,30 +30,22 @@ final class ToolsProvider extends $NotifierProvider<Tools, List<Tool>> {
   @$internal
   @override
   Tools create() => Tools();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<Tool> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<Tool>>(value),
-    );
-  }
 }
 
-String _$toolsHash() => r'91004b19977575c709a68b5f01d9a3eab9f31b0b';
+String _$toolsHash() => r'c91d27b2ecc90ef4f697f35e6a31a73c220ca7a3';
 
-abstract class _$Tools extends $Notifier<List<Tool>> {
-  List<Tool> build();
+abstract class _$Tools extends $AsyncNotifier<List<Tool>> {
+  FutureOr<List<Tool>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<List<Tool>, List<Tool>>;
+    final ref = this.ref as $Ref<AsyncValue<List<Tool>>, List<Tool>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<Tool>, List<Tool>>,
-              List<Tool>,
+              AnyNotifier<AsyncValue<List<Tool>>, List<Tool>>,
+              AsyncValue<List<Tool>>,
               Object?,
               Object?
             >;
@@ -64,7 +56,7 @@ abstract class _$Tools extends $Notifier<List<Tool>> {
 @ProviderFor(Plants)
 const plantsProvider = PlantsProvider._();
 
-final class PlantsProvider extends $NotifierProvider<Plants, List<Plant>> {
+final class PlantsProvider extends $AsyncNotifierProvider<Plants, List<Plant>> {
   const PlantsProvider._()
     : super(
         from: null,
@@ -82,30 +74,22 @@ final class PlantsProvider extends $NotifierProvider<Plants, List<Plant>> {
   @$internal
   @override
   Plants create() => Plants();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<Plant> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<Plant>>(value),
-    );
-  }
 }
 
-String _$plantsHash() => r'fa326903b693b442df81936817c9791decdefa29';
+String _$plantsHash() => r'4dd8662cc265d4f6dc80df7189724bfe42f30bc0';
 
-abstract class _$Plants extends $Notifier<List<Plant>> {
-  List<Plant> build();
+abstract class _$Plants extends $AsyncNotifier<List<Plant>> {
+  FutureOr<List<Plant>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<List<Plant>, List<Plant>>;
+    final ref = this.ref as $Ref<AsyncValue<List<Plant>>, List<Plant>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<Plant>, List<Plant>>,
-              List<Plant>,
+              AnyNotifier<AsyncValue<List<Plant>>, List<Plant>>,
+              AsyncValue<List<Plant>>,
               Object?,
               Object?
             >;

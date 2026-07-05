@@ -13,7 +13,11 @@ part of 'inventory_requests_provider.dart';
 const inventoryRequestsProvider = InventoryRequestsProvider._();
 
 final class InventoryRequestsProvider
-    extends $NotifierProvider<InventoryRequests, List<SharedInventoryRequest>> {
+    extends
+        $AsyncNotifierProvider<
+          InventoryRequests,
+          List<SharedInventoryRequest>
+        > {
   const InventoryRequestsProvider._()
     : super(
         from: null,
@@ -31,36 +35,31 @@ final class InventoryRequestsProvider
   @$internal
   @override
   InventoryRequests create() => InventoryRequests();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<SharedInventoryRequest> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<SharedInventoryRequest>>(value),
-    );
-  }
 }
 
-String _$inventoryRequestsHash() => r'bb5ec60fb77616fb78ddfde8565e4269bfe9244a';
+String _$inventoryRequestsHash() => r'76c685e9f703ff6e171c4d47719176f2d5579432';
 
 abstract class _$InventoryRequests
-    extends $Notifier<List<SharedInventoryRequest>> {
-  List<SharedInventoryRequest> build();
+    extends $AsyncNotifier<List<SharedInventoryRequest>> {
+  FutureOr<List<SharedInventoryRequest>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
     final ref =
         this.ref
-            as $Ref<List<SharedInventoryRequest>, List<SharedInventoryRequest>>;
+            as $Ref<
+              AsyncValue<List<SharedInventoryRequest>>,
+              List<SharedInventoryRequest>
+            >;
     final element =
         ref.element
             as $ClassProviderElement<
               AnyNotifier<
-                List<SharedInventoryRequest>,
+                AsyncValue<List<SharedInventoryRequest>>,
                 List<SharedInventoryRequest>
               >,
-              List<SharedInventoryRequest>,
+              AsyncValue<List<SharedInventoryRequest>>,
               Object?,
               Object?
             >;

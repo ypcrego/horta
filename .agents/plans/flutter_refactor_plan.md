@@ -76,10 +76,10 @@ This plan outlines the strict, incremental implementation steps required to migr
    - [x] `lib/data/providers/events_provider.dart`
    - [x] `lib/data/providers/forum_provider.dart`
    - [x] `lib/data/providers/gamification_provider.dart`
-   - [ ] `lib/data/providers/inventory_items_provider.dart`
-   - [ ] `lib/data/providers/inventory_requests_provider.dart`
-   - [ ] `lib/data/providers/notifications_provider.dart`
-   - [ ] `lib/data/providers/occurrences_provider.dart`
+   - [x] `lib/data/providers/inventory_items_provider.dart`
+   - [x] `lib/data/providers/inventory_requests_provider.dart`
+   - [x] `lib/data/providers/notifications_provider.dart`
+   - [x] `lib/data/providers/occurrences_provider.dart`
    - [ ] `lib/data/providers/recurring_provider.dart`
    - [ ] `lib/data/providers/tasks_provider.dart`
    - [ ] `lib/data/providers/users_provider.dart`

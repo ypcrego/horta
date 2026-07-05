@@ -23,7 +23,7 @@ class _CoordinatorNotificationsScreenState
   void _resolveAll() {
     ref.read(notificationsProvider.notifier).resolveAll();
 
-    final occurrences = ref.read(occurrencesProvider);
+    final occurrences = ref.read(occurrencesProvider).value ?? [];
     for (final o in occurrences) {
       if (!o.resolved) {
         ref
@@ -38,81 +38,91 @@ class _CoordinatorNotificationsScreenState
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final occurrences = ref.watch(occurrencesProvider);
-    final staticNotifs = ref.watch(notificationsProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
+    final staticNotifsAsync = ref.watch(notificationsProvider);
 
-    // Map occurrences to a unified structure
-    final occurrenceNotifs = occurrences.map((o) {
-      final level = o.severity == Severity.high
-          ? NotificationLevel.urgent
-          : (o.severity == Severity.medium
-                ? NotificationLevel.warning
-                : NotificationLevel.info);
+    return staticNotifsAsync.when(
+      loading: () => const Scaffold(
+        appBar: CustomAppBar(titleText: 'Notificações'),
+        body: Center(child: CircularProgressIndicator()),
+      ),
+      error: (error, stack) => Scaffold(
+        appBar: const CustomAppBar(titleText: 'Notificações'),
+        body: Center(child: Text('Erro ao carregar notificações: $error')),
+      ),
+      data: (staticNotifs) {
+        // Map occurrences to a unified structure
+        final occurrenceNotifs = occurrences.map((o) {
+          final level = o.severity == Severity.high
+              ? NotificationLevel.urgent
+              : (o.severity == Severity.medium
+                    ? NotificationLevel.warning
+                    : NotificationLevel.info);
 
-      final typeLabel = _getOccurrenceTypeLabel(o.type);
+          final typeLabel = _getOccurrenceTypeLabel(o.type);
 
-      return _UnifiedNotification(
-        id: 'occ-${o.id}',
-        level: level,
-        title: '$typeLabel — Canteiro ${o.plot}',
-        description:
-            '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
-        time: 'Reportado por ${o.author} · ${o.date}',
-        categoryLabel: 'Ocorrência do voluntário',
-        categoryIcon: Icons.bug_report,
-        resolved: o.resolved,
-        isOccurrence: true,
-        originalOccurrence: o,
-      );
-    });
+          return _UnifiedNotification(
+            id: 'occ-${o.id}',
+            level: level,
+            title: '$typeLabel — Canteiro ${o.plot}',
+            description:
+                '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
+            time: 'Reportado por ${o.author} · ${o.date}',
+            categoryLabel: 'Ocorrência do voluntário',
+            categoryIcon: Icons.bug_report,
+            resolved: o.resolved,
+            isOccurrence: true,
+            originalOccurrence: o,
+          );
+        });
 
-    final staticUnified = staticNotifs.map((n) {
-      return _UnifiedNotification(
-        id: n.id,
-        level: n.level,
-        title: n.title,
-        description: n.description,
-        time: n.time,
-        categoryLabel: _getCategoryLabel(n.category),
-        categoryIcon: _getCategoryIcon(n.category),
-        resolved: n.resolved,
-        isOccurrence: false,
-        originalStatic: n,
-      );
-    });
+        final staticUnified = staticNotifs.map((n) {
+          return _UnifiedNotification(
+            id: n.id,
+            level: n.level,
+            title: n.title,
+            description: n.description,
+            time: n.time,
+            categoryLabel: _getCategoryLabel(n.category),
+            categoryIcon: _getCategoryIcon(n.category),
+            resolved: n.resolved,
+            isOccurrence: false,
+            originalStatic: n,
+          );
+        });
 
-    final allNotifs = [...occurrenceNotifs, ...staticUnified];
+        final allNotifs = [...occurrenceNotifs, ...staticUnified];
 
-    final filtered = allNotifs.where((n) {
-      if (_showResolved ? !n.resolved : n.resolved) return false;
-      if (_filterLevel != null && n.level != _filterLevel) return false;
-      return true;
-    }).toList();
+        final filtered = allNotifs.where((n) {
+          if (_showResolved ? !n.resolved : n.resolved) return false;
+          if (_filterLevel != null && n.level != _filterLevel) return false;
+          return true;
+        }).toList();
 
-    final urgentCount = allNotifs
-        .where((n) => !n.resolved && n.level == NotificationLevel.urgent)
-        .length;
-    final warningCount = allNotifs
-        .where((n) => !n.resolved && n.level == NotificationLevel.warning)
-        .length;
-    final infoCount = allNotifs
-        .where((n) => !n.resolved && n.level == NotificationLevel.info)
-        .length;
-    final unresolvedCount = urgentCount + warningCount + infoCount;
+        final urgentCount = allNotifs
+            .where((n) => !n.resolved && n.level == NotificationLevel.urgent)
+            .length;
+        final warningCount = allNotifs
+            .where((n) => !n.resolved && n.level == NotificationLevel.warning)
+            .length;
+        final infoCount = allNotifs
+            .where((n) => !n.resolved && n.level == NotificationLevel.info)
+            .length;
+        final unresolvedCount = urgentCount + warningCount + infoCount;
 
-    final unresolvedOccurrencesCount = occurrences
-        .where((o) => !o.resolved)
-        .length;
+        final unresolvedOccurrencesCount = occurrences
+            .where((o) => !o.resolved)
+            .length;
 
-    return Scaffold(
-      appBar: const CustomAppBar(titleText: 'Notificações'),
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.all(16.0),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                // Summary Cards
+        return Scaffold(
+          appBar: const CustomAppBar(titleText: 'Notificações'),
+          body: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.all(16.0),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    // Summary Cards
                 Row(
                   children: [
                     Expanded(
@@ -329,6 +339,8 @@ class _CoordinatorNotificationsScreenState
           const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
         ],
       ),
+    );
+      },
     );
   }
 

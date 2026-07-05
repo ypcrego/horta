@@ -177,7 +177,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
 
     final plots = _basePlots.map((plot) {
       final hasPestOccurrence = occurrences.any(

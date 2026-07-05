@@ -10,7 +10,7 @@ void main() {
 
     // Initial state check
     final initialOccurrences = container.read(occurrencesProvider);
-    final initialLength = initialOccurrences.length;
+    final initialLength = initialOccurrences.value?.length ?? 0;
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
@@ -28,16 +28,16 @@ void main() {
     );
 
     container.read(occurrencesProvider.notifier).add(newOccurrence);
-    expect(container.read(occurrencesProvider).length, initialLength + 1);
-    expect(container.read(occurrencesProvider).last.id, 'test_occurrence_1');
+    expect(container.read(occurrencesProvider).value?.length, initialLength + 1);
+    expect(container.read(occurrencesProvider).value?.last.id, 'test_occurrence_1');
 
     // Test update
     final updatedOccurrence = newOccurrence.copyWith(description: 'Updated Test Description');
     container.read(occurrencesProvider.notifier).updateOccurrence(updatedOccurrence);
-    expect(container.read(occurrencesProvider).last.description, 'Updated Test Description');
+    expect(container.read(occurrencesProvider).value?.last.description, 'Updated Test Description');
 
     // Test delete
     container.read(occurrencesProvider.notifier).deleteOccurrence('test_occurrence_1');
-    expect(container.read(occurrencesProvider).length, initialLength);
+    expect(container.read(occurrencesProvider).value?.length, initialLength);
   });
 }

@@ -382,8 +382,8 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final allTools = ref.watch(toolsProvider);
-    final allPlants = ref.watch(plantsProvider);
+    final allTools = ref.watch(toolsProvider).value ?? [];
+    final allPlants = ref.watch(plantsProvider).value ?? [];
     final allRequests = ref.watch(inventoryRequestsProvider);
 
     final filteredTools = allTools.where((t) {

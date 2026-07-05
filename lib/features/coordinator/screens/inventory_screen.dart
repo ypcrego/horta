@@ -51,8 +51,8 @@ class _CoordinatorInventoryScreenState
   }
 
   Widget _buildStockTab(BuildContext context) {
-    final tools = ref.watch(toolsProvider);
-    final plants = ref.watch(plantsProvider);
+    final tools = ref.watch(toolsProvider).value ?? [];
+    final plants = ref.watch(plantsProvider).value ?? [];
     final theme = Theme.of(context);
 
     // Combine Tools and Plants into a generic structure for the list

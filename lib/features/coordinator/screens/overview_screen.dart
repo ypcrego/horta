@@ -60,7 +60,7 @@ class _AlertsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final activeOccurrences = occurrences.where((o) => !o.resolved).toList();
     final highSeverityOcc = activeOccurrences
         .where((o) => o.severity == Severity.high)
@@ -195,7 +195,7 @@ class _KpiGrid2 extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tasks = ref.watch(tasksProvider);
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
     final totalTasks = tasks.length;
@@ -383,7 +383,7 @@ class _ActiveOccurrencesList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final occurrences = ref.watch(occurrencesProvider);
+    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final activeOccurrences = occurrences.where((o) => !o.resolved).toList();
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;

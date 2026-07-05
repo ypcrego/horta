@@ -1,28 +1,45 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../models/occurrence.dart';
-import '../seed/seed_data.dart';
+import 'active_garden_provider.dart';
+import 'supabase_provider.dart';
 
 part 'occurrences_provider.g.dart';
 
 @riverpod
 class Occurrences extends _$Occurrences {
   @override
-  List<SharedOccurrence> build() {
-    return SeedData.initialOccurrences;
+  Future<List<SharedOccurrence>> build() async {
+    final gardenId = ref.watch(activeGardenProvider);
+    if (gardenId == null) return [];
+
+    final client = ref.watch(supabaseClientProvider);
+    final response = await client
+        .from('occurrences')
+        .select()
+        .eq('garden_id', gardenId)
+        .order('date', ascending: false);
+
+    return response.map((json) => SharedOccurrence.fromJson(json)).toList();
   }
 
-  void add(SharedOccurrence occurrence) {
-    state = [...state, occurrence];
+  Future<void> add(SharedOccurrence occurrence) async {
+    final client = ref.read(supabaseClientProvider);
+    await client.from('occurrences').insert(occurrence.toJson());
+    ref.invalidateSelf();
   }
 
-  void updateOccurrence(SharedOccurrence occurrence) {
-    state = [
-      for (final o in state)
-        if (o.id == occurrence.id) occurrence else o,
-    ];
+  Future<void> updateOccurrence(SharedOccurrence occurrence) async {
+    final client = ref.read(supabaseClientProvider);
+    await client
+        .from('occurrences')
+        .update(occurrence.toJson())
+        .eq('id', occurrence.id);
+    ref.invalidateSelf();
   }
 
-  void deleteOccurrence(String id) {
-    state = state.where((o) => o.id != id).toList();
+  Future<void> deleteOccurrence(String id) async {
+    final client = ref.read(supabaseClientProvider);
+    await client.from('occurrences').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 }

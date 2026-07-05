@@ -1,28 +1,48 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/inventory_request.dart';
-import '../seed/seed_data.dart';
+import 'supabase_provider.dart';
+import 'active_garden_provider.dart';
 
 part 'inventory_requests_provider.g.dart';
 
 @riverpod
 class InventoryRequests extends _$InventoryRequests {
   @override
-  List<SharedInventoryRequest> build() {
-    return SeedData.initialInventoryRequests;
+  Future<List<SharedInventoryRequest>> build() async {
+    final supabase = ref.watch(supabaseClientProvider);
+    final gardenId = ref.watch(activeGardenProvider);
+
+    if (gardenId == null) return [];
+
+    final response = await supabase
+        .from('inventory_requests')
+        .select()
+        .eq('garden_id', gardenId);
+
+    return (response as List)
+        .map((json) => SharedInventoryRequest.fromJson(json))
+        .toList();
   }
 
-  void add(SharedInventoryRequest request) {
-    state = [...state, request];
+  Future<void> add(SharedInventoryRequest request) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('inventory_requests').insert(request.toJson());
+    ref.invalidateSelf();
   }
 
-  void updateRequest(SharedInventoryRequest request) {
-    state = [
-      for (final r in state)
-        if (r.id == request.id) request else r,
-    ];
+  Future<void> updateRequest(SharedInventoryRequest request) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase
+        .from('inventory_requests')
+        .update(request.toJson())
+        .eq('id', request.id);
+    ref.invalidateSelf();
   }
 
-  void deleteRequest(String id) {
-    state = state.where((r) => r.id != id).toList();
+  Future<void> deleteRequest(String id) async {
+    final supabase = ref.read(supabaseClientProvider);
+    await supabase.from('inventory_requests').delete().eq('id', id);
+    ref.invalidateSelf();
   }
 }
