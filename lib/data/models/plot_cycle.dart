@@ -23,9 +23,9 @@ sealed class PlotCycle with _$PlotCycle {
     DateTime? estimatedHarvest,
     @Default(0) int progress,
     String? notes,
-    Plot? plots,
-    BotanicalCatalog? botanicalCatalog,
-    User? users,
+    @JsonKey(includeToJson: false) Plot? plots,
+    @JsonKey(includeToJson: false) BotanicalCatalog? botanicalCatalog,
+    @JsonKey(includeToJson: false) User? users,
   }) = _PlotCycle;
 
   factory PlotCycle.fromJson(Map<String, dynamic> json) =>

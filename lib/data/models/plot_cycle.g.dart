@@ -46,9 +46,6 @@ Map<String, dynamic> _$PlotCycleToJson(_PlotCycle instance) =>
       'estimated_harvest': instance.estimatedHarvest?.toIso8601String(),
       'progress': instance.progress,
       'notes': instance.notes,
-      'plots': instance.plots,
-      'botanical_catalog': instance.botanicalCatalog,
-      'users': instance.users,
     };
 
 const _$PlotStageEnumMap = {

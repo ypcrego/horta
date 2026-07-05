@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlotCycle {
 
- String get id; String get gardenId; String? get plotId; String? get catalogId; String? get volunteerId; PlotStage get stage; DateTime? get plantedDate; DateTime? get estimatedHarvest; int get progress; String? get notes; Plot? get plots; BotanicalCatalog? get botanicalCatalog; User? get users;
+ String get id; String get gardenId; String? get plotId; String? get catalogId; String? get volunteerId; PlotStage get stage; DateTime? get plantedDate; DateTime? get estimatedHarvest; int get progress; String? get notes;@JsonKey(includeToJson: false) Plot? get plots;@JsonKey(includeToJson: false) BotanicalCatalog? get botanicalCatalog;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of PlotCycle
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $PlotCycleCopyWith<$Res>  {
   factory $PlotCycleCopyWith(PlotCycle value, $Res Function(PlotCycle) _then) = _$PlotCycleCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, DateTime? plantedDate, DateTime? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
+ String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, DateTime? plantedDate, DateTime? estimatedHarvest, int progress, String? notes,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) BotanicalCatalog? botanicalCatalog,@JsonKey(includeToJson: false) User? users
 });
 
 
@@ -198,7 +198,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  BotanicalCatalog? botanicalCatalog, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlotCycle() when $default != null:
 return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);case _:
@@ -219,7 +219,7 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volun
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  BotanicalCatalog? botanicalCatalog, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _PlotCycle():
 return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);}
@@ -236,7 +236,7 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volun
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  DateTime? plantedDate,  DateTime? estimatedHarvest,  int progress,  String? notes, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  BotanicalCatalog? botanicalCatalog, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _PlotCycle() when $default != null:
 return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);case _:
@@ -251,7 +251,7 @@ return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volun
 @JsonSerializable()
 
 class _PlotCycle extends PlotCycle {
-  const _PlotCycle({required this.id, required this.gardenId, this.plotId, this.catalogId, this.volunteerId, required this.stage, this.plantedDate, this.estimatedHarvest, this.progress = 0, this.notes, this.plots, this.botanicalCatalog, this.users}): super._();
+  const _PlotCycle({required this.id, required this.gardenId, this.plotId, this.catalogId, this.volunteerId, required this.stage, this.plantedDate, this.estimatedHarvest, this.progress = 0, this.notes, @JsonKey(includeToJson: false) this.plots, @JsonKey(includeToJson: false) this.botanicalCatalog, @JsonKey(includeToJson: false) this.users}): super._();
   factory _PlotCycle.fromJson(Map<String, dynamic> json) => _$PlotCycleFromJson(json);
 
 @override final  String id;
@@ -264,9 +264,9 @@ class _PlotCycle extends PlotCycle {
 @override final  DateTime? estimatedHarvest;
 @override@JsonKey() final  int progress;
 @override final  String? notes;
-@override final  Plot? plots;
-@override final  BotanicalCatalog? botanicalCatalog;
-@override final  User? users;
+@override@JsonKey(includeToJson: false) final  Plot? plots;
+@override@JsonKey(includeToJson: false) final  BotanicalCatalog? botanicalCatalog;
+@override@JsonKey(includeToJson: false) final  User? users;
 
 /// Create a copy of PlotCycle
 /// with the given fields replaced by the non-null parameter values.
@@ -301,7 +301,7 @@ abstract mixin class _$PlotCycleCopyWith<$Res> implements $PlotCycleCopyWith<$Re
   factory _$PlotCycleCopyWith(_PlotCycle value, $Res Function(_PlotCycle) _then) = __$PlotCycleCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, DateTime? plantedDate, DateTime? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
+ String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, DateTime? plantedDate, DateTime? estimatedHarvest, int progress, String? notes,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) BotanicalCatalog? botanicalCatalog,@JsonKey(includeToJson: false) User? users
 });
 
 

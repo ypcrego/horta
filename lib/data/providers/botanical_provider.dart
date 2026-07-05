@@ -25,9 +25,7 @@ class Botanical extends _$Botanical {
     final supabase = ref.watch(supabaseClientProvider);
     await supabase.from('plot_cycles').insert(cycle.toJson());
     
-    // Optimistic UI update
-    final currentState = state.value ?? [];
-    state = AsyncData([...currentState, cycle]);
+    ref.invalidateSelf();
   }
 
   Future<void> updateCycle(PlotCycle updated) async {

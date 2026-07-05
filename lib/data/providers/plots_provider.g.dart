@@ -9,24 +9,17 @@ part of 'plots_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(plots)
+@ProviderFor(Plots)
 const plotsProvider = PlotsProvider._();
 
-final class PlotsProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<Plot>>,
-          List<Plot>,
-          FutureOr<List<Plot>>
-        >
-    with $FutureModifier<List<Plot>>, $FutureProvider<List<Plot>> {
+final class PlotsProvider extends $AsyncNotifierProvider<Plots, List<Plot>> {
   const PlotsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'plotsProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -36,13 +29,26 @@ final class PlotsProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<Plot>> $createElement($ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<Plot>> create(Ref ref) {
-    return plots(ref);
-  }
+  Plots create() => Plots();
 }
 
-String _$plotsHash() => r'7ef4b51c54b563acb1ef8ee3a44b0c8fba81be53';
+String _$plotsHash() => r'3d066cc33c334d24b76124483c3b9bd7d13f29fc';
+
+abstract class _$Plots extends $AsyncNotifier<List<Plot>> {
+  FutureOr<List<Plot>> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref = this.ref as $Ref<AsyncValue<List<Plot>>, List<Plot>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<Plot>>, List<Plot>>,
+              AsyncValue<List<Plot>>,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}

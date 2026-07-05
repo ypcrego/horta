@@ -27,26 +27,32 @@ class CoordinatorBotanicalScreen extends ConsumerStatefulWidget {
 class _CoordinatorBotanicalScreenState
     extends ConsumerState<CoordinatorBotanicalScreen> {
   PlotStage? _filterStage;
-  PlotCycle? _selectedCycle;
+  Plot? _selectedPlot;
   final Map<String, Offset> _localPlotPositions = {};
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cycles = ref.watch(botanicalProvider).value ?? <PlotCycle>[];
+    final plotsAsync = ref.watch(plotsProvider);
+    final plots = plotsAsync.value ?? <Plot>[];
 
     final filtered = _filterStage == null
         ? cycles
         : cycles.where((c) => c.stage == _filterStage).toList();
 
     // Ensure selected is synced
-    final resolvedSelected = _selectedCycle != null
-        ? cycles.where((c) => c.id == _selectedCycle!.id).firstOrNull
+    final resolvedSelectedPlot = _selectedPlot != null
+        ? plots.where((p) => p.id == _selectedPlot!.id).firstOrNull
         : null;
 
-    if (resolvedSelected == null && cycles.isNotEmpty) {
-      _selectedCycle = cycles.first;
+    if (resolvedSelectedPlot == null && plots.isNotEmpty) {
+      _selectedPlot = plots.first;
     }
+
+    final activeCycleForSelected = _selectedPlot != null
+        ? cycles.where((c) => c.plotId == _selectedPlot!.id).firstOrNull
+        : null;
 
     return Scaffold(
       appBar: const CustomAppBar(titleText: 'Ciclo Botânico'),
@@ -114,15 +120,29 @@ class _CoordinatorBotanicalScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: _buildMiniMap(cycles, resolvedSelected, theme),
+                          child: _buildMiniMap(
+                            plots,
+                            cycles,
+                            _selectedPlot,
+                            theme,
+                          ),
                         ),
                         const SizedBox(width: 24),
                         Expanded(
-                          child: _buildDetailCard(resolvedSelected, theme),
+                          child: _buildDetailCard(
+                            _selectedPlot,
+                            activeCycleForSelected,
+                            theme,
+                          ),
                         ),
                         const SizedBox(width: 24),
                         Expanded(
-                          child: _buildList(filtered, resolvedSelected, theme),
+                          child: _buildList(
+                            plots,
+                            filtered,
+                            activeCycleForSelected,
+                            theme,
+                          ),
                         ),
                       ],
                     );
@@ -131,11 +151,20 @@ class _CoordinatorBotanicalScreenState
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _buildMiniMap(cycles, resolvedSelected, theme),
+                      _buildMiniMap(plots, cycles, _selectedPlot, theme),
                       const SizedBox(height: 24),
-                      _buildDetailCard(resolvedSelected, theme),
+                      _buildDetailCard(
+                        _selectedPlot,
+                        activeCycleForSelected,
+                        theme,
+                      ),
                       const SizedBox(height: 24),
-                      _buildList(filtered, resolvedSelected, theme),
+                      _buildList(
+                        plots,
+                        filtered,
+                        activeCycleForSelected,
+                        theme,
+                      ),
                     ],
                   );
                 },
@@ -193,8 +222,9 @@ class _CoordinatorBotanicalScreenState
   }
 
   Widget _buildMiniMap(
+    List<Plot> plots,
     List<PlotCycle> cycles,
-    PlotCycle? selected,
+    Plot? selected,
     ThemeData theme,
   ) {
     return Card(
@@ -224,130 +254,161 @@ class _CoordinatorBotanicalScreenState
                 child: Container(
                   color: theme.colorScheme.surface,
                   child: InteractiveViewer(
+                    constrained: false,
                     boundaryMargin: const EdgeInsets.all(800),
                     minScale: 0.1,
                     maxScale: 4.0,
                     child: Stack(
                       clipBehavior: Clip.none,
-                      children: cycles.asMap().entries.map((entry) {
-                        final index = entry.key;
-                        final c = entry.value;
-                        final config = _getStageConfig(c.stage, theme);
-                        final isSelected = selected?.id == c.id;
-                        final plotId = c.plotId;
+                      children: [
+                        const SizedBox(width: 4000, height: 4000),
+                        // Plots
+                        ...plots.asMap().entries.map((entry) {
+                          final index = entry.key;
+                          final plot = entry.value;
+                          final c = cycles
+                              .where((cy) => cy.plotId == plot.id)
+                              .firstOrNull;
+                          final config = _getStageConfig(
+                            c?.stage ?? PlotStage.pousio,
+                            theme,
+                          );
+                          final isSelected = selected?.id == plot.id;
+                          final plotId = plot.id;
 
-                        // Calculate position
-                        double x = 0;
-                        double y = 0;
-                        
-                        if (plotId != null) {
-                          x = _localPlotPositions[plotId]?.dx ?? 
-                              c.plots?.positionX ?? 
+                          // Calculate position
+                          double x =
+                              _localPlotPositions[plotId]?.dx ??
+                              plot.positionX ??
                               ((index % 4) * 100.0);
-                          y = _localPlotPositions[plotId]?.dy ?? 
-                              c.plots?.positionY ?? 
+                          double y =
+                              _localPlotPositions[plotId]?.dy ??
+                              plot.positionY ??
                               ((index ~/ 4) * 100.0);
-                        }
 
-                        return Positioned(
-                          left: x,
-                          top: y,
-                          child: GestureDetector(
-                            onTap: () => setState(() => _selectedCycle = c),
-                            onPanUpdate: (details) {
-                              if (plotId != null) {
+                          return Positioned(
+                            left: x,
+                            top: y,
+                            child: GestureDetector(
+                              onTap: () => setState(() => _selectedPlot = plot),
+                              onPanUpdate: (details) {
                                 setState(() {
                                   _localPlotPositions[plotId] = Offset(
-                                    x + details.delta.dx, 
+                                    x + details.delta.dx,
                                     y + details.delta.dy,
                                   );
                                 });
-                              }
-                            },
-                            onPanEnd: (details) {
-                              if (plotId != null) {
-                                // Save to Supabase (debounce/throttle could be used in real scenarios)
-                                ref.read(plotsProvider.notifier).updatePlotPosition(plotId, x, y);
-                              }
-                            },
-                            child: Container(
-                              width: 80,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                color: config.bgColor,
-                                borderRadius: BorderRadius.circular(12),
-                                border: isSelected
-                                    ? Border.all(
-                                        color: theme.colorScheme.primary,
-                                        width: 2,
-                                      )
-                                    : Border.all(
-                                        color: Colors.transparent,
-                                        width: 2,
-                                      ),
-                                boxShadow: [
-                                  if (isSelected)
-                                    BoxShadow(
-                                      color: theme.colorScheme.primary.withValues(alpha: 0.3),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 4),
-                                    )
-                                ],
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    config.icon,
-                                    style: Theme.of(context).textTheme.headlineSmall,
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    c.plot.replaceAll('Canteiro ', 'C'),
-                                    style: Theme.of(context).textTheme.labelSmall
-                                        ?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: config.textColor,
+                              },
+                              onPanEnd: (details) {
+                                // Snap to 100x100 grid
+                                final snappedX = ((x + 50) ~/ 100) * 100.0;
+                                final snappedY = ((y + 50) ~/ 100) * 100.0;
+                                setState(() {
+                                  _localPlotPositions[plotId] = Offset(
+                                    snappedX,
+                                    snappedY,
+                                  );
+                                });
+                                ref
+                                    .read(plotsProvider.notifier)
+                                    .updatePlotPosition(
+                                      plotId,
+                                      snappedX,
+                                      snappedY,
+                                    );
+                              },
+                              child: Container(
+                                width: 80,
+                                height: 80,
+                                decoration: BoxDecoration(
+                                  color: config.bgColor,
+                                  image: plot.imageUrl != null
+                                      ? DecorationImage(
+                                          image: NetworkImage(plot.imageUrl!),
+                                          fit: BoxFit.cover,
+                                          colorFilter: ColorFilter.mode(
+                                            Colors.black.withValues(alpha: 0.3),
+                                            BlendMode.darken,
+                                          ),
+                                        )
+                                      : null,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: isSelected
+                                      ? Border.all(
+                                          color: theme.colorScheme.primary,
+                                          width: 3,
+                                        )
+                                      : Border.all(
+                                          color: Colors.transparent,
+                                          width: 3,
                                         ),
-                                  ),
-                                ],
+                                  boxShadow: [
+                                    if (isSelected)
+                                      BoxShadow(
+                                        color: theme.colorScheme.primary
+                                            .withValues(alpha: 0.4),
+                                        blurRadius: 12,
+                                        offset: const Offset(0, 4),
+                                      ),
+                                  ],
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(6),
+                                      decoration: BoxDecoration(
+                                        color: plot.imageUrl != null
+                                            ? Colors.black54
+                                            : Colors.transparent,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Text(
+                                        config.icon,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.headlineSmall,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 4,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: plot.imageUrl != null
+                                            ? Colors.black54
+                                            : Colors.transparent,
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Text(
+                                        plot.name ?? 'C${plot.number}',
+                                        textAlign: TextAlign.center,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: plot.imageUrl != null
+                                                  ? Colors.white
+                                                  : config.textColor,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        );
-                      }).toList(),
+                          );
+                        }),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 12,
-              runSpacing: 8,
-              children: PlotStage.values.map((s) {
-                final config = _getStageConfig(s, theme);
-                return Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                        color: config.bgColor,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      '${config.icon} ${config.label}',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall?.copyWith(color: Colors.grey),
-                    ),
-                  ],
-                );
-              }).toList(),
             ),
           ],
         ),
@@ -355,7 +416,7 @@ class _CoordinatorBotanicalScreenState
     );
   }
 
-  Widget _buildDetailCard(PlotCycle? cycle, ThemeData theme) {
+  Widget _buildDetailCard(Plot? plot, PlotCycle? cycle, ThemeData theme) {
     return Card(
       elevation: 0,
       color: theme.colorScheme.surfaceContainerLowest,
@@ -368,14 +429,65 @@ class _CoordinatorBotanicalScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Detalhes do Canteiro',
-              style: Theme.of(
-                context,
-              ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Detalhes do Canteiro',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                if (plot != null)
+                  PopupMenuButton<String>(
+                    icon: const Icon(Icons.more_vert, size: 20),
+                    tooltip: 'Ações do Canteiro',
+                    onSelected: (value) {
+                      if (value == 'edit') {
+                        _openNewPlotForm(plot);
+                      } else if (value == 'history') {
+                        _showPlotHistoryModal(plot.id);
+                      } else if (value == 'delete') {
+                        _confirmPlotDelete(plot);
+                      }
+                    },
+                    itemBuilder: (context) => [
+                      const PopupMenuItem(
+                        value: 'edit',
+                        child: Row(
+                          children: [
+                            Icon(Icons.edit, size: 20),
+                            SizedBox(width: 8),
+                            Text('Editar Canteiro'),
+                          ],
+                        ),
+                      ),
+                      const PopupMenuItem(
+                        value: 'history',
+                        child: Row(
+                          children: [
+                            Icon(Icons.history, size: 20),
+                            SizedBox(width: 8),
+                            Text('Histórico de Ciclos'),
+                          ],
+                        ),
+                      ),
+                      const PopupMenuItem(
+                        value: 'delete',
+                        child: Row(
+                          children: [
+                            Icon(Icons.delete_outline, size: 20, color: Colors.red),
+                            SizedBox(width: 8),
+                            Text('Excluir Canteiro', style: TextStyle(color: Colors.red)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
             ),
             const SizedBox(height: 16),
-            if (cycle == null)
+            if (plot == null)
               const Text(
                 'Selecione um canteiro no mapa ou na lista.',
                 style: TextStyle(color: Colors.grey),
@@ -384,171 +496,174 @@ class _CoordinatorBotanicalScreenState
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: _getStageConfig(cycle.stage, theme).bgColor,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      _getStageConfig(cycle.stage, theme).icon,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                  ),
+                  if (plot.imageUrl != null)
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.network(
+                        plot.imageUrl!,
+                        width: 64,
+                        height: 64,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) =>
+                            _buildPlaceholderIcon(theme),
+                      ),
+                    )
+                  else
+                    _buildPlaceholderIcon(theme),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          cycle.plot,
-                          style: Theme.of(context).textTheme.titleMedium
+                          plot.name ?? 'Canteiro ${plot.number}',
+                          style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
-                        Text(
-                          cycle.plant,
-                          style: const TextStyle(color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.edit, size: 20),
-                        onPressed: () => _openForm(cycle),
-                        tooltip: 'Editar',
-                      ),
-                      IconButton(
-                        icon: const Icon(
-                          Icons.delete_outline,
-                          size: 20,
-                          color: Colors.red,
-                        ),
-                        onPressed: () => _confirmDelete(cycle.id),
-                        tooltip: 'Remover',
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-
-              // Pipeline
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: PlotStage.values.map((s) {
-                    final config = _getStageConfig(s, theme);
-                    final isActive = s == cycle.stage;
-                    return Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isActive
-                                ? config.bgColor
-                                : theme.colorScheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(4),
-                            border: isActive
-                                ? Border.all(color: config.primaryColor)
-                                : null,
-                          ),
-                          child: Text(
-                            '${config.icon} ${config.label}',
-                            style: Theme.of(context).textTheme.bodySmall
+                        if (cycle != null && cycle.botanicalCatalog != null)
+                          Text(
+                            cycle.botanicalCatalog!.name,
+                            style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(
-                                  color: isActive
-                                      ? config.textColor
-                                      : theme.colorScheme.onSurfaceVariant,
-                                  fontWeight: isActive
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
+                                  color: theme.colorScheme.primary,
+                                  fontWeight: FontWeight.w500,
                                 ),
-                          ),
-                        ),
-                        if (s != PlotStage.pousio)
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 4.0),
-                            child: Icon(
-                              Icons.chevron_right,
-                              size: 14,
+                          )
+                        else if (cycle == null)
+                          const Text(
+                            'Nenhum ciclo ativo',
+                            style: TextStyle(
                               color: Colors.grey,
+                              fontStyle: FontStyle.italic,
                             ),
                           ),
                       ],
-                    );
-                  }).toList(),
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              // Progress
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Progresso do ciclo',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: Colors.grey),
-                  ),
-                  Text(
-                    '${cycle.progress}%',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
-              LinearProgressIndicator(
-                value: cycle.progress / 100,
-                backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                color: theme.colorScheme.primary,
-                minHeight: 8,
-                borderRadius: BorderRadius.circular(4),
-              ),
               const SizedBox(height: 24),
 
-              // Details
-              _buildDetailRow('Plantado em', cycle.plantedDate?.toShortDate() ?? '—'),
-              _buildDetailRow('Colheita prevista', cycle.estimatedHarvest?.toShortDate() ?? '—'),
-              _buildDetailRow('Responsável', cycle.volunteerId ?? 'N/A'),
-
-              if (cycle.notes?.isNotEmpty ?? false) ...[
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest.withValues(
-                      alpha: 0.5,
+              if (cycle == null)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: () => _openForm(null, plot.id),
+                      icon: const Icon(Icons.play_arrow, size: 16),
+                      label: const Text('Iniciar Ciclo neste Canteiro'),
                     ),
-                    borderRadius: BorderRadius.circular(8),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: () => _confirmPlotDelete(plot),
+                      icon: const Icon(
+                        Icons.delete,
+                        size: 16,
+                        color: Colors.red,
+                      ),
+                      label: const Text(
+                        'Remover Canteiro',
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ),
+                  ],
+                )
+              else ...[
+                // Progress
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Progresso',
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                    Text(
+                      '${cycle.progress}%',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(
+                  value: cycle.progress / 100,
+                  backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(4),
+                  minHeight: 8,
+                ),
+                const SizedBox(height: 24),
+                // Info
+                Row(
+                  children: [
+                    Icon(Icons.person_outline, size: 16, color: Colors.grey),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Responsável: ${cycle.volunteer}',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Icon(Icons.calendar_today, size: 16, color: Colors.grey),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Plantio: ${cycle.plantedDate != null ? Jiffy.parseFromDateTime(cycle.plantedDate!).format(pattern: 'dd/MM/yyyy') : 'Não definido'}',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Icon(Icons.event_available, size: 16, color: Colors.grey),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Previsão de Colheita: ${cycle.estimatedHarvest != null ? Jiffy.parseFromDateTime(cycle.estimatedHarvest!).format(pattern: 'dd/MM/yyyy') : 'Não definido'}',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                if (cycle.notes?.isNotEmpty ?? false) ...[
+                  Text(
+                    'Observações',
+                    style: Theme.of(context).textTheme.labelLarge,
                   ),
-                  child: Text(
+                  const SizedBox(height: 8),
+                  Text(
                     cycle.notes!,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
+                  const SizedBox(height: 24),
+                ],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.edit, size: 16),
+                      label: const Text('Editar Ciclo'),
+                      onPressed: () => _openForm(cycle, plot.id),
+                    ),
+                    const SizedBox(width: 8),
+                    OutlinedButton.icon(
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        size: 16,
+                        color: Colors.red,
+                      ),
+                      label: const Text(
+                        'Remover',
+                        style: TextStyle(color: Colors.red),
+                      ),
+                      onPressed: () => _confirmDelete(cycle.id),
+                    ),
+                  ],
                 ),
               ],
-              const SizedBox(height: 16),
-              if (cycle!.plotId != null)
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    onPressed: () => _showPlotHistoryModal(cycle.plotId!),
-                    icon: const Icon(Icons.history, size: 18),
-                    label: const Text('Ver Histórico do Canteiro'),
-                  ),
-                ),
             ],
           ],
         ),
@@ -556,30 +671,20 @@ class _CoordinatorBotanicalScreenState
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: Colors.grey),
-          ),
-          Text(
-            value,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500),
-          ),
-        ],
+  Widget _buildPlaceholderIcon(ThemeData theme) {
+    return Container(
+      width: 64,
+      height: 64,
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(8),
       ),
+      child: Icon(Icons.yard, color: theme.colorScheme.primary),
     );
   }
 
   Widget _buildList(
+    List<Plot> plots,
     List<PlotCycle> cycles,
     PlotCycle? selected,
     ThemeData theme,
@@ -591,153 +696,121 @@ class _CoordinatorBotanicalScreenState
         side: BorderSide(color: theme.colorScheme.outlineVariant),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Ciclos (${cycles.length})',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Text(
+              'Ciclos Ativos',
               style: Theme.of(
                 context,
               ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 16),
-            if (cycles.isEmpty)
-              const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(32.0),
-                  child: Text(
-                    'Nenhum canteiro nesta fase.',
-                    style: TextStyle(color: Colors.grey),
-                  ),
-                ),
-              )
-            else
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: cycles.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 8),
-                itemBuilder: (context, index) {
-                  final c = cycles[index];
-                  final isSelected = selected?.id == c.id;
-                  final config = _getStageConfig(c.stage, theme);
+          ),
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            itemCount: cycles.length,
+              separatorBuilder: (context, index) => const Divider(height: 1),
+              itemBuilder: (context, index) {
+                final c = cycles[index];
+                final config = _getStageConfig(c.stage, theme);
+                final isSelected = selected?.id == c.id;
 
-                  return InkWell(
-                    onTap: () => setState(() => _selectedCycle = c),
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? theme.colorScheme.surfaceContainerHighest
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(12),
-                        border: isSelected
-                            ? Border.all(color: theme.colorScheme.primary)
-                            : Border.all(color: Colors.transparent),
-                      ),
-                      child: Row(
-                        children: [
-                          Text(
-                            config.icon,
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  c.plant,
-                                  style: Theme.of(context).textTheme.bodyMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold),
-                                ),
-                                Text(
-                                  c.plot,
-                                  style: Theme.of(context).textTheme.bodySmall
-                                      ?.copyWith(color: Colors.grey),
-                                ),
-                                const SizedBox(height: 6),
-                                LinearProgressIndicator(
-                                  value: c.progress / 100,
-                                  backgroundColor:
-                                      theme.colorScheme.surfaceContainerLowest,
-                                  color: theme.colorScheme.primary,
-                                  minHeight: 4,
-                                  borderRadius: BorderRadius.circular(2),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: config.bgColor,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              '${c.progress}%',
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: config.textColor,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                            ),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.edit, size: 16),
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(
-                              minWidth: 32,
-                              minHeight: 32,
-                            ),
-                            onPressed: () => _openForm(c),
-                          ),
-                          IconButton(
-                            icon: const Icon(
-                              Icons.delete_outline,
-                              size: 16,
-                              color: Colors.red,
-                            ),
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(
-                              minWidth: 32,
-                              minHeight: 32,
-                            ),
-                            onPressed: () => _confirmDelete(c.id),
-                          ),
-                        ],
-                      ),
+                final p = plots.where((plot) => plot.id == c.plotId).firstOrNull;
+
+                return InkWell(
+                  onTap: () {
+                    if (p != null) setState(() => _selectedPlot = p);
+                  },
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? theme.colorScheme.primaryContainer.withValues(
+                              alpha: 0.3,
+                            )
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                  );
-                },
-              ),
-          ],
-        ),
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      children: [
+                        if (p?.imageUrl != null) ...[
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: Image.network(
+                              p!.imageUrl!,
+                              width: 48,
+                              height: 48,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                        ],
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: config.bgColor,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            config.icon,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                p?.name ?? (p != null ? 'Canteiro ${p.number}' : c.plot),
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              Text(
+                                c.plant,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          '${c.progress}%',
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: config.textColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+        ],
       ),
     );
   }
 
-  void _openForm([PlotCycle? cycle]) {
+  void _openForm([PlotCycle? cycle, String? preselectedPlotId]) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (context) =>
-          _PlotFormModal(initialCycle: cycle),
+          _PlotFormModal(initialCycle: cycle, initialPlotId: preselectedPlotId),
     );
   }
 
-  void _openNewPlotForm() {
+  void _openNewPlotForm([Plot? plot]) {
     showDialog(
       context: context,
-      builder: (context) => const _CreatePlotDialog(),
+      builder: (context) => _CreatePlotDialog(initialPlot: plot),
     );
   }
 
@@ -750,24 +823,60 @@ class _CoordinatorBotanicalScreenState
     );
   }
 
+  void _confirmPlotDelete(Plot plot) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Remover Canteiro'),
+        content: Text(
+          'Tem certeza que deseja remover o canteiro ${plot.name ?? plot.number}? Esta ação não pode ser desfeita.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Remover'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      ref.read(plotsProvider.notifier).deletePlot(plot.id);
+      if (_selectedPlot?.id == plot.id) {
+        setState(() => _selectedPlot = null);
+      }
+    }
+  }
+
   void _confirmDelete(String id) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => const ConfirmDialog(
-        title: 'Remover canteiro?',
-        content:
-            'O ciclo botânico deste canteiro será excluído permanentemente.',
-        confirmText: 'Remover',
-        isDestructive: true,
-        icon: Icons.delete_outline,
+      builder: (context) => AlertDialog(
+        title: const Text('Remover Ciclo'),
+        content: const Text(
+          'Tem certeza que deseja remover este ciclo? Esta ação não pode ser desfeita.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Remover'),
+          ),
+        ],
       ),
     );
 
     if (confirmed == true) {
       ref.read(botanicalProvider.notifier).deleteCycle(id);
-      if (_selectedCycle?.id == id) {
-        setState(() => _selectedCycle = null);
-      }
     }
   }
 }
@@ -836,8 +945,9 @@ _StageConfig _getStageConfig(PlotStage stage, ThemeData theme) {
 
 class _PlotFormModal extends ConsumerStatefulWidget {
   final PlotCycle? initialCycle;
+  final String? initialPlotId;
 
-  const _PlotFormModal({this.initialCycle});
+  const _PlotFormModal({super.key, this.initialCycle, this.initialPlotId});
 
   @override
   ConsumerState<_PlotFormModal> createState() => _PlotFormModalState();
@@ -852,16 +962,21 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
   late TextEditingController _notesCtrl;
   late PlotStage _stage;
   late double _progress;
+  bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
     final c = widget.initialCycle;
-    _plotId = c?.plotId;
+    _plotId = c?.plotId ?? widget.initialPlotId;
     _catalogId = c?.catalogId;
     _volunteerId = c?.volunteerId;
-    _plantedDateCtrl = TextEditingController(text: c?.plantedDate?.toShortDate() ?? '');
-    _harvestCtrl = TextEditingController(text: c?.estimatedHarvest?.toShortDate() ?? '');
+    _plantedDateCtrl = TextEditingController(
+      text: c?.plantedDate?.toShortDate() ?? '',
+    );
+    _harvestCtrl = TextEditingController(
+      text: c?.estimatedHarvest?.toShortDate() ?? '',
+    );
     _notesCtrl = TextEditingController(text: c?.notes ?? '');
     _stage = c?.stage ?? PlotStage.preparo;
     _progress = (c?.progress ?? 0).toDouble();
@@ -875,7 +990,7 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (_plotId == null || _catalogId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Selecione o Canteiro e a Planta')),
@@ -886,13 +1001,25 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
     final gardenId = ref.read(activeGardenProvider);
     if (gardenId == null) return;
 
+    setState(() => _isLoading = true);
+
     final cycle =
         widget.initialCycle?.copyWith(
           plotId: _plotId,
           catalogId: _catalogId,
           stage: _stage,
-          plantedDate: _plantedDateCtrl.text.trim().isNotEmpty ? Jiffy.parse(_plantedDateCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
-          estimatedHarvest: _harvestCtrl.text.trim().isNotEmpty ? Jiffy.parse(_harvestCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
+          plantedDate: _plantedDateCtrl.text.trim().isNotEmpty
+              ? Jiffy.parse(
+                  _plantedDateCtrl.text.trim(),
+                  pattern: 'dd/MM/yyyy',
+                ).dateTime
+              : null,
+          estimatedHarvest: _harvestCtrl.text.trim().isNotEmpty
+              ? Jiffy.parse(
+                  _harvestCtrl.text.trim(),
+                  pattern: 'dd/MM/yyyy',
+                ).dateTime
+              : null,
           progress: _progress.toInt(),
           volunteerId: _volunteerId,
           notes: _notesCtrl.text.trim(),
@@ -903,26 +1030,45 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
           plotId: _plotId,
           catalogId: _catalogId,
           stage: _stage,
-          plantedDate: _plantedDateCtrl.text.trim().isNotEmpty ? Jiffy.parse(_plantedDateCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
-          estimatedHarvest: _harvestCtrl.text.trim().isNotEmpty ? Jiffy.parse(_harvestCtrl.text.trim(), pattern: 'dd/MM/yyyy').dateTime : null,
+          plantedDate: _plantedDateCtrl.text.trim().isNotEmpty
+              ? Jiffy.parse(
+                  _plantedDateCtrl.text.trim(),
+                  pattern: 'dd/MM/yyyy',
+                ).dateTime
+              : null,
+          estimatedHarvest: _harvestCtrl.text.trim().isNotEmpty
+              ? Jiffy.parse(
+                  _harvestCtrl.text.trim(),
+                  pattern: 'dd/MM/yyyy',
+                ).dateTime
+              : null,
           progress: _progress.toInt(),
           volunteerId: _volunteerId,
           notes: _notesCtrl.text.trim(),
         );
 
-    if (widget.initialCycle == null) {
-      ref.read(botanicalProvider.notifier).addCycle(cycle);
-    } else {
-      ref.read(botanicalProvider.notifier).updateCycle(cycle);
+    try {
+      if (widget.initialCycle == null) {
+        await ref.read(botanicalProvider.notifier).addCycle(cycle);
+      } else {
+        await ref.read(botanicalProvider.notifier).updateCycle(cycle);
+      }
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erro ao salvar ciclo: $e')),
+        );
+        setState(() => _isLoading = false);
+      }
     }
-    Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    
+
     final plotsAsync = ref.watch(plotsProvider);
     final catalogAsync = ref.watch(botanicalCatalogDataProvider);
     final volunteersAsync = ref.watch(volunteersProvider);
@@ -965,7 +1111,9 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                     child: plotsAsync.when(
                       data: (plots) {
                         // Avoid crashing if current plot isn't in the list
-                        final validPlotId = plots.any((p) => p.id == _plotId) ? _plotId : null;
+                        final validPlotId = plots.any((p) => p.id == _plotId)
+                            ? _plotId
+                            : null;
                         return DropdownButtonFormField<String>(
                           isExpanded: true,
                           value: validPlotId,
@@ -973,24 +1121,33 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                             labelText: 'Canteiro *',
                             border: OutlineInputBorder(),
                           ),
-                          items: plots.map((p) => DropdownMenuItem(
-                            value: p.id,
-                            child: Text('Canteiro ${p.number}'),
-                          )).toList(),
+                          items: plots
+                              .map(
+                                (p) => DropdownMenuItem(
+                                  value: p.id,
+                                  child: Text('Canteiro ${p.number}'),
+                                ),
+                              )
+                              .toList(),
                           onChanged: (val) {
                             if (val != null) setState(() => _plotId = val);
                           },
                         );
                       },
-                      loading: () => const Center(child: CircularProgressIndicator()),
-                      error: (_, __) => const Text('Erro ao carregar canteiros'),
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+                      error: (_, __) =>
+                          const Text('Erro ao carregar canteiros'),
                     ),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: catalogAsync.when(
                       data: (catalog) {
-                        final validCatalogId = catalog.any((c) => c.id == _catalogId) ? _catalogId : null;
+                        final validCatalogId =
+                            catalog.any((c) => c.id == _catalogId)
+                            ? _catalogId
+                            : null;
                         return DropdownButtonFormField<String>(
                           isExpanded: true,
                           value: validCatalogId,
@@ -998,16 +1155,21 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                             labelText: 'Planta / Cultura *',
                             border: OutlineInputBorder(),
                           ),
-                          items: catalog.map((c) => DropdownMenuItem(
-                            value: c.id,
-                            child: Text(c.name),
-                          )).toList(),
+                          items: catalog
+                              .map(
+                                (c) => DropdownMenuItem(
+                                  value: c.id,
+                                  child: Text(c.name),
+                                ),
+                              )
+                              .toList(),
                           onChanged: (val) {
                             if (val != null) setState(() => _catalogId = val);
                           },
                         );
                       },
-                      loading: () => const Center(child: CircularProgressIndicator()),
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
                       error: (_, __) => const Text('Erro ao carregar plantas'),
                     ),
                   ),
@@ -1042,14 +1204,24 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                     child: volunteersAsync.when(
                       data: (volunteers) {
                         // Allow null selection for volunteer
-                        final validVolunteerId = volunteers.any((v) => v.id == _volunteerId) ? _volunteerId : null;
+                        final validVolunteerId =
+                            volunteers.any((v) => v.id == _volunteerId)
+                            ? _volunteerId
+                            : null;
                         final List<DropdownMenuItem<String?>> items = [
-                          const DropdownMenuItem(value: null, child: Text('Sem responsável'))
+                          const DropdownMenuItem(
+                            value: null,
+                            child: Text('Sem responsável'),
+                          ),
                         ];
-                        items.addAll(volunteers.map((v) => DropdownMenuItem(
-                          value: v.id,
-                          child: Text(v.name),
-                        )));
+                        items.addAll(
+                          volunteers.map(
+                            (v) => DropdownMenuItem(
+                              value: v.id,
+                              child: Text(v.name),
+                            ),
+                          ),
+                        );
 
                         return DropdownButtonFormField<String?>(
                           isExpanded: true,
@@ -1064,8 +1236,10 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                           },
                         );
                       },
-                      loading: () => const Center(child: CircularProgressIndicator()),
-                      error: (_, __) => const Text('Erro ao carregar voluntários'),
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+                      error: (_, __) =>
+                          const Text('Erro ao carregar voluntários'),
                     ),
                   ),
                 ],
@@ -1138,15 +1312,24 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: FilledButton(
-                      onPressed: _submit,
+                      onPressed: _isLoading ? null : _submit,
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
-                      child: Text(
-                        widget.initialCycle != null
-                            ? 'Salvar alterações'
-                            : 'Iniciar ciclo',
-                      ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text(
+                              widget.initialCycle != null
+                                  ? 'Salvar alterações'
+                                  : 'Iniciar ciclo',
+                            ),
                     ),
                   ),
                 ],
@@ -1160,7 +1343,8 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
 }
 
 class _CreatePlotDialog extends ConsumerStatefulWidget {
-  const _CreatePlotDialog();
+  final Plot? initialPlot;
+  const _CreatePlotDialog({super.key, this.initialPlot});
 
   @override
   ConsumerState<_CreatePlotDialog> createState() => _CreatePlotDialogState();
@@ -1171,6 +1355,16 @@ class _CreatePlotDialogState extends ConsumerState<_CreatePlotDialog> {
   final _nameCtrl = TextEditingController();
   PlatformFile? _selectedImage;
   bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final p = widget.initialPlot;
+    if (p != null) {
+      _numberCtrl.text = p.number.toString();
+      _nameCtrl.text = p.name ?? '';
+    }
+  }
 
   @override
   void dispose() {
@@ -1212,10 +1406,9 @@ class _CreatePlotDialogState extends ConsumerState<_CreatePlotDialog> {
         final ext = _selectedImage!.extension ?? 'png';
         final fileName = '${const Uuid().v4()}.$ext';
         final supabase = Supabase.instance.client;
-        await supabase.storage.from('plot_images').uploadBinary(
-              fileName,
-              _selectedImage!.bytes!,
-            );
+        await supabase.storage
+            .from('plot_images')
+            .uploadBinary(fileName, _selectedImage!.bytes!);
         imageUrl = supabase.storage.from('plot_images').getPublicUrl(fileName);
       } catch (e) {
         if (mounted) {
@@ -1227,16 +1420,29 @@ class _CreatePlotDialogState extends ConsumerState<_CreatePlotDialog> {
     }
 
     final plot = Plot(
-      id: const Uuid().v4(),
+      id: widget.initialPlot?.id ?? const Uuid().v4(),
       gardenId: gardenId,
       number: number,
       name: _nameCtrl.text.trim().isNotEmpty ? _nameCtrl.text.trim() : null,
-      imageUrl: imageUrl,
-      status: 'healthy',
+      imageUrl: imageUrl ?? widget.initialPlot?.imageUrl,
+      status: widget.initialPlot?.status ?? 'healthy',
     );
 
-    await ref.read(plotsProvider.notifier).addPlot(plot);
-    if (mounted) Navigator.pop(context);
+    try {
+      if (widget.initialPlot == null) {
+        await ref.read(plotsProvider.notifier).addPlot(plot);
+      } else {
+        await ref.read(plotsProvider.notifier).updatePlot(plot);
+      }
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erro ao salvar canteiro: $e')),
+        );
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   @override
@@ -1270,7 +1476,9 @@ class _CreatePlotDialogState extends ConsumerState<_CreatePlotDialog> {
             OutlinedButton.icon(
               onPressed: _pickImage,
               icon: const Icon(Icons.image),
-              label: Text(_selectedImage == null ? 'Adicionar Imagem' : 'Alterar Imagem'),
+              label: Text(
+                _selectedImage == null ? 'Adicionar Imagem' : 'Alterar Imagem',
+              ),
             ),
             if (_selectedImage != null) ...[
               const SizedBox(height: 8),
@@ -1290,15 +1498,21 @@ class _CreatePlotDialogState extends ConsumerState<_CreatePlotDialog> {
         ),
         FilledButton(
           onPressed: _isLoading ? null : _submit,
-          child: _isLoading 
-              ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) 
+          child: _isLoading
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
               : const Text('Criar'),
         ),
       ],
     );
   }
 }
-
 
 class _PlotHistoryModal extends ConsumerWidget {
   final String plotId;
@@ -1327,9 +1541,7 @@ class _PlotHistoryModal extends ConsumerWidget {
           body: historyAsync.when(
             data: (cycles) {
               if (cycles.isEmpty) {
-                return const Center(
-                  child: Text('Nenhum ciclo encontrado.'),
-                );
+                return const Center(child: Text('Nenhum ciclo encontrado.'));
               }
               return ListView.builder(
                 controller: scrollController,
@@ -1353,9 +1565,8 @@ class _PlotHistoryModal extends ConsumerWidget {
               );
             },
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (err, stack) => Center(
-              child: Text('Erro ao carregar histórico: $err'),
-            ),
+            error: (err, stack) =>
+                Center(child: Text('Erro ao carregar histórico: $err')),
           ),
         );
       },
