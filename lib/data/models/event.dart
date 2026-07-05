@@ -24,6 +24,15 @@ sealed class SharedEvent with _$SharedEvent {
     @Default(EventStatus.scheduled) EventStatus status,
   }) = _SharedEvent;
 
+  const SharedEvent._();
+
   factory SharedEvent.fromJson(Map<String, dynamic> json) =>
       _$SharedEventFromJson(json);
+
+  Map<String, dynamic> toDatabaseJson() {
+    final json = toJson();
+    json.remove('confirmed');
+    json.remove('confirmed_volunteers'); // because build.yaml converts to snake_case
+    return json;
+  }
 }

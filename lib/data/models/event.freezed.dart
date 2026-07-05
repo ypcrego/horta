@@ -212,8 +212,8 @@ return $default(_that.id,_that.gardenId,_that.title,_that.startTime,_that.locati
 /// @nodoc
 @JsonSerializable()
 
-class _SharedEvent implements SharedEvent {
-  const _SharedEvent({required this.id, required this.gardenId, required this.title, required this.startTime, required this.location, required this.capacity, this.confirmed = 0, final  List<String> confirmedVolunteers = const [], required this.type, this.description, this.status = EventStatus.scheduled}): _confirmedVolunteers = confirmedVolunteers;
+class _SharedEvent extends SharedEvent {
+  const _SharedEvent({required this.id, required this.gardenId, required this.title, required this.startTime, required this.location, required this.capacity, this.confirmed = 0, final  List<String> confirmedVolunteers = const [], required this.type, this.description, this.status = EventStatus.scheduled}): _confirmedVolunteers = confirmedVolunteers,super._();
   factory _SharedEvent.fromJson(Map<String, dynamic> json) => _$SharedEventFromJson(json);
 
 @override final  String id;
