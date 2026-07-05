@@ -8,6 +8,9 @@ import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../data/providers/users_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
+import 'package:uuid/uuid.dart';
+import 'package:intl/intl.dart';
 
 class CoordinatorTasksScreen extends ConsumerStatefulWidget {
   const CoordinatorTasksScreen({super.key});
@@ -24,39 +27,16 @@ class _CoordinatorTasksScreenState
 
   @override
   Widget build(BuildContext context) {
-    final tasks = ref.watch(tasksProvider).value ?? [];
-    final users = ref.watch(usersProvider).value ?? [];
-
-    final filteredTasks = tasks.where((t) {
-      final matchesSearch = t.title.toLowerCase().contains(
-        _searchQuery.toLowerCase(),
-      );
-      final matchesVolunteer =
-          _selectedVolunteerId == null || t.volunteerId == _selectedVolunteerId;
-      return matchesSearch && matchesVolunteer;
-    }).toList();
-
-    final todoTasks = filteredTasks
-        .where((t) => t.status == TaskStatus.todo)
-        .toList();
-    final inProgressTasks = filteredTasks
-        .where((t) => t.status == TaskStatus.inProgress)
-        .toList();
-    final doneTasks = filteredTasks
-        .where((t) => t.status == TaskStatus.done)
-        .toList();
+    final tasksAsync = ref.watch(tasksProvider);
+    final usersAsync = ref.watch(usersProvider);
+    final theme = Theme.of(context);
+    final users = usersAsync.value ?? [];
 
     return DefaultTabController(
       length: 3,
       child: Scaffold(
         appBar: CustomAppBar(
           title: const Text('Gestão de Tarefas'),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.add),
-              onPressed: () => _showTaskForm(context, null),
-            ),
-          ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(110),
             child: Column(
@@ -81,14 +61,16 @@ class _CoordinatorTasksScreenState
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          onChanged: (val) =>
-                              setState(() => _searchQuery = val),
+                          onChanged: (val) {
+                            setState(() => _searchQuery = val);
+                          },
                         ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         flex: 1,
                         child: DropdownButtonFormField<String?>(
+                          isExpanded: true,
                           decoration: InputDecoration(
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -98,8 +80,8 @@ class _CoordinatorTasksScreenState
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          isExpanded: true,
-                          initialValue: _selectedVolunteerId,
+                          hint: const Text('Voluntário'),
+                          value: _selectedVolunteerId,
                           items: [
                             const DropdownMenuItem<String?>(
                               value: null,
@@ -134,12 +116,48 @@ class _CoordinatorTasksScreenState
             ),
           ),
         ),
-        body: TabBarView(
-          children: [
-            _TaskListTab(tasks: todoTasks),
-            _TaskListTab(tasks: inProgressTasks),
-            _TaskListTab(tasks: doneTasks),
-          ],
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () => _showTaskForm(context, null),
+          icon: const Icon(Icons.add),
+          label: const Text('Nova Tarefa'),
+        ),
+        body: tasksAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (err, stack) => Center(
+            child: EmptyState(
+              icon: Icons.error_outline,
+              title: 'Erro ao carregar tarefas',
+              description: err.toString(),
+            ),
+          ),
+          data: (tasks) {
+            final filteredTasks = tasks.where((t) {
+              final matchesSearch = t.title.toLowerCase().contains(
+                _searchQuery.toLowerCase(),
+              );
+              final matchesVolunteer =
+                  _selectedVolunteerId == null || t.volunteerId == _selectedVolunteerId;
+              return matchesSearch && matchesVolunteer;
+            }).toList();
+
+            final todoTasks = filteredTasks
+                .where((t) => t.status == TaskStatus.todo)
+                .toList();
+            final inProgressTasks = filteredTasks
+                .where((t) => t.status == TaskStatus.inProgress)
+                .toList();
+            final doneTasks = filteredTasks
+                .where((t) => t.status == TaskStatus.done)
+                .toList();
+
+            return TabBarView(
+              children: [
+                _TaskListTab(tasks: todoTasks),
+                _TaskListTab(tasks: inProgressTasks),
+                _TaskListTab(tasks: doneTasks),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -515,6 +533,7 @@ class _TaskForm extends ConsumerStatefulWidget {
 
 class _TaskFormState extends ConsumerState<_TaskForm> {
   final _formKey = GlobalKey<FormState>();
+  bool _isLoading = false;
 
   late String _title;
   String? _volunteerId;
@@ -536,29 +555,68 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
     _description = widget.task?.description ?? '';
   }
 
-  void _save() {
+  Future<void> _save() async {
+    print('1. _save() called');
     if (_formKey.currentState!.validate()) {
+      print('2. Form is valid');
       _formKey.currentState!.save();
-
-      final newTask = SharedTask(
-        id: widget.task?.id ?? DateTime.now().toIso8601String(),
-        gardenId: widget.task?.gardenId ?? 'g1',
-        title: _title,
-        volunteerId: _volunteerId,
-        plotId: _plot,
-        dueDate: _dueDate,
-        status: _status,
-        priority: _priority,
-        description: _description,
-      );
-
-      if (widget.task == null) {
-        ref.read(tasksProvider.notifier).add(newTask);
-      } else {
-        ref.read(tasksProvider.notifier).updateTask(newTask);
+      print('3. Form saved. Title: $_title, Volunteer: $_volunteerId, Plot: $_plot, Due: $_dueDate');
+      
+      final gardenId = ref.read(activeGardenProvider);
+      print('4. Active Garden ID: $gardenId');
+      if (gardenId == null) {
+        print('ERROR: gardenId is null. Aborting save.');
+        return;
       }
+      
+      setState(() => _isLoading = true);
+      print('5. Set isLoading to true');
 
-      Navigator.pop(context);
+      try {
+        final newTask = SharedTask(
+          id: widget.task?.id ?? const Uuid().v4(),
+          gardenId: widget.task?.gardenId ?? gardenId,
+          title: _title,
+          volunteerId: _volunteerId,
+          plotId: _plot.isEmpty ? null : _plot,
+          dueDate: _dueDate.isEmpty ? null : _dueDate,
+          status: _status,
+          priority: _priority,
+          description: _description.isEmpty ? null : _description,
+        );
+        print('6. Created SharedTask object: ${newTask.toJson()}');
+
+        if (widget.task == null) {
+          print('7. Calling tasksProvider.add()...');
+          await ref.read(tasksProvider.notifier).add(newTask);
+          print('8. tasksProvider.add() finished successfully.');
+        } else {
+          print('7. Calling tasksProvider.updateTask()...');
+          await ref.read(tasksProvider.notifier).updateTask(newTask);
+          print('8. tasksProvider.updateTask() finished successfully.');
+        }
+
+        if (mounted) {
+          Navigator.pop(context);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                widget.task == null ? 'Tarefa criada com sucesso!' : 'Tarefa atualizada!'
+              )
+            )
+          );
+        }
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Erro ao salvar tarefa: $e'))
+          );
+        }
+      } finally {
+        if (mounted) {
+          setState(() => _isLoading = false);
+        }
+      }
     }
   }
 
@@ -672,13 +730,37 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: TextFormField(
-                      initialValue: _dueDate,
+                      readOnly: true,
+                      key: ValueKey(_dueDate),
+                      initialValue: _dueDate.isNotEmpty 
+                          ? DateFormat('dd/MM/yyyy').format(DateTime.parse(_dueDate))
+                          : '',
                       decoration: const InputDecoration(
                         labelText: 'Data Limite',
                         border: OutlineInputBorder(),
-                        hintText: 'Ex: 10/10/2023',
+                        hintText: 'Selecione uma data',
+                        suffixIcon: Icon(Icons.calendar_today, size: 20),
                       ),
-                      onSaved: (val) => _dueDate = val?.trim() ?? '',
+                      onTap: () async {
+                        final initial = _dueDate.isNotEmpty 
+                            ? (DateTime.tryParse(_dueDate) ?? DateTime.now()) 
+                            : DateTime.now();
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: initial,
+                          firstDate: DateTime.now().subtract(const Duration(days: 365)),
+                          lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+                        );
+                        if (picked != null) {
+                          setState(() {
+                            // Supabase requires YYYY-MM-DD for TIMESTAMPTZ/DATE
+                            _dueDate = DateFormat('yyyy-MM-dd').format(picked);
+                          });
+                        }
+                      },
+                      onSaved: (val) {
+                         // State is already updated in onTap, no need to save from value
+                      },
                     ),
                   ),
                 ],
@@ -730,10 +812,16 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: FilledButton(
-                      onPressed: _save,
-                      child: Text(
-                        widget.task == null ? 'Criar Tarefa' : 'Salvar',
-                      ),
+                      onPressed: _isLoading ? null : _save,
+                      child: _isLoading 
+                        ? const SizedBox(
+                            width: 20, 
+                            height: 20, 
+                            child: CircularProgressIndicator(strokeWidth: 2)
+                          )
+                        : Text(
+                            widget.task == null ? 'Criar Tarefa' : 'Salvar',
+                          ),
                     ),
                   ),
                 ],
