@@ -210,33 +210,6 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 16),
-                      InkWell(
-                        onTap: () {},
-                        borderRadius: BorderRadius.circular(4),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 4.0,
-                            vertical: 2.0,
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.chat_bubble_outline,
-                                size: 18,
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                '${message.replies}',
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ],
@@ -278,22 +251,6 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(24),
                     borderSide: BorderSide(color: colorScheme.primary),
-                  ),
-                  suffixIcon: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.image, size: 20),
-                        color: colorScheme.onSurfaceVariant,
-                        onPressed: () {},
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.attach_file, size: 20),
-                        color: colorScheme.onSurfaceVariant,
-                        onPressed: () {},
-                      ),
-                      const SizedBox(width: 4),
-                    ],
                   ),
                 ),
                 onSubmitted: (_) => _sendMessage(),

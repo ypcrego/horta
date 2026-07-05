@@ -21,14 +21,6 @@ class CoordinatorOverviewScreen extends StatelessWidget {
       appBar: CustomAppBar(
         hideBackButton: true,
         title: const Text('Painel Gerencial'),
-        centerTitle: false,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.file_download),
-            onPressed: () {},
-            tooltip: 'Exportar',
-          ),
-        ],
       ),
       body: const SingleChildScrollView(
         padding: EdgeInsets.all(16.0),
@@ -443,9 +435,12 @@ class _ActiveOccurrencesList extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                o.plots?.number != null 
-                                  ? 'Canteiro ${o.plots!.number}' 
-                                  : (o.plotId != null && o.plotId!.length == 36 ? 'Local não definido' : 'Canteiro ${o.plotId ?? ''}'),
+                                o.plots?.number != null
+                                    ? 'Canteiro ${o.plots!.number}'
+                                    : (o.plotId != null &&
+                                              o.plotId!.length == 36
+                                          ? 'Local não definido'
+                                          : 'Canteiro ${o.plotId ?? ''}'),
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),

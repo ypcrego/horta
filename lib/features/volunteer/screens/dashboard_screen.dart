@@ -54,7 +54,8 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
-    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final currentVolunteer =
+        (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final theme = Theme.of(context);
 
@@ -323,9 +324,10 @@ class _ActiveAlerts extends ConsumerWidget {
                     Text(
                       occurrence.plots?.number != null
                           ? '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plots!.number}'
-                          : (occurrence.plotId != null && occurrence.plotId!.length == 36
-                              ? '${_getOccurrenceLabel(occurrence.type)} — Local não definido'
-                              : '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plotId ?? ''}'),
+                          : (occurrence.plotId != null &&
+                                    occurrence.plotId!.length == 36
+                                ? '${_getOccurrenceLabel(occurrence.type)} — Local não definido'
+                                : '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plotId ?? ''}'),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: textColor,
                         fontWeight: FontWeight.w600,
@@ -386,7 +388,9 @@ class _MyTasks extends ConsumerWidget {
 
     final myPendingTasks = tasks
         .where(
-          (t) => t.volunteerId == currentVolunteerId && t.status != TaskStatus.done,
+          (t) =>
+              t.volunteerId == currentVolunteerId &&
+              t.status != TaskStatus.done,
         )
         .toList();
 
@@ -488,9 +492,10 @@ class _MyTasks extends ConsumerWidget {
                               Text(
                                 t.plots?.number != null
                                     ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate}'
-                                    : (t.plotId != null && t.plotId!.length == 36
-                                        ? 'Local não definido · vence ${t.dueDate}'
-                                        : 'Canteiro ${t.plotId ?? ''} · vence ${t.dueDate}'),
+                                    : (t.plotId != null &&
+                                              t.plotId!.length == 36
+                                          ? 'Local não definido · vence ${t.dueDate}'
+                                          : 'Canteiro ${t.plotId ?? ''} · vence ${t.dueDate}'),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
@@ -571,14 +576,18 @@ class _UpcomingEvents extends ConsumerWidget {
     final events = ref.watch(eventsProvider).value ?? [];
 
     final today = DateTime(2026, 6, 10);
-    final upcomingEvents = events.where((e) {
-      try {
-        final d = DateTime.parse(e.startTime.split('T')[0]);
-        return d.isAfter(today) || d.isAtSameMomentAs(today);
-      } catch (_) {
-        return false;
-      }
-    }).toList()..sort((a, b) => a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]));
+    final upcomingEvents =
+        events.where((e) {
+          try {
+            final d = DateTime.parse(e.startTime.split('T')[0]);
+            return d.isAfter(today) || d.isAtSameMomentAs(today);
+          } catch (_) {
+            return false;
+          }
+        }).toList()..sort(
+          (a, b) =>
+              a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]),
+        );
     final nextEvents = upcomingEvents.take(3).toList();
 
     final theme = Theme.of(context);
@@ -631,9 +640,9 @@ class _UpcomingEvents extends ConsumerWidget {
           )
         else
           ...nextEvents.map((e) {
-            final isConfirmed = currentVolunteerId != null && e.confirmedVolunteers.contains(
-              currentVolunteerId,
-            );
+            final isConfirmed =
+                currentVolunteerId != null &&
+                e.confirmedVolunteers.contains(currentVolunteerId);
             return Padding(
               padding: const EdgeInsets.only(bottom: 8.0),
               child: AppCard(
