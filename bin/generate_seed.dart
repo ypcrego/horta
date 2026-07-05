@@ -455,57 +455,150 @@ void main() {
         item['garden_id'] = '11111111-1111-1111-1111-111111111111';
       }
 
-      // Remove IDs to let PostgreSQL generate UUIDs
-      item.remove('id');
+      final userMap = {
+        'Ana Lima': '33333333-3333-3333-3333-333333333331',
+        'Carlos Santos': '33333333-3333-3333-3333-333333333332',
+        'Maria Souza': '33333333-3333-3333-3333-333333333333',
+        'Pedro Costa': '33333333-3333-3333-3333-333333333334',
+        'João Ferreira': '33333333-3333-3333-3333-333333333335',
+        'João Silva': '33333333-3333-3333-3333-333333333336',
+        'Lúcia Ramos': '33333333-3333-3333-3333-333333333337',
+        'Roberto Alves': '33333333-3333-3333-3333-333333333338',
+      };
 
-      // Remove columns that do not match the Supabase schema
+      final plotMap = {
+        'Canteiro 1': '44444444-4444-4444-4444-444444444441',
+        'Canteiro 2': '44444444-4444-4444-4444-444444444442',
+        'Canteiro 3': '44444444-4444-4444-4444-444444444443',
+        'Canteiro 4': '44444444-4444-4444-4444-444444444444',
+        'Canteiro 5': '44444444-4444-4444-4444-444444444445',
+        'Canteiro 6': '44444444-4444-4444-4444-444444444446',
+        'Canteiro 7': '44444444-4444-4444-4444-444444444447',
+        'Canteiro 8': '44444444-4444-4444-4444-444444444448',
+        '1': '44444444-4444-4444-4444-444444444441',
+        '2': '44444444-4444-4444-4444-444444444442',
+        '3': '44444444-4444-4444-4444-444444444443',
+        '4': '44444444-4444-4444-4444-444444444444',
+        '5': '44444444-4444-4444-4444-444444444445',
+        '6': '44444444-4444-4444-4444-444444444446',
+        '7': '44444444-4444-4444-4444-444444444447',
+        '8': '44444444-4444-4444-4444-444444444448',
+      };
+
+      final catalogMap = {
+        'Alface crespa': '55555555-5555-5555-5555-555555555551',
+        'Tomate cereja': '55555555-5555-5555-5555-555555555552',
+        'Cenoura Nantes': '55555555-5555-5555-5555-555555555553',
+        'Coentro': '55555555-5555-5555-5555-555555555554',
+        'Brócolis': '55555555-5555-5555-5555-555555555555',
+        'Rúcula': '55555555-5555-5555-5555-555555555556',
+        'Couve manteiga': '55555555-5555-5555-5555-555555555557',
+        'Composto': '55555555-5555-5555-5555-555555555558',
+        'c1': '55555555-5555-5555-5555-555555555551',
+        'c2': '55555555-5555-5555-5555-555555555552',
+        'c3': '55555555-5555-5555-5555-555555555553',
+        'c4': '55555555-5555-5555-5555-555555555554',
+        'c5': '55555555-5555-5555-5555-555555555555',
+        'c6': '55555555-5555-5555-5555-555555555556',
+        'c7': '55555555-5555-5555-5555-555555555557',
+        'c_compost': '55555555-5555-5555-5555-555555555558',
+      };
+
+      final toolMap = {
+        '1': '66666666-6666-6666-6666-666666666661',
+        '2': '66666666-6666-6666-6666-666666666662',
+        '3': '66666666-6666-6666-6666-666666666663',
+        '4': '66666666-6666-6666-6666-666666666664',
+        '5': '66666666-6666-6666-6666-666666666665',
+        '6': '66666666-6666-6666-6666-666666666666',
+        '7': '66666666-6666-6666-6666-666666666667',
+        '8': '66666666-6666-6666-6666-666666666668',
+      };
+
+      void remapKey(String oldKey, String newKey, [Map<String, String>? dict]) {
+        if (item.containsKey(oldKey)) {
+          final val = item.remove(oldKey);
+          if (val != null && val != '—' && val.toString().trim() != '') {
+            if (dict != null) {
+              if (dict.containsKey(val)) {
+                item[newKey] = dict[val];
+              }
+            } else {
+              item[newKey] = val;
+            }
+          }
+        }
+      }
+
+      // Remove IDs to let PostgreSQL generate UUIDs
+      if (table != 'botanical_catalog' && table != 'plots' && table != 'tools') {
+        item.remove('id');
+      } else if (table == 'tools') {
+        remapKey('id', 'id', toolMap);
+      }
+
+      // Remove columns that do not match the Supabase schema or remap to UUIDs
       if (table == 'diary_entries') {
-        item.remove('plot_number');
-        item.remove('author');
+        remapKey('plot_number', 'plot_id', plotMap);
+        remapKey('plot_id', 'plot_id', plotMap);
+        remapKey('author', 'author_id', userMap);
+        remapKey('author_id', 'author_id', userMap);
       } else if (table == 'occurrences') {
-        item.remove('plot');
-        item.remove('author');
+        remapKey('plot', 'plot_id', plotMap);
+        remapKey('plot_id', 'plot_id', plotMap);
+        remapKey('author', 'author_id', userMap);
+        remapKey('author_id', 'author_id', userMap);
       } else if (table == 'events') {
         item.remove('confirmed_volunteers');
         item.remove('confirmed');
-        item.remove('date');
-        item.remove('time');
+        remapKey('date', 'date');
+        remapKey('time', 'time');
         // Schema has start_time
         item['start_time'] = '2026-06-14T09:00:00Z'; 
       } else if (table == 'tasks') {
-        item.remove('volunteer');
-        item.remove('plot');
-        item.remove('due_date');
+        remapKey('volunteer', 'volunteer_id', userMap);
+        remapKey('volunteer_id', 'volunteer_id', userMap);
+        remapKey('plot', 'plot_id', plotMap);
+        remapKey('plot_id', 'plot_id', plotMap);
+        remapKey('due_date', 'due_date');
       } else if (table == 'inventory_requests') {
-        item.remove('tool_id'); // mock uses '1', '2', etc.
+        remapKey('tool_id', 'tool_id', toolMap);
         item.remove('tool_name');
-        item.remove('volunteer');
-        item.remove('return_date');
-        item.remove('requested_at');
+        remapKey('volunteer', 'volunteer_id', userMap);
+        remapKey('volunteer_id', 'volunteer_id', userMap);
+        remapKey('return_date', 'return_date');
+        remapKey('requested_at', 'requested_at');
       } else if (table == 'tools') {
-        item.remove('used_by');
-        item.remove('last_used');
+        remapKey('used_by', 'used_by_id', userMap);
+        remapKey('used_by_id', 'used_by_id', userMap);
+        remapKey('last_used', 'last_used');
       } else if (table == 'plot_cycles') {
-        item.remove('plot');
-        item.remove('plant');
-        item.remove('volunteer');
-        item.remove('planted_date');
-        item.remove('estimated_harvest');
+        remapKey('plot', 'plot_id', plotMap);
+        remapKey('plot_id', 'plot_id', plotMap);
+        remapKey('plant', 'catalog_id', catalogMap);
+        remapKey('catalog_id', 'catalog_id', catalogMap);
+        remapKey('volunteer', 'volunteer_id', userMap);
+        remapKey('volunteer_id', 'volunteer_id', userMap);
+        remapKey('planted_date', 'planted_date');
+        remapKey('estimated_harvest', 'estimated_harvest');
       } else if (table == 'recurring_activities') {
-        item.remove('volunteer');
-        item.remove('next_occurrence');
-        item.remove('last_done');
+        remapKey('volunteer', 'volunteer_id', userMap);
+        remapKey('volunteer_id', 'volunteer_id', userMap);
+        remapKey('next_occurrence', 'next_occurrence');
+        remapKey('last_done', 'last_done');
       } else if (table == 'forum_messages') {
-        item.remove('author');
-        item.remove('timestamp');
+        remapKey('author', 'author_id', userMap);
+        remapKey('author_id', 'author_id', userMap);
+        remapKey('timestamp', 'created_at');
         item.remove('likes');
         item.remove('replies');
         item.remove('is_liked');
       } else if (table == 'notifications') {
-        item.remove('time');
+        remapKey('time', 'created_at');
       } else if (table == 'seed_inventory') {
         item.remove('name');
         item.remove('season');
+        remapKey('catalog_id', 'catalog_id', catalogMap);
       } else if (table == 'users') {
         item.remove('garden_id');
         item.remove('join_date');
@@ -572,6 +665,31 @@ void main() {
 
   buffer.writeln("INSERT INTO public.gardens (id, name, is_public) VALUES ('11111111-1111-1111-1111-111111111111', 'Horta Comunitária Principal', true) ON CONFLICT DO NOTHING;");
   buffer.writeln();
+
+  final botanicalCatalogRows = [
+    {'id': '55555555-5555-5555-5555-555555555551', 'name': 'Alface crespa', 'season': 'Inverno'},
+    {'id': '55555555-5555-5555-5555-555555555552', 'name': 'Tomate cereja', 'season': 'Verão'},
+    {'id': '55555555-5555-5555-5555-555555555553', 'name': 'Cenoura Nantes', 'season': 'Outono'},
+    {'id': '55555555-5555-5555-5555-555555555554', 'name': 'Coentro', 'season': 'Ano todo'},
+    {'id': '55555555-5555-5555-5555-555555555555', 'name': 'Brócolis', 'season': 'Inverno'},
+    {'id': '55555555-5555-5555-5555-555555555556', 'name': 'Rúcula', 'season': 'Inverno'},
+    {'id': '55555555-5555-5555-5555-555555555557', 'name': 'Couve manteiga', 'season': 'Ano todo'},
+    {'id': '55555555-5555-5555-5555-555555555558', 'name': 'Composto', 'season': 'N/A'},
+  ];
+
+  final plotRows = [
+    {'id': '44444444-4444-4444-4444-444444444441', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 1, 'status': 'healthy'},
+    {'id': '44444444-4444-4444-4444-444444444442', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 2, 'status': 'healthy'},
+    {'id': '44444444-4444-4444-4444-444444444443', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 3, 'status': 'healthy'},
+    {'id': '44444444-4444-4444-4444-444444444444', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 4, 'status': 'healthy'},
+    {'id': '44444444-4444-4444-4444-444444444445', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 5, 'status': 'healthy'},
+    {'id': '44444444-4444-4444-4444-444444444446', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 6, 'status': 'healthy'},
+    {'id': '44444444-4444-4444-4444-444444444447', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 7, 'status': 'healthy'},
+    {'id': '44444444-4444-4444-4444-444444444448', 'garden_id': '11111111-1111-1111-1111-111111111111', 'number': 8, 'status': 'healthy'},
+  ];
+
+  buffer.write(generateInsert('botanical_catalog', botanicalCatalogRows));
+  buffer.write(generateInsert('plots', plotRows));
 
   buffer.write(generateInsert('diary_entries', SeedData.initialDiaryEntries.map((e) => e.toJson()).toList()));
   buffer.write(generateInsert('occurrences', SeedData.initialOccurrences.map((e) => e.toJson()).toList()));
