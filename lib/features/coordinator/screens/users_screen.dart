@@ -6,6 +6,7 @@ import '../../../data/providers/users_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/summary_card.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 class CoordinatorUsersScreen extends ConsumerStatefulWidget {
   const CoordinatorUsersScreen({super.key});
@@ -62,15 +63,22 @@ class _CoordinatorUsersScreenState
               children: [
                 const Icon(Icons.error_outline, size: 48, color: Colors.red),
                 const SizedBox(height: 16),
-                Text('Erro ao carregar usuários:\n$error', textAlign: TextAlign.center),
+                Text(
+                  'Erro ao carregar usuários:\n$error',
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),
         ),
         data: (users) {
           final filteredUsers = users.where((u) {
-            if (_filterRole != null && u.role != _filterRole) return false;
-            if (_filterStatus != null && u.status != _filterStatus) return false;
+            if (_filterRole != null && u.role != _filterRole) {
+              return false;
+            }
+            if (_filterStatus != null && u.status != _filterStatus) {
+              return false;
+            }
             if (_searchQuery.isNotEmpty) {
               final query = _searchQuery.toLowerCase();
               if (!u.name.toLowerCase().contains(query) &&
@@ -90,344 +98,357 @@ class _CoordinatorUsersScreenState
               .length;
 
           return CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.all(16.0),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                // Summary Cards
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final isMobile = constraints.maxWidth < 600;
-                    return GridView.count(
-                      crossAxisCount: 3,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                      childAspectRatio: isMobile ? 0.85 : 1.5,
-                      children: [
-                        SummaryCard(
-                          title: 'Todos',
-                          value: allCount.toString(),
-                          subtitle: 'Total de usuários',
-                          isSelected: _filterRole == null,
-                          onTap: () => setState(() => _filterRole = null),
-                        ),
-                        SummaryCard(
-                          title: 'Coordenadores',
-                          value: coordinatorCount.toString(),
-                          subtitle: 'Coordenadores',
-                          isSelected: _filterRole == UserRecordRole.coordinator,
-                          onTap: () => setState(
-                            () => _filterRole = UserRecordRole.coordinator,
-                          ),
-                        ),
-                        SummaryCard(
-                          title: 'Voluntários',
-                          value: volunteerCount.toString(),
-                          subtitle: 'Voluntários',
-                          isSelected: _filterRole == UserRecordRole.volunteer,
-                          onTap: () => setState(
-                            () => _filterRole = UserRecordRole.volunteer,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: 16),
-
-                // Toolbar
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        SizedBox(
-                          width: 200,
-                          child: TextField(
-                            decoration: InputDecoration(
-                              hintText: 'Buscar por nome ou e-mail...',
-                              prefixIcon: const Icon(Icons.search, size: 18),
-                              isDense: true,
-                              contentPadding: const EdgeInsets.symmetric(
-                                vertical: 12,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                            ),
-                            onChanged: (val) =>
-                                setState(() => _searchQuery = val),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 160,
-                          child: DropdownButtonFormField<UserRecordStatus?>(
-                            isExpanded: true,
-                            initialValue: _filterStatus,
-                            decoration: InputDecoration(
-                              isDense: true,
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 12,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                            ),
-                            items: const [
-                              DropdownMenuItem(
-                                value: null,
-                                child: Text('Todos os status'),
-                              ),
-                              DropdownMenuItem(
-                                value: UserRecordStatus.active,
-                                child: Text('Ativo'),
-                              ),
-                              DropdownMenuItem(
-                                value: UserRecordStatus.pending,
-                                child: Text('Pendente'),
-                              ),
-                              DropdownMenuItem(
-                                value: UserRecordStatus.inactive,
-                                child: Text('Inativo'),
-                              ),
-                            ],
-                            onChanged: (val) =>
-                                setState(() => _filterStatus = val),
-                          ),
-                        ),
-                      ],
-                    ),
-                    ElevatedButton.icon(
-                      onPressed: () => setState(() => _showForm = true),
-                      icon: const Icon(Icons.add, size: 16),
-                      label: const Text('Novo Usuário'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: colorScheme.primary,
-                        foregroundColor: colorScheme.onPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-
-                // Create user form
-                if (_showForm) ...[
-                  _CreateUserForm(
-                    onClose: () => setState(() => _showForm = false),
-                    onSubmit: (UserRecord newUser) {
-                      ref.read(usersProvider.notifier).addUser(newUser);
-                      setState(() => _showForm = false);
-                      _showSuccessMessage('Usuário criado com sucesso!');
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                ],
-
-                // User list
-                Container(
-                  decoration: BoxDecoration(
-                    color: colorScheme.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: colorScheme.outlineVariant),
-                  ),
-                  child: Column(
-                    children: [
-                      // Header (hidden on very small screens, visible on tablet/desktop)
-                      if (MediaQuery.of(context).size.width > 768)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 12,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colorScheme.surfaceContainerHighest
-                                .withValues(alpha: 0.5),
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(12),
-                            ),
-                            border: Border(
-                              bottom: BorderSide(
-                                color: colorScheme.outlineVariant,
-                              ),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                flex: 2,
-                                child: Text(
-                                  'Usuário',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: Text(
-                                  'Contato',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  'Papel',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  'Status',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 40),
-                            ],
-                          ),
-                        ),
-
-                      if (filteredUsers.isEmpty)
-                        Padding(
-                          padding: const EdgeInsets.all(48.0),
-                          child: Text(
-                            'Nenhum usuário encontrado.',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        )
-                      else
-                        ListView.separated(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.all(16.0),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    // Summary Cards
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final isMobile = constraints.maxWidth < 600;
+                        return GridView.count(
+                          crossAxisCount: 3,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: filteredUsers.length,
-                          separatorBuilder: (context, index) => Divider(
-                            height: 1,
-                            color: colorScheme.outlineVariant,
-                          ),
-                          itemBuilder: (context, index) {
-                            final user = filteredUsers[index];
-                            return _UserRow(
-                              user: user,
-                              editingRoleUserId: _editingRoleUserId,
-                              setEditingRoleUserId: (id) =>
-                                  setState(() => _editingRoleUserId = id),
-                              openMenuUserId: _openMenuUserId,
-                              setOpenMenuUserId: (id) => setState(() {
-                                _openMenuUserId = id;
-                                if (id == null) _confirmDeleteUserId = null;
-                              }),
-                              confirmDeleteUserId: _confirmDeleteUserId,
-                              setConfirmDeleteUserId: (id) =>
-                                  setState(() => _confirmDeleteUserId = id),
-                              onChangeRole: (id, role) {
-                                ref
-                                    .read(usersProvider.notifier)
-                                    .updateUserRole(id, role);
-                                setState(() => _editingRoleUserId = null);
-                                _showSuccessMessage('Papel atualizado!');
-                              },
-                              onToggleStatus: (id) {
-                                ref
-                                    .read(usersProvider.notifier)
-                                    .toggleUserStatus(id);
-                                setState(() => _openMenuUserId = null);
-                              },
-                              onDelete: (id) {
-                                ref.read(usersProvider.notifier).deleteUser(id);
-                                setState(() {
-                                  _openMenuUserId = null;
-                                  _confirmDeleteUserId = null;
-                                });
-                                _showSuccessMessage('Usuário removido.');
-                              },
-                            );
-                          },
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: isMobile ? 0.85 : 1.5,
+                          children: [
+                            SummaryCard(
+                              title: 'Todos',
+                              value: allCount.toString(),
+                              subtitle: 'Total de usuários',
+                              isSelected: _filterRole == null,
+                              onTap: () => setState(() => _filterRole = null),
+                            ),
+                            SummaryCard(
+                              title: 'Coordenadores',
+                              value: coordinatorCount.toString(),
+                              subtitle: 'Coordenadores',
+                              isSelected:
+                                  _filterRole == UserRecordRole.coordinator,
+                              onTap: () => setState(
+                                () => _filterRole = UserRecordRole.coordinator,
+                              ),
+                            ),
+                            SummaryCard(
+                              title: 'Voluntários',
+                              value: volunteerCount.toString(),
+                              subtitle: 'Voluntários',
+                              isSelected:
+                                  _filterRole == UserRecordRole.volunteer,
+                              onTap: () => setState(
+                                () => _filterRole = UserRecordRole.volunteer,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
-                // Role Legend
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: colorScheme.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: colorScheme.outlineVariant),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Permissões por papel',
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
+                    // Toolbar
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            SizedBox(
+                              width: 200,
+                              child: TextField(
+                                decoration: InputDecoration(
+                                  hintText: 'Buscar por nome ou e-mail...',
+                                  prefixIcon: const Icon(
+                                    Icons.search,
+                                    size: 18,
+                                  ),
+                                  isDense: true,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                                onChanged: (val) =>
+                                    setState(() => _searchQuery = val),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 160,
+                              child: DropdownButtonFormField<UserRecordStatus?>(
+                                isExpanded: true,
+                                initialValue: _filterStatus,
+                                decoration: InputDecoration(
+                                  isDense: true,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 12,
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                                items: const [
+                                  DropdownMenuItem(
+                                    value: null,
+                                    child: Text('Todos os status'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: UserRecordStatus.active,
+                                    child: Text('Ativo'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: UserRecordStatus.pending,
+                                    child: Text('Pendente'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: UserRecordStatus.inactive,
+                                    child: Text('Inativo'),
+                                  ),
+                                ],
+                                onChanged: (val) =>
+                                    setState(() => _filterStatus = val),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final isMobile = constraints.maxWidth < 600;
-                          if (isMobile) {
-                            return const Column(
-                              children: [
-                                _RoleLegendItem(
-                                  role: UserRecordRole.coordinator,
-                                ),
-                                SizedBox(height: 12),
-                                _RoleLegendItem(role: UserRecordRole.volunteer),
-                              ],
-                            );
-                          }
-                          return const Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _RoleLegendItem(
-                                  role: UserRecordRole.coordinator,
-                                ),
-                              ),
-                              SizedBox(width: 12),
-                              Expanded(
-                                child: _RoleLegendItem(
-                                  role: UserRecordRole.volunteer,
-                                ),
-                              ),
-                            ],
-                          );
+                        ElevatedButton.icon(
+                          onPressed: () => setState(() => _showForm = true),
+                          icon: const Icon(Icons.add, size: 16),
+                          label: const Text('Novo Usuário'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: colorScheme.primary,
+                            foregroundColor: colorScheme.onPrimary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Create user form
+                    if (_showForm) ...[
+                      _CreateUserForm(
+                        onClose: () => setState(() => _showForm = false),
+                        onSubmit: (UserRecord newUser) {
+                          ref.read(usersProvider.notifier).addUser(newUser);
+                          setState(() => _showForm = false);
+                          _showSuccessMessage('Usuário criado com sucesso!');
                         },
                       ),
+                      const SizedBox(height: 16),
                     ],
-                  ),
+
+                    // User list
+                    Container(
+                      decoration: BoxDecoration(
+                        color: colorScheme.surface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: colorScheme.outlineVariant),
+                      ),
+                      child: Column(
+                        children: [
+                          // Header (hidden on very small screens, visible on tablet/desktop)
+                          if (MediaQuery.of(context).size.width > 768)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colorScheme.surfaceContainerHighest
+                                    .withValues(alpha: 0.5),
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(12),
+                                ),
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: colorScheme.outlineVariant,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    flex: 2,
+                                    child: Text(
+                                      'Usuário',
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            color: colorScheme.onSurfaceVariant,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 2,
+                                    child: Text(
+                                      'Contato',
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            color: colorScheme.onSurfaceVariant,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      'Papel',
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            color: colorScheme.onSurfaceVariant,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      'Status',
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            color: colorScheme.onSurfaceVariant,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 40),
+                                ],
+                              ),
+                            ),
+
+                          if (filteredUsers.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.all(48.0),
+                              child: Text(
+                                'Nenhum usuário encontrado.',
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            )
+                          else
+                            ListView.separated(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: filteredUsers.length,
+                              separatorBuilder: (context, index) => Divider(
+                                height: 1,
+                                color: colorScheme.outlineVariant,
+                              ),
+                              itemBuilder: (context, index) {
+                                final user = filteredUsers[index];
+                                return _UserRow(
+                                  user: user,
+                                  editingRoleUserId: _editingRoleUserId,
+                                  setEditingRoleUserId: (id) =>
+                                      setState(() => _editingRoleUserId = id),
+                                  openMenuUserId: _openMenuUserId,
+                                  setOpenMenuUserId: (id) => setState(() {
+                                    _openMenuUserId = id;
+                                    if (id == null) _confirmDeleteUserId = null;
+                                  }),
+                                  confirmDeleteUserId: _confirmDeleteUserId,
+                                  setConfirmDeleteUserId: (id) =>
+                                      setState(() => _confirmDeleteUserId = id),
+                                  onChangeRole: (id, role) {
+                                    ref
+                                        .read(usersProvider.notifier)
+                                        .updateUserRole(id, role);
+                                    setState(() => _editingRoleUserId = null);
+                                    _showSuccessMessage('Papel atualizado!');
+                                  },
+                                  onToggleStatus: (id) {
+                                    ref
+                                        .read(usersProvider.notifier)
+                                        .toggleUserStatus(id);
+                                    setState(() => _openMenuUserId = null);
+                                  },
+                                  onDelete: (id) {
+                                    ref
+                                        .read(usersProvider.notifier)
+                                        .deleteUser(id);
+                                    setState(() {
+                                      _openMenuUserId = null;
+                                      _confirmDeleteUserId = null;
+                                    });
+                                    _showSuccessMessage('Usuário removido.');
+                                  },
+                                );
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Role Legend
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: colorScheme.surface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: colorScheme.outlineVariant),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Permissões por papel',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              final isMobile = constraints.maxWidth < 600;
+                              if (isMobile) {
+                                return const Column(
+                                  children: [
+                                    _RoleLegendItem(
+                                      role: UserRecordRole.coordinator,
+                                    ),
+                                    SizedBox(height: 12),
+                                    _RoleLegendItem(
+                                      role: UserRecordRole.volunteer,
+                                    ),
+                                  ],
+                                );
+                              }
+                              return const Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: _RoleLegendItem(
+                                      role: UserRecordRole.coordinator,
+                                    ),
+                                  ),
+                                  SizedBox(width: 12),
+                                  Expanded(
+                                    child: _RoleLegendItem(
+                                      role: UserRecordRole.volunteer,
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]),
                 ),
-              ]),
-            ),
-          ),
-          const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
-        ],
+              ),
+              const SliverPadding(padding: EdgeInsets.only(bottom: 80)),
+            ],
           );
         },
       ),
@@ -489,8 +510,7 @@ class _CreateUserFormState extends ConsumerState<_CreateUserForm> {
           : _phoneController.text.trim(),
       role: _role,
       status: UserRecordStatus.pending,
-      joinDate:
-          '${DateTime.now().day.toString().padLeft(2, '0')}/${DateTime.now().month.toString().padLeft(2, '0')}/${DateTime.now().year}',
+      joinDate: DateTime.now().toUtc().toIso8601String(),
       lastAccess: 'Nunca',
       avatar: initials,
       gardenId: gardenId,
@@ -847,11 +867,14 @@ class _UserRow extends StatelessWidget {
             children: [
               Icon(config.icon, size: 12, color: config.color),
               const SizedBox(width: 4),
-              Text(
-                config.label,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: config.color,
-                  fontWeight: FontWeight.bold,
+              Flexible(
+                child: Text(
+                  config.label,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: config.color,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               const SizedBox(width: 2),
@@ -1046,7 +1069,9 @@ class _UserRow extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
-                          'desde ${user.joinDate}',
+                          user.joinDate.isEmpty
+                              ? 'desde —'
+                              : 'desde ${user.joinDate.toRelativeTime()}',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),
@@ -1118,7 +1143,10 @@ class _UserRow extends StatelessWidget {
                   buildStatus(),
                   const SizedBox(height: 2),
                   Text(
-                    user.lastAccess,
+                    user.lastAccess.isEmpty ||
+                            user.lastAccess.toLowerCase() == 'nunca'
+                        ? 'Nunca'
+                        : user.lastAccess.toRelativeTime(),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 10,
                       color: colorScheme.onSurfaceVariant,
@@ -1181,7 +1209,10 @@ class _UserRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Acesso: ${user.lastAccess}',
+                  user.lastAccess.isEmpty ||
+                          user.lastAccess.toLowerCase() == 'nunca'
+                      ? 'Acesso: Nunca'
+                      : 'Acesso: ${user.lastAccess.toRelativeTime()}',
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontSize: 11,
                     color: colorScheme.onSurfaceVariant,
