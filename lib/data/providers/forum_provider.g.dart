@@ -12,7 +12,8 @@ part of 'forum_provider.dart';
 @ProviderFor(Forum)
 const forumProvider = ForumProvider._();
 
-final class ForumProvider extends $NotifierProvider<Forum, List<ForumMessage>> {
+final class ForumProvider
+    extends $AsyncNotifierProvider<Forum, List<ForumMessage>> {
   const ForumProvider._()
     : super(
         from: null,
@@ -30,30 +31,23 @@ final class ForumProvider extends $NotifierProvider<Forum, List<ForumMessage>> {
   @$internal
   @override
   Forum create() => Forum();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<ForumMessage> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<ForumMessage>>(value),
-    );
-  }
 }
 
-String _$forumHash() => r'ebec094cb0940f2f97bbd66b03d5c1ac2d10c088';
+String _$forumHash() => r'b83a84ff023ff913fdcec047ba2d15a72af07473';
 
-abstract class _$Forum extends $Notifier<List<ForumMessage>> {
-  List<ForumMessage> build();
+abstract class _$Forum extends $AsyncNotifier<List<ForumMessage>> {
+  FutureOr<List<ForumMessage>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<List<ForumMessage>, List<ForumMessage>>;
+    final ref =
+        this.ref as $Ref<AsyncValue<List<ForumMessage>>, List<ForumMessage>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<ForumMessage>, List<ForumMessage>>,
-              List<ForumMessage>,
+              AnyNotifier<AsyncValue<List<ForumMessage>>, List<ForumMessage>>,
+              AsyncValue<List<ForumMessage>>,
               Object?,
               Object?
             >;

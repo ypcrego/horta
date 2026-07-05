@@ -63,7 +63,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final messages = ref.watch(forumProvider);
+    final messagesAsync = ref.watch(forumProvider);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -85,15 +85,19 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView.separated(
-              controller: _scrollController,
-              padding: const EdgeInsets.all(16.0),
-              itemCount: messages.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 16),
-              itemBuilder: (context, index) {
-                final message = messages[index];
-                return _buildMessageCard(message, colorScheme, theme);
-              },
+            child: messagesAsync.when(
+              data: (messages) => ListView.separated(
+                controller: _scrollController,
+                padding: const EdgeInsets.all(16.0),
+                itemCount: messages.length,
+                separatorBuilder: (context, index) => const SizedBox(height: 16),
+                itemBuilder: (context, index) {
+                  final message = messages[index];
+                  return _buildMessageCard(message, colorScheme, theme);
+                },
+              ),
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (error, stack) => Center(child: Text('Erro: $error')),
             ),
           ),
           _buildInputBar(colorScheme),

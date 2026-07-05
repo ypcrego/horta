@@ -15,11 +15,13 @@ const gamificationProvider = GamificationFamily._();
 final class GamificationProvider
     extends
         $FunctionalProvider<
+          AsyncValue<GamificationState>,
           GamificationState,
-          GamificationState,
-          GamificationState
+          FutureOr<GamificationState>
         >
-    with $Provider<GamificationState> {
+    with
+        $FutureModifier<GamificationState>,
+        $FutureProvider<GamificationState> {
   const GamificationProvider._({
     required GamificationFamily super.from,
     required String super.argument,
@@ -43,22 +45,14 @@ final class GamificationProvider
 
   @$internal
   @override
-  $ProviderElement<GamificationState> $createElement(
+  $FutureProviderElement<GamificationState> $createElement(
     $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  ) => $FutureProviderElement(pointer);
 
   @override
-  GamificationState create(Ref ref) {
+  FutureOr<GamificationState> create(Ref ref) {
     final argument = this.argument as String;
     return gamification(ref, argument);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(GamificationState value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<GamificationState>(value),
-    );
   }
 
   @override
@@ -72,10 +66,10 @@ final class GamificationProvider
   }
 }
 
-String _$gamificationHash() => r'e9d43dc460da20676e4f294ecac09a025e71f3d7';
+String _$gamificationHash() => r'8b2087bbff8d3a2cd7bce6bb1612047957e90ff4';
 
 final class GamificationFamily extends $Family
-    with $FunctionalFamilyOverride<GamificationState, String> {
+    with $FunctionalFamilyOverride<FutureOr<GamificationState>, String> {
   const GamificationFamily._()
     : super(
         retry: null,

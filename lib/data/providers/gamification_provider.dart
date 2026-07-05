@@ -1,8 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:horta_app/data/models/task.dart';
-import 'package:horta_app/data/providers/tasks_provider.dart';
-import 'package:horta_app/data/providers/events_provider.dart';
-import 'package:horta_app/data/providers/occurrences_provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:horta_app/data/providers/active_garden_provider.dart';
+import 'package:horta_app/data/providers/supabase_provider.dart';
 
 part 'gamification_provider.g.dart';
 
@@ -30,20 +29,63 @@ class GamificationState {
 }
 
 @riverpod
-GamificationState gamification(Ref ref, String userName) {
-  final tasks = ref.watch(tasksProvider);
-  final occurrences = ref.watch(occurrencesProvider);
-  final events = ref.watch(eventsProvider).value ?? [];
+Future<GamificationState> gamification(Ref ref, String userName) async {
+  final supabase = ref.watch(supabaseClientProvider);
+  final gardenId = ref.watch(activeGardenProvider);
 
-  final myTasks = tasks.where((t) => t.volunteer == userName).toList();
-  final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).toList();
-  final myOccurrences = occurrences.where((o) => o.author == userName).toList();
-  final myEvents = events
-      .where((e) => e.confirmedVolunteers.contains(userName))
-      .toList();
+  if (gardenId == null) {
+    return const GamificationState(
+      xp: 0,
+      title: 'Aprendiz',
+      completionRate: 0,
+      badges: [],
+    );
+  }
 
-  final xp = doneTasks.length * 10;
-  const anosDeVinculo = 3; // Harcoded as per original React implementation
+  // Query counts in parallel
+  final tasksCountFuture = supabase
+      .from('tasks')
+      .select('id')
+      .eq('garden_id', gardenId)
+      .eq('volunteer', userName)
+      .count(CountOption.exact);
+
+  final doneTasksCountFuture = supabase
+      .from('tasks')
+      .select('id')
+      .eq('garden_id', gardenId)
+      .eq('volunteer', userName)
+      .eq('status', 'done')
+      .count(CountOption.exact);
+
+  final occurrencesCountFuture = supabase
+      .from('occurrences')
+      .select('id')
+      .eq('garden_id', gardenId)
+      .eq('author', userName)
+      .count(CountOption.exact);
+
+  final eventsCountFuture = supabase
+      .from('events')
+      .select('id')
+      .eq('garden_id', gardenId)
+      .contains('confirmed_volunteers', [userName])
+      .count(CountOption.exact);
+
+  final results = await Future.wait([
+    tasksCountFuture,
+    doneTasksCountFuture,
+    occurrencesCountFuture,
+    eventsCountFuture,
+  ]);
+
+  final myTasksCount = results[0].count;
+  final doneTasksCount = results[1].count;
+  final myOccurrencesCount = results[2].count;
+  final myEventsCount = results[3].count;
+
+  final xp = doneTasksCount * 10;
+  const anosDeVinculo = 3; // Hardcoded as per original React implementation
 
   String getVolunteerTitle(int years) {
     if (years < 1) return 'Aprendiz';
@@ -55,27 +97,27 @@ GamificationState gamification(Ref ref, String userName) {
 
   final title = getVolunteerTitle(anosDeVinculo);
 
-  final completionRate = myTasks.isNotEmpty
-      ? ((doneTasks.length / myTasks.length) * 100).round()
+  final completionRate = myTasksCount > 0
+      ? ((doneTasksCount / myTasksCount) * 100).round()
       : 0;
 
   final badges = <GamificationBadge>[];
-  if (doneTasks.length >= 5) {
+  if (doneTasksCount >= 5) {
     badges.add(
       const GamificationBadge(label: '5 tarefas', color: BadgeColor.green),
     );
   }
-  if (doneTasks.length >= 10) {
+  if (doneTasksCount >= 10) {
     badges.add(
       const GamificationBadge(label: '10 tarefas', color: BadgeColor.amber),
     );
   }
-  if (myEvents.length >= 3) {
+  if (myEventsCount >= 3) {
     badges.add(
       const GamificationBadge(label: '3 mutirões', color: BadgeColor.blue),
     );
   }
-  if (myOccurrences.isNotEmpty) {
+  if (myOccurrencesCount > 0) {
     badges.add(
       const GamificationBadge(label: 'Vigilante', color: BadgeColor.purple),
     );
