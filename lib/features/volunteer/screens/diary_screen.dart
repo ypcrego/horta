@@ -8,7 +8,9 @@ import '../../../data/models/occurrence.dart';
 import '../../../data/providers/diary_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
+import '../../../data/providers/permissions_provider.dart';
 import '../../../data/providers/plots_provider.dart';
+import '../../../shared/services/garden_permissions.dart';
 import '../../../data/providers/supabase_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
@@ -514,6 +516,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final perms = ref.watch(gardenPermissionsProvider);
     final allEntries = ref.watch(diaryEntriesProvider).value ?? [];
     final allOccs = ref.watch(occurrencesProvider).value ?? [];
 
@@ -555,15 +558,19 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
         ),
         body: TabBarView(
           children: [
-            _buildDiaryTab(filteredEntries, theme),
-            _buildOccurrencesTab(filteredOccs, unresolvedCount, theme),
+            _buildDiaryTab(filteredEntries, perms, theme),
+            _buildOccurrencesTab(filteredOccs, unresolvedCount, perms, theme),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildDiaryTab(List<DiaryEntry> entries, ThemeData theme) {
+  Widget _buildDiaryTab(
+    List<DiaryEntry> entries,
+    GardenPermissions perms,
+    ThemeData theme,
+  ) {
     return Column(
       children: [
         Padding(
@@ -585,11 +592,12 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              FilledButton.icon(
-                onPressed: _showAddDiaryModal,
-                icon: const Icon(Icons.add, size: 18),
-                label: const Text('Registrar'),
-              ),
+              if (perms.canCreateDiaryEntry)
+                FilledButton.icon(
+                  onPressed: _showAddDiaryModal,
+                  icon: const Icon(Icons.add, size: 18),
+                  label: const Text('Registrar'),
+                ),
             ],
           ),
         ),
@@ -668,32 +676,34 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                           ),
                                         ),
                                       ),
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          IconButton(
-                                            icon: const Icon(
-                                              Icons.edit,
-                                              size: 18,
+                                      if (perms.canModifyDiaryEntry(e.authorId))
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            IconButton(
+                                              icon: const Icon(
+                                                Icons.edit,
+                                                size: 18,
+                                              ),
+                                              padding: EdgeInsets.zero,
+                                              constraints: const BoxConstraints(),
+                                              onPressed: () =>
+                                                  _showEditDiaryModal(e),
                                             ),
-                                            padding: EdgeInsets.zero,
-                                            constraints: const BoxConstraints(),
-                                            onPressed: () =>
-                                                _showEditDiaryModal(e),
-                                          ),
-                                          const SizedBox(width: 8),
-                                          IconButton(
-                                            icon: const Icon(
-                                              Icons.delete_outline,
-                                              size: 18,
-                                              color: Colors.red,
+                                            const SizedBox(width: 8),
+                                            IconButton(
+                                              icon: const Icon(
+                                                Icons.delete_outline,
+                                                size: 18,
+                                                color: Colors.red,
+                                              ),
+                                              padding: EdgeInsets.zero,
+                                              constraints: const BoxConstraints(),
+                                              onPressed: () =>
+                                                  _deleteDiary(e.id),
                                             ),
-                                            padding: EdgeInsets.zero,
-                                            constraints: const BoxConstraints(),
-                                            onPressed: () => _deleteDiary(e.id),
-                                          ),
-                                        ],
-                                      ),
+                                          ],
+                                        ),
                                     ],
                                   ),
                                   if (e.productionVolume != null) ...[
@@ -738,6 +748,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   Widget _buildOccurrencesTab(
     List<SharedOccurrence> occs,
     int unresolvedCount,
+    GardenPermissions perms,
     ThemeData theme,
   ) {
     return Column(
@@ -763,11 +774,12 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  FilledButton.icon(
-                    onPressed: _showAddOccModal,
-                    icon: const Icon(Icons.add, size: 18),
-                    label: const Text('Registrar'),
-                  ),
+                  if (perms.canCreateOccurrence)
+                    FilledButton.icon(
+                      onPressed: _showAddOccModal,
+                      icon: const Icon(Icons.add, size: 18),
+                      label: const Text('Registrar'),
+                    ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -902,7 +914,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                     ],
                                   ),
                                 ),
-                                if (!o.resolved) ...[
+                                if (!o.resolved &&
+                                    perms.canModifyOccurrence(o.authorId)) ...[
                                   IconButton(
                                     icon: const Icon(Icons.edit, size: 18),
                                     padding: EdgeInsets.zero,
@@ -911,16 +924,17 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                   ),
                                   const SizedBox(width: 8),
                                 ],
-                                IconButton(
-                                  icon: const Icon(
-                                    Icons.delete_outline,
-                                    size: 18,
-                                    color: Colors.red,
+                                if (perms.canModifyOccurrence(o.authorId))
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.delete_outline,
+                                      size: 18,
+                                      color: Colors.red,
+                                    ),
+                                    padding: EdgeInsets.zero,
+                                    constraints: const BoxConstraints(),
+                                    onPressed: () => _deleteOcc(o.id),
                                   ),
-                                  padding: EdgeInsets.zero,
-                                  constraints: const BoxConstraints(),
-                                  onPressed: () => _deleteOcc(o.id),
-                                ),
                               ],
                             ),
                             const SizedBox(height: 12),
@@ -968,25 +982,26 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                     ),
                                   ),
                                 ),
-                                ElevatedButton(
-                                  onPressed: () => _toggleOccResolved(o.id),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: o.resolved
-                                        ? theme
-                                              .colorScheme
-                                              .surfaceContainerHighest
-                                        : Colors.green[100],
-                                    foregroundColor: o.resolved
-                                        ? theme.colorScheme.onSurface
-                                        : Colors.green[800],
-                                    elevation: 0,
+                                if (perms.canResolveOccurrence(o.authorId))
+                                  ElevatedButton(
+                                    onPressed: () => _toggleOccResolved(o.id),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: o.resolved
+                                          ? theme
+                                                .colorScheme
+                                                .surfaceContainerHighest
+                                          : Colors.green[100],
+                                      foregroundColor: o.resolved
+                                          ? theme.colorScheme.onSurface
+                                          : Colors.green[800],
+                                      elevation: 0,
+                                    ),
+                                    child: Text(
+                                      o.resolved
+                                          ? 'Reabrir'
+                                          : '✓ Marcar como resolvida',
+                                    ),
                                   ),
-                                  child: Text(
-                                    o.resolved
-                                        ? 'Reabrir'
-                                        : '✓ Marcar como resolvida',
-                                  ),
-                                ),
                               ],
                             ),
                           ],
