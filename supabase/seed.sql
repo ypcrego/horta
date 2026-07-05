@@ -3,26 +3,44 @@
 INSERT INTO public.gardens (id, name, is_public) VALUES ('11111111-1111-1111-1111-111111111111', 'Horta Comunitária Principal', true) ON CONFLICT DO NOTHING;
 
 -- Table: auth.users
-INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
-VALUES ('33333333-3333-3333-3333-333333333331', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'ana.lima@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Ana Lima","avatar_url":"AL"}', now(), now()) ON CONFLICT (id) DO NOTHING;
+-- Insert into auth.users
+INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change) VALUES 
+('33333333-3333-3333-3333-333333333331', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'ana.lima@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Ana Lima","avatar_url":"AL"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333332', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'carlos.s@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Carlos Santos","avatar_url":"CS"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333333', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'maria.souza@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Maria Souza","avatar_url":"MS"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333334', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'pedro.costa@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Pedro Costa","avatar_url":"PC"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333335', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'joao.ferreira@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"João Ferreira","avatar_url":"JF"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333336', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'lucia.ramos@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Lúcia Ramos","avatar_url":"LR"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333337', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'roberto.a@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Roberto Alves","avatar_url":"RA"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333339', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'coordenador@horta.org', crypt('123456', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Ana Coordenadora","avatar_url":"AC"}', now(), now(), '', '', '', ''),
+('33333333-3333-3333-3333-333333333330', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'voluntario@horta.org', crypt('123456', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"João Silva","avatar_url":"JS"}', now(), now(), '', '', '', '')
+ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
-VALUES ('33333333-3333-3333-3333-333333333332', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'carlos.s@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Carlos Santos","avatar_url":"CS"}', now(), now()) ON CONFLICT (id) DO NOTHING;
+-- Insert into auth.identitie
+INSERT INTO auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at) VALUES
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333331', '33333333-3333-3333-3333-333333333331', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333331', 'ana.lima@email.com')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333332', '33333333-3333-3333-3333-333333333332', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333332', 'carlos.s@email.com')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333333', '33333333-3333-3333-3333-333333333333', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333333', 'maria.souza@email.com')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333334', '33333333-3333-3333-3333-333333333334', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333334', 'pedro.costa@email.com')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333335', '33333333-3333-3333-3333-333333333335', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333335', 'joao.ferreira@email.com')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333336', '33333333-3333-3333-3333-333333333336', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333336', 'lucia.ramos@email.com')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333337', '33333333-3333-3333-3333-333333333337', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333337', 'roberto.a@email.com')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333339', '33333333-3333-3333-3333-333333333339', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333339', 'coordenador@horta.org')::jsonb, 'email', now(), now(), now()),
+(gen_random_uuid(), '33333333-3333-3333-3333-333333333330', '33333333-3333-3333-3333-333333333330', format('{"sub":"%s","email":"%s"}', '33333333-3333-3333-3333-333333333330', 'voluntario@horta.org')::jsonb, 'email', now(), now(), now())
+ON CONFLICT (provider_id, provider) DO NOTHING;
 
-INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
-VALUES ('33333333-3333-3333-3333-333333333333', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'maria.souza@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Maria Souza","avatar_url":"MS"}', now(), now()) ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
-VALUES ('33333333-3333-3333-3333-333333333334', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'pedro.costa@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Pedro Costa","avatar_url":"PC"}', now(), now()) ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
-VALUES ('33333333-3333-3333-3333-333333333335', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'joao.ferreira@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"João Ferreira","avatar_url":"JF"}', now(), now()) ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
-VALUES ('33333333-3333-3333-3333-333333333336', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'lucia.ramos@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Lúcia Ramos","avatar_url":"LR"}', now(), now()) ON CONFLICT (id) DO NOTHING;
-
-INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
-VALUES ('33333333-3333-3333-3333-333333333337', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'roberto.a@email.com', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"Roberto Alves","avatar_url":"RA"}', now(), now()) ON CONFLICT (id) DO NOTHING;
+-- Insert into public.users explicitly (Bypasses any issues where triggers are disabled during seed)
+INSERT INTO public.users (id, email, name, avatar_url) VALUES 
+('33333333-3333-3333-3333-333333333331', 'ana.lima@email.com', 'Ana Lima', 'AL'),
+('33333333-3333-3333-3333-333333333332', 'carlos.s@email.com', 'Carlos Santos', 'CS'),
+('33333333-3333-3333-3333-333333333333', 'maria.souza@email.com', 'Maria Souza', 'MS'),
+('33333333-3333-3333-3333-333333333334', 'pedro.costa@email.com', 'Pedro Costa', 'PC'),
+('33333333-3333-3333-3333-333333333335', 'joao.ferreira@email.com', 'João Ferreira', 'JF'),
+('33333333-3333-3333-3333-333333333336', 'lucia.ramos@email.com', 'Lúcia Ramos', 'LR'),
+('33333333-3333-3333-3333-333333333337', 'roberto.a@email.com', 'Roberto Alves', 'RA'),
+('33333333-3333-3333-3333-333333333339', 'coordenador@horta.org', 'Ana Coordenadora', 'AC'),
+('33333333-3333-3333-3333-333333333330', 'voluntario@horta.org', 'João Silva', 'JS')
+ON CONFLICT (id) DO NOTHING;
 
 -- Table: garden_members
 INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333331', 'coordinator', 'active') ON CONFLICT DO NOTHING;
@@ -32,6 +50,8 @@ INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11
 INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333335', 'volunteer', 'active') ON CONFLICT DO NOTHING;
 INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333336', 'volunteer', 'active') ON CONFLICT DO NOTHING;
 INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333337', 'volunteer', 'active') ON CONFLICT DO NOTHING;
+INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333339', 'coordinator', 'active') ON CONFLICT DO NOTHING;
+INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333330', 'volunteer', 'active') ON CONFLICT DO NOTHING;
 
 -- Table: botanical_catalog
 INSERT INTO public.botanical_catalog (id, name, season) VALUES ('55555555-5555-5555-5555-555555555551', 'Alface crespa', 'Inverno');

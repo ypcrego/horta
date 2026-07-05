@@ -62,6 +62,7 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
         .toList();
 
     return CustomAppBar(
+      hideBackButton: true,
       title: Row(
         children: [
           Container(

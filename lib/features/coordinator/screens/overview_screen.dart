@@ -19,6 +19,7 @@ class CoordinatorOverviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
+        hideBackButton: true,
         title: const Text('Painel Gerencial'),
         centerTitle: false,
         actions: [

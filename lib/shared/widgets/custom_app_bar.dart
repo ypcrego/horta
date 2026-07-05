@@ -10,6 +10,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? foregroundColor;
   final bool? centerTitle;
   final double? elevation;
+  final bool hideBackButton;
 
   const CustomAppBar({
     super.key,
@@ -21,25 +22,44 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.foregroundColor,
     this.centerTitle,
     this.elevation,
+    this.hideBackButton = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Dynamically hide back button on shell root screens
+    final location = GoRouterState.of(context).matchedLocation;
+    final isShellRoot = [
+      '/volunteer/dashboard',
+      '/volunteer/tasks',
+      '/volunteer/garden',
+      '/volunteer/inventory',
+      '/coordinator/overview',
+      '/coordinator/tasks',
+      '/coordinator/events',
+      '/coordinator/forum',
+    ].contains(location);
+
+    final bool shouldHideBack = hideBackButton || isShellRoot;
+
     return AppBar(
       backgroundColor: backgroundColor,
       foregroundColor: foregroundColor,
       centerTitle: centerTitle,
       elevation: elevation,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back),
-        onPressed: () {
-          if (context.canPop()) {
-            context.pop();
-          } else {
-            context.go('/');
-          }
-        },
-      ),
+      automaticallyImplyLeading: !shouldHideBack,
+      leading: shouldHideBack
+          ? null
+          : IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go('/');
+                }
+              },
+            ),
       title: title ?? (titleText != null ? Text(titleText!) : null),
       actions: actions,
       bottom: bottom,
