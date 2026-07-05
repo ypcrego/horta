@@ -52,8 +52,8 @@ class Plants extends _$Plants {
     if (gardenId == null) return [];
 
     final response = await supabase
-        .from('plants')
-        .select()
+        .from('seed_inventory')
+        .select('*, botanical_catalog(*)')
         .eq('garden_id', gardenId);
 
     return (response as List).map((json) => Plant.fromJson(json)).toList();
@@ -61,19 +61,19 @@ class Plants extends _$Plants {
 
   Future<void> add(Plant plant) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('plants').insert(plant.toJson());
+    await supabase.from('seed_inventory').insert(plant.toJson());
     ref.invalidateSelf();
   }
 
   Future<void> updatePlant(Plant plant) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('plants').update(plant.toJson()).eq('id', plant.id);
+    await supabase.from('seed_inventory').update(plant.toJson()).eq('id', plant.id);
     ref.invalidateSelf();
   }
 
   Future<void> deletePlant(String id) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('plants').delete().eq('id', id);
+    await supabase.from('seed_inventory').delete().eq('id', id);
     ref.invalidateSelf();
   }
 }

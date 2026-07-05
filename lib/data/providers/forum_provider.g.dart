@@ -33,7 +33,7 @@ final class ForumProvider
   Forum create() => Forum();
 }
 
-String _$forumHash() => r'b83a84ff023ff913fdcec047ba2d15a72af07473';
+String _$forumHash() => r'2b7c54f543018ec8a53bd7041e32bbec8915ead1';
 
 abstract class _$Forum extends $AsyncNotifier<List<ForumMessage>> {
   FutureOr<List<ForumMessage>> build();

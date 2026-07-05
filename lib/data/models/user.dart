@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'user.freezed.dart';
 part 'user.g.dart';
 
-@JsonEnum(fieldRename: FieldRename.snake)
 enum UserRole { volunteer, coordinator }
 
 @freezed

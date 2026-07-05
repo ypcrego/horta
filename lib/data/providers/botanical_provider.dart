@@ -15,7 +15,7 @@ class Botanical extends _$Botanical {
     final supabase = ref.watch(supabaseClientProvider);
     final response = await supabase
         .from('plot_cycles')
-        .select()
+        .select('*, plots(*), botanical_catalog(*), users(*)')
         .eq('garden_id', gardenId);
 
     return response.map((e) => PlotCycle.fromJson(e)).toList();

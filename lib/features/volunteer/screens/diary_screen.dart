@@ -34,7 +34,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   }
 
   void _showDiaryModal(DiaryEntry? entry) {
-    String plotNumber = entry?.plotNumber ?? '1';
+    String plotId = entry?.plotId ?? '1';
     ActivityType activity = entry?.activity ?? ActivityType.irrigacao;
     String observations = entry?.observations ?? '';
     String productionVolume = entry?.productionVolume ?? '';
@@ -60,7 +60,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                             labelText: 'Canteiro',
                             border: OutlineInputBorder(),
                           ),
-                          initialValue: plotNumber,
+                          initialValue: plotId,
                           items: List.generate(12, (i) => (i + 1).toString())
                               .followedBy(['Geral', 'Depósito'])
                               .map(
@@ -69,7 +69,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                               )
                               .toList(),
                           onChanged: (v) {
-                            if (v != null) setModalState(() => plotNumber = v);
+                            if (v != null) setModalState(() => plotId = v);
                           },
                         ),
                       ),
@@ -127,13 +127,13 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                       entry?.id ??
                       DateTime.now().millisecondsSinceEpoch.toString(),
                   gardenId: entry?.gardenId ?? 'g1',
-                  plotNumber: plotNumber,
+                  plotId: plotId,
                   activity: activity,
                   observations: observations,
                   productionVolume: productionVolume.isEmpty
                       ? null
                       : productionVolume,
-                  author: entry?.author ?? 'João Silva', // Mock user
+                  authorId: entry?.authorId ?? 'João Silva', // Mock user
                   date: entry?.date ?? 'Agora',
                 );
 
@@ -176,7 +176,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
 
   void _showOccModal(SharedOccurrence? occ) {
     OccurrenceType type = occ?.type ?? OccurrenceType.praga;
-    String plot = occ?.plot ?? '1';
+    String plotId = occ?.plotId ?? '1';
     Severity severity = occ?.severity ?? Severity.medium;
     String description = occ?.description ?? '';
     String action = occ?.action ?? '';
@@ -249,13 +249,13 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                       labelText: 'Canteiro',
                       border: OutlineInputBorder(),
                     ),
-                    initialValue: plot,
+                    initialValue: plotId,
                     items: List.generate(12, (i) => (i + 1).toString())
                         .followedBy(['Geral', 'Depósito'])
                         .map((p) => DropdownMenuItem(value: p, child: Text(p)))
                         .toList(),
                     onChanged: (v) {
-                      if (v != null) setModalState(() => plot = v);
+                      if (v != null) setModalState(() => plotId = v);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -288,11 +288,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                       DateTime.now().millisecondsSinceEpoch.toString(),
                   gardenId: 'g1',
                   type: type,
-                  plot: plot,
+                  plotId: plotId,
                   severity: severity,
                   description: description,
                   action: action,
-                  author: occ?.author ?? 'João Silva', // Mock
+                  authorId: occ?.authorId ?? 'João Silva', // Mock
                   date: occ?.date ?? 'Agora',
                   resolved: occ?.resolved ?? false,
                 );
@@ -487,7 +487,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
       if (_diarySearch.isEmpty) return true;
       final q = _diarySearch.toLowerCase();
       return e.observations.toLowerCase().contains(q) ||
-          (e.plotNumber?.contains(q) ?? false);
+          (e.plotId?.contains(q) ?? false);
     }).toList();
 
     final filteredOccs = allOccs.where((o) {
@@ -495,7 +495,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
       if (_occFilterType != null && o.type != _occFilterType) return false;
       if (_occSearch.isEmpty) return true;
       final q = _occSearch.toLowerCase();
-      return o.description.toLowerCase().contains(q) || (o.plot?.contains(q) ?? false);
+      return o.description.toLowerCase().contains(q) || (o.plotId?.contains(q) ?? false);
     }).toList();
 
     return DefaultTabController(
@@ -620,7 +620,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                               ),
                                               TextSpan(
                                                 text:
-                                                    ' — Canteiro ${e.plotNumber}',
+                                                    ' — Canteiro ${e.plotId}',
                                                 style: TextStyle(
                                                   color: theme
                                                       .colorScheme
@@ -679,7 +679,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                   ),
                                   const SizedBox(height: 12),
                                   Text(
-                                    '${e.author} · ${e.date}',
+                                    '${e.authorId} · ${e.date}',
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: theme.colorScheme.onSurfaceVariant,
                                     ),
@@ -852,7 +852,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                       ),
                                       Chip(
                                         label: Text(
-                                          'Canteiro ${o.plot}',
+                                          'Canteiro ${o.plotId}',
                                           style: Theme.of(
                                             context,
                                           ).textTheme.bodySmall,
@@ -922,7 +922,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  '${o.author} · ${o.date}',
+                                  '${o.authorId} · ${o.date}',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),

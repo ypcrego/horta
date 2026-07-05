@@ -21,9 +21,9 @@ void main() {
       type: OccurrenceType.praga,
       severity: Severity.high,
       action: 'Test Action',
-      author: 'User1',
-      date: '2026-10-10',
-      plot: 'Canteiro 1',
+      authorId: 'User1',
+      date: '2023-10-27',
+      plotId: 'Canteiro 1',
       resolved: false,
     );
 

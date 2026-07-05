@@ -1,26 +1,38 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'botanical_catalog.dart';
+import 'plot.dart';
+import 'user.dart';
 
 part 'plot_cycle.freezed.dart';
 part 'plot_cycle.g.dart';
 
-@JsonEnum(fieldRename: FieldRename.snake)
 enum PlotStage { preparo, plantio, crescimento, colheita, pousio }
 
 @freezed
 sealed class PlotCycle with _$PlotCycle {
+  const PlotCycle._();
+
   const factory PlotCycle({
     required String id,
     required String gardenId,
-    required String plot,
-    required String plant,
+    String? plotId,
+    String? catalogId,
+    String? volunteerId,
     required PlotStage stage,
-    required String plantedDate,
-    required String estimatedHarvest,
-    required int progress,
-    required String volunteer,
-    required String notes,
+    String? plantedDate,
+    String? estimatedHarvest,
+    @Default(0) int progress,
+    String? notes,
+    Plot? plots,
+    BotanicalCatalog? botanicalCatalog,
+    User? users,
   }) = _PlotCycle;
 
   factory PlotCycle.fromJson(Map<String, dynamic> json) =>
       _$PlotCycleFromJson(json);
+
+  String get plot =>
+      plots != null ? 'Canteiro ${plots!.number}' : 'N/A';
+  String get plant => botanicalCatalog?.name ?? 'Desconhecido';
+  String get volunteer => users?.name ?? 'Sem responsável';
 }

@@ -38,12 +38,11 @@ void main() {
       const newPlant = Plant(
         id: 'test_plant_1',
         gardenId: 'global-garden-1',
-        name: 'Test Plant',
+        catalogId: 'Test Plant',
         type: PlantType.seed,
         quantity: 10,
         unit: 'pct',
         location: 'Armário',
-        season: 'Verão',
       );
 
       // Note: Provider is async now and relies on Supabase.

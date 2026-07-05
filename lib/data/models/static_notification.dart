@@ -3,10 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'static_notification.freezed.dart';
 part 'static_notification.g.dart';
 
-@JsonEnum(fieldRename: FieldRename.snake)
 enum NotificationLevel { urgent, warning, info }
 
-@JsonEnum(fieldRename: FieldRename.snake)
 enum NotificationCategory {
   inventory,
   task,

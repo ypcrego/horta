@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Plant {
 
- String get id; String get gardenId; String get name; PlantType get type; int get quantity; String get unit; String get location; String get season;
+ String get id; String get gardenId; String? get catalogId; PlantType get type; int get quantity; String get unit; String get location; BotanicalCatalog? get botanicalCatalog;
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $PlantCopyWith<Plant> get copyWith => _$PlantCopyWithImpl<Plant>(this as Plant, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.location, location) || other.location == location)&&(identical(other.season, season) || other.season == season));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.catalogId, catalogId) || other.catalogId == catalogId)&&(identical(other.type, type) || other.type == type)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.location, location) || other.location == location)&&(identical(other.botanicalCatalog, botanicalCatalog) || other.botanicalCatalog == botanicalCatalog));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,name,type,quantity,unit,location,season);
+int get hashCode => Object.hash(runtimeType,id,gardenId,catalogId,type,quantity,unit,location,botanicalCatalog);
 
 @override
 String toString() {
-  return 'Plant(id: $id, gardenId: $gardenId, name: $name, type: $type, quantity: $quantity, unit: $unit, location: $location, season: $season)';
+  return 'Plant(id: $id, gardenId: $gardenId, catalogId: $catalogId, type: $type, quantity: $quantity, unit: $unit, location: $location, botanicalCatalog: $botanicalCatalog)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $PlantCopyWith<$Res>  {
   factory $PlantCopyWith(Plant value, $Res Function(Plant) _then) = _$PlantCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String name, PlantType type, int quantity, String unit, String location, String season
+ String id, String gardenId, String? catalogId, PlantType type, int quantity, String unit, String location, BotanicalCatalog? botanicalCatalog
 });
 
 
-
+$BotanicalCatalogCopyWith<$Res>? get botanicalCatalog;
 
 }
 /// @nodoc
@@ -65,20 +65,32 @@ class _$PlantCopyWithImpl<$Res>
 
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? name = null,Object? type = null,Object? quantity = null,Object? unit = null,Object? location = null,Object? season = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? catalogId = freezed,Object? type = null,Object? quantity = null,Object? unit = null,Object? location = null,Object? botanicalCatalog = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,catalogId: freezed == catalogId ? _self.catalogId : catalogId // ignore: cast_nullable_to_non_nullable
+as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as PlantType,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as int,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as String,season: null == season ? _self.season : season // ignore: cast_nullable_to_non_nullable
-as String,
+as String,botanicalCatalog: freezed == botanicalCatalog ? _self.botanicalCatalog : botanicalCatalog // ignore: cast_nullable_to_non_nullable
+as BotanicalCatalog?,
   ));
 }
+/// Create a copy of Plant
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BotanicalCatalogCopyWith<$Res>? get botanicalCatalog {
+    if (_self.botanicalCatalog == null) {
+    return null;
+  }
 
+  return $BotanicalCatalogCopyWith<$Res>(_self.botanicalCatalog!, (value) {
+    return _then(_self.copyWith(botanicalCatalog: value));
+  });
+}
 }
 
 
@@ -157,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  PlantType type,  int quantity,  String unit,  String location,  String season)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location,  BotanicalCatalog? botanicalCatalog)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Plant() when $default != null:
-return $default(_that.id,_that.gardenId,_that.name,_that.type,_that.quantity,_that.unit,_that.location,_that.season);case _:
+return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantity,_that.unit,_that.location,_that.botanicalCatalog);case _:
   return orElse();
 
 }
@@ -178,10 +190,10 @@ return $default(_that.id,_that.gardenId,_that.name,_that.type,_that.quantity,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  PlantType type,  int quantity,  String unit,  String location,  String season)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location,  BotanicalCatalog? botanicalCatalog)  $default,) {final _that = this;
 switch (_that) {
 case _Plant():
-return $default(_that.id,_that.gardenId,_that.name,_that.type,_that.quantity,_that.unit,_that.location,_that.season);}
+return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantity,_that.unit,_that.location,_that.botanicalCatalog);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,10 +207,10 @@ return $default(_that.id,_that.gardenId,_that.name,_that.type,_that.quantity,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String name,  PlantType type,  int quantity,  String unit,  String location,  String season)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location,  BotanicalCatalog? botanicalCatalog)?  $default,) {final _that = this;
 switch (_that) {
 case _Plant() when $default != null:
-return $default(_that.id,_that.gardenId,_that.name,_that.type,_that.quantity,_that.unit,_that.location,_that.season);case _:
+return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantity,_that.unit,_that.location,_that.botanicalCatalog);case _:
   return null;
 
 }
@@ -209,18 +221,18 @@ return $default(_that.id,_that.gardenId,_that.name,_that.type,_that.quantity,_th
 /// @nodoc
 @JsonSerializable()
 
-class _Plant implements Plant {
-  const _Plant({required this.id, required this.gardenId, required this.name, required this.type, required this.quantity, required this.unit, required this.location, required this.season});
+class _Plant extends Plant {
+  const _Plant({required this.id, required this.gardenId, this.catalogId, required this.type, required this.quantity, required this.unit, required this.location, this.botanicalCatalog}): super._();
   factory _Plant.fromJson(Map<String, dynamic> json) => _$PlantFromJson(json);
 
 @override final  String id;
 @override final  String gardenId;
-@override final  String name;
+@override final  String? catalogId;
 @override final  PlantType type;
 @override final  int quantity;
 @override final  String unit;
 @override final  String location;
-@override final  String season;
+@override final  BotanicalCatalog? botanicalCatalog;
 
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +247,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.location, location) || other.location == location)&&(identical(other.season, season) || other.season == season));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Plant&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.catalogId, catalogId) || other.catalogId == catalogId)&&(identical(other.type, type) || other.type == type)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.location, location) || other.location == location)&&(identical(other.botanicalCatalog, botanicalCatalog) || other.botanicalCatalog == botanicalCatalog));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,name,type,quantity,unit,location,season);
+int get hashCode => Object.hash(runtimeType,id,gardenId,catalogId,type,quantity,unit,location,botanicalCatalog);
 
 @override
 String toString() {
-  return 'Plant(id: $id, gardenId: $gardenId, name: $name, type: $type, quantity: $quantity, unit: $unit, location: $location, season: $season)';
+  return 'Plant(id: $id, gardenId: $gardenId, catalogId: $catalogId, type: $type, quantity: $quantity, unit: $unit, location: $location, botanicalCatalog: $botanicalCatalog)';
 }
 
 
@@ -255,11 +267,11 @@ abstract mixin class _$PlantCopyWith<$Res> implements $PlantCopyWith<$Res> {
   factory _$PlantCopyWith(_Plant value, $Res Function(_Plant) _then) = __$PlantCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String name, PlantType type, int quantity, String unit, String location, String season
+ String id, String gardenId, String? catalogId, PlantType type, int quantity, String unit, String location, BotanicalCatalog? botanicalCatalog
 });
 
 
-
+@override $BotanicalCatalogCopyWith<$Res>? get botanicalCatalog;
 
 }
 /// @nodoc
@@ -272,21 +284,33 @@ class __$PlantCopyWithImpl<$Res>
 
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? name = null,Object? type = null,Object? quantity = null,Object? unit = null,Object? location = null,Object? season = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? catalogId = freezed,Object? type = null,Object? quantity = null,Object? unit = null,Object? location = null,Object? botanicalCatalog = freezed,}) {
   return _then(_Plant(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,catalogId: freezed == catalogId ? _self.catalogId : catalogId // ignore: cast_nullable_to_non_nullable
+as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as PlantType,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as int,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as String,season: null == season ? _self.season : season // ignore: cast_nullable_to_non_nullable
-as String,
+as String,botanicalCatalog: freezed == botanicalCatalog ? _self.botanicalCatalog : botanicalCatalog // ignore: cast_nullable_to_non_nullable
+as BotanicalCatalog?,
   ));
 }
 
+/// Create a copy of Plant
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BotanicalCatalogCopyWith<$Res>? get botanicalCatalog {
+    if (_self.botanicalCatalog == null) {
+    return null;
+  }
 
+  return $BotanicalCatalogCopyWith<$Res>(_self.botanicalCatalog!, (value) {
+    return _then(_self.copyWith(botanicalCatalog: value));
+  });
+}
 }
 
 // dart format on

@@ -4,7 +4,6 @@ import '../../core/utils/json_converters.dart';
 part 'diary_entry.freezed.dart';
 part 'diary_entry.g.dart';
 
-@JsonEnum(fieldRename: FieldRename.snake)
 enum ActivityType {
   irrigacao,
   colheita,
@@ -21,11 +20,11 @@ sealed class DiaryEntry with _$DiaryEntry {
   const factory DiaryEntry({
     required String id,
     required String gardenId,
-    @JsonKey(name: 'plot_id') String? plotNumber,
+    String? plotId,
     required ActivityType activity,
     required String observations,
-    @JsonKey(name: 'production_volume') String? productionVolume,
-    @JsonKey(name: 'author_id') String? author,
+    String? productionVolume,
+    String? authorId,
     required String date,
   }) = _DiaryEntry;
 

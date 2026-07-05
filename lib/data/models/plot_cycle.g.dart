@@ -9,28 +9,42 @@ part of 'plot_cycle.dart';
 _PlotCycle _$PlotCycleFromJson(Map<String, dynamic> json) => _PlotCycle(
   id: json['id'] as String,
   gardenId: json['garden_id'] as String,
-  plot: json['plot'] as String,
-  plant: json['plant'] as String,
+  plotId: json['plot_id'] as String?,
+  catalogId: json['catalog_id'] as String?,
+  volunteerId: json['volunteer_id'] as String?,
   stage: $enumDecode(_$PlotStageEnumMap, json['stage']),
-  plantedDate: json['planted_date'] as String,
-  estimatedHarvest: json['estimated_harvest'] as String,
-  progress: (json['progress'] as num).toInt(),
-  volunteer: json['volunteer'] as String,
-  notes: json['notes'] as String,
+  plantedDate: json['planted_date'] as String?,
+  estimatedHarvest: json['estimated_harvest'] as String?,
+  progress: (json['progress'] as num?)?.toInt() ?? 0,
+  notes: json['notes'] as String?,
+  plots: json['plots'] == null
+      ? null
+      : Plot.fromJson(json['plots'] as Map<String, dynamic>),
+  botanicalCatalog: json['botanical_catalog'] == null
+      ? null
+      : BotanicalCatalog.fromJson(
+          json['botanical_catalog'] as Map<String, dynamic>,
+        ),
+  users: json['users'] == null
+      ? null
+      : User.fromJson(json['users'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$PlotCycleToJson(_PlotCycle instance) =>
     <String, dynamic>{
       'id': instance.id,
       'garden_id': instance.gardenId,
-      'plot': instance.plot,
-      'plant': instance.plant,
+      'plot_id': instance.plotId,
+      'catalog_id': instance.catalogId,
+      'volunteer_id': instance.volunteerId,
       'stage': _$PlotStageEnumMap[instance.stage]!,
       'planted_date': instance.plantedDate,
       'estimated_harvest': instance.estimatedHarvest,
       'progress': instance.progress,
-      'volunteer': instance.volunteer,
       'notes': instance.notes,
+      'plots': instance.plots,
+      'botanical_catalog': instance.botanicalCatalog,
+      'users': instance.users,
     };
 
 const _$PlotStageEnumMap = {

@@ -60,7 +60,7 @@ class _CoordinatorRecurringScreenState
       );
     }
     _duration = activity.duration;
-    _volunteer = activity.volunteer ?? '';
+    _volunteer = activity.volunteerId ?? '';
     _location = activity.location;
     _notes = activity.notes ?? '';
     _active = activity.active;
@@ -379,7 +379,7 @@ class _CoordinatorRecurringScreenState
                                 weekdays: _weekdays,
                                 time: _formatTime(_time),
                                 duration: _duration,
-                                volunteer: _volunteer,
+                                volunteerId: _volunteer,
                                 location: _location,
                                 active: _active,
                                 nextOccurrence: _isEditing
@@ -581,7 +581,7 @@ class _CoordinatorRecurringScreenState
                 const SizedBox(height: 8),
                 DetailRow(
                   label: 'Responsável',
-                  value: (activity.volunteer?.isEmpty ?? true) ? '—' : activity.volunteer!,
+                  value: (activity.volunteerId?.isEmpty ?? true) ? '—' : activity.volunteerId!,
                 ),
                 const SizedBox(height: 8),
                 DetailRow(
@@ -926,11 +926,11 @@ class _CoordinatorRecurringScreenState
                                                       '${activity.time} · ${activity.duration}',
                                                 ),
                                                 if (activity
-                                                    .volunteer
+                                                    .volunteerId
                                                     ?.isNotEmpty ?? false)
                                                   IconDetailRow(
                                                     icon: Icons.person,
-                                                    text: activity.volunteer ?? '',
+                                                    text: activity.volunteerId ?? '',
                                                   ),
                                                 if (activity
                                                     .location

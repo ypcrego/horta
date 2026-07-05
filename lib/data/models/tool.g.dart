@@ -30,6 +30,6 @@ Map<String, dynamic> _$ToolToJson(_Tool instance) => <String, dynamic>{
 
 const _$ToolStatusEnumMap = {
   ToolStatus.available: 'available',
-  ToolStatus.inUse: 'in_use',
+  ToolStatus.inUse: 'inUse',
   ToolStatus.maintenance: 'maintenance',
 };

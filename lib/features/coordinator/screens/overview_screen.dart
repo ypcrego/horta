@@ -76,7 +76,7 @@ class _AlertsSection extends ConsumerWidget {
                   context,
                   icon: Icons.bug_report,
                   message:
-                      '${_getOccurrenceTypeLabel(o.type)} no Canteiro ${o.plot} — reportado por ${o.author}: ${o.description}',
+                      '${_getOccurrenceTypeLabel(o.type)} no Canteiro ${o.plotId} — reportado por ${o.authorId}: ${o.description}',
                   color: Colors.red,
                 ),
               ),
@@ -437,7 +437,7 @@ class _ActiveOccurrencesList extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Canteiro ${o.plot}',
+                                'Canteiro ${o.plotId}',
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -454,7 +454,7 @@ class _ActiveOccurrencesList extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          o.author ?? '',
+                          o.authorId ?? '',
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),

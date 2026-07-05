@@ -22,7 +22,7 @@ void main() {
       weekdays: [Weekday.seg],
       time: '08:00',
       duration: '1h',
-      volunteer: 'User1',
+      volunteerId: 'User1',
       location: 'Canteiro 1',
       active: true,
       nextOccurrence: 'Amanhã',

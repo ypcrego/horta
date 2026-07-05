@@ -222,7 +222,7 @@ class _ActiveAlerts extends ConsumerWidget {
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
 
     final activeOccurrences = occurrences
-        .where((o) => !o.resolved && o.author == currentVolunteer)
+        .where((o) => !o.resolved && o.authorId == currentVolunteer)
         .toList();
     final highSeverityOcc = occurrences
         .where((o) => !o.resolved && o.severity == Severity.high)
@@ -319,7 +319,7 @@ class _ActiveAlerts extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plot}',
+                      '${_getOccurrenceLabel(occurrence.type)} — Canteiro ${occurrence.plotId}',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: textColor,
                         fontWeight: FontWeight.w600,

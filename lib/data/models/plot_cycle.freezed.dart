@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlotCycle {
 
- String get id; String get gardenId; String get plot; String get plant; PlotStage get stage; String get plantedDate; String get estimatedHarvest; int get progress; String get volunteer; String get notes;
+ String get id; String get gardenId; String? get plotId; String? get catalogId; String? get volunteerId; PlotStage get stage; String? get plantedDate; String? get estimatedHarvest; int get progress; String? get notes; Plot? get plots; BotanicalCatalog? get botanicalCatalog; User? get users;
 /// Create a copy of PlotCycle
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $PlotCycleCopyWith<PlotCycle> get copyWith => _$PlotCycleCopyWithImpl<PlotCycle>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlotCycle&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plot, plot) || other.plot == plot)&&(identical(other.plant, plant) || other.plant == plant)&&(identical(other.stage, stage) || other.stage == stage)&&(identical(other.plantedDate, plantedDate) || other.plantedDate == plantedDate)&&(identical(other.estimatedHarvest, estimatedHarvest) || other.estimatedHarvest == estimatedHarvest)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.volunteer, volunteer) || other.volunteer == volunteer)&&(identical(other.notes, notes) || other.notes == notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlotCycle&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.catalogId, catalogId) || other.catalogId == catalogId)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.stage, stage) || other.stage == stage)&&(identical(other.plantedDate, plantedDate) || other.plantedDate == plantedDate)&&(identical(other.estimatedHarvest, estimatedHarvest) || other.estimatedHarvest == estimatedHarvest)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.plots, plots) || other.plots == plots)&&(identical(other.botanicalCatalog, botanicalCatalog) || other.botanicalCatalog == botanicalCatalog)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,plot,plant,stage,plantedDate,estimatedHarvest,progress,volunteer,notes);
+int get hashCode => Object.hash(runtimeType,id,gardenId,plotId,catalogId,volunteerId,stage,plantedDate,estimatedHarvest,progress,notes,plots,botanicalCatalog,users);
 
 @override
 String toString() {
-  return 'PlotCycle(id: $id, gardenId: $gardenId, plot: $plot, plant: $plant, stage: $stage, plantedDate: $plantedDate, estimatedHarvest: $estimatedHarvest, progress: $progress, volunteer: $volunteer, notes: $notes)';
+  return 'PlotCycle(id: $id, gardenId: $gardenId, plotId: $plotId, catalogId: $catalogId, volunteerId: $volunteerId, stage: $stage, plantedDate: $plantedDate, estimatedHarvest: $estimatedHarvest, progress: $progress, notes: $notes, plots: $plots, botanicalCatalog: $botanicalCatalog, users: $users)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $PlotCycleCopyWith<$Res>  {
   factory $PlotCycleCopyWith(PlotCycle value, $Res Function(PlotCycle) _then) = _$PlotCycleCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String plot, String plant, PlotStage stage, String plantedDate, String estimatedHarvest, int progress, String volunteer, String notes
+ String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, String? plantedDate, String? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
 });
 
 
-
+$PlotCopyWith<$Res>? get plots;$BotanicalCatalogCopyWith<$Res>? get botanicalCatalog;$UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -65,22 +65,61 @@ class _$PlotCycleCopyWithImpl<$Res>
 
 /// Create a copy of PlotCycle
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? plot = null,Object? plant = null,Object? stage = null,Object? plantedDate = null,Object? estimatedHarvest = null,Object? progress = null,Object? volunteer = null,Object? notes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? plotId = freezed,Object? catalogId = freezed,Object? volunteerId = freezed,Object? stage = null,Object? plantedDate = freezed,Object? estimatedHarvest = freezed,Object? progress = null,Object? notes = freezed,Object? plots = freezed,Object? botanicalCatalog = freezed,Object? users = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
-as String,plot: null == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
-as String,plant: null == plant ? _self.plant : plant // ignore: cast_nullable_to_non_nullable
-as String,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
-as PlotStage,plantedDate: null == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
-as String,estimatedHarvest: null == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
-as String,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
-as int,volunteer: null == volunteer ? _self.volunteer : volunteer // ignore: cast_nullable_to_non_nullable
-as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String,
+as String,plotId: freezed == plotId ? _self.plotId : plotId // ignore: cast_nullable_to_non_nullable
+as String?,catalogId: freezed == catalogId ? _self.catalogId : catalogId // ignore: cast_nullable_to_non_nullable
+as String?,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
+as String?,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
+as PlotStage,plantedDate: freezed == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
+as String?,estimatedHarvest: freezed == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
+as String?,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
+as int,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as Plot?,botanicalCatalog: freezed == botanicalCatalog ? _self.botanicalCatalog : botanicalCatalog // ignore: cast_nullable_to_non_nullable
+as BotanicalCatalog?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
+/// Create a copy of PlotCycle
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlotCopyWith<$Res>? get plots {
+    if (_self.plots == null) {
+    return null;
+  }
 
+  return $PlotCopyWith<$Res>(_self.plots!, (value) {
+    return _then(_self.copyWith(plots: value));
+  });
+}/// Create a copy of PlotCycle
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BotanicalCatalogCopyWith<$Res>? get botanicalCatalog {
+    if (_self.botanicalCatalog == null) {
+    return null;
+  }
+
+  return $BotanicalCatalogCopyWith<$Res>(_self.botanicalCatalog!, (value) {
+    return _then(_self.copyWith(botanicalCatalog: value));
+  });
+}/// Create a copy of PlotCycle
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
+
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 
@@ -159,10 +198,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String plot,  String plant,  PlotStage stage,  String plantedDate,  String estimatedHarvest,  int progress,  String volunteer,  String notes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  String? plantedDate,  String? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlotCycle() when $default != null:
-return $default(_that.id,_that.gardenId,_that.plot,_that.plant,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.volunteer,_that.notes);case _:
+return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);case _:
   return orElse();
 
 }
@@ -180,10 +219,10 @@ return $default(_that.id,_that.gardenId,_that.plot,_that.plant,_that.stage,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String plot,  String plant,  PlotStage stage,  String plantedDate,  String estimatedHarvest,  int progress,  String volunteer,  String notes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  String? plantedDate,  String? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _PlotCycle():
-return $default(_that.id,_that.gardenId,_that.plot,_that.plant,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.volunteer,_that.notes);}
+return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -197,10 +236,10 @@ return $default(_that.id,_that.gardenId,_that.plot,_that.plant,_that.stage,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String plot,  String plant,  PlotStage stage,  String plantedDate,  String estimatedHarvest,  int progress,  String volunteer,  String notes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? plotId,  String? catalogId,  String? volunteerId,  PlotStage stage,  String? plantedDate,  String? estimatedHarvest,  int progress,  String? notes,  Plot? plots,  BotanicalCatalog? botanicalCatalog,  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _PlotCycle() when $default != null:
-return $default(_that.id,_that.gardenId,_that.plot,_that.plant,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.volunteer,_that.notes);case _:
+return $default(_that.id,_that.gardenId,_that.plotId,_that.catalogId,_that.volunteerId,_that.stage,_that.plantedDate,_that.estimatedHarvest,_that.progress,_that.notes,_that.plots,_that.botanicalCatalog,_that.users);case _:
   return null;
 
 }
@@ -211,20 +250,23 @@ return $default(_that.id,_that.gardenId,_that.plot,_that.plant,_that.stage,_that
 /// @nodoc
 @JsonSerializable()
 
-class _PlotCycle implements PlotCycle {
-  const _PlotCycle({required this.id, required this.gardenId, required this.plot, required this.plant, required this.stage, required this.plantedDate, required this.estimatedHarvest, required this.progress, required this.volunteer, required this.notes});
+class _PlotCycle extends PlotCycle {
+  const _PlotCycle({required this.id, required this.gardenId, this.plotId, this.catalogId, this.volunteerId, required this.stage, this.plantedDate, this.estimatedHarvest, this.progress = 0, this.notes, this.plots, this.botanicalCatalog, this.users}): super._();
   factory _PlotCycle.fromJson(Map<String, dynamic> json) => _$PlotCycleFromJson(json);
 
 @override final  String id;
 @override final  String gardenId;
-@override final  String plot;
-@override final  String plant;
+@override final  String? plotId;
+@override final  String? catalogId;
+@override final  String? volunteerId;
 @override final  PlotStage stage;
-@override final  String plantedDate;
-@override final  String estimatedHarvest;
-@override final  int progress;
-@override final  String volunteer;
-@override final  String notes;
+@override final  String? plantedDate;
+@override final  String? estimatedHarvest;
+@override@JsonKey() final  int progress;
+@override final  String? notes;
+@override final  Plot? plots;
+@override final  BotanicalCatalog? botanicalCatalog;
+@override final  User? users;
 
 /// Create a copy of PlotCycle
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +281,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlotCycle&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plot, plot) || other.plot == plot)&&(identical(other.plant, plant) || other.plant == plant)&&(identical(other.stage, stage) || other.stage == stage)&&(identical(other.plantedDate, plantedDate) || other.plantedDate == plantedDate)&&(identical(other.estimatedHarvest, estimatedHarvest) || other.estimatedHarvest == estimatedHarvest)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.volunteer, volunteer) || other.volunteer == volunteer)&&(identical(other.notes, notes) || other.notes == notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlotCycle&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.plotId, plotId) || other.plotId == plotId)&&(identical(other.catalogId, catalogId) || other.catalogId == catalogId)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.stage, stage) || other.stage == stage)&&(identical(other.plantedDate, plantedDate) || other.plantedDate == plantedDate)&&(identical(other.estimatedHarvest, estimatedHarvest) || other.estimatedHarvest == estimatedHarvest)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.plots, plots) || other.plots == plots)&&(identical(other.botanicalCatalog, botanicalCatalog) || other.botanicalCatalog == botanicalCatalog)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,plot,plant,stage,plantedDate,estimatedHarvest,progress,volunteer,notes);
+int get hashCode => Object.hash(runtimeType,id,gardenId,plotId,catalogId,volunteerId,stage,plantedDate,estimatedHarvest,progress,notes,plots,botanicalCatalog,users);
 
 @override
 String toString() {
-  return 'PlotCycle(id: $id, gardenId: $gardenId, plot: $plot, plant: $plant, stage: $stage, plantedDate: $plantedDate, estimatedHarvest: $estimatedHarvest, progress: $progress, volunteer: $volunteer, notes: $notes)';
+  return 'PlotCycle(id: $id, gardenId: $gardenId, plotId: $plotId, catalogId: $catalogId, volunteerId: $volunteerId, stage: $stage, plantedDate: $plantedDate, estimatedHarvest: $estimatedHarvest, progress: $progress, notes: $notes, plots: $plots, botanicalCatalog: $botanicalCatalog, users: $users)';
 }
 
 
@@ -259,11 +301,11 @@ abstract mixin class _$PlotCycleCopyWith<$Res> implements $PlotCycleCopyWith<$Re
   factory _$PlotCycleCopyWith(_PlotCycle value, $Res Function(_PlotCycle) _then) = __$PlotCycleCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String plot, String plant, PlotStage stage, String plantedDate, String estimatedHarvest, int progress, String volunteer, String notes
+ String id, String gardenId, String? plotId, String? catalogId, String? volunteerId, PlotStage stage, String? plantedDate, String? estimatedHarvest, int progress, String? notes, Plot? plots, BotanicalCatalog? botanicalCatalog, User? users
 });
 
 
-
+@override $PlotCopyWith<$Res>? get plots;@override $BotanicalCatalogCopyWith<$Res>? get botanicalCatalog;@override $UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -276,23 +318,62 @@ class __$PlotCycleCopyWithImpl<$Res>
 
 /// Create a copy of PlotCycle
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? plot = null,Object? plant = null,Object? stage = null,Object? plantedDate = null,Object? estimatedHarvest = null,Object? progress = null,Object? volunteer = null,Object? notes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? plotId = freezed,Object? catalogId = freezed,Object? volunteerId = freezed,Object? stage = null,Object? plantedDate = freezed,Object? estimatedHarvest = freezed,Object? progress = null,Object? notes = freezed,Object? plots = freezed,Object? botanicalCatalog = freezed,Object? users = freezed,}) {
   return _then(_PlotCycle(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
-as String,plot: null == plot ? _self.plot : plot // ignore: cast_nullable_to_non_nullable
-as String,plant: null == plant ? _self.plant : plant // ignore: cast_nullable_to_non_nullable
-as String,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
-as PlotStage,plantedDate: null == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
-as String,estimatedHarvest: null == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
-as String,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
-as int,volunteer: null == volunteer ? _self.volunteer : volunteer // ignore: cast_nullable_to_non_nullable
-as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String,
+as String,plotId: freezed == plotId ? _self.plotId : plotId // ignore: cast_nullable_to_non_nullable
+as String?,catalogId: freezed == catalogId ? _self.catalogId : catalogId // ignore: cast_nullable_to_non_nullable
+as String?,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
+as String?,stage: null == stage ? _self.stage : stage // ignore: cast_nullable_to_non_nullable
+as PlotStage,plantedDate: freezed == plantedDate ? _self.plantedDate : plantedDate // ignore: cast_nullable_to_non_nullable
+as String?,estimatedHarvest: freezed == estimatedHarvest ? _self.estimatedHarvest : estimatedHarvest // ignore: cast_nullable_to_non_nullable
+as String?,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
+as int,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,plots: freezed == plots ? _self.plots : plots // ignore: cast_nullable_to_non_nullable
+as Plot?,botanicalCatalog: freezed == botanicalCatalog ? _self.botanicalCatalog : botanicalCatalog // ignore: cast_nullable_to_non_nullable
+as BotanicalCatalog?,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
 
+/// Create a copy of PlotCycle
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlotCopyWith<$Res>? get plots {
+    if (_self.plots == null) {
+    return null;
+  }
 
+  return $PlotCopyWith<$Res>(_self.plots!, (value) {
+    return _then(_self.copyWith(plots: value));
+  });
+}/// Create a copy of PlotCycle
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BotanicalCatalogCopyWith<$Res>? get botanicalCatalog {
+    if (_self.botanicalCatalog == null) {
+    return null;
+  }
+
+  return $BotanicalCatalogCopyWith<$Res>(_self.botanicalCatalog!, (value) {
+    return _then(_self.copyWith(botanicalCatalog: value));
+  });
+}/// Create a copy of PlotCycle
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
+
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 // dart format on

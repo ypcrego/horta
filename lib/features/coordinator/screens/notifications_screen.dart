@@ -64,10 +64,10 @@ class _CoordinatorNotificationsScreenState
           return _UnifiedNotification(
             id: 'occ-${o.id}',
             level: level,
-            title: '$typeLabel — Canteiro ${o.plot}',
+            title: '$typeLabel — Canteiro ${o.plotId}',
             description:
                 '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
-            time: 'Reportado por ${o.author} · ${o.date}',
+            time: 'Reportado por ${o.authorId} · ${o.date}',
             categoryLabel: 'Ocorrência do voluntário',
             categoryIcon: Icons.bug_report,
             resolved: o.resolved,

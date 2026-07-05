@@ -76,7 +76,7 @@ final class PlantsProvider extends $AsyncNotifierProvider<Plants, List<Plant>> {
   Plants create() => Plants();
 }
 
-String _$plantsHash() => r'4dd8662cc265d4f6dc80df7189724bfe42f30bc0';
+String _$plantsHash() => r'0cccb4e1744aa2cd99d93f27f1411531036b38e7';
 
 abstract class _$Plants extends $AsyncNotifier<List<Plant>> {
   FutureOr<List<Plant>> build();

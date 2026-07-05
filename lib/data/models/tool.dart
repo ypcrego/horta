@@ -3,12 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'tool.freezed.dart';
 part 'tool.g.dart';
 
-@JsonEnum(fieldRename: FieldRename.snake)
-enum ToolStatus {
-  available,
-  inUse,
-  maintenance,
-}
+enum ToolStatus { available, inUse, maintenance }
 
 @freezed
 sealed class Tool with _$Tool {

@@ -185,7 +185,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
             !o.resolved &&
             (o.type == OccurrenceType.praga ||
                 o.type == OccurrenceType.doenca) &&
-            o.plot == plot.number.toString(),
+            o.plotId == plot.number.toString(),
       );
       return hasPestOccurrence
           ? plot.copyWith(status: PlotStatus.pestIssue)
@@ -193,7 +193,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
     }).toList();
 
     List<SharedOccurrence> plotOccurrences(int plotNumber) => occurrences
-        .where((o) => !o.resolved && o.plot == plotNumber.toString())
+        .where((o) => !o.resolved && o.plotId == plotNumber.toString())
         .toList();
 
     final activePestCount = occurrences
@@ -862,7 +862,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
           ],
           const SizedBox(height: 4),
           Text(
-            'Registrado por ${occ.author} · ${occ.date}',
+            'Registrado por ${occ.authorId} · ${occ.date}',
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

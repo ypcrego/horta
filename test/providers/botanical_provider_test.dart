@@ -16,13 +16,13 @@ void main() {
     const newCycle = PlotCycle(
       id: 'test_cycle_1',
       gardenId: 'default',
-      plot: 'Canteiro Teste',
-      plant: 'Planta Teste',
+      plotId: 'Canteiro Teste',
+      catalogId: 'Tomate',
       stage: PlotStage.preparo,
       plantedDate: '2026-01-01',
       estimatedHarvest: '2026-02-01',
       progress: 10,
-      volunteer: 'User1',
+      volunteerId: 'User1',
       notes: 'Test notes',
     );
 
@@ -31,9 +31,9 @@ void main() {
     expect(container.read(botanicalProvider).value?.last.id, 'test_cycle_1');
 
     // Test update
-    final updatedCycle = newCycle.copyWith(plant: 'Planta Teste 2');
+    final updatedCycle = newCycle.copyWith(catalogId: 'Alface');
     container.read(botanicalProvider.notifier).updateCycle(updatedCycle);
-    expect(container.read(botanicalProvider).value?.last.plant, 'Planta Teste 2');
+    expect(container.read(botanicalProvider).value?.last.catalogId, 'Alface');
 
     // Test delete
     container.read(botanicalProvider.notifier).deleteCycle('test_cycle_1');

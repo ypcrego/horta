@@ -163,7 +163,7 @@ class _StatsGrid extends ConsumerWidget {
         .where((t) => t.status == TaskStatus.done)
         .toList();
     final myOccurrences = occurrences
-        .where((o) => o.author == userName)
+        .where((o) => o.authorId == userName)
         .toList();
     final myEvents = events
         .where((e) => e.confirmedVolunteers.contains(userName))
@@ -420,11 +420,11 @@ class _ActiveOccurrencesSection extends ConsumerWidget {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
-    final activeOcc = occurrences
-        .where((o) => o.author == userName && !o.resolved)
+    final activeOccurrences = occurrences
+        .where((o) => o.authorId == userName && !o.resolved)
         .toList();
 
-    if (activeOcc.isEmpty) return const SizedBox.shrink();
+    if (activeOccurrences.isEmpty) return const SizedBox.shrink();
 
     return _SectionCard(
       child: Column(
@@ -457,7 +457,7 @@ class _ActiveOccurrencesSection extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
-          ...activeOcc.map((o) => _OccurrenceTile(occurrence: o)),
+          ...activeOccurrences.map((o) => _OccurrenceTile(occurrence: o)),
         ],
       ),
     );
@@ -556,7 +556,7 @@ class _OccurrenceHistorySection extends ConsumerWidget {
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final myOccurrences = occurrences
-        .where((o) => o.author == userName)
+        .where((o) => o.authorId == userName)
         .toList();
     final theme = Theme.of(context);
 
@@ -592,7 +592,7 @@ class _OccurrenceHistorySection extends ConsumerWidget {
                   ),
                 ),
                 title: Text(
-                  '${o.type.name.toUpperCase()} — Canteiro ${o.plot}',
+                  '${o.type.name.toUpperCase()} — Canteiro ${o.plotId}',
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
@@ -836,7 +836,7 @@ class _OccurrenceTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plot}',
+                  '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plotId}',
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),

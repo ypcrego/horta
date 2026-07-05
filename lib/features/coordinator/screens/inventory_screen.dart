@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/tool.dart';
 import '../../../data/models/plant.dart';
+import '../../../data/models/botanical_catalog.dart';
 import '../../../data/models/inventory_request.dart';
 import '../../../data/providers/inventory_items_provider.dart';
 import '../../../data/providers/inventory_requests_provider.dart';
@@ -763,12 +764,15 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
       final plant = Plant(
         id: formData['id'] as String,
         gardenId: 'global-garden-1',
-        name: formData['name'] as String,
         type: formData['type'] as PlantType,
         quantity: formData['quantity'] as int,
         unit: formData['unit'] as String,
         location: formData['location'] as String,
-        season: formData['season'] as String,
+        botanicalCatalog: BotanicalCatalog(
+          id: formData['id'] as String,
+          name: formData['name'] as String,
+          season: formData['season'] as String,
+        ),
       );
       if (widget.initialItem == null) {
         ref.read(plantsProvider.notifier).add(plant);

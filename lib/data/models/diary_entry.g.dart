@@ -9,11 +9,11 @@ part of 'diary_entry.dart';
 _DiaryEntry _$DiaryEntryFromJson(Map<String, dynamic> json) => _DiaryEntry(
   id: json['id'] as String,
   gardenId: json['garden_id'] as String,
-  plotNumber: json['plot_id'] as String?,
+  plotId: json['plot_id'] as String?,
   activity: $enumDecode(_$ActivityTypeEnumMap, json['activity']),
   observations: json['observations'] as String,
   productionVolume: json['production_volume'] as String?,
-  author: json['author_id'] as String?,
+  authorId: json['author_id'] as String?,
   date: json['date'] as String,
 );
 
@@ -21,11 +21,11 @@ Map<String, dynamic> _$DiaryEntryToJson(_DiaryEntry instance) =>
     <String, dynamic>{
       'id': instance.id,
       'garden_id': instance.gardenId,
-      'plot_id': instance.plotNumber,
+      'plot_id': instance.plotId,
       'activity': _$ActivityTypeEnumMap[instance.activity]!,
       'observations': instance.observations,
       'production_volume': instance.productionVolume,
-      'author_id': instance.author,
+      'author_id': instance.authorId,
       'date': instance.date,
     };
 

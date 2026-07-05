@@ -442,11 +442,11 @@ class _CoordinatorBotanicalScreenState
               const SizedBox(height: 24),
 
               // Details
-              _buildDetailRow('Plantado em', cycle.plantedDate),
-              _buildDetailRow('Colheita prevista', cycle.estimatedHarvest),
-              _buildDetailRow('Responsável', cycle.volunteer),
+              _buildDetailRow('Plantado em', cycle.plantedDate ?? '—'),
+              _buildDetailRow('Colheita prevista', cycle.estimatedHarvest ?? '—'),
+              _buildDetailRow('Responsável', cycle.volunteerId ?? 'N/A'),
 
-              if (cycle.notes.isNotEmpty) ...[
+              if (cycle.notes?.isNotEmpty ?? false) ...[
                 const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.all(12),
@@ -457,7 +457,7 @@ class _CoordinatorBotanicalScreenState
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    cycle.notes,
+                    cycle.notes!,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -782,25 +782,25 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
 
     final cycle =
         widget.initialCycle?.copyWith(
-          plot: _plotCtrl.text.trim(),
-          plant: _plantCtrl.text.trim(),
+          plotId: _plotCtrl.text.trim(),
+          catalogId: _plantCtrl.text.trim(),
           stage: _stage,
           plantedDate: _plantedDateCtrl.text.trim(),
           estimatedHarvest: _harvestCtrl.text.trim(),
           progress: _progress.toInt(),
-          volunteer: _volunteer,
+          volunteerId: _volunteer,
           notes: _notesCtrl.text.trim(),
         ) ??
         PlotCycle(
           id: const Uuid().v4(),
           gardenId: 'default',
-          plot: _plotCtrl.text.trim(),
-          plant: _plantCtrl.text.trim(),
+          plotId: _plotCtrl.text.trim(),
+          catalogId: _plantCtrl.text.trim(),
           stage: _stage,
           plantedDate: _plantedDateCtrl.text.trim(),
           estimatedHarvest: _harvestCtrl.text.trim(),
           progress: _progress.toInt(),
-          volunteer: _volunteer,
+          volunteerId: _volunteer,
           notes: _notesCtrl.text.trim(),
         );
 
