@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
@@ -61,7 +62,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               },
             ),
       title: title ?? (titleText != null ? Text(titleText!) : null),
-      actions: actions,
+      actions: [
+        if (actions != null) ...actions!,
+        if (isShellRoot)
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Sair',
+            onPressed: () async {
+              await Supabase.instance.client.auth.signOut();
+              if (context.mounted) context.go('/login');
+            },
+          ),
+      ],
       bottom: bottom,
     );
   }

@@ -56,12 +56,7 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
     final user = ref.watch(authProvider).value;
     final currentVolunteer =
         (user?.userMetadata?['name'] as String?) ?? 'João Silva';
-    final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final theme = Theme.of(context);
-
-    final highSeverityOcc = occurrences
-        .where((o) => !o.resolved && o.severity == Severity.high)
-        .toList();
 
     return CustomAppBar(
       hideBackButton: true,
@@ -100,23 +95,6 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
           ),
         ],
       ),
-      backgroundColor: theme.colorScheme.primary,
-      foregroundColor: theme.colorScheme.onPrimary,
-      actions: [
-        IconButton(
-          icon: Badge(
-            isLabelVisible: highSeverityOcc.isNotEmpty,
-            backgroundColor: theme.colorScheme.error,
-            child: const Icon(Icons.notifications),
-          ),
-          onPressed: () {},
-        ),
-        IconButton(
-          icon: const Icon(Icons.person),
-          onPressed: () => context.go('/volunteer/profile'),
-        ),
-        const SizedBox(width: 8),
-      ],
     );
   }
 
