@@ -73,7 +73,7 @@ This plan outlines the strict, incremental implementation steps required to migr
 3. **Migrate Providers to Supabase:** For each provider below, change it to an `AsyncNotifier` (or `FutureProvider`), use `ref.watch(activeGardenProvider)` and `ref.watch(supabaseClientProvider)`, remove mock data, and query Supabase directly.
    - [x] `lib/data/providers/botanical_provider.dart`
    - [x] `lib/data/providers/diary_provider.dart`
-   - [ ] `lib/data/providers/events_provider.dart`
+   - [x] `lib/data/providers/events_provider.dart`
    - [ ] `lib/data/providers/forum_provider.dart`
    - [ ] `lib/data/providers/gamification_provider.dart`
    - [ ] `lib/data/providers/inventory_items_provider.dart`

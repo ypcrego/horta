@@ -33,7 +33,7 @@ class GamificationState {
 GamificationState gamification(Ref ref, String userName) {
   final tasks = ref.watch(tasksProvider);
   final occurrences = ref.watch(occurrencesProvider);
-  final events = ref.watch(eventsProvider);
+  final events = ref.watch(eventsProvider).value ?? [];
 
   final myTasks = tasks.where((t) => t.volunteer == userName).toList();
   final doneTasks = myTasks.where((t) => t.status == TaskStatus.done).toList();

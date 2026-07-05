@@ -15,6 +15,7 @@ void main() {
     // Test add
     const newUser = UserRecord(
       id: 'test_user_1',
+      gardenId: 'horta-da-vila',
       name: 'Test User',
       email: 'test@example.com',
       phone: '123456789',

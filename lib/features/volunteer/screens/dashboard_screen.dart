@@ -52,8 +52,8 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final currentVolunteer = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider);
     final theme = Theme.of(context);
 
@@ -130,11 +130,11 @@ class _SummaryStrip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final currentVolunteer = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
 
     final tasks = ref.watch(tasksProvider);
-    final events = ref.watch(eventsProvider);
+    final events = ref.watch(eventsProvider).value ?? [];
 
     final myTasks = tasks
         .where((t) => t.volunteer == currentVolunteer)
@@ -217,8 +217,8 @@ class _ActiveAlerts extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final currentVolunteer = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider);
 
     final activeOccurrences = occurrences
@@ -374,8 +374,8 @@ class _MyTasks extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final currentVolunteer = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final tasks = ref.watch(tasksProvider);
 
     final myPendingTasks = tasks
@@ -556,9 +556,9 @@ class _UpcomingEvents extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final currentVolunteer = user?.name ?? 'João Silva';
-    final events = ref.watch(eventsProvider);
+    final user = ref.watch(authProvider).value;
+    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final events = ref.watch(eventsProvider).value ?? [];
 
     final today = DateTime(2026, 6, 10);
     final upcomingEvents = events.where((e) {

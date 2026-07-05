@@ -25,7 +25,7 @@ class _CoordinatorBotanicalScreenState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cycles = ref.watch(botanicalProvider);
+    final cycles = ref.watch(botanicalProvider).value ?? <PlotCycle>[];
 
     final filtered = _filterStage == null
         ? cycles

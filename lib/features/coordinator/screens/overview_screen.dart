@@ -129,7 +129,7 @@ class _KpiGrid1 extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final events = ref.watch(eventsProvider);
+    final events = ref.watch(eventsProvider).value ?? [];
 
     final now = DateTime(2026, 6, 10);
     final upcomingEvents = events
@@ -196,7 +196,7 @@ class _KpiGrid2 extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tasks = ref.watch(tasksProvider);
     final occurrences = ref.watch(occurrencesProvider);
-    final events = ref.watch(eventsProvider);
+    final events = ref.watch(eventsProvider).value ?? [];
 
     final totalTasks = tasks.length;
     final doneCount = tasks.where((t) => t.status == TaskStatus.done).length;

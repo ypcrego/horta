@@ -13,7 +13,7 @@ part of 'events_provider.dart';
 const eventsProvider = EventsProvider._();
 
 final class EventsProvider
-    extends $NotifierProvider<Events, List<SharedEvent>> {
+    extends $AsyncNotifierProvider<Events, List<SharedEvent>> {
   const EventsProvider._()
     : super(
         from: null,
@@ -31,30 +31,23 @@ final class EventsProvider
   @$internal
   @override
   Events create() => Events();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<SharedEvent> value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<List<SharedEvent>>(value),
-    );
-  }
 }
 
-String _$eventsHash() => r'ffc62022a542c14991f49a46b69d568764d5e833';
+String _$eventsHash() => r'11cd17b75d908bdf7985dfa82877b552890aec8a';
 
-abstract class _$Events extends $Notifier<List<SharedEvent>> {
-  List<SharedEvent> build();
+abstract class _$Events extends $AsyncNotifier<List<SharedEvent>> {
+  FutureOr<List<SharedEvent>> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<List<SharedEvent>, List<SharedEvent>>;
+    final ref =
+        this.ref as $Ref<AsyncValue<List<SharedEvent>>, List<SharedEvent>>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<List<SharedEvent>, List<SharedEvent>>,
-              List<SharedEvent>,
+              AnyNotifier<AsyncValue<List<SharedEvent>>, List<SharedEvent>>,
+              AsyncValue<List<SharedEvent>>,
               Object?,
               Object?
             >;

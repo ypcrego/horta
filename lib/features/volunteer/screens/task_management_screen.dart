@@ -23,8 +23,8 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = ref.watch(authProvider);
-    final currentVolunteer = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final currentVolunteer = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
 
     final tasks = ref.watch(tasksProvider);
     final myTasks = tasks

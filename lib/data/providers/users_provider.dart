@@ -14,6 +14,7 @@ const _initialUsers = [
     joinDate: '10/03/2025',
     lastAccess: 'Hoje',
     avatar: 'AL',
+    gardenId: 'horta-da-vila',
   ),
   UserRecord(
     id: '2',
@@ -25,6 +26,7 @@ const _initialUsers = [
     joinDate: '15/06/2025',
     lastAccess: 'Ontem',
     avatar: 'CS',
+    gardenId: 'horta-da-vila',
   ),
   UserRecord(
     id: '3',
@@ -35,7 +37,8 @@ const _initialUsers = [
     status: UserRecordStatus.active,
     joinDate: '22/08/2025',
     lastAccess: '08/06/2026',
-    avatar: 'MS',
+    avatar: 'MC',
+    gardenId: 'horta-da-vila',
   ),
   UserRecord(
     id: '4',
@@ -47,6 +50,7 @@ const _initialUsers = [
     joinDate: '05/10/2025',
     lastAccess: 'Hoje',
     avatar: 'PC',
+    gardenId: 'horta-da-vila',
   ),
   UserRecord(
     id: '5',
@@ -58,6 +62,7 @@ const _initialUsers = [
     joinDate: '18/01/2026',
     lastAccess: '06/06/2026',
     avatar: 'JF',
+    gardenId: 'horta-da-vila',
   ),
   UserRecord(
     id: '6',
@@ -69,6 +74,7 @@ const _initialUsers = [
     joinDate: '01/06/2026',
     lastAccess: 'Nunca',
     avatar: 'LR',
+    gardenId: 'horta-da-vila',
   ),
   UserRecord(
     id: '7',
@@ -80,6 +86,7 @@ const _initialUsers = [
     joinDate: '12/04/2025',
     lastAccess: '10/01/2026',
     avatar: 'RA',
+    gardenId: 'horta-da-vila',
   ),
 ];
 

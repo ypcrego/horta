@@ -9,7 +9,7 @@ void main() {
     addTearDown(container.dispose);
 
     final initialCycles = container.read(botanicalProvider);
-    final initialLength = initialCycles.length;
+    final initialLength = initialCycles.value?.length ?? 0;
     expect(initialLength, greaterThanOrEqualTo(0));
 
     // Test add
@@ -27,16 +27,16 @@ void main() {
     );
 
     container.read(botanicalProvider.notifier).addCycle(newCycle);
-    expect(container.read(botanicalProvider).length, initialLength + 1);
-    expect(container.read(botanicalProvider).last.id, 'test_cycle_1');
+    expect(container.read(botanicalProvider).value?.length, initialLength + 1);
+    expect(container.read(botanicalProvider).value?.last.id, 'test_cycle_1');
 
     // Test update
     final updatedCycle = newCycle.copyWith(plant: 'Planta Teste 2');
     container.read(botanicalProvider.notifier).updateCycle(updatedCycle);
-    expect(container.read(botanicalProvider).last.plant, 'Planta Teste 2');
+    expect(container.read(botanicalProvider).value?.last.plant, 'Planta Teste 2');
 
     // Test delete
     container.read(botanicalProvider.notifier).deleteCycle('test_cycle_1');
-    expect(container.read(botanicalProvider).length, initialLength);
+    expect(container.read(botanicalProvider).value?.length, initialLength);
   });
 }

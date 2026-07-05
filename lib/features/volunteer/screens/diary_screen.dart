@@ -477,7 +477,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final allEntries = ref.watch(diaryEntriesProvider);
+    final allEntries = ref.watch(diaryEntriesProvider).value ?? [];
     final allOccs = ref.watch(occurrencesProvider);
 
     final unresolvedCount = allOccs.where((o) => !o.resolved).length;

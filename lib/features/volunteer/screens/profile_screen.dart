@@ -63,8 +63,8 @@ class _ProfileHeader extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final gamification = ref.watch(gamificationProvider(userName));
     final theme = Theme.of(context);
 
@@ -145,12 +145,12 @@ class _StatsGrid extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
 
     final tasks = ref.watch(tasksProvider);
     final occurrences = ref.watch(occurrencesProvider);
-    final events = ref.watch(eventsProvider);
+    final events = ref.watch(eventsProvider).value ?? [];
 
     final myTasks = tasks.where((t) => t.volunteer == userName).toList();
     final doneTasks = myTasks
@@ -217,8 +217,8 @@ class _CompletionRateSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final gamification = ref.watch(gamificationProvider(userName));
     final tasks = ref.watch(tasksProvider);
 
@@ -294,8 +294,8 @@ class _BadgesSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final gamification = ref.watch(gamificationProvider(userName));
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -336,9 +336,9 @@ class _UpcomingEventsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
-    final events = ref.watch(eventsProvider);
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
+    final events = ref.watch(eventsProvider).value ?? [];
     final upcomingEvents = events
         .where((e) => e.confirmedVolunteers.contains(userName))
         .toList();
@@ -399,8 +399,8 @@ class _ActiveOccurrencesSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider);
     final activeOcc = occurrences
         .where((o) => o.author == userName && !o.resolved)
@@ -451,8 +451,8 @@ class _TaskHistorySection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final tasks = ref.watch(tasksProvider);
     final myTasks = tasks.where((t) => t.volunteer == userName).toList();
     final theme = Theme.of(context);
@@ -534,8 +534,8 @@ class _OccurrenceHistorySection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authProvider);
-    final userName = user?.name ?? 'João Silva';
+    final user = ref.watch(authProvider).value;
+    final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final occurrences = ref.watch(occurrencesProvider);
     final myOccurrences = occurrences
         .where((o) => o.author == userName)

@@ -80,7 +80,7 @@ class _CoordinatorEventsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final events = ref.watch(eventsProvider);
+    final events = ref.watch(eventsProvider).value ?? [];
     final theme = Theme.of(context);
 
     // Group events for the current month

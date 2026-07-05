@@ -468,6 +468,7 @@ class _CreateUserFormState extends State<_CreateUserForm> {
           '${DateTime.now().day.toString().padLeft(2, '0')}/${DateTime.now().month.toString().padLeft(2, '0')}/${DateTime.now().year}',
       lastAccess: 'Nunca',
       avatar: initials,
+      gardenId: 'horta-da-vila',
     );
 
     widget.onSubmit(newUser);
