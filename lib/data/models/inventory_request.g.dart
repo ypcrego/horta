@@ -6,12 +6,34 @@ part of 'inventory_request.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_ToolTarget _$ToolTargetFromJson(Map<String, dynamic> json) => _ToolTarget(
+  json['tool_id'] as String,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$ToolTargetToJson(_ToolTarget instance) =>
+    <String, dynamic>{
+      'tool_id': instance.toolId,
+      'runtimeType': instance.$type,
+    };
+
+_PlantTarget _$PlantTargetFromJson(Map<String, dynamic> json) => _PlantTarget(
+  json['seed_inventory_id'] as String,
+  $type: json['runtimeType'] as String?,
+);
+
+Map<String, dynamic> _$PlantTargetToJson(_PlantTarget instance) =>
+    <String, dynamic>{
+      'seed_inventory_id': instance.seedInventoryId,
+      'runtimeType': instance.$type,
+    };
+
 _SharedInventoryRequest _$SharedInventoryRequestFromJson(
   Map<String, dynamic> json,
 ) => _SharedInventoryRequest(
   id: json['id'] as String,
   gardenId: json['garden_id'] as String,
-  toolId: json['tool_id'] as String?,
+  target: InventoryTarget.fromJson(json['target'] as Map<String, dynamic>),
   qty: (json['qty'] as num).toInt(),
   reason: json['reason'] as String?,
   returnDate: json['return_date'] == null
@@ -33,7 +55,7 @@ Map<String, dynamic> _$SharedInventoryRequestToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'garden_id': instance.gardenId,
-  'tool_id': instance.toolId,
+  'target': instance.target,
   'qty': instance.qty,
   'reason': instance.reason,
   'return_date': instance.returnDate?.toIso8601String(),

@@ -42,4 +42,7 @@ class GardenPermissions {
   /// resolve/reopen their own.
   bool canResolveOccurrence(String? authorId) =>
       isCoordinator || authorId == currentUserId;
+
+  bool canReturnInventoryRequest(String? volunteerId) =>
+      isCoordinator || volunteerId == currentUserId;
 }

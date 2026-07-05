@@ -330,8 +330,8 @@ CREATE POLICY "Users can delete own likes" ON public.forum_likes FOR DELETE USIN
 -- Inventory Requests
 CREATE POLICY "Members can view inventory requests" ON public.inventory_requests FOR SELECT USING (public.is_garden_member(garden_id));
 CREATE POLICY "Members can insert inventory requests" ON public.inventory_requests FOR INSERT WITH CHECK (public.is_garden_member(garden_id) AND volunteer_id = auth.uid());
-CREATE POLICY "Coordinators can update inventory requests" ON public.inventory_requests FOR UPDATE USING (public.has_garden_role(garden_id, 'coordinator')) WITH CHECK (public.has_garden_role(garden_id, 'coordinator'));
-
+CREATE POLICY "Volunteers and coordinators can update inventory requests" ON public.inventory_requests FOR UPDATE USING (  volunteer_id = auth.uid() OR   public.has_garden_role(garden_id, 'coordinator')) WITH CHECK (  volunteer_id = auth.uid() OR   public.has_garden_role(garden_id, 'coordinator'));
+CREATE POLICY "Volunteers and coordinators can delete inventory requests" ON public.inventory_requests FOR DELETE USING (  volunteer_id = auth.uid() OR   public.has_garden_role(garden_id, 'coordinator'));
 -- Occurrences
 CREATE POLICY "Members can view occurrences" ON public.occurrences FOR SELECT USING (public.is_garden_member(garden_id));
 CREATE POLICY "Members can insert occurrences" ON public.occurrences FOR INSERT WITH CHECK (public.is_garden_member(garden_id));

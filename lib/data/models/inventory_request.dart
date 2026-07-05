@@ -8,13 +8,22 @@ part 'inventory_request.g.dart';
 enum ReqStatus { pending, approved, denied, returned }
 
 @freezed
+sealed class InventoryTarget with _$InventoryTarget {
+  const factory InventoryTarget.tool(String toolId) = _ToolTarget;
+  const factory InventoryTarget.plant(String seedInventoryId) = _PlantTarget;
+
+  factory InventoryTarget.fromJson(Map<String, dynamic> json) =>
+      _$InventoryTargetFromJson(json);
+}
+
+@freezed
 sealed class SharedInventoryRequest with _$SharedInventoryRequest {
   const SharedInventoryRequest._();
 
   const factory SharedInventoryRequest({
     required String id,
     required String gardenId,
-    String? toolId,
+    required InventoryTarget target,
     required int qty,
     String? reason,
     DateTime? returnDate,

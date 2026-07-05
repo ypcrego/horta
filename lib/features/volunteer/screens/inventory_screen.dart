@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horta_app/data/providers/permissions_provider.dart';
 import 'package:uuid/uuid.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
@@ -14,7 +15,6 @@ import '../../../data/providers/inventory_requests_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import '../../../data/providers/supabase_provider.dart';
 import '../../../shared/extensions/string_extensions.dart';
-import 'package:jiffy/jiffy.dart';
 
 class InventoryScreen extends ConsumerStatefulWidget {
   const InventoryScreen({super.key});
@@ -49,7 +49,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
 
   void _showRequestModal({
     required BuildContext context,
-    required String itemId,
+    required InventoryTarget target,
     required String itemName,
     required String location,
     required int maxQty,
@@ -57,9 +57,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
   }) {
     int quantity = editRequest?.qty ?? 1;
     String reason = editRequest?.reason ?? '';
-    String returnDateStr = editRequest?.returnDate != null
-        ? Jiffy.parseFromDateTime(editRequest!.returnDate!.toLocal()).format(pattern: 'dd/MM/yyyy')
-        : '';
+    DateTime? selectedDate = editRequest?.returnDate;
 
     showModalBottomSheet(
       context: context,
@@ -202,21 +200,42 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             ),
                             const SizedBox(height: 8),
                             TextField(
-                              onChanged: (val) {
-                                setModalState(() {
-                                  returnDateStr = val;
-                                });
+                              readOnly: true,
+                              onTap: () async {
+                                final today = DateTime.now();
+                                final date = await showDatePicker(
+                                  context: context,
+                                  initialDate:
+                                      (selectedDate != null &&
+                                          selectedDate!.isAfter(today))
+                                      ? selectedDate!
+                                      : today,
+                                  firstDate: today,
+                                  lastDate: today.add(
+                                    const Duration(days: 365),
+                                  ),
+                                );
+                                if (date != null) {
+                                  setModalState(() {
+                                    selectedDate = date;
+                                  });
+                                }
                               },
+                              controller: TextEditingController(
+                                text: selectedDate?.toShortDate() ?? '',
+                              ),
                               decoration: InputDecoration(
-                                hintText: returnDateStr.isEmpty
-                                    ? 'DD/MM/AAAA'
-                                    : returnDateStr,
+                                hintText: 'DD/MM/AAAA',
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 12,
                                   vertical: 12,
+                                ),
+                                suffixIcon: const Icon(
+                                  Icons.calendar_today,
+                                  size: 20,
                                 ),
                               ),
                             ),
@@ -265,23 +284,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                   final provider = ref.read(
                                     inventoryRequestsProvider.notifier,
                                   );
-                                    DateTime? parsedDate;
-                                    if (returnDateStr.isNotEmpty) {
-                                      try {
-                                        final parts = returnDateStr.split('/');
-                                        if (parts.length == 3) {
-                                          parsedDate = DateTime(int.parse(parts[2]), int.parse(parts[1]), int.parse(parts[0]));
-                                        }
-                                      } catch (e) {
-                                        // Ignore invalid dates
-                                      }
-                                    }
-                                    if (editRequest != null) {
-                                      provider.updateRequest(
-                                        editRequest.copyWith(
-                                          qty: quantity,
-                                          reason: reason,
-                                          returnDate: parsedDate,
+
+                                  if (editRequest != null) {
+                                    provider.updateRequest(
+                                      editRequest.copyWith(
+                                        qty: quantity,
+                                        reason: reason,
+                                        returnDate: selectedDate,
                                       ),
                                     );
                                   } else {
@@ -301,10 +310,10 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                         // Generate UUID on the client side
                                         id: const Uuid().v4(),
                                         gardenId: gardenId,
-                                        toolId: itemId,
+                                        target: target,
                                         qty: quantity,
                                         reason: reason,
-                                        returnDate: parsedDate,
+                                        returnDate: selectedDate,
                                         requestedAt: DateTime.now(),
                                         volunteerId: userId,
                                         status: ReqStatus.pending,
@@ -591,7 +600,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   ElevatedButton.icon(
                     onPressed: () => _showRequestModal(
                       context: context,
-                      itemId: tool.id,
+                      target: InventoryTarget.tool(tool.id),
                       itemName: tool.name,
                       location: tool.location,
                       maxQty: tool.quantity,
@@ -704,7 +713,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   ElevatedButton.icon(
                     onPressed: () => _showRequestModal(
                       context: context,
-                      itemId: plant.id,
+                      target: InventoryTarget.plant(plant.id),
                       itemName: plant.name,
                       location: plant.location,
                       maxQty: plant.quantity,
@@ -727,6 +736,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
     List<SharedInventoryRequest> requests,
     ThemeData theme,
   ) {
+    final perms = ref.watch(gardenPermissionsProvider);
     if (requests.isEmpty) {
       return const EmptyState(
         icon: Icons.inventory_2,
@@ -851,7 +861,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 child: OutlinedButton(
                                   onPressed: () => _showRequestModal(
                                     context: context,
-                                    itemId: req.toolId ?? '',
+                                    target: req.target,
                                     itemName: req.toolName,
                                     location: '',
                                     maxQty: 99,
@@ -884,7 +894,10 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 ),
                               ),
                             ],
-                            if (req.status == ReqStatus.approved)
+                            if (req.status == ReqStatus.approved &&
+                                perms.canReturnInventoryRequest(
+                                  req.volunteerId,
+                                )) ...[
                               Expanded(
                                 child: ElevatedButton.icon(
                                   onPressed: () {
@@ -912,6 +925,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                   ),
                                 ),
                               ),
+                            ],
                             if (req.status == ReqStatus.returned)
                               Row(
                                 children: [
