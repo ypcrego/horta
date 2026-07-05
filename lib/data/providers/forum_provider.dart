@@ -32,21 +32,9 @@ class Forum extends _$Forum {
         .order('created_at', ascending: false);
 
     return response.map((json) {
-      final authorName = (json['users'] as Map<String, dynamic>?)?['name'] as String? ?? 'Desconhecido';
-      final likesList = (json['forum_likes'] as List<dynamic>?) ?? [];
-      final likesCount = likesList.length;
-      final isLiked = currentUserId != null &&
-          likesList.any((like) => (like as Map<String, dynamic>)['user_id'] == currentUserId);
-
-      return ForumMessage(
-        id: json['id'] as String,
-        gardenId: json['garden_id'] as String,
-        author: authorName,
-        content: json['content'] as String,
-        createdAt: DateTime.parse(json['created_at'] as String),
-        likes: likesCount,
-        replies: json['replies_count'] as int? ?? 0,
-        isLiked: isLiked,
+      return ForumMessage.fromSupabaseJoin(
+        json,
+        currentUserId: currentUserId,
       );
     }).toList();
   }

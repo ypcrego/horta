@@ -93,6 +93,37 @@ class Volunteer {
       recentActivity: recentActivity ?? this.recentActivity,
     );
   }
+
+  factory Volunteer.fromSupabaseJoin(Map<String, dynamic> json) {
+    final user = json['users'] as Map<String, dynamic>? ?? {};
+
+    final joinDateRaw = json['join_date'] as String?;
+    final joinDate = joinDateRaw != null
+        ? joinDateRaw.split('T').first
+        : 'Desconhecido';
+
+    final lastAccessRaw = user['last_access'] as String?;
+    final lastPresence = lastAccessRaw != null
+        ? lastAccessRaw.split('T').first
+        : '—';
+
+    return Volunteer(
+      id: user['id'] as String? ?? '',
+      name: user['name'] as String? ?? 'Desconhecido',
+      role: json['role'] as String? ?? 'volunteer',
+      email: user['email'] as String? ?? '',
+      phone: user['phone'] as String? ?? '',
+      totalHours: 0,
+      monthHours: 0,
+      monthTarget: 20,
+      lastPresence: lastPresence,
+      events: 0,
+      tasks: 0,
+      joinDate: joinDate,
+      badges: const [],
+      recentActivity: const [],
+    );
+  }
 }
 
 @riverpod
@@ -113,35 +144,7 @@ class Volunteers extends _$Volunteers {
         .eq('garden_id', gardenId);
 
     return (response as List<dynamic>).map((row) {
-      final json = row as Map<String, dynamic>;
-      final user = json['users'] as Map<String, dynamic>;
-
-      final joinDateRaw = json['join_date'] as String?;
-      final joinDate = joinDateRaw != null
-          ? joinDateRaw.split('T').first
-          : 'Desconhecido';
-
-      final lastAccessRaw = user['last_access'] as String?;
-      final lastPresence = lastAccessRaw != null
-          ? lastAccessRaw.split('T').first
-          : '—';
-
-      return Volunteer(
-        id: user['id'] as String,
-        name: user['name'] as String,
-        role: json['role'] as String,
-        email: user['email'] as String,
-        phone: user['phone'] as String? ?? '',
-        totalHours: 0,
-        monthHours: 0,
-        monthTarget: 20,
-        lastPresence: lastPresence,
-        events: 0,
-        tasks: 0,
-        joinDate: joinDate,
-        badges: const [],
-        recentActivity: const [],
-      );
+      return Volunteer.fromSupabaseJoin(row as Map<String, dynamic>);
     }).toList();
   }
 

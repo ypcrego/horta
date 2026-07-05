@@ -19,27 +19,7 @@ class Users extends _$Users {
         .eq('garden_id', gardenId);
 
     return (response as List<dynamic>).map((row) {
-      final json = row as Map<String, dynamic>;
-      final user = json['users'] as Map<String, dynamic>;
-
-      return UserRecord(
-        id: user['id'] as String,
-        gardenId: json['garden_id'] as String,
-        name: user['name'] as String,
-        email: user['email'] as String,
-        phone: user['phone'] as String? ?? '',
-        role: UserRecordRole.values.firstWhere(
-          (e) => e.name == json['role'],
-          orElse: () => UserRecordRole.volunteer,
-        ),
-        status: UserRecordStatus.values.firstWhere(
-          (e) => e.name == json['status'],
-          orElse: () => UserRecordStatus.pending,
-        ),
-        joinDate: json['join_date'] != null ? DateTime.parse(json['join_date'] as String) : DateTime.now(),
-        lastAccess: user['last_access'] != null ? DateTime.parse(user['last_access'] as String) : DateTime.now(),
-        avatar: user['avatar_url'] as String? ?? '',
-      );
+      return UserRecord.fromSupabaseJoin(row as Map<String, dynamic>);
     }).toList();
   }
 
