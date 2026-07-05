@@ -15,7 +15,7 @@ class Notifications extends _$Notifications {
     if (gardenId == null) return [];
 
     final response = await supabase
-        .from('static_notifications')
+        .from('notifications')
         .select()
         .eq('garden_id', gardenId)
         .order('id', ascending: true); // Adding simple order
@@ -28,7 +28,7 @@ class Notifications extends _$Notifications {
   Future<void> resolve(String id) async {
     final supabase = ref.read(supabaseClientProvider);
     await supabase
-        .from('static_notifications')
+        .from('notifications')
         .update({'resolved': true})
         .eq('id', id);
     ref.invalidateSelf();
@@ -36,7 +36,7 @@ class Notifications extends _$Notifications {
 
   Future<void> remove(String id) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('static_notifications').delete().eq('id', id);
+    await supabase.from('notifications').delete().eq('id', id);
     ref.invalidateSelf();
   }
 
@@ -46,7 +46,7 @@ class Notifications extends _$Notifications {
     if (gardenId == null) return;
     
     await supabase
-        .from('static_notifications')
+        .from('notifications')
         .update({'resolved': true})
         .eq('garden_id', gardenId);
     ref.invalidateSelf();

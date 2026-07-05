@@ -14,17 +14,37 @@ sealed class ForumMessage with _$ForumMessage {
     required int likes,
     required int replies,
     @Default(false) bool isLiked,
+    @Default(false) bool isPinned,
+    String? replyToId,
+    @Default('volunteer') String authorRole,
   }) = _ForumMessage;
 
   factory ForumMessage.fromJson(Map<String, dynamic> json) =>
       _$ForumMessageFromJson(json);
 
   factory ForumMessage.fromSupabaseJoin(Map<String, dynamic> json, {String? currentUserId}) {
-    final authorName = (json['users'] as Map<String, dynamic>?)?['name'] as String? ?? 'Desconhecido';
+    final usersMap = json['users'] as Map<String, dynamic>?;
+    final authorName = usersMap?['name'] as String? ?? 'Desconhecido';
+    
     final likesList = (json['forum_likes'] as List<dynamic>?) ?? [];
     final likesCount = likesList.length;
     final isLiked = currentUserId != null &&
         likesList.any((like) => (like as Map<String, dynamic>)['user_id'] == currentUserId);
+
+    final isPinned = json['is_pinned'] as bool? ?? false;
+    final replyToId = json['reply_to_id'] as String?;
+    
+    String role = 'volunteer';
+    if (usersMap != null && usersMap.containsKey('garden_members')) {
+      final membersList = usersMap['garden_members'] as List<dynamic>?;
+      if (membersList != null && membersList.isNotEmpty) {
+        final gardenId = json['garden_id'] as String?;
+        final member = membersList.where((m) => (m as Map<String, dynamic>)['garden_id'] == gardenId).firstOrNull;
+        if (member != null) {
+          role = (member as Map<String, dynamic>)['role'] as String? ?? 'volunteer';
+        }
+      }
+    }
 
     return ForumMessage(
       id: json['id'] as String? ?? '',
@@ -35,6 +55,9 @@ sealed class ForumMessage with _$ForumMessage {
       likes: likesCount,
       replies: json['replies_count'] as int? ?? 0,
       isLiked: isLiked,
+      isPinned: isPinned,
+      replyToId: replyToId,
+      authorRole: role,
     );
   }
 }

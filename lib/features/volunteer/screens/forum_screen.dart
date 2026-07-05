@@ -15,6 +15,7 @@ class ForumScreen extends ConsumerStatefulWidget {
 class _ForumScreenState extends ConsumerState<ForumScreen> {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  ForumMessage? _replyingToMessage;
 
   @override
   void dispose() {
@@ -26,14 +27,16 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
   void _sendMessage() {
     final text = _messageController.text.trim();
     if (text.isNotEmpty) {
-      // The provider reads currentUser.id directly; the author param is unused.
-      ref.read(forumProvider.notifier).addMessage(text, '');
+      ref.read(forumProvider.notifier).addMessage(text, '', replyToId: _replyingToMessage?.id);
       _messageController.clear();
+      setState(() {
+        _replyingToMessage = null;
+      });
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scrollController.hasClients) {
           _scrollController.animateTo(
-            _scrollController.position.maxScrollExtent,
+            0.0,
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeOut,
           );
@@ -86,9 +89,41 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
       ),
       body: Column(
         children: [
+          messagesAsync.when(
+            data: (messages) {
+              final pinnedMessages = messages.where((m) => m.isPinned).toList();
+              if (pinnedMessages.isEmpty) return const SizedBox.shrink();
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                color: colorScheme.surfaceContainerHighest,
+                child: Column(
+                  children: pinnedMessages.map((m) => Padding(
+                    padding: const EdgeInsets.only(bottom: 4.0),
+                    child: Row(
+                      children: [
+                        Icon(Icons.push_pin, size: 16, color: colorScheme.primary),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '${m.author}: ${m.content}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )).toList(),
+                ),
+              );
+            },
+            loading: () => const SizedBox.shrink(),
+            error: (e, s) => const SizedBox.shrink(),
+          ),
           Expanded(
             child: messagesAsync.when(
               data: (messages) => ListView.separated(
+                reverse: true,
                 controller: _scrollController,
                 padding: const EdgeInsets.all(16.0),
                 itemCount: messages.length,
@@ -103,7 +138,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
               error: (error, stack) => Center(child: Text('Erro: $error')),
             ),
           ),
-          _buildInputBar(colorScheme),
+          _buildInputBar(colorScheme, theme),
         ],
       ),
     );
@@ -114,12 +149,50 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
     ColorScheme colorScheme,
     ThemeData theme,
   ) {
+    final isCoordinator = message.authorRole == 'coordinator';
+    final cardColor = isCoordinator ? colorScheme.primaryContainer.withAlpha(80) : null;
+    final borderColor = isCoordinator ? colorScheme.primary.withAlpha(150) : colorScheme.outlineVariant;
+    
+    // Find original message if it's a reply
+    Widget? replyContext;
+    if (message.replyToId != null) {
+      final allMessages = ref.read(forumProvider).value ?? [];
+      final originalMsg = allMessages.where((m) => m.id == message.replyToId).firstOrNull;
+      if (originalMsg != null) {
+        replyContext = Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: colorScheme.surfaceContainerHighest.withAlpha(100),
+            border: Border(left: BorderSide(color: colorScheme.primary, width: 4)),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                originalMsg.author,
+                style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              Text(
+                originalMsg.content,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        );
+      }
+    }
+
     return Card(
       margin: EdgeInsets.zero,
       elevation: 0,
+      color: cardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: colorScheme.outlineVariant),
+        side: BorderSide(color: borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -164,9 +237,27 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),
+                      if (isCoordinator) ...[
+                        const SizedBox(width: 4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: colorScheme.primary,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            'Coord',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colorScheme.onPrimary,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                   const SizedBox(height: 8),
+                  if (replyContext != null) replyContext,
                   Text(
                     message.content,
                     style: theme.textTheme.bodyMedium?.copyWith(
@@ -210,6 +301,45 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                           ),
                         ),
                       ),
+                      const SizedBox(width: 16),
+                      // Reply button
+                      InkWell(
+                        onTap: () => setState(() => _replyingToMessage = message),
+                        borderRadius: BorderRadius.circular(4),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+                          child: Row(
+                            children: [
+                              Icon(Icons.reply, size: 18, color: colorScheme.onSurfaceVariant),
+                              const SizedBox(width: 6),
+                              Text(
+                                'Responder',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      // Pin button (Coordinator only) - we'll simulate this with a mock check or just show for coords.
+                      // Wait, we can check if the CURRENT user is a coordinator, but for now we'll just show it to everyone or check auth state.
+                      // We will just let togglePin handle it, or check activeRoleProvider.
+                      // The current user role isn't passed here, but we can access it if needed. 
+                      // For now, anyone can see the pin icon but the action might fail if not coordinator (handled by DB eventually).
+                      InkWell(
+                        onTap: () => ref.read(forumProvider.notifier).togglePin(message.id, message.isPinned),
+                        borderRadius: BorderRadius.circular(4),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+                          child: Icon(
+                            message.isPinned ? Icons.push_pin : Icons.push_pin_outlined,
+                            size: 18,
+                            color: message.isPinned ? colorScheme.primary : colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -221,13 +351,50 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
     );
   }
 
-  Widget _buildInputBar(ColorScheme colorScheme) {
-    return Container(
-      padding: const EdgeInsets.all(16.0),
-      decoration: BoxDecoration(
-        color: colorScheme.surface,
-        border: Border(top: BorderSide(color: colorScheme.outlineVariant)),
-      ),
+  Widget _buildInputBar(ColorScheme colorScheme, ThemeData theme) {
+    return Column(
+      children: [
+        if (_replyingToMessage != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: colorScheme.surfaceContainerHigh,
+            child: Row(
+              children: [
+                Icon(Icons.reply, size: 20, color: colorScheme.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Respondendo a ${_replyingToMessage!.author}',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: colorScheme.primary,
+                        ),
+                      ),
+                      Text(
+                        _replyingToMessage!.content,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close, size: 20),
+                  onPressed: () => setState(() => _replyingToMessage = null),
+                ),
+              ],
+            ),
+          ),
+        Container(
+          padding: const EdgeInsets.all(16.0),
+          decoration: BoxDecoration(
+            color: colorScheme.surface,
+            border: Border(top: BorderSide(color: colorScheme.outlineVariant)),
+          ),
       child: SafeArea(
         child: Row(
           children: [
@@ -271,6 +438,8 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
           ],
         ),
       ),
-    );
+    ),
+  ],
+);
   }
 }

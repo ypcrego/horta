@@ -25,7 +25,12 @@ class Forum extends _$Forum {
           content,
           created_at,
           replies_count,
-          users!forum_messages_author_id_fkey ( name ),
+          is_pinned,
+          reply_to_id,
+          users!forum_messages_author_id_fkey ( 
+            name,
+            garden_members ( role, garden_id )
+          ),
           forum_likes ( user_id )
         ''')
         .eq('garden_id', gardenId)
@@ -39,7 +44,7 @@ class Forum extends _$Forum {
     }).toList();
   }
 
-  Future<void> addMessage(String content, String author) async {
+  Future<void> addMessage(String content, String author, {String? replyToId}) async {
     final gardenId = ref.read(activeGardenProvider);
     if (gardenId == null) return;
 
@@ -53,6 +58,7 @@ class Forum extends _$Forum {
         'garden_id': gardenId,
         'author_id': currentUserId,
         'content': content,
+        if (replyToId != null) 'reply_to_id': replyToId,
       });
       ref.invalidateSelf();
     } catch (e) {
@@ -98,6 +104,32 @@ class Forum extends _$Forum {
           .eq('message_id', messageId)
           .eq('user_id', currentUserId);
       }
+    } catch (e) {
+      state = previousState;
+      rethrow;
+    }
+  }
+
+  Future<void> togglePin(String messageId, bool isCurrentlyPinned) async {
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) return;
+    
+    final supabase = ref.read(supabaseClientProvider);
+    
+    // Optimistic update
+    final previousState = state;
+    final messages = state.value ?? [];
+    
+    state = AsyncData([
+      for (final m in messages) 
+        if (m.id == messageId) m.copyWith(isPinned: !isCurrentlyPinned) else m
+    ]);
+    
+    try {
+      await supabase
+          .from('forum_messages')
+          .update({'is_pinned': !isCurrentlyPinned})
+          .eq('id', messageId);
     } catch (e) {
       state = previousState;
       rethrow;
