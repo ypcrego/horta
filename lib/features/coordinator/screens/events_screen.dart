@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 import '../../../data/models/event.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
@@ -368,8 +369,7 @@ class _CoordinatorEventsScreenState
                       const SizedBox(height: 12),
                       IconDetailRow(
                         icon: Icons.access_time,
-                        text:
-                            '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.startTime.split('T')[0]))} às ${resolvedSelected.startTime.split('T').length > 1 ? resolvedSelected.startTime.split('T')[1].substring(0, 5) : '00:00'}',
+                        text: resolvedSelected.startTime.toRelativeTime(),
                       ),
                       const SizedBox(height: 8),
                       IconDetailRow(
@@ -439,7 +439,6 @@ class _CoordinatorEventsScreenState
                 itemBuilder: (context, index) {
                   final e = upcomingEvents[index];
                   final isSelected = resolvedSelected?.id == e.id;
-                  final date = DateTime.parse(e.startTime.split('T')[0]);
                   final typeConf = _getEventTypeConfig(e.type);
 
                   return InkWell(
@@ -468,35 +467,22 @@ class _CoordinatorEventsScreenState
                       child: Row(
                         children: [
                           Container(
-                            width: 56,
-                            height: 64,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 8,
+                            ),
                             decoration: BoxDecoration(
                               color: theme.colorScheme.primary,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  DateFormat(
-                                    'MMM',
-                                    'pt_BR',
-                                  ).format(date).toUpperCase(),
-                                  style: Theme.of(context).textTheme.labelSmall
-                                      ?.copyWith(
-                                        color: theme.colorScheme.onPrimary,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                ),
-                                Text(
-                                  date.day.toString(),
-                                  style: Theme.of(context).textTheme.titleLarge
-                                      ?.copyWith(
-                                        color: theme.colorScheme.onPrimary,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                ),
-                              ],
+                            child: Text(
+                              e.startTime.toRelativeTime(),
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: theme.colorScheme.onPrimary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                              textAlign: TextAlign.center,
                             ),
                           ),
                           const SizedBox(width: 16),

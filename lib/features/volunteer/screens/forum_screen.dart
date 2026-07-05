@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/providers/forum_provider.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/forum_message.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 class ForumScreen extends ConsumerStatefulWidget {
   const ForumScreen({super.key});
@@ -157,7 +158,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        message.timestamp,
+                        message.timestamp.toRelativeTime(),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),

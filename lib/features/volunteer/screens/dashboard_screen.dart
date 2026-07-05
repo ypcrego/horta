@@ -12,6 +12,7 @@ import '../../../data/providers/auth_provider.dart';
 import '../../../data/providers/events_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../data/providers/tasks_provider.dart';
+import '../../../shared/extensions/string_extensions.dart';
 
 class VolunteerDashboardScreen extends StatelessWidget {
   const VolunteerDashboardScreen({super.key});
@@ -625,13 +626,6 @@ class _UpcomingEvents extends ConsumerWidget {
             final isConfirmed = currentVolunteerId != null && e.confirmedVolunteers.contains(
               currentVolunteerId,
             );
-            final parts = e.startTime.split('T')[0].split('-');
-            final day = parts.length >= 3 ? parts[2] : '';
-            final month = parts.length >= 2 ? parts[1] : '';
-            final year = parts.isNotEmpty && parts[0].length >= 2
-                ? parts[0].substring(2)
-                : '';
-
             return Padding(
               padding: const EdgeInsets.only(bottom: 8.0),
               child: AppCard(
@@ -641,33 +635,20 @@ class _UpcomingEvents extends ConsumerWidget {
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 6,
+                        horizontal: 10,
+                        vertical: 8,
                       ),
                       decoration: BoxDecoration(
                         color: theme.colorScheme.primary,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Column(
-                        children: [
-                          Text(
-                            '$month/$year',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: theme.colorScheme.onPrimary.withValues(
-                                alpha: 0.8,
-                              ),
-                              fontSize: 10,
-                            ),
-                          ),
-                          Text(
-                            day,
-                            style: theme.textTheme.titleLarge?.copyWith(
-                              color: theme.colorScheme.onPrimary,
-                              fontWeight: FontWeight.bold,
-                              height: 1,
-                            ),
-                          ),
-                        ],
+                      child: Text(
+                        e.startTime.toRelativeTime(),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
                     ),
                     const SizedBox(width: 12),

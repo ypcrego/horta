@@ -55,7 +55,7 @@ You are an expert Flutter and Dart developer. Your goal is to build beautiful, p
 
 ## State Management
 * **Native-First:** Prefer `ValueNotifier`, `ChangeNotifier`, `ListenableBuilder`.
-* **Restrictions:** Do NOT use Riverpod, Bloc, or GetX unless explicitly requested.
+* **Restrictions:** Use Riverpod for all global state management, data fetching, and dependency injection.
 * **ChangeNotifier:** For state that is more complex or shared across multiple widgets, use `ChangeNotifier`.
 * **MVVM:** When a more robust solution is needed, structure the app using the Model-View-ViewModel (MVVM) pattern.
 * **Dependency Injection:** Use simple manual constructor dependency injection to make a class's dependencies explicit in its API, and to manage dependencies between different layers of the application.
@@ -94,15 +94,16 @@ MaterialApp.router(routerConfig: _router);
 ```
 
 ## Data Handling & Serialization
-* **JSON:** Use `json_serializable` and `json_annotation`.
-* **Naming:** Use `fieldRename: FieldRename.snake` for consistency.
+* **Freezed:** Use `freezed` for all immutable data models. Rely on the global `build.yaml` for casing conversions.
 
 ```dart
-@JsonSerializable(fieldRename: FieldRename.snake)
-class User {
-  final String firstName;
-  final String lastName;
-  User({required this.firstName, required this.lastName});
+@freezed
+class User with _$User {
+  const factory User({
+    required String firstName,
+    required String lastName,
+  }) = _User;
+
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 }
 ```
@@ -129,6 +130,7 @@ final ThemeData lightTheme = ThemeData(
 ```
 
 ## Layout Best Practices
+* **Responsive Constraints (No Overflows):** Whenever you create a `Column` or `Row` inside a bounded container (like a `Card`, `Container`, or `Dialog`), you MUST use responsive layout widgets (`Expanded`, `Flexible`, `FittedBox`, or `Wrap`) or allow the parent to size dynamically (e.g., `mainAxisSize: MainAxisSize.min`). Do NOT rely on hardcoded magic numbers for heights or widths to prevent `RenderFlex` overflow errors.
 * **Expanded:** Use to make a child widget fill the remaining available space along the main axis.
 * **Flexible:** Use when you want a widget to shrink to fit, but not necessarily grow. Don't combine `Flexible` and `Expanded` in the same `Row` or `Column`.
 * **Wrap:** Use when you have a series of widgets that would overflow a `Row` or `Column`, and you want them to move to the next line.

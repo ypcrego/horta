@@ -359,7 +359,9 @@ class _TaskCard extends ConsumerWidget {
                             const SizedBox(width: 4),
                             Flexible(
                               child: Text(
-                                task.plots?.number.toString() ?? task.plotId ?? '',
+                                task.plots?.number.toString() ??
+                                    task.plotId ??
+                                    '',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -601,6 +603,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                 children: [
                   Expanded(
                     child: DropdownButtonFormField<String?>(
+                      isExpanded: true,
                       initialValue: _volunteerId,
                       decoration: const InputDecoration(
                         labelText: 'Voluntário',

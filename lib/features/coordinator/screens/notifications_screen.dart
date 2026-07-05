@@ -4,6 +4,7 @@ import '../../../data/models/occurrence.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/static_notification.dart';
 import '../../../data/providers/notifications_provider.dart';
+import '../../../shared/extensions/string_extensions.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../shared/widgets/summary_card.dart';
 
@@ -67,7 +68,7 @@ class _CoordinatorNotificationsScreenState
             title: '$typeLabel — Canteiro ${o.plotId}',
             description:
                 '${o.description}${o.action.isNotEmpty ? ' | Ação: ${o.action}' : ''}',
-            time: 'Reportado por ${o.authorName} · ${o.date}',
+            time: 'Reportado por ${o.authorName} · ${o.date.toRelativeTime()}',
             categoryLabel: 'Ocorrência do voluntário',
             categoryIcon: Icons.bug_report,
             resolved: o.resolved,
@@ -82,7 +83,7 @@ class _CoordinatorNotificationsScreenState
             level: n.level,
             title: n.title,
             description: n.description,
-            time: n.time,
+            time: n.time.toRelativeTime(),
             categoryLabel: _getCategoryLabel(n.category),
             categoryIcon: _getCategoryIcon(n.category),
             resolved: n.resolved,

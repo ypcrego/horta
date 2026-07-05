@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:intl/intl.dart';
+import '../../../shared/extensions/string_extensions.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 
 import '../../../data/models/task.dart';
@@ -253,11 +253,7 @@ class _KpiGrid2 extends ConsumerWidget {
             KpiCard(
               icon: Icons.access_time,
               iconColor: Colors.orange,
-              value: nextEvent != null
-                  ? DateFormat(
-                      'dd/MM',
-                    ).format(DateTime.parse(nextEvent.startTime.split('T')[0]))
-                  : '—',
+              value: nextEvent?.startTime.toRelativeTime() ?? '—',
               title: 'Próximo Evento',
               trendValue:
                   nextEvent?.title.substring(
