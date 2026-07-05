@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Tool {
 
- String get id; String get gardenId; String get name; ToolStatus get status; String get location; String? get usedBy; String? get lastUsed; int get quantity;
+ String get id; String get gardenId; String get name; ToolStatus get status; String get location;@JsonKey(name: 'used_by_id') String? get usedById; String? get lastUsed; int get quantity;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of Tool
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ToolCopyWith<Tool> get copyWith => _$ToolCopyWithImpl<Tool>(this as Tool, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tool&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.location, location) || other.location == location)&&(identical(other.usedBy, usedBy) || other.usedBy == usedBy)&&(identical(other.lastUsed, lastUsed) || other.lastUsed == lastUsed)&&(identical(other.quantity, quantity) || other.quantity == quantity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tool&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.location, location) || other.location == location)&&(identical(other.usedById, usedById) || other.usedById == usedById)&&(identical(other.lastUsed, lastUsed) || other.lastUsed == lastUsed)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,name,status,location,usedBy,lastUsed,quantity);
+int get hashCode => Object.hash(runtimeType,id,gardenId,name,status,location,usedById,lastUsed,quantity,users);
 
 @override
 String toString() {
-  return 'Tool(id: $id, gardenId: $gardenId, name: $name, status: $status, location: $location, usedBy: $usedBy, lastUsed: $lastUsed, quantity: $quantity)';
+  return 'Tool(id: $id, gardenId: $gardenId, name: $name, status: $status, location: $location, usedById: $usedById, lastUsed: $lastUsed, quantity: $quantity, users: $users)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $ToolCopyWith<$Res>  {
   factory $ToolCopyWith(Tool value, $Res Function(Tool) _then) = _$ToolCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String name, ToolStatus status, String location, String? usedBy, String? lastUsed, int quantity
+ String id, String gardenId, String name, ToolStatus status, String location,@JsonKey(name: 'used_by_id') String? usedById, String? lastUsed, int quantity,@JsonKey(includeToJson: false) User? users
 });
 
 
-
+$UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -65,20 +65,33 @@ class _$ToolCopyWithImpl<$Res>
 
 /// Create a copy of Tool
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? name = null,Object? status = null,Object? location = null,Object? usedBy = freezed,Object? lastUsed = freezed,Object? quantity = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? name = null,Object? status = null,Object? location = null,Object? usedById = freezed,Object? lastUsed = freezed,Object? quantity = null,Object? users = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ToolStatus,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as String,usedBy: freezed == usedBy ? _self.usedBy : usedBy // ignore: cast_nullable_to_non_nullable
+as String,usedById: freezed == usedById ? _self.usedById : usedById // ignore: cast_nullable_to_non_nullable
 as String?,lastUsed: freezed == lastUsed ? _self.lastUsed : lastUsed // ignore: cast_nullable_to_non_nullable
 as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
-as int,
+as int,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
+/// Create a copy of Tool
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
 
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 
@@ -157,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location,  String? usedBy,  String? lastUsed,  int quantity)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  String? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Tool() when $default != null:
-return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedBy,_that.lastUsed,_that.quantity);case _:
+return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedById,_that.lastUsed,_that.quantity,_that.users);case _:
   return orElse();
 
 }
@@ -178,10 +191,10 @@ return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location,  String? usedBy,  String? lastUsed,  int quantity)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  String? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _Tool():
-return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedBy,_that.lastUsed,_that.quantity);}
+return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedById,_that.lastUsed,_that.quantity,_that.users);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,10 +208,10 @@ return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String name,  ToolStatus status,  String location,  String? usedBy,  String? lastUsed,  int quantity)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String name,  ToolStatus status,  String location, @JsonKey(name: 'used_by_id')  String? usedById,  String? lastUsed,  int quantity, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _Tool() when $default != null:
-return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedBy,_that.lastUsed,_that.quantity);case _:
+return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_that.usedById,_that.lastUsed,_that.quantity,_that.users);case _:
   return null;
 
 }
@@ -209,8 +222,8 @@ return $default(_that.id,_that.gardenId,_that.name,_that.status,_that.location,_
 /// @nodoc
 @JsonSerializable()
 
-class _Tool implements Tool {
-  const _Tool({required this.id, required this.gardenId, required this.name, required this.status, required this.location, this.usedBy, this.lastUsed, required this.quantity});
+class _Tool extends Tool {
+  const _Tool({required this.id, required this.gardenId, required this.name, required this.status, required this.location, @JsonKey(name: 'used_by_id') this.usedById, this.lastUsed, required this.quantity, @JsonKey(includeToJson: false) this.users}): super._();
   factory _Tool.fromJson(Map<String, dynamic> json) => _$ToolFromJson(json);
 
 @override final  String id;
@@ -218,9 +231,10 @@ class _Tool implements Tool {
 @override final  String name;
 @override final  ToolStatus status;
 @override final  String location;
-@override final  String? usedBy;
+@override@JsonKey(name: 'used_by_id') final  String? usedById;
 @override final  String? lastUsed;
 @override final  int quantity;
+@override@JsonKey(includeToJson: false) final  User? users;
 
 /// Create a copy of Tool
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tool&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.location, location) || other.location == location)&&(identical(other.usedBy, usedBy) || other.usedBy == usedBy)&&(identical(other.lastUsed, lastUsed) || other.lastUsed == lastUsed)&&(identical(other.quantity, quantity) || other.quantity == quantity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tool&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.location, location) || other.location == location)&&(identical(other.usedById, usedById) || other.usedById == usedById)&&(identical(other.lastUsed, lastUsed) || other.lastUsed == lastUsed)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,name,status,location,usedBy,lastUsed,quantity);
+int get hashCode => Object.hash(runtimeType,id,gardenId,name,status,location,usedById,lastUsed,quantity,users);
 
 @override
 String toString() {
-  return 'Tool(id: $id, gardenId: $gardenId, name: $name, status: $status, location: $location, usedBy: $usedBy, lastUsed: $lastUsed, quantity: $quantity)';
+  return 'Tool(id: $id, gardenId: $gardenId, name: $name, status: $status, location: $location, usedById: $usedById, lastUsed: $lastUsed, quantity: $quantity, users: $users)';
 }
 
 
@@ -255,11 +269,11 @@ abstract mixin class _$ToolCopyWith<$Res> implements $ToolCopyWith<$Res> {
   factory _$ToolCopyWith(_Tool value, $Res Function(_Tool) _then) = __$ToolCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String name, ToolStatus status, String location, String? usedBy, String? lastUsed, int quantity
+ String id, String gardenId, String name, ToolStatus status, String location,@JsonKey(name: 'used_by_id') String? usedById, String? lastUsed, int quantity,@JsonKey(includeToJson: false) User? users
 });
 
 
-
+@override $UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -272,21 +286,34 @@ class __$ToolCopyWithImpl<$Res>
 
 /// Create a copy of Tool
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? name = null,Object? status = null,Object? location = null,Object? usedBy = freezed,Object? lastUsed = freezed,Object? quantity = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? name = null,Object? status = null,Object? location = null,Object? usedById = freezed,Object? lastUsed = freezed,Object? quantity = null,Object? users = freezed,}) {
   return _then(_Tool(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ToolStatus,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as String,usedBy: freezed == usedBy ? _self.usedBy : usedBy // ignore: cast_nullable_to_non_nullable
+as String,usedById: freezed == usedById ? _self.usedById : usedById // ignore: cast_nullable_to_non_nullable
 as String?,lastUsed: freezed == lastUsed ? _self.lastUsed : lastUsed // ignore: cast_nullable_to_non_nullable
 as String?,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
-as int,
+as int,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
 
+/// Create a copy of Tool
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
 
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 // dart format on

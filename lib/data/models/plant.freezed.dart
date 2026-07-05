@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Plant {
 
- String get id; String get gardenId; String? get catalogId; PlantType get type; int get quantity; String get unit; String get location; BotanicalCatalog? get botanicalCatalog;
+ String get id; String get gardenId; String? get catalogId; PlantType get type; int get quantity; String get unit; String get location;@JsonKey(includeToJson: false) BotanicalCatalog? get botanicalCatalog;
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $PlantCopyWith<$Res>  {
   factory $PlantCopyWith(Plant value, $Res Function(Plant) _then) = _$PlantCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String? catalogId, PlantType type, int quantity, String unit, String location, BotanicalCatalog? botanicalCatalog
+ String id, String gardenId, String? catalogId, PlantType type, int quantity, String unit, String location,@JsonKey(includeToJson: false) BotanicalCatalog? botanicalCatalog
 });
 
 
@@ -169,7 +169,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location,  BotanicalCatalog? botanicalCatalog)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location, @JsonKey(includeToJson: false)  BotanicalCatalog? botanicalCatalog)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Plant() when $default != null:
 return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantity,_that.unit,_that.location,_that.botanicalCatalog);case _:
@@ -190,7 +190,7 @@ return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantit
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location,  BotanicalCatalog? botanicalCatalog)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location, @JsonKey(includeToJson: false)  BotanicalCatalog? botanicalCatalog)  $default,) {final _that = this;
 switch (_that) {
 case _Plant():
 return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantity,_that.unit,_that.location,_that.botanicalCatalog);}
@@ -207,7 +207,7 @@ return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantit
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location,  BotanicalCatalog? botanicalCatalog)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? catalogId,  PlantType type,  int quantity,  String unit,  String location, @JsonKey(includeToJson: false)  BotanicalCatalog? botanicalCatalog)?  $default,) {final _that = this;
 switch (_that) {
 case _Plant() when $default != null:
 return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantity,_that.unit,_that.location,_that.botanicalCatalog);case _:
@@ -222,7 +222,7 @@ return $default(_that.id,_that.gardenId,_that.catalogId,_that.type,_that.quantit
 @JsonSerializable()
 
 class _Plant extends Plant {
-  const _Plant({required this.id, required this.gardenId, this.catalogId, required this.type, required this.quantity, required this.unit, required this.location, this.botanicalCatalog}): super._();
+  const _Plant({required this.id, required this.gardenId, this.catalogId, required this.type, required this.quantity, required this.unit, required this.location, @JsonKey(includeToJson: false) this.botanicalCatalog}): super._();
   factory _Plant.fromJson(Map<String, dynamic> json) => _$PlantFromJson(json);
 
 @override final  String id;
@@ -232,7 +232,7 @@ class _Plant extends Plant {
 @override final  int quantity;
 @override final  String unit;
 @override final  String location;
-@override final  BotanicalCatalog? botanicalCatalog;
+@override@JsonKey(includeToJson: false) final  BotanicalCatalog? botanicalCatalog;
 
 /// Create a copy of Plant
 /// with the given fields replaced by the non-null parameter values.
@@ -267,7 +267,7 @@ abstract mixin class _$PlantCopyWith<$Res> implements $PlantCopyWith<$Res> {
   factory _$PlantCopyWith(_Plant value, $Res Function(_Plant) _then) = __$PlantCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String? catalogId, PlantType type, int quantity, String unit, String location, BotanicalCatalog? botanicalCatalog
+ String id, String gardenId, String? catalogId, PlantType type, int quantity, String unit, String location,@JsonKey(includeToJson: false) BotanicalCatalog? botanicalCatalog
 });
 
 

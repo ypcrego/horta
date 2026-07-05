@@ -539,11 +539,11 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
-                      if (tool.usedBy != null)
+                      if (tool.usedById != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
                           child: Text(
-                            'Em uso por ${tool.usedBy} · ${tool.lastUsed}',
+                            'Em uso por ${tool.usedByName} · ${tool.lastUsed}',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),

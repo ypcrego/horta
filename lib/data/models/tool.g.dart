@@ -12,9 +12,12 @@ _Tool _$ToolFromJson(Map<String, dynamic> json) => _Tool(
   name: json['name'] as String,
   status: $enumDecode(_$ToolStatusEnumMap, json['status']),
   location: json['location'] as String,
-  usedBy: json['used_by'] as String?,
+  usedById: json['used_by_id'] as String?,
   lastUsed: json['last_used'] as String?,
   quantity: (json['quantity'] as num).toInt(),
+  users: json['users'] == null
+      ? null
+      : User.fromJson(json['users'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ToolToJson(_Tool instance) => <String, dynamic>{
@@ -23,7 +26,7 @@ Map<String, dynamic> _$ToolToJson(_Tool instance) => <String, dynamic>{
   'name': instance.name,
   'status': _$ToolStatusEnumMap[instance.status]!,
   'location': instance.location,
-  'used_by': instance.usedBy,
+  'used_by_id': instance.usedById,
   'last_used': instance.lastUsed,
   'quantity': instance.quantity,
 };

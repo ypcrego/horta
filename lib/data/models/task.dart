@@ -23,8 +23,8 @@ sealed class SharedTask with _$SharedTask {
     required TaskStatus status,
     required TaskPriority priority,
     String? description,
-    Plot? plots,
-    User? users,
+    @JsonKey(includeToJson: false) Plot? plots,
+    @JsonKey(includeToJson: false) User? users,
   }) = _SharedTask;
 
   factory SharedTask.fromJson(Map<String, dynamic> json) =>

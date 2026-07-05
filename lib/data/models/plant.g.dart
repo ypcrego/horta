@@ -29,7 +29,6 @@ Map<String, dynamic> _$PlantToJson(_Plant instance) => <String, dynamic>{
   'quantity': instance.quantity,
   'unit': instance.unit,
   'location': instance.location,
-  'botanical_catalog': instance.botanicalCatalog,
 };
 
 const _$PlantTypeEnumMap = {

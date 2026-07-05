@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SharedTask {
 
- String get id; String get gardenId; String get title; String? get volunteerId; String? get plotId; String? get dueDate; TaskStatus get status; TaskPriority get priority; String? get description; Plot? get plots; User? get users;
+ String get id; String get gardenId; String get title; String? get volunteerId; String? get plotId; String? get dueDate; TaskStatus get status; TaskPriority get priority; String? get description;@JsonKey(includeToJson: false) Plot? get plots;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $SharedTaskCopyWith<$Res>  {
   factory $SharedTaskCopyWith(SharedTask value, $Res Function(SharedTask) _then) = _$SharedTaskCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description, Plot? plots, User? users
+ String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 
@@ -184,7 +184,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description,  Plot? plots,  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SharedTask() when $default != null:
 return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description,_that.plots,_that.users);case _:
@@ -205,7 +205,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description,  Plot? plots,  User? users)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _SharedTask():
 return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description,_that.plots,_that.users);}
@@ -222,7 +222,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description,  Plot? plots,  User? users)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String title,  String? volunteerId,  String? plotId,  String? dueDate,  TaskStatus status,  TaskPriority priority,  String? description, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _SharedTask() when $default != null:
 return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plotId,_that.dueDate,_that.status,_that.priority,_that.description,_that.plots,_that.users);case _:
@@ -237,7 +237,7 @@ return $default(_that.id,_that.gardenId,_that.title,_that.volunteerId,_that.plot
 @JsonSerializable()
 
 class _SharedTask extends SharedTask {
-  const _SharedTask({required this.id, required this.gardenId, required this.title, this.volunteerId, this.plotId, this.dueDate, required this.status, required this.priority, this.description, this.plots, this.users}): super._();
+  const _SharedTask({required this.id, required this.gardenId, required this.title, this.volunteerId, this.plotId, this.dueDate, required this.status, required this.priority, this.description, @JsonKey(includeToJson: false) this.plots, @JsonKey(includeToJson: false) this.users}): super._();
   factory _SharedTask.fromJson(Map<String, dynamic> json) => _$SharedTaskFromJson(json);
 
 @override final  String id;
@@ -249,8 +249,8 @@ class _SharedTask extends SharedTask {
 @override final  TaskStatus status;
 @override final  TaskPriority priority;
 @override final  String? description;
-@override final  Plot? plots;
-@override final  User? users;
+@override@JsonKey(includeToJson: false) final  Plot? plots;
+@override@JsonKey(includeToJson: false) final  User? users;
 
 /// Create a copy of SharedTask
 /// with the given fields replaced by the non-null parameter values.
@@ -285,7 +285,7 @@ abstract mixin class _$SharedTaskCopyWith<$Res> implements $SharedTaskCopyWith<$
   factory _$SharedTaskCopyWith(_SharedTask value, $Res Function(_SharedTask) _then) = __$SharedTaskCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description, Plot? plots, User? users
+ String id, String gardenId, String title, String? volunteerId, String? plotId, String? dueDate, TaskStatus status, TaskPriority priority, String? description,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 

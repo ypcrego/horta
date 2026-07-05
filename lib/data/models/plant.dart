@@ -18,7 +18,7 @@ sealed class Plant with _$Plant {
     required int quantity,
     required String unit,
     required String location,
-    BotanicalCatalog? botanicalCatalog,
+    @JsonKey(includeToJson: false) BotanicalCatalog? botanicalCatalog,
   }) = _Plant;
 
   factory Plant.fromJson(Map<String, dynamic> json) => _$PlantFromJson(json);

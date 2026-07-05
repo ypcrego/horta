@@ -38,8 +38,6 @@ Map<String, dynamic> _$SharedOccurrenceToJson(_SharedOccurrence instance) =>
       'author_id': instance.authorId,
       'date': instance.date,
       'resolved': instance.resolved,
-      'plots': instance.plots,
-      'users': instance.users,
     };
 
 const _$OccurrenceTypeEnumMap = {

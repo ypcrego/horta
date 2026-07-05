@@ -17,7 +17,7 @@ class Tools extends _$Tools {
 
     final response = await supabase
         .from('tools')
-        .select()
+        .select('*, users(*)')
         .eq('garden_id', gardenId);
 
     return (response as List).map((json) => Tool.fromJson(json)).toList();

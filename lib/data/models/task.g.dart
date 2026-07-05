@@ -35,8 +35,6 @@ Map<String, dynamic> _$SharedTaskToJson(_SharedTask instance) =>
       'status': _$TaskStatusEnumMap[instance.status]!,
       'priority': _$TaskPriorityEnumMap[instance.priority]!,
       'description': instance.description,
-      'plots': instance.plots,
-      'users': instance.users,
     };
 
 const _$TaskStatusEnumMap = {

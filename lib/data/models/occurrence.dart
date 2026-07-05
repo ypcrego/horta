@@ -24,8 +24,8 @@ sealed class SharedOccurrence with _$SharedOccurrence {
     String? authorId,
     required String date,
     required bool resolved,
-    Plot? plots,
-    User? users,
+    @JsonKey(includeToJson: false) Plot? plots,
+    @JsonKey(includeToJson: false) User? users,
   }) = _SharedOccurrence;
 
   factory SharedOccurrence.fromJson(Map<String, dynamic> json) =>

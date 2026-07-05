@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SharedOccurrence {
 
- String get id; String get gardenId; OccurrenceType get type; String? get plotId; Severity get severity; String get description; String get action; String? get authorId; String get date; bool get resolved; Plot? get plots; User? get users;
+ String get id; String get gardenId; OccurrenceType get type; String? get plotId; Severity get severity; String get description; String get action; String? get authorId; String get date; bool get resolved;@JsonKey(includeToJson: false) Plot? get plots;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of SharedOccurrence
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $SharedOccurrenceCopyWith<$Res>  {
   factory $SharedOccurrenceCopyWith(SharedOccurrence value, $Res Function(SharedOccurrence) _then) = _$SharedOccurrenceCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, OccurrenceType type, String? plotId, Severity severity, String description, String action, String? authorId, String date, bool resolved, Plot? plots, User? users
+ String id, String gardenId, OccurrenceType type, String? plotId, Severity severity, String description, String action, String? authorId, String date, bool resolved,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 
@@ -185,7 +185,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type,  String? plotId,  Severity severity,  String description,  String action,  String? authorId,  String date,  bool resolved,  Plot? plots,  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type,  String? plotId,  Severity severity,  String description,  String action,  String? authorId,  String date,  bool resolved, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SharedOccurrence() when $default != null:
 return $default(_that.id,_that.gardenId,_that.type,_that.plotId,_that.severity,_that.description,_that.action,_that.authorId,_that.date,_that.resolved,_that.plots,_that.users);case _:
@@ -206,7 +206,7 @@ return $default(_that.id,_that.gardenId,_that.type,_that.plotId,_that.severity,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type,  String? plotId,  Severity severity,  String description,  String action,  String? authorId,  String date,  bool resolved,  Plot? plots,  User? users)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  OccurrenceType type,  String? plotId,  Severity severity,  String description,  String action,  String? authorId,  String date,  bool resolved, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _SharedOccurrence():
 return $default(_that.id,_that.gardenId,_that.type,_that.plotId,_that.severity,_that.description,_that.action,_that.authorId,_that.date,_that.resolved,_that.plots,_that.users);}
@@ -223,7 +223,7 @@ return $default(_that.id,_that.gardenId,_that.type,_that.plotId,_that.severity,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  OccurrenceType type,  String? plotId,  Severity severity,  String description,  String action,  String? authorId,  String date,  bool resolved,  Plot? plots,  User? users)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  OccurrenceType type,  String? plotId,  Severity severity,  String description,  String action,  String? authorId,  String date,  bool resolved, @JsonKey(includeToJson: false)  Plot? plots, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _SharedOccurrence() when $default != null:
 return $default(_that.id,_that.gardenId,_that.type,_that.plotId,_that.severity,_that.description,_that.action,_that.authorId,_that.date,_that.resolved,_that.plots,_that.users);case _:
@@ -238,7 +238,7 @@ return $default(_that.id,_that.gardenId,_that.type,_that.plotId,_that.severity,_
 @JsonSerializable()
 
 class _SharedOccurrence extends SharedOccurrence {
-  const _SharedOccurrence({required this.id, required this.gardenId, required this.type, this.plotId, required this.severity, required this.description, required this.action, this.authorId, required this.date, required this.resolved, this.plots, this.users}): super._();
+  const _SharedOccurrence({required this.id, required this.gardenId, required this.type, this.plotId, required this.severity, required this.description, required this.action, this.authorId, required this.date, required this.resolved, @JsonKey(includeToJson: false) this.plots, @JsonKey(includeToJson: false) this.users}): super._();
   factory _SharedOccurrence.fromJson(Map<String, dynamic> json) => _$SharedOccurrenceFromJson(json);
 
 @override final  String id;
@@ -251,8 +251,8 @@ class _SharedOccurrence extends SharedOccurrence {
 @override final  String? authorId;
 @override final  String date;
 @override final  bool resolved;
-@override final  Plot? plots;
-@override final  User? users;
+@override@JsonKey(includeToJson: false) final  Plot? plots;
+@override@JsonKey(includeToJson: false) final  User? users;
 
 /// Create a copy of SharedOccurrence
 /// with the given fields replaced by the non-null parameter values.
@@ -287,7 +287,7 @@ abstract mixin class _$SharedOccurrenceCopyWith<$Res> implements $SharedOccurren
   factory _$SharedOccurrenceCopyWith(_SharedOccurrence value, $Res Function(_SharedOccurrence) _then) = __$SharedOccurrenceCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, OccurrenceType type, String? plotId, Severity severity, String description, String action, String? authorId, String date, bool resolved, Plot? plots, User? users
+ String id, String gardenId, OccurrenceType type, String? plotId, Severity severity, String description, String action, String? authorId, String date, bool resolved,@JsonKey(includeToJson: false) Plot? plots,@JsonKey(includeToJson: false) User? users
 });
 
 
