@@ -15,6 +15,9 @@ sealed class ForumMessage with _$ForumMessage {
     required int replies,
     @Default(false) bool isLiked,
     @Default(false) bool isPinned,
+    @Default(false) bool isDeleted,
+    String? attachmentUrl,
+    String? attachmentType,
     String? replyToId,
     @Default('volunteer') String authorRole,
   }) = _ForumMessage;
@@ -32,6 +35,9 @@ sealed class ForumMessage with _$ForumMessage {
         likesList.any((like) => (like as Map<String, dynamic>)['user_id'] == currentUserId);
 
     final isPinned = json['is_pinned'] as bool? ?? false;
+    final isDeleted = json['is_deleted'] as bool? ?? false;
+    final attachmentUrl = json['attachment_url'] as String?;
+    final attachmentType = json['attachment_type'] as String?;
     final replyToId = json['reply_to_id'] as String?;
     
     String role = 'volunteer';
@@ -56,6 +62,9 @@ sealed class ForumMessage with _$ForumMessage {
       replies: json['replies_count'] as int? ?? 0,
       isLiked: isLiked,
       isPinned: isPinned,
+      isDeleted: isDeleted,
+      attachmentUrl: attachmentUrl,
+      attachmentType: attachmentType,
       replyToId: replyToId,
       authorRole: role,
     );

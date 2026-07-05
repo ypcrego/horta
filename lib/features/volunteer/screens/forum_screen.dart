@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import '../../../data/providers/forum_provider.dart';
+import '../../../data/providers/active_role_provider.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/models/forum_message.dart';
 import '../../../shared/extensions/string_extensions.dart';
@@ -16,6 +21,28 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   ForumMessage? _replyingToMessage;
+  PlatformFile? _selectedAttachment;
+
+  Future<void> _pickAttachment() async {
+    try {
+      final result = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf', 'doc', 'docx'],
+      );
+      if (result != null && result.files.isNotEmpty) {
+        setState(() {
+          _selectedAttachment = result.files.first;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error picking file: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Erro ao abrir selecionador de arquivo: $e')),
+        );
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -26,11 +53,18 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
 
   void _sendMessage() {
     final text = _messageController.text.trim();
-    if (text.isNotEmpty) {
-      ref.read(forumProvider.notifier).addMessage(text, '', replyToId: _replyingToMessage?.id);
+    if (text.isNotEmpty || _selectedAttachment != null) {
+      ref.read(forumProvider.notifier).addMessage(
+        text, 
+        '', 
+        replyToId: _replyingToMessage?.id,
+        filePath: _selectedAttachment?.path,
+        fileName: _selectedAttachment?.name,
+      );
       _messageController.clear();
       setState(() {
         _replyingToMessage = null;
+        _selectedAttachment = null;
       });
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -149,6 +183,7 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
     ColorScheme colorScheme,
     ThemeData theme,
   ) {
+    final currentUserRole = ref.watch(activeRoleProvider);
     final isCoordinator = message.authorRole == 'coordinator';
     final cardColor = isCoordinator ? colorScheme.primaryContainer.withAlpha(80) : null;
     final borderColor = isCoordinator ? colorScheme.primary.withAlpha(150) : colorScheme.outlineVariant;
@@ -258,12 +293,65 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                   ),
                   const SizedBox(height: 8),
                   if (replyContext != null) replyContext,
-                  Text(
-                    message.content,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurface,
-                    ),
-                  ),
+                  
+                  if (message.isDeleted)
+                    Text(
+                      'Esta mensagem foi apagada por um coordenador.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    )
+                  else ...[
+                    if (message.content.isNotEmpty)
+                      Text(
+                        message.content,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
+                    if (message.attachmentUrl != null) ...[
+                      const SizedBox(height: 8),
+                      if (message.attachmentType == 'image')
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: CachedNetworkImage(
+                            imageUrl: message.attachmentUrl!,
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
+                            errorWidget: (context, url, error) => const Icon(Icons.error),
+                          ),
+                        )
+                      else
+                        InkWell(
+                          onTap: () => launchUrl(Uri.parse(message.attachmentUrl!)),
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: colorScheme.surfaceContainerHighest,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: colorScheme.outlineVariant),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(Icons.insert_drive_file, color: colorScheme.primary),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    'Documento Anexo',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: colorScheme.primary,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                Icon(Icons.open_in_new, size: 16, color: colorScheme.onSurfaceVariant),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ],
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -322,6 +410,17 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
                           ),
                         ),
                       ),
+                      if (currentUserRole == 'coordinator' && !message.isDeleted) ...[
+                        const SizedBox(width: 16),
+                        InkWell(
+                          onTap: () => ref.read(forumProvider.notifier).deleteMessage(message.id),
+                          borderRadius: BorderRadius.circular(4),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+                            child: Icon(Icons.delete_outline, size: 18, color: colorScheme.error),
+                          ),
+                        ),
+                      ],
                       const Spacer(),
                       // Pin button (Coordinator only) - we'll simulate this with a mock check or just show for coords.
                       // Wait, we can check if the CURRENT user is a coordinator, but for now we'll just show it to everyone or check auth state.
@@ -389,6 +488,31 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
               ],
             ),
           ),
+        if (_selectedAttachment != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: colorScheme.surfaceContainer,
+            child: Row(
+              children: [
+                Icon(Icons.attach_file, size: 20, color: colorScheme.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    _selectedAttachment!.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close, size: 20),
+                  onPressed: () => setState(() => _selectedAttachment = null),
+                ),
+              ],
+            ),
+          ),
         Container(
           padding: const EdgeInsets.all(16.0),
           decoration: BoxDecoration(
@@ -398,6 +522,12 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
       child: SafeArea(
         child: Row(
           children: [
+            IconButton(
+              icon: const Icon(Icons.attach_file),
+              color: colorScheme.onSurfaceVariant,
+              onPressed: _pickAttachment,
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: TextField(
                 controller: _messageController,

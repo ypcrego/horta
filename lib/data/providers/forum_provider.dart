@@ -1,3 +1,4 @@
+import 'dart:io' as io;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../models/forum_message.dart';
 import 'active_garden_provider.dart';
@@ -26,6 +27,9 @@ class Forum extends _$Forum {
           created_at,
           replies_count,
           is_pinned,
+          is_deleted,
+          attachment_url,
+          attachment_type,
           reply_to_id,
           users!forum_messages_author_id_fkey ( 
             name,
@@ -44,7 +48,7 @@ class Forum extends _$Forum {
     }).toList();
   }
 
-  Future<void> addMessage(String content, String author, {String? replyToId}) async {
+  Future<void> addMessage(String content, String author, {String? replyToId, String? filePath, String? mimeType, String? fileName}) async {
     final gardenId = ref.read(activeGardenProvider);
     if (gardenId == null) return;
 
@@ -54,11 +58,25 @@ class Forum extends _$Forum {
     if (currentUserId == null) return;
 
     try {
+      String? uploadedUrl;
+      String? attachmentType;
+      
+      if (filePath != null && fileName != null) {
+        final ext = fileName.split('.').last.toLowerCase();
+        attachmentType = ['jpg', 'jpeg', 'png', 'webp', 'gif'].contains(ext) ? 'image' : 'document';
+        
+        final storagePath = '${currentUserId}_${DateTime.now().millisecondsSinceEpoch}_$fileName';
+        await supabase.storage.from('forum_attachments').upload(storagePath, io.File(filePath));
+        uploadedUrl = supabase.storage.from('forum_attachments').getPublicUrl(storagePath);
+      }
+      
       await supabase.from('forum_messages').insert({
         'garden_id': gardenId,
         'author_id': currentUserId,
         'content': content,
         if (replyToId != null) 'reply_to_id': replyToId,
+        if (uploadedUrl != null) 'attachment_url': uploadedUrl,
+        if (attachmentType != null) 'attachment_type': attachmentType,
       });
       ref.invalidateSelf();
     } catch (e) {
@@ -129,6 +147,32 @@ class Forum extends _$Forum {
       await supabase
           .from('forum_messages')
           .update({'is_pinned': !isCurrentlyPinned})
+          .eq('id', messageId);
+    } catch (e) {
+      state = previousState;
+      rethrow;
+    }
+  }
+
+  Future<void> deleteMessage(String messageId) async {
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) return;
+    
+    final supabase = ref.read(supabaseClientProvider);
+    
+    // Optimistic update
+    final previousState = state;
+    final messages = state.value ?? [];
+    
+    state = AsyncData([
+      for (final m in messages) 
+        if (m.id == messageId) m.copyWith(isDeleted: true) else m
+    ]);
+    
+    try {
+      await supabase
+          .from('forum_messages')
+          .update({'is_deleted': true})
           .eq('id', messageId);
     } catch (e) {
       state = previousState;
