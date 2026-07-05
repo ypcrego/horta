@@ -11,7 +11,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  const supabaseAnonKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
   if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
     runApp(

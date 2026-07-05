@@ -599,6 +599,8 @@ void main() {
         item.remove('name');
         item.remove('season');
         remapKey('catalog_id', 'catalog_id', catalogMap);
+      } else if (table == 'botanical_catalog') {
+        item.remove('garden_id');
       } else if (table == 'users') {
         item.remove('garden_id');
         item.remove('join_date');
@@ -626,9 +628,13 @@ void main() {
           if (v.startsWith('Ontem, ')) {
             final timeStr = (v as String).substring(7);
             v = '2026-06-13T$timeStr:00Z';
+          } else if (v == 'Ontem') {
+            v = '2026-06-13T00:00:00Z';
           } else if (v.startsWith('Hoje, ')) {
             final timeStr = (v as String).substring(6);
             v = '2026-06-14T$timeStr:00Z';
+          } else if (v == 'Hoje') {
+            v = '2026-06-14T00:00:00Z';
           } else if (RegExp(r'^\d{2}/\d{2}, \d{2}:\d{2}$').hasMatch(v as String)) {
             final parts = v.split(RegExp(r'[, ]+'));
             final dateParts = parts[0].split('/');
@@ -638,6 +644,9 @@ void main() {
           } else if (RegExp(r'^\d{2}/\d{2}/\d{4}$').hasMatch(v as String)) {
             final parts = v.split('/');
             v = '${parts[2]}-${parts[1]}-${parts[0]}T00:00:00Z';
+          } else if (RegExp(r'^\d{2}/\d{2}$').hasMatch(v as String)) {
+            final parts = (v as String).split('/');
+            v = '2026-${parts[1]}-${parts[0]}T00:00:00Z';
           }
           
           final escaped = (v as String).replaceAll("'", "''");
@@ -664,6 +673,46 @@ void main() {
   }
 
   buffer.writeln("INSERT INTO public.gardens (id, name, is_public) VALUES ('11111111-1111-1111-1111-111111111111', 'Horta Comunitária Principal', true) ON CONFLICT DO NOTHING;");
+  buffer.writeln();
+
+  buffer.writeln('-- Table: auth.users');
+  for (var user in _initialUsers) {
+    final userMap = {
+      '1': '33333333-3333-3333-3333-333333333331',
+      '2': '33333333-3333-3333-3333-333333333332',
+      '3': '33333333-3333-3333-3333-333333333333',
+      '4': '33333333-3333-3333-3333-333333333334',
+      '5': '33333333-3333-3333-3333-333333333335',
+      '6': '33333333-3333-3333-3333-333333333336',
+      '7': '33333333-3333-3333-3333-333333333337',
+      '8': '33333333-3333-3333-3333-333333333338',
+    };
+    final uuid = userMap[user.id] ?? '33333333-3333-3333-3333-333333333331';
+    final roleStr = user.role == UserRecordRole.coordinator ? 'coordinator' : 'volunteer';
+    
+    // Insert into auth.users (the trigger will copy it to public.users)
+    buffer.writeln('''
+INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) 
+VALUES ('$uuid', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '${user.email}', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{"name":"${user.name}","avatar_url":"${user.avatar}"}', now(), now()) ON CONFLICT (id) DO NOTHING;
+''');
+  }
+
+  buffer.writeln('-- Table: garden_members');
+  for (var user in _initialUsers) {
+    final userMap = {
+      '1': '33333333-3333-3333-3333-333333333331',
+      '2': '33333333-3333-3333-3333-333333333332',
+      '3': '33333333-3333-3333-3333-333333333333',
+      '4': '33333333-3333-3333-3333-333333333334',
+      '5': '33333333-3333-3333-3333-333333333335',
+      '6': '33333333-3333-3333-3333-333333333336',
+      '7': '33333333-3333-3333-3333-333333333337',
+      '8': '33333333-3333-3333-3333-333333333338',
+    };
+    final uuid = userMap[user.id] ?? '33333333-3333-3333-3333-333333333331';
+    final roleStr = user.role == UserRecordRole.coordinator ? 'coordinator' : 'volunteer';
+    buffer.writeln("INSERT INTO public.garden_members (garden_id, user_id, role, status) VALUES ('11111111-1111-1111-1111-111111111111', '$uuid', '$roleStr', 'active') ON CONFLICT DO NOTHING;");
+  }
   buffer.writeln();
 
   final botanicalCatalogRows = [
@@ -695,8 +744,8 @@ void main() {
   buffer.write(generateInsert('occurrences', SeedData.initialOccurrences.map((e) => e.toJson()).toList()));
   buffer.write(generateInsert('events', SeedData.initialEvents.map((e) => e.toJson()).toList()));
   buffer.write(generateInsert('tasks', SeedData.initialTasks.map((e) => e.toJson()).toList()));
-  buffer.write(generateInsert('inventory_requests', SeedData.initialInventoryRequests.map((e) => e.toJson()).toList()));
   buffer.write(generateInsert('tools', SeedData.initialTools.map((e) => e.toJson()).toList()));
+  buffer.write(generateInsert('inventory_requests', SeedData.initialInventoryRequests.map((e) => e.toJson()).toList()));
   buffer.write(generateInsert('seed_inventory', SeedData.initialPlants.map((e) => e.toJson()).toList()));
   
   buffer.write(generateInsert('plot_cycles', _initialPlotCycles.map((e) => e.toJson()).cast<Map<String, dynamic>>().toList()));

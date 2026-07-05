@@ -12,7 +12,7 @@ Before running the application, you must configure your local environment variab
    *Note: Do not commit `.env.dev.json` to version control.*
 
 2. **Inject the credentials:**
-   Open `.env.dev.json` and replace the empty string values with the actual `SUPABASE_URL` and `SUPABASE_ANON_KEY` provided by the team or evaluator instructions.
+   Open `.env.dev.json` and replace the empty string values with the actual `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` provided by the team or evaluator instructions.
 
 3. **Run the App:**
    - **VS Code**: The provided `.vscode/launch.json` will automatically use this file. Just press F5.

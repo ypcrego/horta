@@ -7,7 +7,7 @@
 
 ## Phase 2: Code Refactoring (`main.dart`)
 - [x] Modify `lib/main.dart` to remove hardcoded fallbacks from `Supabase.initialize`.
-- [x] Add strict validation in `lib/main.dart` to verify that `const String.fromEnvironment('SUPABASE_URL')` and `const String.fromEnvironment('SUPABASE_ANON_KEY')` are not empty before initializing Supabase.
+- [x] Add strict validation in `lib/main.dart` to verify that `const String.fromEnvironment('SUPABASE_URL')` and `const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY')` are not empty before initializing Supabase.
 - [x] If variables are empty, instead of throwing a fatal error, gracefully catch this and `runApp()` a fallback `MaterialApp` that displays a clear, highly visible UI error screen explaining that `.env.dev.json` is missing.
 
 ## Phase 3: IDE Run Configurations
