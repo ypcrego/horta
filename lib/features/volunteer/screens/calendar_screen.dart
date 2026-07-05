@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:table_calendar/table_calendar.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/events_provider.dart';
+import '../../../data/providers/supabase_provider.dart';
 import '../../../data/models/event.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
@@ -20,7 +21,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   DateTime? _selectedDay;
   SharedEvent? _selectedEvent;
 
-  static const String currentVolunteer = 'João Silva';
+  // Resolve the current user's name from Supabase auth metadata at build time.
+  // Fallback to empty string so no events are incorrectly filtered-in.
+  String get _currentVolunteer =>
+      ref.read(supabaseClientProvider).auth.currentUser?.userMetadata?['name'] as String? ?? '';
 
   @override
   void initState() {
@@ -82,7 +86,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final colorScheme = theme.colorScheme;
 
     final myConfirmed = events
-        .where((e) => e.confirmedVolunteers.contains(currentVolunteer))
+        .where((e) => e.confirmedVolunteers.contains(_currentVolunteer))
         .toList();
 
     final upcoming = events.where((e) {
@@ -252,7 +256,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     ColorScheme colorScheme,
   ) {
     final bool isConfirmed = event.confirmedVolunteers.contains(
-      currentVolunteer,
+      _currentVolunteer,
     );
     final eventDateParts = event.startTime.split('T')[0].split('-');
     final isFuture =
@@ -370,7 +374,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   onPressed: () {
                     ref
                         .read(eventsProvider.notifier)
-                        .toggleAttendance(event.id, currentVolunteer);
+                        .toggleAttendance(event.id, _currentVolunteer);
                   },
                   style: FilledButton.styleFrom(
                     backgroundColor: isConfirmed
@@ -429,7 +433,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   ) {
     final bool isSelected = selectedEvent?.id == event.id;
     final bool isConfirmed = event.confirmedVolunteers.contains(
-      currentVolunteer,
+      _currentVolunteer,
     );
     final parts = event.startTime.split('T')[0].split('-');
 
@@ -557,7 +561,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 onPressed: () {
                   ref
                       .read(eventsProvider.notifier)
-                      .toggleAttendance(event.id, currentVolunteer);
+                      .toggleAttendance(event.id, _currentVolunteer);
                 },
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12),

@@ -300,7 +300,12 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                task.plotId ?? '',
+                                task.plots?.number != null
+                                    ? 'Canteiro ${task.plots!.number}'
+                                    : (task.plotId != null &&
+                                            task.plotId!.length == 36
+                                        ? 'Local não definido'
+                                        : task.plotId ?? ''),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),

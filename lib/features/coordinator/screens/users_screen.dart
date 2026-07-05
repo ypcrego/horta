@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/user_record.dart';
 import '../../../data/providers/users_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/summary_card.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 
@@ -433,17 +434,17 @@ class _CoordinatorUsersScreenState
   }
 }
 
-class _CreateUserForm extends StatefulWidget {
+class _CreateUserForm extends ConsumerStatefulWidget {
   final VoidCallback onClose;
   final ValueChanged<UserRecord> onSubmit;
 
   const _CreateUserForm({required this.onClose, required this.onSubmit});
 
   @override
-  State<_CreateUserForm> createState() => _CreateUserFormState();
+  ConsumerState<_CreateUserForm> createState() => _CreateUserFormState();
 }
 
-class _CreateUserFormState extends State<_CreateUserForm> {
+class _CreateUserFormState extends ConsumerState<_CreateUserForm> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -473,8 +474,14 @@ class _CreateUserFormState extends State<_CreateUserForm> {
         ? '${parts.first[0]}${parts.last[0]}'.toUpperCase()
         : name.substring(0, name.length >= 2 ? 2 : 1).toUpperCase();
 
+    // Read the real garden UUID from state. Guard if somehow null.
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) return;
+
     final newUser = UserRecord(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      // Empty id — users are created via Supabase Auth; this form triggers
+      // an invitation flow where the DB assigns the real UUID.
+      id: '',
       name: name,
       email: _emailController.text.trim(),
       phone: _phoneController.text.trim().isEmpty
@@ -486,7 +493,7 @@ class _CreateUserFormState extends State<_CreateUserForm> {
           '${DateTime.now().day.toString().padLeft(2, '0')}/${DateTime.now().month.toString().padLeft(2, '0')}/${DateTime.now().year}',
       lastAccess: 'Nunca',
       avatar: initials,
-      gardenId: 'horta-da-vila',
+      gardenId: gardenId,
     );
 
     widget.onSubmit(newUser);

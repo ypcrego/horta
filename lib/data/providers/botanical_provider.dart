@@ -23,7 +23,9 @@ class Botanical extends _$Botanical {
 
   Future<void> addCycle(PlotCycle cycle) async {
     final supabase = ref.watch(supabaseClientProvider);
-    await supabase.from('plot_cycles').insert(cycle.toJson());
+    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
+    final payload = cycle.toJson()..remove('id');
+    await supabase.from('plot_cycles').insert(payload);
     ref.invalidateSelf();
   }
 

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SharedInventoryRequest {
 
- String get id; String get gardenId; String? get toolId; String get toolName; int get qty; String? get reason; String? get returnDate; String get requestedAt; String? get volunteerId; ReqStatus get status;
+ String get id; String get gardenId; String? get toolId; String get toolName; int get qty; String? get reason; String? get returnDate; String get requestedAt; String? get volunteerId; ReqStatus get status;@JsonKey(includeToJson: false) User? get users;
 /// Create a copy of SharedInventoryRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $SharedInventoryRequestCopyWith<SharedInventoryRequest> get copyWith => _$Shared
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SharedInventoryRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.toolId, toolId) || other.toolId == toolId)&&(identical(other.toolName, toolName) || other.toolName == toolName)&&(identical(other.qty, qty) || other.qty == qty)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.returnDate, returnDate) || other.returnDate == returnDate)&&(identical(other.requestedAt, requestedAt) || other.requestedAt == requestedAt)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.status, status) || other.status == status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SharedInventoryRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.toolId, toolId) || other.toolId == toolId)&&(identical(other.toolName, toolName) || other.toolName == toolName)&&(identical(other.qty, qty) || other.qty == qty)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.returnDate, returnDate) || other.returnDate == returnDate)&&(identical(other.requestedAt, requestedAt) || other.requestedAt == requestedAt)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,toolId,toolName,qty,reason,returnDate,requestedAt,volunteerId,status);
+int get hashCode => Object.hash(runtimeType,id,gardenId,toolId,toolName,qty,reason,returnDate,requestedAt,volunteerId,status,users);
 
 @override
 String toString() {
-  return 'SharedInventoryRequest(id: $id, gardenId: $gardenId, toolId: $toolId, toolName: $toolName, qty: $qty, reason: $reason, returnDate: $returnDate, requestedAt: $requestedAt, volunteerId: $volunteerId, status: $status)';
+  return 'SharedInventoryRequest(id: $id, gardenId: $gardenId, toolId: $toolId, toolName: $toolName, qty: $qty, reason: $reason, returnDate: $returnDate, requestedAt: $requestedAt, volunteerId: $volunteerId, status: $status, users: $users)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $SharedInventoryRequestCopyWith<$Res>  {
   factory $SharedInventoryRequestCopyWith(SharedInventoryRequest value, $Res Function(SharedInventoryRequest) _then) = _$SharedInventoryRequestCopyWithImpl;
 @useResult
 $Res call({
- String id, String gardenId, String? toolId, String toolName, int qty, String? reason, String? returnDate, String requestedAt, String? volunteerId, ReqStatus status
+ String id, String gardenId, String? toolId, String toolName, int qty, String? reason, String? returnDate, String requestedAt, String? volunteerId, ReqStatus status,@JsonKey(includeToJson: false) User? users
 });
 
 
-
+$UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -65,7 +65,7 @@ class _$SharedInventoryRequestCopyWithImpl<$Res>
 
 /// Create a copy of SharedInventoryRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? toolId = freezed,Object? toolName = null,Object? qty = null,Object? reason = freezed,Object? returnDate = freezed,Object? requestedAt = null,Object? volunteerId = freezed,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? gardenId = null,Object? toolId = freezed,Object? toolName = null,Object? qty = null,Object? reason = freezed,Object? returnDate = freezed,Object? requestedAt = null,Object? volunteerId = freezed,Object? status = null,Object? users = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -77,10 +77,23 @@ as String?,returnDate: freezed == returnDate ? _self.returnDate : returnDate // 
 as String?,requestedAt: null == requestedAt ? _self.requestedAt : requestedAt // ignore: cast_nullable_to_non_nullable
 as String,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as ReqStatus,
+as ReqStatus,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
+/// Create a copy of SharedInventoryRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
 
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 
@@ -159,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? toolId,  String toolName,  int qty,  String? reason,  String? returnDate,  String requestedAt,  String? volunteerId,  ReqStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? toolId,  String toolName,  int qty,  String? reason,  String? returnDate,  String requestedAt,  String? volunteerId,  ReqStatus status, @JsonKey(includeToJson: false)  User? users)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SharedInventoryRequest() when $default != null:
-return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_that.reason,_that.returnDate,_that.requestedAt,_that.volunteerId,_that.status);case _:
+return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_that.reason,_that.returnDate,_that.requestedAt,_that.volunteerId,_that.status,_that.users);case _:
   return orElse();
 
 }
@@ -180,10 +193,10 @@ return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? toolId,  String toolName,  int qty,  String? reason,  String? returnDate,  String requestedAt,  String? volunteerId,  ReqStatus status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String gardenId,  String? toolId,  String toolName,  int qty,  String? reason,  String? returnDate,  String requestedAt,  String? volunteerId,  ReqStatus status, @JsonKey(includeToJson: false)  User? users)  $default,) {final _that = this;
 switch (_that) {
 case _SharedInventoryRequest():
-return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_that.reason,_that.returnDate,_that.requestedAt,_that.volunteerId,_that.status);}
+return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_that.reason,_that.returnDate,_that.requestedAt,_that.volunteerId,_that.status,_that.users);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -197,10 +210,10 @@ return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? toolId,  String toolName,  int qty,  String? reason,  String? returnDate,  String requestedAt,  String? volunteerId,  ReqStatus status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String gardenId,  String? toolId,  String toolName,  int qty,  String? reason,  String? returnDate,  String requestedAt,  String? volunteerId,  ReqStatus status, @JsonKey(includeToJson: false)  User? users)?  $default,) {final _that = this;
 switch (_that) {
 case _SharedInventoryRequest() when $default != null:
-return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_that.reason,_that.returnDate,_that.requestedAt,_that.volunteerId,_that.status);case _:
+return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_that.reason,_that.returnDate,_that.requestedAt,_that.volunteerId,_that.status,_that.users);case _:
   return null;
 
 }
@@ -211,8 +224,8 @@ return $default(_that.id,_that.gardenId,_that.toolId,_that.toolName,_that.qty,_t
 /// @nodoc
 @JsonSerializable()
 
-class _SharedInventoryRequest implements SharedInventoryRequest {
-  const _SharedInventoryRequest({required this.id, required this.gardenId, this.toolId, this.toolName = '', required this.qty, this.reason, this.returnDate, required this.requestedAt, this.volunteerId, required this.status});
+class _SharedInventoryRequest extends SharedInventoryRequest {
+  const _SharedInventoryRequest({required this.id, required this.gardenId, this.toolId, this.toolName = '', required this.qty, this.reason, this.returnDate, required this.requestedAt, this.volunteerId, required this.status, @JsonKey(includeToJson: false) this.users}): super._();
   factory _SharedInventoryRequest.fromJson(Map<String, dynamic> json) => _$SharedInventoryRequestFromJson(json);
 
 @override final  String id;
@@ -225,6 +238,7 @@ class _SharedInventoryRequest implements SharedInventoryRequest {
 @override final  String requestedAt;
 @override final  String? volunteerId;
 @override final  ReqStatus status;
+@override@JsonKey(includeToJson: false) final  User? users;
 
 /// Create a copy of SharedInventoryRequest
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +253,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharedInventoryRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.toolId, toolId) || other.toolId == toolId)&&(identical(other.toolName, toolName) || other.toolName == toolName)&&(identical(other.qty, qty) || other.qty == qty)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.returnDate, returnDate) || other.returnDate == returnDate)&&(identical(other.requestedAt, requestedAt) || other.requestedAt == requestedAt)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.status, status) || other.status == status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SharedInventoryRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.gardenId, gardenId) || other.gardenId == gardenId)&&(identical(other.toolId, toolId) || other.toolId == toolId)&&(identical(other.toolName, toolName) || other.toolName == toolName)&&(identical(other.qty, qty) || other.qty == qty)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.returnDate, returnDate) || other.returnDate == returnDate)&&(identical(other.requestedAt, requestedAt) || other.requestedAt == requestedAt)&&(identical(other.volunteerId, volunteerId) || other.volunteerId == volunteerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.users, users) || other.users == users));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,gardenId,toolId,toolName,qty,reason,returnDate,requestedAt,volunteerId,status);
+int get hashCode => Object.hash(runtimeType,id,gardenId,toolId,toolName,qty,reason,returnDate,requestedAt,volunteerId,status,users);
 
 @override
 String toString() {
-  return 'SharedInventoryRequest(id: $id, gardenId: $gardenId, toolId: $toolId, toolName: $toolName, qty: $qty, reason: $reason, returnDate: $returnDate, requestedAt: $requestedAt, volunteerId: $volunteerId, status: $status)';
+  return 'SharedInventoryRequest(id: $id, gardenId: $gardenId, toolId: $toolId, toolName: $toolName, qty: $qty, reason: $reason, returnDate: $returnDate, requestedAt: $requestedAt, volunteerId: $volunteerId, status: $status, users: $users)';
 }
 
 
@@ -259,11 +273,11 @@ abstract mixin class _$SharedInventoryRequestCopyWith<$Res> implements $SharedIn
   factory _$SharedInventoryRequestCopyWith(_SharedInventoryRequest value, $Res Function(_SharedInventoryRequest) _then) = __$SharedInventoryRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String gardenId, String? toolId, String toolName, int qty, String? reason, String? returnDate, String requestedAt, String? volunteerId, ReqStatus status
+ String id, String gardenId, String? toolId, String toolName, int qty, String? reason, String? returnDate, String requestedAt, String? volunteerId, ReqStatus status,@JsonKey(includeToJson: false) User? users
 });
 
 
-
+@override $UserCopyWith<$Res>? get users;
 
 }
 /// @nodoc
@@ -276,7 +290,7 @@ class __$SharedInventoryRequestCopyWithImpl<$Res>
 
 /// Create a copy of SharedInventoryRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? toolId = freezed,Object? toolName = null,Object? qty = null,Object? reason = freezed,Object? returnDate = freezed,Object? requestedAt = null,Object? volunteerId = freezed,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? gardenId = null,Object? toolId = freezed,Object? toolName = null,Object? qty = null,Object? reason = freezed,Object? returnDate = freezed,Object? requestedAt = null,Object? volunteerId = freezed,Object? status = null,Object? users = freezed,}) {
   return _then(_SharedInventoryRequest(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,gardenId: null == gardenId ? _self.gardenId : gardenId // ignore: cast_nullable_to_non_nullable
@@ -288,11 +302,24 @@ as String?,returnDate: freezed == returnDate ? _self.returnDate : returnDate // 
 as String?,requestedAt: null == requestedAt ? _self.requestedAt : requestedAt // ignore: cast_nullable_to_non_nullable
 as String,volunteerId: freezed == volunteerId ? _self.volunteerId : volunteerId // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as ReqStatus,
+as ReqStatus,users: freezed == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as User?,
   ));
 }
 
+/// Create a copy of SharedInventoryRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserCopyWith<$Res>? get users {
+    if (_self.users == null) {
+    return null;
+  }
 
+  return $UserCopyWith<$Res>(_self.users!, (value) {
+    return _then(_self.copyWith(users: value));
+  });
+}
 }
 
 // dart format on

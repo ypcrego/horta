@@ -26,7 +26,8 @@ class _ForumScreenState extends ConsumerState<ForumScreen> {
   void _sendMessage() {
     final text = _messageController.text.trim();
     if (text.isNotEmpty) {
-      ref.read(forumProvider.notifier).addMessage(text, 'João Silva');
+      // The provider reads currentUser.id directly; the author param is unused.
+      ref.read(forumProvider.notifier).addMessage(text, '');
       _messageController.clear();
 
       WidgetsBinding.instance.addPostFrameCallback((_) {

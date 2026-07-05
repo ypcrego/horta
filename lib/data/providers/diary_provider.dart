@@ -23,7 +23,9 @@ class DiaryEntries extends _$DiaryEntries {
 
   Future<void> add(DiaryEntry entry) async {
     final supabase = ref.watch(supabaseClientProvider);
-    await supabase.from('diary_entries').insert(entry.toJson());
+    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
+    final payload = entry.toJson()..remove('id');
+    await supabase.from('diary_entries').insert(payload);
     ref.invalidateSelf();
   }
 

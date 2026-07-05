@@ -33,7 +33,7 @@ final class EventsProvider
   Events create() => Events();
 }
 
-String _$eventsHash() => r'11cd17b75d908bdf7985dfa82877b552890aec8a';
+String _$eventsHash() => r'f8c9732c174da5150ca9414eecf41506fbb53b16';
 
 abstract class _$Events extends $AsyncNotifier<List<SharedEvent>> {
   FutureOr<List<SharedEvent>> build();

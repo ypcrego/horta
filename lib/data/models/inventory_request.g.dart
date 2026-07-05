@@ -19,6 +19,9 @@ _SharedInventoryRequest _$SharedInventoryRequestFromJson(
   requestedAt: json['requested_at'] as String,
   volunteerId: json['volunteer_id'] as String?,
   status: $enumDecode(_$ReqStatusEnumMap, json['status']),
+  users: json['users'] == null
+      ? null
+      : User.fromJson(json['users'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SharedInventoryRequestToJson(

@@ -1,3 +1,6 @@
+// TODO(refactor): Migrate to plotsProvider — all plot data below is hardcoded
+// mock data that bypasses Supabase. This must be refactored to fetch from the
+// `plots` table via a dedicated provider. Tracked as a separate task.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';

@@ -16,7 +16,7 @@ class InventoryRequests extends _$InventoryRequests {
 
     final response = await supabase
         .from('inventory_requests')
-        .select()
+        .select('*, users(*)')
         .eq('garden_id', gardenId);
 
     return (response as List)
@@ -26,7 +26,9 @@ class InventoryRequests extends _$InventoryRequests {
 
   Future<void> add(SharedInventoryRequest request) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('inventory_requests').insert(request.toJson());
+    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
+    final payload = request.toJson()..remove('id');
+    await supabase.from('inventory_requests').insert(payload);
     ref.invalidateSelf();
   }
 

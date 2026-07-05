@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/plot_cycle.dart';
 import '../../../data/providers/botanical_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../data/seed/volunteer_names.dart';
-import 'package:uuid/uuid.dart';
 
 class CoordinatorBotanicalScreen extends ConsumerStatefulWidget {
   const CoordinatorBotanicalScreen({super.key});
@@ -780,6 +780,10 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
   void _submit() {
     if (_plotCtrl.text.trim().isEmpty || _plantCtrl.text.trim().isEmpty) return;
 
+    // Read the real garden UUID from state. Guard if somehow null.
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) return;
+
     final cycle =
         widget.initialCycle?.copyWith(
           plotId: _plotCtrl.text.trim(),
@@ -792,8 +796,10 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
           notes: _notesCtrl.text.trim(),
         ) ??
         PlotCycle(
-          id: const Uuid().v4(),
-          gardenId: 'default',
+          // Empty id for new cycles — provider strips it before INSERT
+          // so the database generates the real UUID via gen_random_uuid().
+          id: '',
+          gardenId: gardenId,
           plotId: _plotCtrl.text.trim(),
           catalogId: _plantCtrl.text.trim(),
           stage: _stage,

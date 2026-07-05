@@ -33,7 +33,7 @@ final class DiaryEntriesProvider
   DiaryEntries create() => DiaryEntries();
 }
 
-String _$diaryEntriesHash() => r'32f146a82a0b4630d23dc5438e6f677ca3e823cb';
+String _$diaryEntriesHash() => r'2f40e1a5c16bad194d4edc34e31d722eb19051c1';
 
 abstract class _$DiaryEntries extends $AsyncNotifier<List<DiaryEntry>> {
   FutureOr<List<DiaryEntry>> build();

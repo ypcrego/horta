@@ -6,6 +6,7 @@ import '../../../shared/extensions/string_extensions.dart';
 import '../../../data/models/event.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
 import '../../../data/providers/events_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/icon_detail_row.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
@@ -634,9 +635,15 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
   void _submit() {
     if (_titleController.text.trim().isEmpty) return;
 
+    // Read the real garden UUID from state. Guard if somehow null.
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) return;
+
     final newEvent = SharedEvent(
-      id: widget.initialEvent?.id ?? 'evt_${DateTime.now().millisecondsSinceEpoch}',
-      gardenId: widget.initialEvent?.gardenId ?? 'g1',
+      // Empty id for new events — provider strips it before INSERT
+      // so the database generates the real UUID via gen_random_uuid().
+      id: widget.initialEvent?.id ?? '',
+      gardenId: widget.initialEvent?.gardenId ?? gardenId,
       title: _titleController.text.trim(),
       startTime: '${DateFormat('yyyy-MM-dd').format(_date)}T${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}:00Z',
       location: _locationController.text.trim(),

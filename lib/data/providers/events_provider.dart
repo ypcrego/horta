@@ -23,7 +23,9 @@ class Events extends _$Events {
 
   Future<void> add(SharedEvent event) async {
     final supabase = ref.watch(supabaseClientProvider);
-    await supabase.from('events').insert(event.toJson());
+    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
+    final payload = event.toJson()..remove('id');
+    await supabase.from('events').insert(payload);
     ref.invalidateSelf();
   }
 

@@ -753,7 +753,9 @@ class _VolunteerFormModalState extends State<_VolunteerFormModal> {
           joinDate: _joinDateCtrl.text.trim(),
         ) ??
         Volunteer(
-          id: 'vol_${DateTime.now().millisecondsSinceEpoch}',
+          // Empty id — volunteers are created via Supabase Auth.
+          // This local object is used for UI preview only.
+          id: '',
           name: _nameCtrl.text.trim(),
           role: _roleCtrl.text.trim(),
           email: _emailCtrl.text.trim(),

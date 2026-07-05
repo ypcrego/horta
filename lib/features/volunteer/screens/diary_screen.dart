@@ -5,6 +5,8 @@ import '../../../data/models/diary_entry.dart';
 import '../../../data/models/occurrence.dart';
 import '../../../data/providers/diary_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
+import '../../../data/providers/supabase_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../shared/widgets/form_modal.dart';
@@ -122,18 +124,24 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
               ),
               onSave: () {
                 if (observations.trim().isEmpty) return;
+
+                final gardenId = ref.read(activeGardenProvider);
+                if (gardenId == null) return;
+                // Use the authenticated user's UUID as the author.
+                final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
+
                 final newEntry = DiaryEntry(
-                  id:
-                      entry?.id ??
-                      DateTime.now().millisecondsSinceEpoch.toString(),
-                  gardenId: entry?.gardenId ?? 'g1',
+                  // Empty id for new entries — provider strips it before INSERT
+                  // so the database generates the real UUID.
+                  id: entry?.id ?? '',
+                  gardenId: entry?.gardenId ?? gardenId,
                   plotId: plotId,
                   activity: activity,
                   observations: observations,
                   productionVolume: productionVolume.isEmpty
                       ? null
                       : productionVolume,
-                  authorId: entry?.authorId ?? 'João Silva', // Mock user
+                  authorId: entry?.authorId ?? userId,
                   date: entry?.date ?? 'Agora',
                 );
 
@@ -282,17 +290,23 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
               ),
               onSave: () {
                 if (description.trim().isEmpty) return;
+
+                final gardenId = ref.read(activeGardenProvider);
+                if (gardenId == null) return;
+                // Use the authenticated user's UUID as the author.
+                final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
+
                 final newOcc = SharedOccurrence(
-                  id:
-                      occ?.id ??
-                      DateTime.now().millisecondsSinceEpoch.toString(),
-                  gardenId: 'g1',
+                  // Empty id for new occurrences — provider strips it before INSERT
+                  // so the database generates the real UUID.
+                  id: occ?.id ?? '',
+                  gardenId: gardenId,
                   type: type,
                   plotId: plotId,
                   severity: severity,
                   description: description,
                   action: action,
-                  authorId: occ?.authorId ?? 'João Silva', // Mock
+                  authorId: occ?.authorId ?? userId,
                   date: occ?.date ?? 'Agora',
                   resolved: occ?.resolved ?? false,
                 );

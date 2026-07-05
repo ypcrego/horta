@@ -359,9 +359,12 @@ class _TaskCard extends ConsumerWidget {
                             const SizedBox(width: 4),
                             Flexible(
                               child: Text(
-                                task.plots?.number.toString() ??
-                                    task.plotId ??
-                                    '',
+                                task.plots?.number != null
+                                    ? 'Canteiro ${task.plots!.number}'
+                                    : (task.plotId != null &&
+                                            task.plotId!.length == 36
+                                        ? 'Local não definido'
+                                        : task.plotId ?? ''),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   fontWeight: FontWeight.w500,
                                 ),

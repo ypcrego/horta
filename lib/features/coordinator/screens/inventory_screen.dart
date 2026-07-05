@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
+import '../../../shared/extensions/string_extensions.dart';
 import '../../../data/models/tool.dart';
 import '../../../data/models/plant.dart';
 import '../../../data/models/botanical_catalog.dart';
 import '../../../data/models/inventory_request.dart';
 import '../../../data/providers/inventory_items_provider.dart';
 import '../../../data/providers/inventory_requests_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 
@@ -503,7 +505,7 @@ class _CoordinatorInventoryScreenState
                   children: [
                     Expanded(
                       child: Text(
-                        req.volunteerId ?? '',
+                        req.volunteerName,
                         style: const TextStyle(fontWeight: FontWeight.bold),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -535,7 +537,7 @@ class _CoordinatorInventoryScreenState
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'Solicitado: ${req.requestedAt}',
+                      'Solicitado: ${req.requestedAt.toRelativeTime()}',
                       style: Theme.of(
                         context,
                       ).textTheme.bodySmall?.copyWith(color: Colors.grey),
@@ -736,26 +738,22 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
     final qty = int.tryParse(_quantityController.text) ?? 1;
     final isTool = _category == 'Ferramentas';
 
-    final formData = {
-      'id':
-          widget.initialItem?['id'] ??
-          'item_${DateTime.now().millisecondsSinceEpoch}',
-      'name': _nameController.text.trim(),
-      'location': _locationController.text.trim(),
-      'quantity': qty,
-      'category': _category,
-    };
+    // Read the real garden UUID from state. Guard if somehow null.
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) return;
+
+    // For new items, we pass an empty string for `id` — the provider strips
+    // it before INSERT so the database generates the real UUID.
+    final existingId = widget.initialItem?['id'] as String? ?? '';
 
     if (isTool) {
-      formData['status'] = _toolStatus;
-
       final tool = Tool(
-        id: formData['id'] as String,
-        gardenId: 'garden_1',
-        name: formData['name'] as String,
-        status: formData['status'] as ToolStatus,
-        location: formData['location'] as String,
-        quantity: formData['quantity'] as int,
+        id: existingId,
+        gardenId: gardenId,
+        name: _nameController.text.trim(),
+        status: _toolStatus,
+        location: _locationController.text.trim(),
+        quantity: qty,
       );
       if (widget.initialItem == null) {
         ref.read(toolsProvider.notifier).add(tool);
@@ -763,23 +761,21 @@ class _ItemFormModalState extends ConsumerState<_ItemFormModal> {
         ref.read(toolsProvider.notifier).updateTool(tool);
       }
     } else {
-      formData['type'] = _category == 'Sementes'
+      final plantType = _category == 'Sementes'
           ? PlantType.seed
           : (_category == 'Mudas' ? PlantType.seedling : PlantType.insumo);
-      formData['unit'] = 'unidades';
-      formData['season'] = 'Ano todo';
 
       final plant = Plant(
-        id: formData['id'] as String,
-        gardenId: 'global-garden-1',
-        type: formData['type'] as PlantType,
-        quantity: formData['quantity'] as int,
-        unit: formData['unit'] as String,
-        location: formData['location'] as String,
+        id: existingId,
+        gardenId: gardenId,
+        type: plantType,
+        quantity: qty,
+        unit: 'unidades',
+        location: _locationController.text.trim(),
         botanicalCatalog: BotanicalCatalog(
-          id: formData['id'] as String,
-          name: formData['name'] as String,
-          season: formData['season'] as String,
+          id: existingId,
+          name: _nameController.text.trim(),
+          season: 'Ano todo',
         ),
       );
       if (widget.initialItem == null) {

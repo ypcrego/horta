@@ -77,7 +77,7 @@ class _AlertsSection extends ConsumerWidget {
                   context,
                   icon: Icons.bug_report,
                   message:
-                      '${_getOccurrenceTypeLabel(o.type)} no Canteiro ${o.plots?.number ?? o.plotId} — reportado por ${o.authorName}: ${o.description}',
+                      '${_getOccurrenceTypeLabel(o.type)} ${o.plots?.number != null ? 'no Canteiro ${o.plots!.number}' : (o.plotId != null && o.plotId!.length == 36 ? 'em Local não definido' : 'no Canteiro ${o.plotId ?? ''}')} — reportado por ${o.authorName}: ${o.description}',
                   color: Colors.red,
                 ),
               ),
@@ -443,7 +443,9 @@ class _ActiveOccurrencesList extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Canteiro ${o.plots?.number ?? o.plotId}',
+                                o.plots?.number != null 
+                                  ? 'Canteiro ${o.plots!.number}' 
+                                  : (o.plotId != null && o.plotId!.length == 36 ? 'Local não definido' : 'Canteiro ${o.plotId ?? ''}'),
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -688,6 +690,9 @@ class _RecentActivity extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    // TODO: Replace with a real activity log provider once an `activity_log`
+    // table is added to the database schema. This data is display-only
+    // (no DB writes) so it does not cause Postgrest errors.
     final recentActivity = [
       {
         'who': 'Ana Lima',

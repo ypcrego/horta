@@ -33,7 +33,7 @@ final class BotanicalProvider
   Botanical create() => Botanical();
 }
 
-String _$botanicalHash() => r'8fb85588cbdcd7d7edd9b2c651ce6a3cd57265be';
+String _$botanicalHash() => r'3f01b08a54c6d37e8866d83fc8cde19b738517ff';
 
 abstract class _$Botanical extends $AsyncNotifier<List<PlotCycle>> {
   FutureOr<List<PlotCycle>> build();

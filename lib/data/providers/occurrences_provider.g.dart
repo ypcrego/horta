@@ -33,7 +33,7 @@ final class OccurrencesProvider
   Occurrences create() => Occurrences();
 }
 
-String _$occurrencesHash() => r'5acfee23c3d395d47207509fbc5571b4218ef3d5';
+String _$occurrencesHash() => r'970fcad27c1789378d1d87c8101269753e062cff';
 
 abstract class _$Occurrences extends $AsyncNotifier<List<SharedOccurrence>> {
   FutureOr<List<SharedOccurrence>> build();

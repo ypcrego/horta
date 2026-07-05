@@ -26,7 +26,9 @@ class Tools extends _$Tools {
 
   Future<void> add(Tool tool) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('tools').insert(tool.toJson());
+    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
+    final payload = tool.toJson()..remove('id');
+    await supabase.from('tools').insert(payload);
     ref.invalidateSelf();
   }
 
@@ -75,7 +77,9 @@ class Plants extends _$Plants {
 
   Future<void> add(Plant plant) async {
     final supabase = ref.read(supabaseClientProvider);
-    await supabase.from('seed_inventory').insert(plant.toJson());
+    // Omit 'id' so the DB generates a UUID via gen_random_uuid().
+    final payload = plant.toJson()..remove('id');
+    await supabase.from('seed_inventory').insert(payload);
     ref.invalidateSelf();
   }
 

@@ -10,6 +10,8 @@ import '../../../data/models/plant.dart';
 import '../../../data/models/inventory_request.dart';
 import '../../../data/providers/inventory_items_provider.dart';
 import '../../../data/providers/inventory_requests_provider.dart';
+import '../../../data/providers/active_garden_provider.dart';
+import '../../../data/providers/supabase_provider.dart';
 
 class InventoryScreen extends ConsumerStatefulWidget {
   const InventoryScreen({super.key});
@@ -267,19 +269,24 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                       ),
                                     );
                                   } else {
+                                    final gardenId = ref.read(activeGardenProvider);
+                                    if (gardenId == null) return;
+                                    // Use the authenticated user's UUID as the volunteer id.
+                                    final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
+
                                     provider.add(
                                       SharedInventoryRequest(
-                                        id: DateTime.now()
-                                            .millisecondsSinceEpoch
-                                            .toString(),
-                                        gardenId: 'g1',
+                                        // Empty id — provider strips it before INSERT
+                                        // so the database generates the real UUID.
+                                        id: '',
+                                        gardenId: gardenId,
                                         toolId: itemId,
                                         toolName: itemName,
                                         qty: quantity,
                                         reason: reason,
                                         returnDate: returnDate,
                                         requestedAt: 'Agora',
-                                        volunteerId: 'João Silva', // TODO: Get from auth provider
+                                        volunteerId: userId,
                                         status: ReqStatus.pending,
                                       ),
                                     );
