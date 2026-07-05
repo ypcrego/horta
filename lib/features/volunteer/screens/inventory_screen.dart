@@ -279,7 +279,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                         reason: reason,
                                         returnDate: returnDate,
                                         requestedAt: 'Agora',
-                                        volunteer: 'João Silva', // TODO: Get from auth provider
+                                        volunteerId: 'João Silva', // TODO: Get from auth provider
                                         status: ReqStatus.pending,
                                       ),
                                     );

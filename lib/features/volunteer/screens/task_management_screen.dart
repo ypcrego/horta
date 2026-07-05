@@ -28,7 +28,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
 
     final tasks = ref.watch(tasksProvider).value ?? [];
     final myTasks = tasks
-        .where((t) => t.volunteer == currentVolunteer)
+        .where((t) => t.volunteerId == currentVolunteer)
         .toList();
 
     final filtered = myTasks.where((t) {
@@ -38,7 +38,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
       final matchesSearch =
           _searchQuery.isEmpty ||
           t.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          t.plot.toLowerCase().contains(_searchQuery.toLowerCase());
+          (t.plotId ?? '').toLowerCase().contains(_searchQuery.toLowerCase());
       return matchesFilter && matchesSearch;
     }).toList();
 
@@ -289,7 +289,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                       spacing: 12,
                       runSpacing: 8,
                       children: [
-                        if (task.plot.isNotEmpty)
+                        if (task.plotId?.isNotEmpty ?? false)
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -300,7 +300,7 @@ class _TaskManagementScreenState extends ConsumerState<TaskManagementScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                task.plot,
+                                task.plotId ?? '',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),

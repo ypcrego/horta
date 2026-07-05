@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'inventory_request.freezed.dart';
 part 'inventory_request.g.dart';
 
-@JsonEnum(fieldRename: FieldRename.snake)
 enum ReqStatus { pending, approved, denied, returned }
 
 @freezed
@@ -17,7 +16,7 @@ sealed class SharedInventoryRequest with _$SharedInventoryRequest {
     required String reason,
     required String returnDate,
     required String requestedAt,
-    required String volunteer,
+    String? volunteerId,
     required ReqStatus status,
   }) = _SharedInventoryRequest;
 

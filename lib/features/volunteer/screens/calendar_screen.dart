@@ -31,7 +31,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
   List<SharedEvent> _getEventsForDay(List<SharedEvent> events, DateTime day) {
     return events.where((e) {
-      final parts = e.date.split('-');
+      final parts = e.startTime.split('T')[0].split('-');
       if (parts.length != 3) return false;
       final year = int.tryParse(parts[0]);
       final month = int.tryParse(parts[1]);
@@ -86,7 +86,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         .toList();
 
     final upcoming = events.where((e) {
-      final parts = e.date.split('-');
+      final parts = e.startTime.split('T')[0].split('-');
       if (parts.length != 3) return false;
       final eventDate = DateTime(
         int.parse(parts[0]),
@@ -94,7 +94,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         int.parse(parts[2]),
       );
       return eventDate.isAfter(_today) || eventDate.isAtSameMomentAs(_today);
-    }).toList()..sort((a, b) => a.date.compareTo(b.date));
+    }).toList()..sort((a, b) => a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]));
 
     // Resolve selected event to ensure we show the latest state
     final resolvedSelectedEvent = _selectedEvent != null
@@ -254,7 +254,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final bool isConfirmed = event.confirmedVolunteers.contains(
       currentVolunteer,
     );
-    final eventDateParts = event.date.split('-');
+    final eventDateParts = event.startTime.split('T')[0].split('-');
     final isFuture =
         eventDateParts.length == 3 &&
         (DateTime(
@@ -323,7 +323,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             const SizedBox(height: 16),
             _buildDetailRow(
               Icons.access_time,
-              '${event.date.split('-').reversed.join('/')} às ${event.time}',
+              '${event.startTime.split('T')[0].split('-').reversed.join('/')} às ${event.startTime.split('T').length > 1 ? event.startTime.split('T')[1].substring(0, 5) : ''}',
               theme,
               colorScheme,
             ),
@@ -431,7 +431,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final bool isConfirmed = event.confirmedVolunteers.contains(
       currentVolunteer,
     );
-    final parts = event.date.split('-');
+    final parts = event.startTime.split('T')[0].split('-');
 
     return InkWell(
       onTap: () {
@@ -499,7 +499,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${event.time} · ${event.location}',
+                    '${event.startTime.split('T').length > 1 ? event.startTime.split('T')[1].substring(0, 5) : ''} · ${event.location}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),

@@ -10,8 +10,8 @@ _SharedTask _$SharedTaskFromJson(Map<String, dynamic> json) => _SharedTask(
   id: json['id'] as String,
   gardenId: json['garden_id'] as String,
   title: json['title'] as String,
-  volunteer: json['volunteer'] as String,
-  plot: json['plot'] as String,
+  volunteerId: json['volunteer_id'] as String?,
+  plotId: json['plot_id'] as String?,
   dueDate: json['due_date'] as String,
   status: $enumDecode(_$TaskStatusEnumMap, json['status']),
   priority: $enumDecode(_$TaskPriorityEnumMap, json['priority']),
@@ -23,8 +23,8 @@ Map<String, dynamic> _$SharedTaskToJson(_SharedTask instance) =>
       'id': instance.id,
       'garden_id': instance.gardenId,
       'title': instance.title,
-      'volunteer': instance.volunteer,
-      'plot': instance.plot,
+      'volunteer_id': instance.volunteerId,
+      'plot_id': instance.plotId,
       'due_date': instance.dueDate,
       'status': _$TaskStatusEnumMap[instance.status]!,
       'priority': _$TaskPriorityEnumMap[instance.priority]!,
@@ -33,10 +33,10 @@ Map<String, dynamic> _$SharedTaskToJson(_SharedTask instance) =>
 
 const _$TaskStatusEnumMap = {
   TaskStatus.todo: 'todo',
-  TaskStatus.inProgress: 'in_progress',
+  TaskStatus.inProgress: 'inProgress',
   TaskStatus.done: 'done',
-  TaskStatus.blockedProgress: 'blocked_progress',
-  TaskStatus.missingMaterial: 'missing_material',
+  TaskStatus.blockedProgress: 'blockedProgress',
+  TaskStatus.missingMaterial: 'missingMaterial',
 };
 
 const _$TaskPriorityEnumMap = {

@@ -93,7 +93,7 @@ class _CoordinatorEventsScreenState
 
     final eventsByDay = <int, List<SharedEvent>>{};
     for (final e in events) {
-      final d = DateTime.parse(e.date);
+      final d = DateTime.parse(e.startTime.split('T')[0]);
       if (d.year == year && d.month == month) {
         eventsByDay.putIfAbsent(d.day, () => []).add(e);
       }
@@ -101,9 +101,9 @@ class _CoordinatorEventsScreenState
 
     final upcomingEvents =
         events
-            .where((e) => DateTime.parse(e.date).compareTo(_today) >= 0)
+            .where((e) => DateTime.parse(e.startTime.split('T')[0]).compareTo(_today) >= 0)
             .toList()
-          ..sort((a, b) => a.date.compareTo(b.date));
+          ..sort((a, b) => a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]));
 
     // Resolve selected event to get latest data
     final resolvedSelected = _selectedEvent != null
@@ -369,7 +369,7 @@ class _CoordinatorEventsScreenState
                       IconDetailRow(
                         icon: Icons.access_time,
                         text:
-                            '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.date))} às ${resolvedSelected.time}',
+                            '${DateFormat('dd/MM/yyyy').format(DateTime.parse(resolvedSelected.startTime.split('T')[0]))} às ${resolvedSelected.startTime.split('T').length > 1 ? resolvedSelected.startTime.split('T')[1].substring(0, 5) : '00:00'}',
                       ),
                       const SizedBox(height: 8),
                       IconDetailRow(
@@ -439,7 +439,7 @@ class _CoordinatorEventsScreenState
                 itemBuilder: (context, index) {
                   final e = upcomingEvents[index];
                   final isSelected = resolvedSelected?.id == e.id;
-                  final date = DateTime.parse(e.date);
+                  final date = DateTime.parse(e.startTime.split('T')[0]);
                   final typeConf = _getEventTypeConfig(e.type);
 
                   return InkWell(
@@ -514,7 +514,7 @@ class _CoordinatorEventsScreenState
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  '${e.time} · ${e.location}',
+                                  '${e.startTime.split('T').length > 1 ? e.startTime.split('T')[1].substring(0, 5) : ''} · ${e.location}',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),
@@ -625,10 +625,10 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
       text: (ev?.capacity ?? 15).toString(),
     );
     _descriptionController = TextEditingController(text: ev?.description ?? '');
-    _date = ev != null ? DateTime.parse(ev.date) : DateTime(2026, 6, 10);
+    _date = ev != null ? DateTime.parse(ev.startTime.split('T')[0]) : DateTime(2026, 6, 10);
 
-    if (ev != null) {
-      final parts = ev.time.split(':');
+    if (ev != null && ev.startTime.split('T').length > 1) {
+      final parts = ev.startTime.split('T')[1].split(':');
       _time = TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
     } else {
       _time = const TimeOfDay(hour: 9, minute: 0);
@@ -652,9 +652,7 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
       id: widget.initialEvent?.id ?? 'evt_${DateTime.now().millisecondsSinceEpoch}',
       gardenId: widget.initialEvent?.gardenId ?? 'g1',
       title: _titleController.text.trim(),
-      date: DateFormat('yyyy-MM-dd').format(_date),
-      time:
-          '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}',
+      startTime: '${DateFormat('yyyy-MM-dd').format(_date)}T${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}:00Z',
       location: _locationController.text.trim(),
       capacity: int.tryParse(_capacityController.text) ?? 15,
       confirmed: widget.initialEvent?.confirmed ?? 0,

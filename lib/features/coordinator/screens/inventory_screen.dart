@@ -498,7 +498,7 @@ class _CoordinatorInventoryScreenState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      req.volunteer,
+                      req.volunteerId ?? '',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     StatusBadge(label: statusLabel, color: statusColor),

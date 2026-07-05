@@ -29,12 +29,12 @@ part 'app_router.g.dart';
 
 @riverpod
 GoRouter appRouter(Ref ref) {
-  final authState = ref.watch(authProvider);
-  final activeGardenId = ref.watch(activeGardenProvider);
-
-  return GoRouter(
+  final router = GoRouter(
     initialLocation: '/login',
     redirect: (context, state) {
+      final authState = ref.read(authProvider);
+      final activeGardenId = ref.read(activeGardenProvider);
+
       final isLoggedIn = authState.value != null;
       final isLoggingIn = state.matchedLocation == '/login';
       final hasSelectedGarden = activeGardenId != null;
@@ -199,4 +199,9 @@ GoRouter appRouter(Ref ref) {
       ),
     ],
   );
+
+  ref.listen(authProvider, (_, __) => router.refresh());
+  ref.listen(activeGardenProvider, (_, __) => router.refresh());
+
+  return router;
 }

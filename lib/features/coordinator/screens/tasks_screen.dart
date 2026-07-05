@@ -33,7 +33,7 @@ class _CoordinatorTasksScreenState
         _searchQuery.toLowerCase(),
       );
       final matchesVolunteer =
-          _selectedVolunteer == 'Todos' || t.volunteer == _selectedVolunteer;
+          _selectedVolunteer == 'Todos' || t.volunteerId == _selectedVolunteer;
       return matchesSearch && matchesVolunteer;
     }).toList();
 
@@ -228,7 +228,7 @@ class _TaskCard extends ConsumerWidget {
       );
     }
 
-    final initials = task.volunteer
+    final initials = (task.volunteerId ?? '')
         .split(' ')
         .map((e) => e.isNotEmpty ? e[0] : '')
         .take(2)
@@ -328,7 +328,7 @@ class _TaskCard extends ConsumerWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        task.volunteer,
+                        task.volunteerId ?? '',
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
@@ -344,7 +344,7 @@ class _TaskCard extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        if (task.plot.isNotEmpty) ...[
+                        if (task.plotId?.isNotEmpty ?? false) ...[
                           Icon(
                             Icons.map_outlined,
                             size: 14,
@@ -352,7 +352,7 @@ class _TaskCard extends ConsumerWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            task.plot,
+                            task.plotId ?? '',
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w500,
                             ),
@@ -515,8 +515,8 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
   void initState() {
     super.initState();
     _title = widget.task?.title ?? '';
-    _volunteer = widget.task?.volunteer ?? _volunteers.first;
-    _plot = widget.task?.plot ?? '';
+    _volunteer = widget.task?.volunteerId ?? _volunteers.first;
+    _plot = widget.task?.plotId ?? '';
     _dueDate = widget.task?.dueDate ?? '';
     _priority = widget.task?.priority ?? TaskPriority.medium;
     _status = widget.task?.status ?? TaskStatus.todo;
@@ -531,8 +531,8 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
         id: widget.task?.id ?? DateTime.now().toIso8601String(),
         gardenId: widget.task?.gardenId ?? 'g1',
         title: _title,
-        volunteer: _volunteer,
-        plot: _plot,
+        volunteerId: _volunteer,
+        plotId: _plot,
         dueDate: _dueDate,
         status: _status,
         priority: _priority,

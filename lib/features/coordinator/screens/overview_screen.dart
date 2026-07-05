@@ -133,7 +133,7 @@ class _KpiGrid1 extends ConsumerWidget {
 
     final now = DateTime(2026, 6, 10);
     final upcomingEvents = events
-        .where((e) => DateTime.parse(e.date).isAfter(now))
+        .where((e) => DateTime.parse(e.startTime.split('T')[0]).isAfter(now))
         .toList();
 
     return LayoutBuilder(
@@ -215,8 +215,8 @@ class _KpiGrid2 extends ConsumerWidget {
 
     final now = DateTime(2026, 6, 10);
     final upcomingEvents =
-        events.where((e) => DateTime.parse(e.date).isAfter(now)).toList()..sort(
-          (a, b) => DateTime.parse(a.date).compareTo(DateTime.parse(b.date)),
+        events.where((e) => DateTime.parse(e.startTime.split('T')[0]).isAfter(now)).toList()..sort(
+          (a, b) => DateTime.parse(a.startTime.split('T')[0]).compareTo(DateTime.parse(b.startTime.split('T')[0])),
         );
     final nextEvent = upcomingEvents.isNotEmpty ? upcomingEvents.first : null;
 
@@ -246,7 +246,7 @@ class _KpiGrid2 extends ConsumerWidget {
               icon: Icons.access_time,
               iconColor: Colors.orange,
               value: nextEvent != null
-                  ? DateFormat('dd/MM').format(DateTime.parse(nextEvent.date))
+                  ? DateFormat('dd/MM').format(DateTime.parse(nextEvent.startTime.split('T')[0]))
                   : '—',
               title: 'Próximo Evento',
               trendValue:

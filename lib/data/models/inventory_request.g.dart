@@ -17,7 +17,7 @@ _SharedInventoryRequest _$SharedInventoryRequestFromJson(
   reason: json['reason'] as String,
   returnDate: json['return_date'] as String,
   requestedAt: json['requested_at'] as String,
-  volunteer: json['volunteer'] as String,
+  volunteerId: json['volunteer_id'] as String?,
   status: $enumDecode(_$ReqStatusEnumMap, json['status']),
 );
 
@@ -32,7 +32,7 @@ Map<String, dynamic> _$SharedInventoryRequestToJson(
   'reason': instance.reason,
   'return_date': instance.returnDate,
   'requested_at': instance.requestedAt,
-  'volunteer': instance.volunteer,
+  'volunteer_id': instance.volunteerId,
   'status': _$ReqStatusEnumMap[instance.status]!,
 };
 

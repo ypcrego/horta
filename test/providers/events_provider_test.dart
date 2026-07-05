@@ -19,8 +19,7 @@ void main() {
       gardenId: 'g1',
       title: 'Test Event',
       type: EventType.plantio,
-      date: '2026-10-10',
-      time: '09:00',
+      startTime: '2026-10-10T09:00:00Z',
       location: 'Horta',
       description: 'Test Description',
       confirmed: 0,
@@ -58,3 +57,4 @@ void main() {
     expect(container.read(eventsProvider).value?.length, initialLength);
   });
 }
+

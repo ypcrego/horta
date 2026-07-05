@@ -137,7 +137,7 @@ class _SummaryStrip extends ConsumerWidget {
     final events = ref.watch(eventsProvider).value ?? [];
 
     final myTasks = tasks
-        .where((t) => t.volunteer == currentVolunteer)
+        .where((t) => t.volunteerId == currentVolunteer)
         .toList();
     final pendingTasks = myTasks
         .where((t) => t.status != TaskStatus.done)
@@ -380,7 +380,7 @@ class _MyTasks extends ConsumerWidget {
 
     final myPendingTasks = tasks
         .where(
-          (t) => t.volunteer == currentVolunteer && t.status != TaskStatus.done,
+          (t) => t.volunteerId == currentVolunteer && t.status != TaskStatus.done,
         )
         .toList();
 
@@ -480,7 +480,7 @@ class _MyTasks extends ConsumerWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                '${t.plot} · vence ${t.dueDate}',
+                                '${t.plotId} · vence ${t.dueDate}',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
@@ -563,12 +563,12 @@ class _UpcomingEvents extends ConsumerWidget {
     final today = DateTime(2026, 6, 10);
     final upcomingEvents = events.where((e) {
       try {
-        final d = DateTime.parse(e.date);
+        final d = DateTime.parse(e.startTime.split('T')[0]);
         return d.isAfter(today) || d.isAtSameMomentAs(today);
       } catch (_) {
         return false;
       }
-    }).toList()..sort((a, b) => a.date.compareTo(b.date));
+    }).toList()..sort((a, b) => a.startTime.split('T')[0].compareTo(b.startTime.split('T')[0]));
     final nextEvents = upcomingEvents.take(3).toList();
 
     final theme = Theme.of(context);
@@ -624,7 +624,7 @@ class _UpcomingEvents extends ConsumerWidget {
             final isConfirmed = e.confirmedVolunteers.contains(
               currentVolunteer,
             );
-            final parts = e.date.split('-');
+            final parts = e.startTime.split('T')[0].split('-');
             final day = parts.length >= 3 ? parts[2] : '';
             final month = parts.length >= 2 ? parts[1] : '';
             final year = parts.isNotEmpty && parts[0].length >= 2
@@ -682,7 +682,7 @@ class _UpcomingEvents extends ConsumerWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${e.time} · ${e.location}',
+                            '${e.startTime.split('T').length > 1 ? e.startTime.split('T')[1].substring(0, 5) : ''} · ${e.location}',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),

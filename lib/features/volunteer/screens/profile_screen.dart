@@ -158,7 +158,7 @@ class _StatsGrid extends ConsumerWidget {
     final occurrences = ref.watch(occurrencesProvider).value ?? [];
     final events = ref.watch(eventsProvider).value ?? [];
 
-    final myTasks = tasks.where((t) => t.volunteer == userName).toList();
+    final myTasks = tasks.where((t) => t.volunteerId == userName).toList();
     final doneTasks = myTasks
         .where((t) => t.status == TaskStatus.done)
         .toList();
@@ -234,7 +234,7 @@ class _CompletionRateSection extends ConsumerWidget {
         );
     final tasks = ref.watch(tasksProvider).value ?? [];
 
-    final myTasks = tasks.where((t) => t.volunteer == userName).toList();
+    final myTasks = tasks.where((t) => t.volunteerId == userName).toList();
     final doneTasks = myTasks
         .where((t) => t.status == TaskStatus.done)
         .toList();
@@ -472,7 +472,7 @@ class _TaskHistorySection extends ConsumerWidget {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final tasks = ref.watch(tasksProvider).value ?? [];
-    final myTasks = tasks.where((t) => t.volunteer == userName).toList();
+    final myTasks = tasks.where((t) => t.volunteerId == userName).toList();
     final theme = Theme.of(context);
 
     return Card(
@@ -525,7 +525,7 @@ class _TaskHistorySection extends ConsumerWidget {
                   ),
                 ),
                 subtitle: Text(
-                  '${t.plot} · vence ${t.dueDate}',
+                  '${t.plotId} · vence ${t.dueDate}',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 trailing: Text(
@@ -738,7 +738,7 @@ class _EventTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final parts = event.date.split('-');
+    final parts = event.startTime.split('T')[0].split('-');
     final month = parts.length > 1 ? parts[1] : '';
     final day = parts.length > 2 ? parts[2] : parts[0];
 
@@ -788,7 +788,7 @@ class _EventTile extends StatelessWidget {
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 Text(
-                  '${event.time} · ${event.location}',
+                  '${event.startTime.split('T').length > 1 ? event.startTime.split('T')[1].substring(0, 5) : ''} · ${event.location}',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
