@@ -30,7 +30,6 @@ class _CoordinatorTasksScreenState
   Widget build(BuildContext context) {
     final tasksAsync = ref.watch(tasksProvider);
     final usersAsync = ref.watch(usersProvider);
-    final theme = Theme.of(context);
     final users = usersAsync.value ?? [];
 
     return DefaultTabController(

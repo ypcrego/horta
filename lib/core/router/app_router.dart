@@ -29,9 +29,6 @@ import '../../features/settings/screens/settings_screen.dart';
 import '../../features/settings/screens/edit_profile_screen.dart';
 import '../../features/settings/screens/change_email_screen.dart';
 import '../../features/settings/screens/change_password_screen.dart';
-import '../../features/settings/screens/edit_profile_screen.dart';
-import '../../features/settings/screens/change_email_screen.dart';
-import '../../features/settings/screens/change_password_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -61,7 +58,7 @@ GoRouter appRouter(Ref ref) {
         if (activeRole == 'coordinator') {
           return '/coordinator';
         }
-        return '/volunteer'; 
+        return '/volunteer';
       }
 
       if (state.matchedLocation == '/volunteer') {
@@ -75,10 +72,7 @@ GoRouter appRouter(Ref ref) {
       return null;
     },
     routes: [
-      GoRoute(
-        path: '/',
-        redirect: (context, state) => '/login',
-      ),
+      GoRoute(path: '/', redirect: (context, state) => '/login'),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/garden-select',

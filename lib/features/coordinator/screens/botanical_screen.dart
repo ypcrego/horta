@@ -13,6 +13,7 @@ import '../../../data/providers/botanical_catalog_provider.dart';
 import '../../../data/providers/volunteers_provider.dart';
 import '../../../data/providers/plot_history_provider.dart';
 import '../../../shared/extensions/string_extensions.dart';
+import '../../../shared/widgets/interactive_plot_map.dart';
 import 'package:jiffy/jiffy.dart';
 
 class CoordinatorBotanicalScreen extends ConsumerStatefulWidget {
@@ -27,7 +28,6 @@ class _CoordinatorBotanicalScreenState
     extends ConsumerState<CoordinatorBotanicalScreen> {
   PlotStage? _filterStage;
   Plot? _selectedPlot;
-  final Map<String, Offset> _localPlotPositions = {};
 
   @override
   Widget build(BuildContext context) {
@@ -252,159 +252,114 @@ class _CoordinatorBotanicalScreenState
                 borderRadius: BorderRadius.circular(12),
                 child: Container(
                   color: theme.colorScheme.surface,
-                  child: InteractiveViewer(
-                    constrained: false,
-                    boundaryMargin: const EdgeInsets.all(800),
-                    minScale: 0.1,
-                    maxScale: 4.0,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        const SizedBox(width: 4000, height: 4000),
-                        // Plots
-                        ...plots.asMap().entries.map((entry) {
-                          final index = entry.key;
-                          final plot = entry.value;
-                          final c = cycles
-                              .where((cy) => cy.plotId == plot.id)
-                              .firstOrNull;
-                          final config = _getStageConfig(
-                            c?.stage ?? PlotStage.pousio,
-                            theme,
+                  child: InteractivePlotMap(
+                    plots: plots,
+                    selectedPlotId: selected?.id,
+                    isEditable: true,
+                    nodeSize: const Size(80, 80),
+                    gridStep: 100.0,
+                    onPlotSelected: (plot) => setState(() => _selectedPlot = plot),
+                    onPlotPositionChanged: (plotId, position) {
+                      ref
+                          .read(plotsProvider.notifier)
+                          .updatePlotPosition(
+                            plotId,
+                            position.dx,
+                            position.dy,
                           );
-                          final isSelected = selected?.id == plot.id;
-                          final plotId = plot.id;
+                    },
+                    plotBuilder: (context, plot, isSelected) {
+                      final c = cycles
+                          .where((cy) => cy.plotId == plot.id)
+                          .firstOrNull;
+                      final config = _getStageConfig(
+                        c?.stage ?? PlotStage.pousio,
+                        theme,
+                      );
 
-                          // Calculate position
-                          double x =
-                              _localPlotPositions[plotId]?.dx ??
-                              plot.positionX ??
-                              ((index % 4) * 100.0);
-                          double y =
-                              _localPlotPositions[plotId]?.dy ??
-                              plot.positionY ??
-                              ((index ~/ 4) * 100.0);
-
-                          return Positioned(
-                            left: x,
-                            top: y,
-                            child: GestureDetector(
-                              onTap: () => setState(() => _selectedPlot = plot),
-                              onPanUpdate: (details) {
-                                setState(() {
-                                  _localPlotPositions[plotId] = Offset(
-                                    x + details.delta.dx,
-                                    y + details.delta.dy,
-                                  );
-                                });
-                              },
-                              onPanEnd: (details) {
-                                // Snap to 100x100 grid
-                                final snappedX = ((x + 50) ~/ 100) * 100.0;
-                                final snappedY = ((y + 50) ~/ 100) * 100.0;
-                                setState(() {
-                                  _localPlotPositions[plotId] = Offset(
-                                    snappedX,
-                                    snappedY,
-                                  );
-                                });
-                                ref
-                                    .read(plotsProvider.notifier)
-                                    .updatePlotPosition(
-                                      plotId,
-                                      snappedX,
-                                      snappedY,
-                                    );
-                              },
-                              child: Container(
-                                width: 80,
-                                height: 80,
-                                decoration: BoxDecoration(
-                                  color: config.bgColor,
-                                  image: plot.imageUrl != null
-                                      ? DecorationImage(
-                                          image: NetworkImage(plot.imageUrl!),
-                                          fit: BoxFit.cover,
-                                          colorFilter: ColorFilter.mode(
-                                            Colors.black.withValues(alpha: 0.3),
-                                            BlendMode.darken,
-                                          ),
-                                        )
-                                      : null,
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: isSelected
-                                      ? Border.all(
-                                          color: theme.colorScheme.primary,
-                                          width: 3,
-                                        )
-                                      : Border.all(
-                                          color: Colors.transparent,
-                                          width: 3,
-                                        ),
-                                  boxShadow: [
-                                    if (isSelected)
-                                      BoxShadow(
-                                        color: theme.colorScheme.primary
-                                            .withValues(alpha: 0.4),
-                                        blurRadius: 12,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                  ],
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: config.bgColor,
+                          image: plot.imageUrl != null
+                              ? DecorationImage(
+                                  image: NetworkImage(plot.imageUrl!),
+                                  fit: BoxFit.cover,
+                                  colorFilter: ColorFilter.mode(
+                                    Colors.black.withValues(alpha: 0.3),
+                                    BlendMode.darken,
+                                  ),
+                                )
+                              : null,
+                          borderRadius: BorderRadius.circular(12),
+                          border: isSelected
+                              ? Border.all(
+                                  color: theme.colorScheme.primary,
+                                  width: 3,
+                                )
+                              : Border.all(
+                                  color: Colors.transparent,
+                                  width: 3,
                                 ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(6),
-                                      decoration: BoxDecoration(
-                                        color: plot.imageUrl != null
-                                            ? Colors.black54
-                                            : Colors.transparent,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Text(
-                                        config.icon,
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.headlineSmall,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 4,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: plot.imageUrl != null
-                                            ? Colors.black54
-                                            : Colors.transparent,
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Text(
-                                        plot.name ?? 'C${plot.number}',
-                                        textAlign: TextAlign.center,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelSmall
-                                            ?.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: plot.imageUrl != null
-                                                  ? Colors.white
-                                                  : config.textColor,
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                          boxShadow: [
+                            if (isSelected)
+                              BoxShadow(
+                                color: theme.colorScheme.primary
+                                    .withValues(alpha: 0.4),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: plot.imageUrl != null
+                                    ? Colors.black54
+                                    : Colors.transparent,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                config.icon,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineSmall,
                               ),
                             ),
-                          );
-                        }),
-                      ],
-                    ),
+                            const SizedBox(height: 4),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: plot.imageUrl != null
+                                    ? Colors.black54
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Text(
+                                plot.name ?? 'C${plot.number}',
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelSmall
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: plot.imageUrl != null
+                                          ? Colors.white
+                                          : config.textColor,
+                                    ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),

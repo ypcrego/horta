@@ -12,6 +12,8 @@ import 'package:horta_app/features/volunteer/models/garden_map_plot.dart';
 import 'package:horta_app/features/volunteer/providers/garden_map_provider.dart';
 import 'package:horta_app/shared/widgets/custom_app_bar.dart';
 import 'package:horta_app/shared/widgets/empty_state.dart';
+import 'package:horta_app/shared/widgets/occurrence_form_modal.dart';
+import 'package:horta_app/shared/widgets/interactive_plot_map.dart';
 
 final _dateFormat = DateFormat('dd/MM/yyyy');
 
@@ -24,7 +26,6 @@ class GardenMapScreen extends ConsumerStatefulWidget {
 
 class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
   GardenMapPlot? _selectedPlot;
-  bool _actionCompleted = false;
 
   @override
   Widget build(BuildContext context) {
@@ -146,27 +147,44 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
               ),
             ),
 
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 0.85,
+          SizedBox(
+            height: 400,
+            width: double.infinity,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surface,
+                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: InteractivePlotMap(
+                  plots: plots.map((gmp) => gmp.plot).toList(),
+                  selectedPlotId: _selectedPlot?.plot.id,
+                  isEditable: false,
+                  nodeSize: const Size(80, 80),
+                  gridStep: 100.0,
+                  onPlotSelected: (plot) {
+                    final item = plots.firstWhere((p) => p.plot.id == plot.id);
+                    setState(() {
+                      _selectedPlot = item;
+                    });
+                  },
+                  plotBuilder: (context, plot, isSelected) {
+                    final item = plots.firstWhere((p) => p.plot.id == plot.id);
+                    return _PlotTile(
+                      item: item,
+                      isSelected: isSelected,
+                      onTap: () {
+                        setState(() {
+                          _selectedPlot = item;
+                        });
+                      },
+                    );
+                  },
+                ),
+              ),
             ),
-            itemCount: plots.length,
-            itemBuilder: (context, index) {
-              final item = plots[index];
-              return _PlotTile(
-                item: item,
-                isSelected: _selectedPlot?.plot.id == item.plot.id,
-                onTap: () => setState(() {
-                  _selectedPlot = item;
-                  _actionCompleted = false;
-                }),
-              );
-            },
           ),
 
           const SizedBox(height: 16),
@@ -296,7 +314,6 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                     onPressed: () {
                       setState(() {
                         _selectedPlot = null;
-                        _actionCompleted = false;
                       });
                     },
                   ),
@@ -464,37 +481,18 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                   width: double.infinity,
                   height: 48,
                   child: ElevatedButton(
-                    onPressed: _actionCompleted
-                        ? null
-                        : () => setState(() => _actionCompleted = true),
+                    onPressed: () => OccurrenceFormModal.show(
+                      context,
+                      initialPlotId: plot.id,
+                    ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _actionCompleted
-                          ? (Theme.of(
-                                  context,
-                                ).extension<AppColorsExtension>()?.success ??
-                                Colors.green)
-                          : theme.colorScheme.primary,
+                      backgroundColor: theme.colorScheme.primary,
                       foregroundColor: Colors.white,
-                      disabledBackgroundColor:
-                          (Theme.of(
-                            context,
-                          ).extension<AppColorsExtension>()?.success ??
-                          Colors.green),
-                      disabledForegroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: _actionCompleted
-                        ? const Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.check, size: 20),
-                              SizedBox(width: 8),
-                              Text('Manutenção Registrada'),
-                            ],
-                          )
-                        : const Text('Registrar Manutenção'),
+                    child: const Text('Registrar Ocorrência'),
                   ),
                 ),
               ],
@@ -692,143 +690,106 @@ class _PlotTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
+          color: colors.bg,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? theme.colorScheme.primary : colors.border,
-            width: 2,
+            width: isSelected ? 3 : 2,
           ),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
+            if (isSelected)
+              BoxShadow(
+                color: theme.colorScheme.primary.withValues(alpha: 0.4),
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              )
+            else
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 4,
+                offset: const Offset(0, 2),
+              ),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Stack(
+          fit: StackFit.expand,
           children: [
-            Expanded(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(10),
-                    ),
-                    child: plot.imageUrl != null
-                        ? CachedNetworkImage(
-                            imageUrl: plot.imageUrl!,
-                            fit: BoxFit.cover,
-                            placeholder: (context, url) =>
-                                Container(color: colors.bg),
-                            errorWidget: (context, url, error) => Container(
-                              color: colors.bg,
-                              child: const Center(
-                                child: Icon(
-                                  Icons.image,
-                                  size: 20,
-                                  color: Colors.white70,
-                                ),
-                              ),
-                            ),
-                          )
-                        : Container(
-                            color: colors.bg,
-                            child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    Icons.image,
-                                    size: 20,
-                                    color: Colors.white70,
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    'Sem foto',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelSmall
-                                        ?.copyWith(color: Colors.white70),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                  ),
-                  // Status icon badge (top-right)
-                  Positioned(
-                    top: 6,
-                    right: 6,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.6),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Icon(
-                        colors.icon,
-                        size: 14,
-                        color: colors.iconColor,
-                      ),
-                    ),
-                  ),
-                  // Active occurrence count badge (top-left)
-                  if (item.occurrences.isNotEmpty)
-                    Positioned(
-                      top: 6,
-                      left: 6,
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Text(
-                          item.occurrences.length.toString(),
-                          style: Theme.of(context).textTheme.labelSmall
-                              ?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surface,
-                borderRadius: const BorderRadius.vertical(
-                  bottom: Radius.circular(10),
+            if (plot.imageUrl != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: CachedNetworkImage(
+                  imageUrl: plot.imageUrl!,
+                  fit: BoxFit.cover,
+                  color: Colors.black.withValues(alpha: 0.4),
+                  colorBlendMode: BlendMode.darken,
+                  placeholder: (context, url) => const SizedBox(),
+                  errorWidget: (context, url, error) => const SizedBox(),
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Canteiro ${plot.number}',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                      fontSize: 10,
-                    ),
+            if (plot.imageUrl == null)
+              Center(
+                child: Icon(
+                  Icons.yard,
+                  color: Colors.white.withValues(alpha: 0.5),
+                  size: 24,
+                ),
+              ),
+            Positioned(
+              bottom: 4,
+              left: 4,
+              right: 4,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  plot.name ?? 'C${plot.number}',
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontSize: 9,
                   ),
-                  Text(
-                    plot.name ?? '—',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+                ),
               ),
             ),
+            Positioned(
+              top: 4,
+              right: 4,
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Icon(colors.icon, size: 12, color: colors.iconColor),
+              ),
+            ),
+            if (item.occurrences.isNotEmpty)
+              Positioned(
+                top: 4,
+                left: 4,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: const BoxDecoration(
+                    color: Colors.red,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    item.occurrences.length.toString(),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      fontSize: 10,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
           ],
         ),
       ),

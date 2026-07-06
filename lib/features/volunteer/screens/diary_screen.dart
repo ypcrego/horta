@@ -15,6 +15,7 @@ import '../../../data/providers/supabase_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../shared/widgets/form_modal.dart';
+import '../../../shared/widgets/occurrence_form_modal.dart';
 import '../../../shared/extensions/string_extensions.dart';
 
 class DiaryScreen extends ConsumerStatefulWidget {
@@ -196,174 +197,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   }
 
   void _showAddOccModal() {
-    _showOccModal(null);
+    OccurrenceFormModal.show(context);
   }
 
   void _showEditOccModal(SharedOccurrence occ) {
-    _showOccModal(occ);
-  }
-
-  void _showOccModal(SharedOccurrence? occ) {
-    final plots = ref.read(plotsProvider).value ?? [];
-    OccurrenceType type = occ?.type ?? OccurrenceType.praga;
-    String? plotId = occ?.plotId;
-    Severity severity = occ?.severity ?? Severity.medium;
-    String description = occ?.description ?? '';
-    String action = occ?.action ?? '';
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return FormModal(
-              title: occ == null ? 'Registrar Ocorrência' : 'Editar Ocorrência',
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: DropdownButtonFormField<OccurrenceType>(
-                          isExpanded: true,
-                          decoration: const InputDecoration(
-                            labelText: 'Tipo',
-                            border: OutlineInputBorder(),
-                          ),
-                          initialValue: type,
-                          items: OccurrenceType.values.map((t) {
-                            return DropdownMenuItem(
-                              value: t,
-                              child: Text(_getOccLabel(t)),
-                            );
-                          }).toList(),
-                          onChanged: (v) {
-                            if (v != null) setModalState(() => type = v);
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: DropdownButtonFormField<Severity>(
-                          isExpanded: true,
-                          decoration: const InputDecoration(
-                            labelText: 'Gravidade',
-                            border: OutlineInputBorder(),
-                          ),
-                          initialValue: severity,
-                          items: const [
-                            DropdownMenuItem(
-                              value: Severity.low,
-                              child: Text('Baixa'),
-                            ),
-                            DropdownMenuItem(
-                              value: Severity.medium,
-                              child: Text('Média'),
-                            ),
-                            DropdownMenuItem(
-                              value: Severity.high,
-                              child: Text('Alta'),
-                            ),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) setModalState(() => severity = v);
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField<String?>(
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Canteiro',
-                      border: OutlineInputBorder(),
-                    ),
-                    initialValue:
-                        (plotId != null && plots.any((p) => p.id == plotId))
-                        ? plotId
-                        : null,
-                    items: [
-                      const DropdownMenuItem<String?>(
-                        value: null,
-                        child: Text('Geral / Nenhum'),
-                      ),
-                      ...plots.map(
-                        (p) => DropdownMenuItem<String?>(
-                          value: p.id,
-                          child: Text('Canteiro ${p.number}'),
-                        ),
-                      ),
-                    ],
-                    onChanged: (v) {
-                      setModalState(() => plotId = v);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    decoration: const InputDecoration(
-                      labelText: 'Descrição',
-                      border: OutlineInputBorder(),
-                    ),
-                    initialValue: description,
-                    maxLines: 2,
-                    onChanged: (v) => description = v,
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    decoration: const InputDecoration(
-                      labelText: 'Ação Tomada',
-                      border: OutlineInputBorder(),
-                    ),
-                    initialValue: action,
-                    maxLines: 2,
-                    onChanged: (v) => action = v,
-                  ),
-                ],
-              ),
-              onSave: () {
-                if (description.trim().isEmpty) return;
-
-                final gardenId = ref.read(activeGardenProvider);
-                if (gardenId == null) return;
-                // Use the authenticated user's UUID as the author.
-                final userId = ref
-                    .read(supabaseClientProvider)
-                    .auth
-                    .currentUser!
-                    .id;
-
-                final newOcc = SharedOccurrence(
-                  // Generate UUID on the client side for new occurrences.
-                  id: occ?.id ?? const Uuid().v4(),
-                  gardenId: gardenId,
-                  type: type,
-                  plotId: plotId,
-                  severity: severity,
-                  description: description,
-                  action: action,
-                  authorId: occ?.authorId ?? userId,
-                  date: occ?.date ?? DateTime.now(),
-                  resolved: occ?.resolved ?? false,
-                );
-
-                if (occ == null) {
-                  ref.read(occurrencesProvider.notifier).add(newOcc);
-                } else {
-                  ref
-                      .read(occurrencesProvider.notifier)
-                      .updateOccurrence(newOcc);
-                }
-                Navigator.of(context).pop();
-              },
-            );
-          },
-        );
-      },
-    );
+    OccurrenceFormModal.show(context, occurrence: occ);
   }
 
   void _deleteOcc(String id) async {
