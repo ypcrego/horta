@@ -121,9 +121,12 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                             color: theme.colorScheme.primaryContainer,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Icon(
-                            Icons.build,
-                            color: theme.colorScheme.primary,
+                          child: Center(
+                            child: Icon(
+                              Icons.build,
+                              color: theme.colorScheme.onPrimaryContainer,
+                              size: 24,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -310,7 +313,14 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                         // Generate UUID on the client side
                                         id: const Uuid().v4(),
                                         gardenId: gardenId,
-                                        target: target,
+                                        toolId: target.when(
+                                          tool: (id) => id,
+                                          plant: (_) => null,
+                                        ),
+                                        seedInventoryId: target.when(
+                                          tool: (_) => null,
+                                          plant: (id) => id,
+                                        ),
                                         qty: quantity,
                                         reason: reason,
                                         returnDate: selectedDate,
@@ -354,7 +364,13 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                   color: theme.colorScheme.errorContainer,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.close, color: theme.colorScheme.error),
+                child: Center(
+                  child: Icon(
+                    Icons.close,
+                    color: theme.colorScheme.onErrorContainer,
+                    size: 24,
+                  ),
+                ),
               ),
               const SizedBox(height: 16),
               Text(
@@ -802,7 +818,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    req.toolName,
+                                    req.itemName,
                                     style: theme.textTheme.titleMedium
                                         ?.copyWith(fontWeight: FontWeight.w600),
                                   ),
@@ -862,7 +878,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen>
                                   onPressed: () => _showRequestModal(
                                     context: context,
                                     target: req.target,
-                                    itemName: req.toolName,
+                                    itemName: req.itemName,
                                     location: '',
                                     maxQty: 99,
                                     editRequest: req,

@@ -16,7 +16,7 @@ class InventoryRequests extends _$InventoryRequests {
 
     final response = await supabase
         .from('inventory_requests')
-        .select('*, users(*), tools(*)')
+        .select('*, users(*), tools(*), seed_inventory(*, botanical_catalog(*))')
         .eq('garden_id', gardenId);
 
     return (response as List)
@@ -30,7 +30,7 @@ class InventoryRequests extends _$InventoryRequests {
     json.remove('tools');
     json.remove('users');
     await supabase.from('inventory_requests').insert(json);
-    
+
     // Optimistic UI update
     final currentState = state.value ?? [];
     state = AsyncData([...currentState, request]);

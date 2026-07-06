@@ -33,7 +33,8 @@ _SharedInventoryRequest _$SharedInventoryRequestFromJson(
 ) => _SharedInventoryRequest(
   id: json['id'] as String,
   gardenId: json['garden_id'] as String,
-  target: InventoryTarget.fromJson(json['target'] as Map<String, dynamic>),
+  toolId: json['tool_id'] as String?,
+  seedInventoryId: json['seed_inventory_id'] as String?,
   qty: (json['qty'] as num).toInt(),
   reason: json['reason'] as String?,
   returnDate: json['return_date'] == null
@@ -48,6 +49,9 @@ _SharedInventoryRequest _$SharedInventoryRequestFromJson(
   tools: json['tools'] == null
       ? null
       : Tool.fromJson(json['tools'] as Map<String, dynamic>),
+  plants: json['seed_inventory'] == null
+      ? null
+      : Plant.fromJson(json['seed_inventory'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SharedInventoryRequestToJson(
@@ -55,7 +59,8 @@ Map<String, dynamic> _$SharedInventoryRequestToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'garden_id': instance.gardenId,
-  'target': instance.target,
+  'tool_id': instance.toolId,
+  'seed_inventory_id': instance.seedInventoryId,
   'qty': instance.qty,
   'reason': instance.reason,
   'return_date': instance.returnDate?.toIso8601String(),

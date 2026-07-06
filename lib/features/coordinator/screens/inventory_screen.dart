@@ -565,7 +565,7 @@ class _CoordinatorInventoryScreenState
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${req.qty}x ${req.toolName}',
+                  '${req.qty}x ${req.itemName}',
                   style: theme.textTheme.titleMedium,
                 ),
                 const SizedBox(height: 4),

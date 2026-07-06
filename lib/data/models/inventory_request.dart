@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:horta_app/data/models/plant.dart';
 import 'tool.dart';
 import 'user.dart';
 
@@ -23,7 +24,8 @@ sealed class SharedInventoryRequest with _$SharedInventoryRequest {
   const factory SharedInventoryRequest({
     required String id,
     required String gardenId,
-    required InventoryTarget target,
+    String? toolId,
+    String? seedInventoryId,
     required int qty,
     String? reason,
     DateTime? returnDate,
@@ -32,11 +34,24 @@ sealed class SharedInventoryRequest with _$SharedInventoryRequest {
     required ReqStatus status,
     @JsonKey(includeToJson: false) User? users,
     @JsonKey(includeToJson: false) Tool? tools,
+    @JsonKey(name: 'seed_inventory', includeToJson: false) Plant? plants,
   }) = _SharedInventoryRequest;
 
   factory SharedInventoryRequest.fromJson(Map<String, dynamic> json) =>
       _$SharedInventoryRequestFromJson(json);
 
   String get volunteerName => users?.name ?? volunteerId ?? 'Desconhecido';
-  String get toolName => tools?.name ?? 'Desconhecido';
+  String get itemName {
+    if (tools != null) return tools!.name;
+    if (plants != null) return plants!.name;
+    return 'Desconhecido';
+  }
+
+  InventoryTarget get target {
+    if (toolId != null) return InventoryTarget.tool(toolId!);
+    if (seedInventoryId != null) return InventoryTarget.plant(seedInventoryId!);
+    throw StateError(
+      'Invalid inventory request: neither toolId nor seedInventoryId is set.',
+    );
+  }
 }

@@ -293,7 +293,7 @@ class _ActiveAlerts extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: color, size: 20),
+              Icon(icon, color: textColor, size: 20),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -326,7 +326,7 @@ class _ActiveAlerts extends ConsumerWidget {
               Icon(
                 Icons.chevron_right,
                 size: 16,
-                color: color.withValues(alpha: 0.7),
+                color: textColor.withValues(alpha: 0.7),
               ),
             ],
           ),
