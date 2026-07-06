@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -9,15 +11,32 @@ import '../../data/providers/plots_provider.dart';
 import '../../data/providers/supabase_provider.dart';
 import 'form_modal.dart';
 
+final occurrenceFormControllerProvider =
+    AsyncNotifierProvider<OccurrenceFormController, void>(
+      OccurrenceFormController.new,
+    );
+
+class OccurrenceFormController extends AsyncNotifier<void> {
+  @override
+  FutureOr<void> build() {}
+
+  Future<void> save(SharedOccurrence occ, {required bool isNew}) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() async {
+      if (isNew) {
+        await ref.read(occurrencesProvider.notifier).add(occ);
+      } else {
+        await ref.read(occurrencesProvider.notifier).updateOccurrence(occ);
+      }
+    });
+  }
+}
+
 class OccurrenceFormModal extends ConsumerStatefulWidget {
   final SharedOccurrence? occurrence;
   final String? initialPlotId;
 
-  const OccurrenceFormModal({
-    super.key,
-    this.occurrence,
-    this.initialPlotId,
-  });
+  const OccurrenceFormModal({super.key, this.occurrence, this.initialPlotId});
 
   static Future<void> show(
     BuildContext context, {
@@ -38,16 +57,17 @@ class OccurrenceFormModal extends ConsumerStatefulWidget {
   }
 
   @override
-  ConsumerState<OccurrenceFormModal> createState() => _OccurrenceFormModalState();
+  ConsumerState<OccurrenceFormModal> createState() =>
+      _OccurrenceFormModalState();
 }
 
 class _OccurrenceFormModalState extends ConsumerState<OccurrenceFormModal> {
   final _formKey = GlobalKey<FormState>();
-  
+
   late OccurrenceType _type;
   late Severity _severity;
   String? _plotId;
-  
+
   late TextEditingController _descriptionController;
   late TextEditingController _actionController;
 
@@ -57,9 +77,13 @@ class _OccurrenceFormModalState extends ConsumerState<OccurrenceFormModal> {
     _type = widget.occurrence?.type ?? OccurrenceType.praga;
     _severity = widget.occurrence?.severity ?? Severity.medium;
     _plotId = widget.occurrence?.plotId ?? widget.initialPlotId;
-    
-    _descriptionController = TextEditingController(text: widget.occurrence?.description ?? '');
-    _actionController = TextEditingController(text: widget.occurrence?.action ?? '');
+
+    _descriptionController = TextEditingController(
+      text: widget.occurrence?.description ?? '',
+    );
+    _actionController = TextEditingController(
+      text: widget.occurrence?.action ?? '',
+    );
   }
 
   @override
@@ -91,70 +115,76 @@ class _OccurrenceFormModalState extends ConsumerState<OccurrenceFormModal> {
   @override
   Widget build(BuildContext context) {
     final plots = ref.watch(plotsProvider).value ?? [];
-    
+
     // Safely validate plotId against available plots
     if (_plotId != null && !plots.any((p) => p.id == _plotId)) {
       _plotId = null;
     }
 
+    ref.listen(occurrenceFormControllerProvider, (prev, next) {
+      next.whenOrNull(
+        error: (err, st) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Erro ao salvar ocorrência: $err'),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+        },
+        data: (_) {
+          if (prev?.isLoading == true) {
+            Navigator.of(context).pop();
+          }
+        },
+      );
+    });
+
+    final formState = ref.watch(occurrenceFormControllerProvider);
+
     return FormModal(
-      title: widget.occurrence == null ? 'Registrar Ocorrência' : 'Editar Ocorrência',
+      title: widget.occurrence == null
+          ? 'Registrar Ocorrência'
+          : 'Editar Ocorrência',
+      isSaving: formState.isLoading,
       child: Form(
         key: _formKey,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: DropdownButtonFormField<OccurrenceType>(
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Tipo',
-                      border: OutlineInputBorder(),
-                    ),
-                    initialValue: _type,
-                    items: OccurrenceType.values.map((t) {
-                      return DropdownMenuItem(
-                        value: t,
-                        child: Text(_getOccLabel(t)),
-                      );
-                    }).toList(),
-                    onChanged: (v) {
-                      if (v != null) setState(() => _type = v);
-                    },
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: DropdownButtonFormField<Severity>(
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Gravidade',
-                      border: OutlineInputBorder(),
-                    ),
-                    initialValue: _severity,
-                    items: const [
-                      DropdownMenuItem(
-                        value: Severity.low,
-                        child: Text('Baixa'),
-                      ),
-                      DropdownMenuItem(
-                        value: Severity.medium,
-                        child: Text('Média'),
-                      ),
-                      DropdownMenuItem(
-                        value: Severity.high,
-                        child: Text('Alta'),
-                      ),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) setState(() => _severity = v);
-                    },
-                  ),
-                ),
+            DropdownButtonFormField<OccurrenceType>(
+              isExpanded: true,
+              decoration: const InputDecoration(
+                labelText: 'Tipo',
+                border: OutlineInputBorder(),
+              ),
+              initialValue: _type,
+              items: OccurrenceType.values.map((t) {
+                return DropdownMenuItem(
+                  value: t,
+                  child: Text(_getOccLabel(t), overflow: TextOverflow.ellipsis),
+                );
+              }).toList(),
+              onChanged: (v) {
+                if (v != null) setState(() => _type = v);
+              },
+            ),
+            const SizedBox(height: 16),
+            DropdownButtonFormField<Severity>(
+              isExpanded: true,
+              decoration: const InputDecoration(
+                labelText: 'Gravidade',
+                border: OutlineInputBorder(),
+              ),
+              initialValue: _severity,
+              items: const [
+                DropdownMenuItem(value: Severity.low, child: Text('Baixa')),
+                DropdownMenuItem(value: Severity.medium, child: Text('Média')),
+                DropdownMenuItem(value: Severity.high, child: Text('Alta')),
               ],
+              onChanged: (v) {
+                if (v != null) setState(() => _severity = v);
+              },
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String?>(
@@ -188,7 +218,8 @@ class _OccurrenceFormModalState extends ConsumerState<OccurrenceFormModal> {
                 border: OutlineInputBorder(),
               ),
               maxLines: 2,
-              validator: (v) => v == null || v.trim().isEmpty ? 'Campo obrigatório' : null,
+              validator: (v) =>
+                  v == null || v.trim().isEmpty ? 'Campo obrigatório' : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -209,8 +240,13 @@ class _OccurrenceFormModalState extends ConsumerState<OccurrenceFormModal> {
         final action = _actionController.text.trim();
 
         final gardenId = ref.read(activeGardenProvider);
-        if (gardenId == null) return;
-        
+        if (gardenId == null) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Nenhum jardim ativo')));
+          return;
+        }
+
         final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
 
         final newOcc = SharedOccurrence(
@@ -226,12 +262,9 @@ class _OccurrenceFormModalState extends ConsumerState<OccurrenceFormModal> {
           resolved: widget.occurrence?.resolved ?? false,
         );
 
-        if (widget.occurrence == null) {
-          ref.read(occurrencesProvider.notifier).add(newOcc);
-        } else {
-          ref.read(occurrencesProvider.notifier).updateOccurrence(newOcc);
-        }
-        Navigator.of(context).pop();
+        ref
+            .read(occurrenceFormControllerProvider.notifier)
+            .save(newOcc, isNew: widget.occurrence == null);
       },
     );
   }

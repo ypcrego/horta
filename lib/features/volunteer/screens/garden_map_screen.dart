@@ -25,7 +25,7 @@ class GardenMapScreen extends ConsumerStatefulWidget {
 }
 
 class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
-  GardenMapPlot? _selectedPlot;
+  String? _selectedPlotId;
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +114,9 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
     List<GardenMapPlot> plots,
   ) {
     final activePestCount = plots.where((p) => p.hasActivePest).length;
+    final currentSelectedPlot = _selectedPlotId != null
+        ? plots.where((p) => p.plot.id == _selectedPlotId).firstOrNull
+        : null;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -160,14 +163,13 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                 ),
                 child: InteractivePlotMap(
                   plots: plots.map((gmp) => gmp.plot).toList(),
-                  selectedPlotId: _selectedPlot?.plot.id,
+                  selectedPlotId: _selectedPlotId,
                   isEditable: false,
                   nodeSize: const Size(80, 80),
                   gridStep: 100.0,
                   onPlotSelected: (plot) {
-                    final item = plots.firstWhere((p) => p.plot.id == plot.id);
                     setState(() {
-                      _selectedPlot = item;
+                      _selectedPlotId = plot.id;
                     });
                   },
                   plotBuilder: (context, plot, isSelected) {
@@ -177,7 +179,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                       isSelected: isSelected,
                       onTap: () {
                         setState(() {
-                          _selectedPlot = item;
+                          _selectedPlotId = item.plot.id;
                         });
                       },
                     );
@@ -191,8 +193,8 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
 
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 300),
-            child: _selectedPlot != null
-                ? _buildDetailCard(theme, _selectedPlot!)
+            child: currentSelectedPlot != null
+                ? _buildDetailCard(theme, currentSelectedPlot)
                 : const EmptyState(
                     icon: Icons.info_outline,
                     title: 'Toque em um canteiro',
@@ -313,7 +315,7 @@ class _GardenMapScreenState extends ConsumerState<GardenMapScreen> {
                     icon: const Icon(Icons.close, size: 20),
                     onPressed: () {
                       setState(() {
-                        _selectedPlot = null;
+                        _selectedPlotId = null;
                       });
                     },
                   ),
