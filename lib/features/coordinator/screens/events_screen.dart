@@ -56,7 +56,8 @@ class _CoordinatorEventsScreenState
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => _EventFormModal(initialEvent: event, initialDate: initialDate),
+      builder: (context) =>
+          _EventFormModal(initialEvent: event, initialDate: initialDate),
     );
   }
 
@@ -103,9 +104,7 @@ class _CoordinatorEventsScreenState
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: const CustomAppBar(
-          title: Text('Eventos e Mutirões'),
-        ),
+        appBar: const CustomAppBar(title: Text('Eventos e Mutirões')),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () => _openEventForm(initialDate: _today),
           icon: const Icon(Icons.add),
@@ -129,15 +128,21 @@ class _CoordinatorEventsScreenState
               }
             }
 
-            final upcomingEvents = events
-                .where((e) => e.status == EventStatus.scheduled)
-                .toList()
-              ..sort((a, b) => a.startTime.compareTo(b.startTime));
+            final upcomingEvents =
+                events.where((e) => e.status == EventStatus.scheduled).toList()
+                  ..sort((a, b) => a.startTime.compareTo(b.startTime));
 
-            final historyEvents = events
-                .where((e) => e.status == EventStatus.completed || e.status == EventStatus.cancelled)
-                .toList()
-              ..sort((a, b) => b.startTime.compareTo(a.startTime)); // sort descending
+            final historyEvents =
+                events
+                    .where(
+                      (e) =>
+                          e.status == EventStatus.completed ||
+                          e.status == EventStatus.cancelled,
+                    )
+                    .toList()
+                  ..sort(
+                    (a, b) => b.startTime.compareTo(a.startTime),
+                  ); // sort descending
 
             // Resolve selected event to get latest data
             final resolvedSelected = _selectedEvent != null
@@ -153,7 +158,9 @@ class _CoordinatorEventsScreenState
                       child: Card(
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          side: BorderSide(color: theme.colorScheme.outlineVariant),
+                          side: BorderSide(
+                            color: theme.colorScheme.outlineVariant,
+                          ),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Padding(
@@ -161,13 +168,15 @@ class _CoordinatorEventsScreenState
                           child: Column(
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    DateFormat.yMMMM('pt_BR').format(_viewDate).capitalize(),
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                    DateFormat.yMMMM(
+                                      'pt_BR',
+                                    ).format(_viewDate).capitalize(),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   Row(
                                     children: [
@@ -175,7 +184,11 @@ class _CoordinatorEventsScreenState
                                         icon: const Icon(Icons.chevron_left),
                                         onPressed: () {
                                           setState(() {
-                                            _viewDate = DateTime(year, month - 1, 1);
+                                            _viewDate = DateTime(
+                                              year,
+                                              month - 1,
+                                              1,
+                                            );
                                           });
                                         },
                                       ),
@@ -183,7 +196,11 @@ class _CoordinatorEventsScreenState
                                         icon: const Icon(Icons.chevron_right),
                                         onPressed: () {
                                           setState(() {
-                                            _viewDate = DateTime(year, month + 1, 1);
+                                            _viewDate = DateTime(
+                                              year,
+                                              month + 1,
+                                              1,
+                                            );
                                           });
                                         },
                                       ),
@@ -209,7 +226,10 @@ class _CoordinatorEventsScreenState
                                   }
                                   final day = index - firstDayOffset + 1;
                                   final dayEvents = eventsByDay[day] ?? [];
-                                  final isToday = year == _today.year && month == _today.month && day == _today.day;
+                                  final isToday =
+                                      year == _today.year &&
+                                      month == _today.month &&
+                                      day == _today.day;
 
                                   return InkWell(
                                     onTap: () {
@@ -218,22 +238,39 @@ class _CoordinatorEventsScreenState
                                           _selectedEvent = dayEvents.first;
                                         });
                                       } else {
-                                        _openEventForm(initialDate: DateTime(year, month, day));
+                                        _openEventForm(
+                                          initialDate: DateTime(
+                                            year,
+                                            month,
+                                            day,
+                                          ),
+                                        );
                                       }
                                     },
                                     borderRadius: BorderRadius.circular(8),
                                     child: Container(
                                       decoration: BoxDecoration(
                                         color: isToday
-                                            ? theme.colorScheme.primaryContainer.withValues(alpha: 0.5)
+                                            ? theme.colorScheme.primaryContainer
+                                                  .withValues(alpha: 0.5)
                                             : dayEvents.isNotEmpty
-                                            ? theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3)
+                                            ? theme
+                                                  .colorScheme
+                                                  .surfaceContainerHighest
+                                                  .withValues(alpha: 0.3)
                                             : null,
                                         borderRadius: BorderRadius.circular(8),
                                         border: isToday
-                                            ? Border.all(color: theme.colorScheme.primary)
+                                            ? Border.all(
+                                                color:
+                                                    theme.colorScheme.primary,
+                                              )
                                             : dayEvents.isNotEmpty
-                                            ? Border.all(color: theme.colorScheme.outlineVariant)
+                                            ? Border.all(
+                                                color: theme
+                                                    .colorScheme
+                                                    .outlineVariant,
+                                              )
                                             : null,
                                       ),
                                       padding: const EdgeInsets.all(2),
@@ -241,10 +278,17 @@ class _CoordinatorEventsScreenState
                                         children: [
                                           Text(
                                             day.toString(),
-                                            style: theme.textTheme.bodySmall?.copyWith(
-                                              fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
-                                              color: isToday ? theme.colorScheme.primary : null,
-                                            ),
+                                            style: theme.textTheme.bodySmall
+                                                ?.copyWith(
+                                                  fontWeight: isToday
+                                                      ? FontWeight.bold
+                                                      : FontWeight.normal,
+                                                  color: isToday
+                                                      ? theme
+                                                            .colorScheme
+                                                            .primary
+                                                      : null,
+                                                ),
                                           ),
                                           if (dayEvents.isNotEmpty)
                                             Expanded(
@@ -256,29 +300,57 @@ class _CoordinatorEventsScreenState
                                                     if (evIdx == 2) {
                                                       return Text(
                                                         '+${dayEvents.length - 2}',
-                                                        style: theme.textTheme.labelSmall?.copyWith(
-                                                              color: theme.colorScheme.onSurfaceVariant,
+                                                        style: theme
+                                                            .textTheme
+                                                            .labelSmall
+                                                            ?.copyWith(
+                                                              color: theme
+                                                                  .colorScheme
+                                                                  .onSurfaceVariant,
                                                             ),
-                                                        textAlign: TextAlign.center,
+                                                        textAlign:
+                                                            TextAlign.center,
                                                       );
                                                     }
                                                     return const SizedBox();
                                                   }
                                                   final ev = dayEvents[evIdx];
-                                                  final conf = _getEventTypeConfig(ev.type);
+                                                  final conf =
+                                                      _getEventTypeConfig(
+                                                        ev.type,
+                                                      );
                                                   return Container(
-                                                    margin: const EdgeInsets.only(bottom: 2),
-                                                    padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                                                    margin:
+                                                        const EdgeInsets.only(
+                                                          bottom: 2,
+                                                        ),
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 2,
+                                                          vertical: 1,
+                                                        ),
                                                     decoration: BoxDecoration(
-                                                      color: conf.color.withValues(alpha: 0.2),
-                                                      borderRadius: BorderRadius.circular(4),
+                                                      color: conf.color
+                                                          .withValues(
+                                                            alpha: 0.2,
+                                                          ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            4,
+                                                          ),
                                                     ),
                                                     child: Text(
                                                       ev.title,
-                                                      style: theme.textTheme.labelSmall?.copyWith(
+                                                      style: theme
+                                                          .textTheme
+                                                          .labelSmall
+                                                          ?.copyWith(
                                                             color: conf.color,
-                                                            fontWeight: FontWeight.bold,
-                                                            overflow: TextOverflow.ellipsis,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            overflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
                                                           ),
                                                       maxLines: 1,
                                                     ),
@@ -303,7 +375,8 @@ class _CoordinatorEventsScreenState
                     delegate: _SliverAppBarDelegate(
                       TabBar(
                         labelColor: theme.colorScheme.primary,
-                        unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
+                        unselectedLabelColor:
+                            theme.colorScheme.onSurfaceVariant,
                         tabs: const [
                           Tab(text: 'Próximos'),
                           Tab(text: 'Histórico'),
@@ -316,9 +389,19 @@ class _CoordinatorEventsScreenState
               body: TabBarView(
                 children: [
                   // Próximos
-                  _buildEventList(context, upcomingEvents, resolvedSelected, true),
+                  _buildEventList(
+                    context,
+                    upcomingEvents,
+                    resolvedSelected,
+                    true,
+                  ),
                   // Histórico
-                  _buildEventList(context, historyEvents, resolvedSelected, false),
+                  _buildEventList(
+                    context,
+                    historyEvents,
+                    resolvedSelected,
+                    false,
+                  ),
                 ],
               ),
             );
@@ -328,12 +411,20 @@ class _CoordinatorEventsScreenState
     );
   }
 
-  Widget _buildEventList(BuildContext context, List<SharedEvent> eventList, SharedEvent? resolvedSelected, bool isUpcoming) {
+  Widget _buildEventList(
+    BuildContext context,
+    List<SharedEvent> eventList,
+    SharedEvent? resolvedSelected,
+    bool isUpcoming,
+  ) {
     final theme = Theme.of(context);
     return ListView(
       padding: const EdgeInsets.all(16.0),
       children: [
-        if (resolvedSelected != null && (isUpcoming ? resolvedSelected.status == EventStatus.scheduled : resolvedSelected.status != EventStatus.scheduled)) ...[
+        if (resolvedSelected != null &&
+            (isUpcoming
+                ? resolvedSelected.status == EventStatus.scheduled
+                : resolvedSelected.status != EventStatus.scheduled)) ...[
           // Selected Event Details
           Card(
             elevation: 0,
@@ -352,10 +443,15 @@ class _CoordinatorEventsScreenState
                       Row(
                         children: [
                           StatusBadge(
-                            label: _getEventTypeConfig(resolvedSelected.type).label,
-                            color: _getEventTypeConfig(resolvedSelected.type).color,
+                            label: _getEventTypeConfig(
+                              resolvedSelected.type,
+                            ).label,
+                            color: _getEventTypeConfig(
+                              resolvedSelected.type,
+                            ).color,
                           ),
-                          if (resolvedSelected.status == EventStatus.completed) ...[
+                          if (resolvedSelected.status ==
+                              EventStatus.completed) ...[
                             const SizedBox(width: 8),
                             const StatusBadge(
                               label: 'Concluído',
@@ -369,7 +465,8 @@ class _CoordinatorEventsScreenState
                           if (resolvedSelected.status == EventStatus.scheduled)
                             IconButton(
                               icon: const Icon(Icons.edit, size: 20),
-                              onPressed: () => _openEventForm(event: resolvedSelected),
+                              onPressed: () =>
+                                  _openEventForm(event: resolvedSelected),
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
                           IconButton(
@@ -410,7 +507,8 @@ class _CoordinatorEventsScreenState
                   const SizedBox(height: 8),
                   IconDetailRow(
                     icon: Icons.group,
-                    text: '${resolvedSelected.confirmed} / ${resolvedSelected.capacity} confirmados',
+                    text:
+                        '${resolvedSelected.confirmed} / ${resolvedSelected.capacity} confirmados',
                   ),
                   const SizedBox(height: 12),
                   LinearProgressIndicator(
@@ -435,15 +533,19 @@ class _CoordinatorEventsScreenState
                       width: double.infinity,
                       child: FilledButton.icon(
                         onPressed: () async {
-                          await ref.read(eventsProvider.notifier).finalizeEvent(resolvedSelected.id);
-                          if (mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Evento finalizado com sucesso!')),
-                            );
-                            setState(() {
-                              _selectedEvent = null;
-                            });
-                          }
+                          final messenger = ScaffoldMessenger.of(context);
+                          await ref
+                              .read(eventsProvider.notifier)
+                              .finalizeEvent(resolvedSelected.id);
+                          if (!mounted) return;
+                          messenger.showSnackBar(
+                            const SnackBar(
+                              content: Text('Evento finalizado com sucesso!'),
+                            ),
+                          );
+                          setState(() {
+                            _selectedEvent = null;
+                          });
                         },
                         icon: const Icon(Icons.check_circle_outline),
                         label: const Text('Finalizar Evento'),
@@ -462,7 +564,9 @@ class _CoordinatorEventsScreenState
             padding: const EdgeInsets.only(top: 32.0),
             child: EmptyState(
               icon: Icons.event_busy,
-              title: isUpcoming ? 'Nenhum evento futuro' : 'Nenhum evento finalizado',
+              title: isUpcoming
+                  ? 'Nenhum evento futuro'
+                  : 'Nenhum evento finalizado',
               description: isUpcoming
                   ? 'Você não possui eventos ou mutirões agendados. Toque no botão + para criar um novo.'
                   : 'Nenhum evento foi finalizado ainda.',
@@ -489,27 +593,37 @@ class _CoordinatorEventsScreenState
                 child: Container(
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? theme.colorScheme.primaryContainer.withValues(alpha: 0.3)
+                        ? theme.colorScheme.primaryContainer.withValues(
+                            alpha: 0.3,
+                          )
                         : theme.colorScheme.surfaceContainerLowest,
                     borderRadius: BorderRadius.circular(12),
                     border: isSelected
                         ? Border.all(color: theme.colorScheme.primary)
                         : Border.all(
-                            color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+                            color: theme.colorScheme.outlineVariant.withValues(
+                              alpha: 0.5,
+                            ),
                           ),
                   ),
                   padding: const EdgeInsets.all(12),
                   child: Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
-                          color: isUpcoming ? theme.colorScheme.primary : Colors.grey,
+                          color: isUpcoming
+                              ? theme.colorScheme.primary
+                              : Colors.grey,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           e.startTime.toRelativeTime(),
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
                                 color: theme.colorScheme.onPrimary,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -525,7 +639,9 @@ class _CoordinatorEventsScreenState
                               e.title,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                decoration: isUpcoming ? null : TextDecoration.lineThrough,
+                                decoration: isUpcoming
+                                    ? null
+                                    : TextDecoration.lineThrough,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -543,14 +659,22 @@ class _CoordinatorEventsScreenState
                             Row(
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: typeConf.color.withValues(alpha: 0.1),
+                                    color: typeConf.color.withValues(
+                                      alpha: 0.1,
+                                    ),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Text(
                                     typeConf.label,
-                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelSmall
+                                        ?.copyWith(
                                           color: typeConf.color,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -560,9 +684,9 @@ class _CoordinatorEventsScreenState
                                 Text(
                                   '${e.confirmed}/${e.capacity} vagas',
                                   style: theme.textTheme.bodySmall?.copyWith(
-                                        fontSize: 10,
-                                        color: theme.colorScheme.onSurfaceVariant,
-                                      ),
+                                    fontSize: 10,
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
                                 ),
                               ],
                             ),
@@ -612,7 +736,7 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
       text: (ev?.capacity ?? 15).toString(),
     );
     _descriptionController = TextEditingController(text: ev?.description ?? '');
-    
+
     if (ev != null) {
       _date = ev.startTime;
     } else if (widget.initialDate != null) {
@@ -640,9 +764,11 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     if (_titleController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Por favor, informe o título.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Por favor, informe o título.')),
+      );
       return;
     }
 
@@ -682,15 +808,19 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(widget.initialEvent != null ? 'Evento atualizado!' : 'Evento criado com sucesso!'),
+            content: Text(
+              widget.initialEvent != null
+                  ? 'Evento atualizado!'
+                  : 'Evento criado com sucesso!',
+            ),
           ),
         );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erro ao salvar evento: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Erro ao salvar evento: $e')));
       }
     } finally {
       if (mounted) {
@@ -738,7 +868,8 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
               const SizedBox(height: 16),
               TextFormField(
                 controller: _titleController,
-                validator: (val) => val == null || val.trim().isEmpty ? 'Obrigatório' : null,
+                validator: (val) =>
+                    val == null || val.trim().isEmpty ? 'Obrigatório' : null,
                 decoration: const InputDecoration(
                   labelText: 'Nome do evento *',
                   border: OutlineInputBorder(
@@ -809,7 +940,9 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
                     flex: 2,
                     child: TextFormField(
                       controller: _locationController,
-                      validator: (val) => val == null || val.trim().isEmpty ? 'Obrigatório' : null,
+                      validator: (val) => val == null || val.trim().isEmpty
+                          ? 'Obrigatório'
+                          : null,
                       decoration: const InputDecoration(
                         labelText: 'Local *',
                         hintText: 'Ex: Canteiros 1-4',
@@ -884,17 +1017,17 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: _isLoading 
-                        ? const SizedBox(
-                            width: 20, 
-                            height: 20, 
-                            child: CircularProgressIndicator(strokeWidth: 2)
-                          )
-                        : Text(
-                            widget.initialEvent != null
-                                ? 'Salvar alterações'
-                                : 'Criar Evento',
-                          ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(
+                              widget.initialEvent != null
+                                  ? 'Salvar alterações'
+                                  : 'Criar Evento',
+                            ),
                     ),
                   ),
                 ],
@@ -925,7 +1058,11 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => _tabBar.preferredSize.height;
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: _tabBar,

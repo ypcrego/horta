@@ -29,7 +29,7 @@ class Occurrences extends _$Occurrences {
         .insert(occurrence.toJson())
         .select('*, plots(*), users(*)')
         .single();
-    
+
     final insertedOcc = SharedOccurrence.fromJson(response);
     final currentState = state.value ?? [];
     state = AsyncData([insertedOcc, ...currentState]);
@@ -43,8 +43,7 @@ class Occurrences extends _$Occurrences {
           .update(occurrence.toJson())
           .eq('id', occurrence.id);
       ref.invalidateSelf();
-    } catch (e, st) {
-      print('Error in updateOccurrence: $e\n$st');
+    } catch (e) {
       rethrow;
     }
   }
@@ -54,8 +53,7 @@ class Occurrences extends _$Occurrences {
       final client = ref.read(supabaseClientProvider);
       await client.from('occurrences').delete().eq('id', id);
       ref.invalidateSelf();
-    } catch (e, st) {
-      print('Error in deleteOccurrence: $e\n$st');
+    } catch (e) {
       rethrow;
     }
   }

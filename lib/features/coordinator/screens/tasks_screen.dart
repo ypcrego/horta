@@ -81,7 +81,7 @@ class _CoordinatorTasksScreenState
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          value: _selectedVolunteerId ?? '',
+                          initialValue: _selectedVolunteerId ?? '',
                           items: [
                             const DropdownMenuItem<String>(
                               value: '',
@@ -98,7 +98,10 @@ class _CoordinatorTasksScreenState
                             ),
                           ],
                           onChanged: (val) {
-                            setState(() => _selectedVolunteerId = val == '' ? null : val);
+                            setState(
+                              () =>
+                                  _selectedVolunteerId = val == '' ? null : val,
+                            );
                           },
                         ),
                       ),
@@ -713,7 +716,8 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                         final plotsAsync = ref.watch(plotsProvider);
                         return plotsAsync.when(
                           loading: () => const LinearProgressIndicator(),
-                          error: (_, __) => const Text('Erro ao carregar canteiros'),
+                          error: (_, __) =>
+                              const Text('Erro ao carregar canteiros'),
                           data: (plotList) {
                             // Validate _plot is a known plot ID; reset if not.
                             if (_plot.isNotEmpty &&
@@ -724,7 +728,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                             }
                             return DropdownButtonFormField<String?>(
                               isExpanded: true,
-                              value: _plot.isEmpty ? null : _plot,
+                              initialValue: _plot.isEmpty ? null : _plot,
                               decoration: const InputDecoration(
                                 labelText: 'Local / Canteiro',
                                 border: OutlineInputBorder(),

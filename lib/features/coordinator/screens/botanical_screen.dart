@@ -8,7 +8,6 @@ import '../../../data/models/plot.dart';
 import '../../../data/providers/botanical_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/custom_app_bar.dart';
-import '../../../shared/widgets/confirm_dialog.dart';
 import '../../../data/providers/plots_provider.dart';
 import '../../../data/providers/botanical_catalog_provider.dart';
 import '../../../data/providers/volunteers_provider.dart';
@@ -476,9 +475,16 @@ class _CoordinatorBotanicalScreenState
                         value: 'delete',
                         child: Row(
                           children: [
-                            Icon(Icons.delete_outline, size: 20, color: Colors.red),
+                            Icon(
+                              Icons.delete_outline,
+                              size: 20,
+                              color: Colors.red,
+                            ),
                             SizedBox(width: 8),
-                            Text('Excluir Canteiro', style: TextStyle(color: Colors.red)),
+                            Text(
+                              'Excluir Canteiro',
+                              style: TextStyle(color: Colors.red),
+                            ),
                           ],
                         ),
                       ),
@@ -597,7 +603,11 @@ class _CoordinatorBotanicalScreenState
                 // Info
                 Row(
                   children: [
-                    Icon(Icons.person_outline, size: 16, color: Colors.grey),
+                    const Icon(
+                      Icons.person_outline,
+                      size: 16,
+                      color: Colors.grey,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       'Responsável: ${cycle.volunteer}',
@@ -608,7 +618,11 @@ class _CoordinatorBotanicalScreenState
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Icon(Icons.calendar_today, size: 16, color: Colors.grey),
+                    const Icon(
+                      Icons.calendar_today,
+                      size: 16,
+                      color: Colors.grey,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       'Plantio: ${cycle.plantedDate != null ? Jiffy.parseFromDateTime(cycle.plantedDate!).format(pattern: 'dd/MM/yyyy') : 'Não definido'}',
@@ -619,7 +633,11 @@ class _CoordinatorBotanicalScreenState
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Icon(Icons.event_available, size: 16, color: Colors.grey),
+                    const Icon(
+                      Icons.event_available,
+                      size: 16,
+                      color: Colors.grey,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       'Previsão de Colheita: ${cycle.estimatedHarvest != null ? Jiffy.parseFromDateTime(cycle.estimatedHarvest!).format(pattern: 'dd/MM/yyyy') : 'Não definido'}',
@@ -713,85 +731,85 @@ class _CoordinatorBotanicalScreenState
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             itemCount: cycles.length,
-              separatorBuilder: (context, index) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final c = cycles[index];
-                final config = _getStageConfig(c.stage, theme);
-                final isSelected = selected?.id == c.id;
+            separatorBuilder: (context, index) => const Divider(height: 1),
+            itemBuilder: (context, index) {
+              final c = cycles[index];
+              final config = _getStageConfig(c.stage, theme);
+              final isSelected = selected?.id == c.id;
 
-                final p = plots.where((plot) => plot.id == c.plotId).firstOrNull;
+              final p = plots.where((plot) => plot.id == c.plotId).firstOrNull;
 
-                return InkWell(
-                  onTap: () {
-                    if (p != null) setState(() => _selectedPlot = p);
-                  },
-                  borderRadius: BorderRadius.circular(8),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? theme.colorScheme.primaryContainer.withValues(
-                              alpha: 0.3,
-                            )
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        if (p?.imageUrl != null) ...[
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(
-                              p!.imageUrl!,
-                              width: 48,
-                              height: 48,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                        ],
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: config.bgColor,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            config.icon,
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                p?.name ?? (p != null ? 'Canteiro ${p.number}' : c.plot),
-                                style: Theme.of(context).textTheme.bodyMedium
-                                    ?.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                c.plant,
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(
-                          '${c.progress}%',
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: config.textColor,
-                                fontWeight: FontWeight.bold,
-                              ),
-                        ),
-                      ],
-                    ),
+              return InkWell(
+                onTap: () {
+                  if (p != null) setState(() => _selectedPlot = p);
+                },
+                borderRadius: BorderRadius.circular(8),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? theme.colorScheme.primaryContainer.withValues(
+                            alpha: 0.3,
+                          )
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                );
-              },
-            ),
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      if (p?.imageUrl != null) ...[
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.network(
+                            p!.imageUrl!,
+                            width: 48,
+                            height: 48,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: config.bgColor,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          config.icon,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              p?.name ??
+                                  (p != null ? 'Canteiro ${p.number}' : c.plot),
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            Text(
+                              c.plant,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        '${c.progress}%',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: config.textColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -947,7 +965,7 @@ class _PlotFormModal extends ConsumerStatefulWidget {
   final PlotCycle? initialCycle;
   final String? initialPlotId;
 
-  const _PlotFormModal({super.key, this.initialCycle, this.initialPlotId});
+  const _PlotFormModal({this.initialCycle, this.initialPlotId});
 
   @override
   ConsumerState<_PlotFormModal> createState() => _PlotFormModalState();
@@ -1056,9 +1074,9 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erro ao salvar ciclo: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Erro ao salvar ciclo: $e')));
         setState(() => _isLoading = false);
       }
     }
@@ -1116,7 +1134,7 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                             : null;
                         return DropdownButtonFormField<String>(
                           isExpanded: true,
-                          value: validPlotId,
+                          initialValue: validPlotId,
                           decoration: const InputDecoration(
                             labelText: 'Canteiro *',
                             border: OutlineInputBorder(),
@@ -1150,7 +1168,7 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                             : null;
                         return DropdownButtonFormField<String>(
                           isExpanded: true,
-                          value: validCatalogId,
+                          initialValue: validCatalogId,
                           decoration: const InputDecoration(
                             labelText: 'Planta / Cultura *',
                             border: OutlineInputBorder(),
@@ -1182,7 +1200,7 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
                   Expanded(
                     child: DropdownButtonFormField<PlotStage>(
                       isExpanded: true,
-                      value: _stage,
+                      initialValue: _stage,
                       decoration: const InputDecoration(
                         labelText: 'Estágio atual',
                         border: OutlineInputBorder(),
@@ -1225,7 +1243,7 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
 
                         return DropdownButtonFormField<String?>(
                           isExpanded: true,
-                          value: validVolunteerId,
+                          initialValue: validVolunteerId,
                           decoration: const InputDecoration(
                             labelText: 'Responsável',
                             border: OutlineInputBorder(),
@@ -1344,7 +1362,7 @@ class _PlotFormModalState extends ConsumerState<_PlotFormModal> {
 
 class _CreatePlotDialog extends ConsumerStatefulWidget {
   final Plot? initialPlot;
-  const _CreatePlotDialog({super.key, this.initialPlot});
+  const _CreatePlotDialog({this.initialPlot});
 
   @override
   ConsumerState<_CreatePlotDialog> createState() => _CreatePlotDialogState();
@@ -1437,9 +1455,9 @@ class _CreatePlotDialogState extends ConsumerState<_CreatePlotDialog> {
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erro ao salvar canteiro: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Erro ao salvar canteiro: $e')));
         setState(() => _isLoading = false);
       }
     }

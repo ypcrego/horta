@@ -70,7 +70,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                             labelText: 'Canteiro',
                             border: OutlineInputBorder(),
                           ),
-                          value: (plotId != null && plots.any((p) => p.id == plotId)) ? plotId : null,
+                          initialValue:
+                              (plotId != null &&
+                                  plots.any((p) => p.id == plotId))
+                              ? plotId
+                              : null,
                           items: [
                             const DropdownMenuItem<String?>(
                               value: null,
@@ -81,7 +85,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                 value: p.id,
                                 child: Text('Canteiro ${p.number}'),
                               ),
-                            )
+                            ),
                           ],
                           onChanged: (v) {
                             setModalState(() => plotId = v);
@@ -142,7 +146,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                 final gardenId = ref.read(activeGardenProvider);
                 if (gardenId == null) return;
                 // Use the authenticated user's UUID as the author.
-                final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
+                final userId = ref
+                    .read(supabaseClientProvider)
+                    .auth
+                    .currentUser!
+                    .id;
 
                 final newEntry = DiaryEntry(
                   // Generate UUID on the client side for new entries.
@@ -274,7 +282,10 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                       labelText: 'Canteiro',
                       border: OutlineInputBorder(),
                     ),
-                    value: (plotId != null && plots.any((p) => p.id == plotId)) ? plotId : null,
+                    initialValue:
+                        (plotId != null && plots.any((p) => p.id == plotId))
+                        ? plotId
+                        : null,
                     items: [
                       const DropdownMenuItem<String?>(
                         value: null,
@@ -285,7 +296,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                           value: p.id,
                           child: Text('Canteiro ${p.number}'),
                         ),
-                      )
+                      ),
                     ],
                     onChanged: (v) {
                       setModalState(() => plotId = v);
@@ -319,7 +330,11 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                 final gardenId = ref.read(activeGardenProvider);
                 if (gardenId == null) return;
                 // Use the authenticated user's UUID as the author.
-                final userId = ref.read(supabaseClientProvider).auth.currentUser!.id;
+                final userId = ref
+                    .read(supabaseClientProvider)
+                    .auth
+                    .currentUser!
+                    .id;
 
                 final newOcc = SharedOccurrence(
                   // Generate UUID on the client side for new occurrences.
@@ -367,7 +382,10 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
   }
 
   void _toggleOccResolved(String id) {
-    final occ = ref.read(occurrencesProvider).value?.firstWhere((o) => o.id == id);
+    final occ = ref
+        .read(occurrencesProvider)
+        .value
+        ?.firstWhere((o) => o.id == id);
     if (occ == null) return;
     ref
         .read(occurrencesProvider.notifier)
@@ -534,7 +552,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
       if (_occFilterType != null && o.type != _occFilterType) return false;
       if (_occSearch.isEmpty) return true;
       final q = _occSearch.toLowerCase();
-      return o.description.toLowerCase().contains(q) || (o.plotId?.contains(q) ?? false);
+      return o.description.toLowerCase().contains(q) ||
+          (o.plotId?.contains(q) ?? false);
     }).toList();
 
     return DefaultTabController(
@@ -665,7 +684,9 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                               TextSpan(
                                                 text: e.plots?.number != null
                                                     ? ' — Canteiro ${e.plots!.number}'
-                                                    : (e.plotId != null ? ' — Canteiro ${e.plotId}' : ''),
+                                                    : (e.plotId != null
+                                                          ? ' — Canteiro ${e.plotId}'
+                                                          : ''),
                                                 style: TextStyle(
                                                   color: theme
                                                       .colorScheme
@@ -686,7 +707,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                                 size: 18,
                                               ),
                                               padding: EdgeInsets.zero,
-                                              constraints: const BoxConstraints(),
+                                              constraints:
+                                                  const BoxConstraints(),
                                               onPressed: () =>
                                                   _showEditDiaryModal(e),
                                             ),
@@ -698,7 +720,8 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                                 color: Colors.red,
                                               ),
                                               padding: EdgeInsets.zero,
-                                              constraints: const BoxConstraints(),
+                                              constraints:
+                                                  const BoxConstraints(),
                                               onPressed: () =>
                                                   _deleteDiary(e.id),
                                             ),
@@ -794,10 +817,7 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                     ),
                     initialValue: _occFilterType,
                     items: [
-                      const DropdownMenuItem(
-                        value: null,
-                        child: Text('Todas'),
-                      ),
+                      const DropdownMenuItem(value: null, child: Text('Todas')),
                       ...OccurrenceType.values.map(
                         (t) => DropdownMenuItem(
                           value: t,
@@ -903,7 +923,9 @@ class _DiaryScreenState extends ConsumerState<DiaryScreen> {
                                         label: Text(
                                           o.plots?.number != null
                                               ? 'Canteiro ${o.plots!.number}'
-                                              : (o.plotId != null ? 'Canteiro ${o.plotId}' : 'Local não definido'),
+                                              : (o.plotId != null
+                                                    ? 'Canteiro ${o.plotId}'
+                                                    : 'Local não definido'),
                                           style: Theme.of(
                                             context,
                                           ).textTheme.bodySmall,

@@ -28,7 +28,7 @@ class DiaryEntries extends _$DiaryEntries {
         .insert(entry.toJson())
         .select('*, plots(*), users(*)')
         .single();
-    
+
     final insertedEntry = DiaryEntry.fromJson(response);
     final currentState = state.value ?? [];
     state = AsyncData([...currentState, insertedEntry]);
@@ -42,8 +42,7 @@ class DiaryEntries extends _$DiaryEntries {
           .update(entry.toJson())
           .eq('id', entry.id);
       ref.invalidateSelf();
-    } catch (e, st) {
-      print('Error in updateEntry: $e\n$st');
+    } catch (e) {
       rethrow;
     }
   }
@@ -53,8 +52,7 @@ class DiaryEntries extends _$DiaryEntries {
       final supabase = ref.read(supabaseClientProvider);
       await supabase.from('diary_entries').delete().eq('id', id);
       ref.invalidateSelf();
-    } catch (e, st) {
-      print('Error in deleteEntry: $e\n$st');
+    } catch (e) {
       rethrow;
     }
   }

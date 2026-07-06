@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:horta_app/data/providers/auth_provider.dart';
 import 'package:horta_app/shared/widgets/custom_app_bar.dart';
 import 'package:horta_app/data/providers/gamification_provider.dart';
@@ -67,7 +65,8 @@ class _ProfileHeader extends ConsumerWidget {
     final user = ref.watch(authProvider).value;
     final userName = (user?.userMetadata?['name'] as String?) ?? 'João Silva';
     final userId = user?.id ?? '';
-    final gamification = ref.watch(gamificationProvider(userId)).value ??
+    final gamification =
+        ref.watch(gamificationProvider(userId)).value ??
         const GamificationState(
           xp: 0,
           title: 'Carregando...',
@@ -227,7 +226,8 @@ class _CompletionRateSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userId = user?.id ?? '';
-    final gamification = ref.watch(gamificationProvider(userId)).value ??
+    final gamification =
+        ref.watch(gamificationProvider(userId)).value ??
         const GamificationState(
           xp: 0,
           title: 'Carregando...',
@@ -310,7 +310,8 @@ class _BadgesSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).value;
     final userId = user?.id ?? '';
-    final gamification = ref.watch(gamificationProvider(userId)).value ??
+    final gamification =
+        ref.watch(gamificationProvider(userId)).value ??
         const GamificationState(
           xp: 0,
           title: 'Carregando...',
@@ -530,8 +531,8 @@ class _TaskHistorySection extends ConsumerWidget {
                   t.plots?.number != null
                       ? 'Canteiro ${t.plots!.number} · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'
                       : (t.plotId != null
-                          ? 'Canteiro ${t.plotId} · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'
-                          : 'Local não definido · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'),
+                            ? 'Canteiro ${t.plotId} · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'
+                            : 'Local não definido · vence ${t.dueDate?.toRelativeTime() ?? 'Sem prazo'}'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 trailing: Text(
@@ -601,10 +602,9 @@ class _OccurrenceHistorySection extends ConsumerWidget {
                   o.plots?.number != null
                       ? '${o.type.name.toUpperCase()} — Canteiro ${o.plots!.number}'
                       : (o.plotId != null && o.plotId!.length == 36
-                          ? '${o.type.name.toUpperCase()} — Local não definido'
-                          : '${o.type.name.toUpperCase()} — Canteiro ${o.plotId ?? ''}'),
+                            ? '${o.type.name.toUpperCase()} — Local não definido'
+                            : '${o.type.name.toUpperCase()} — Canteiro ${o.plotId ?? ''}'),
                   style: Theme.of(
-
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
@@ -768,13 +768,17 @@ class _EventTile extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  Jiffy.parseFromDateTime(event.startTime.toLocal()).format(pattern: 'MM'),
+                  Jiffy.parseFromDateTime(
+                    event.startTime.toLocal(),
+                  ).format(pattern: 'MM'),
                   style: Theme.of(
                     context,
                   ).textTheme.labelSmall?.copyWith(color: Colors.white70),
                 ),
                 Text(
-                  Jiffy.parseFromDateTime(event.startTime.toLocal()).format(pattern: 'dd'),
+                  Jiffy.parseFromDateTime(
+                    event.startTime.toLocal(),
+                  ).format(pattern: 'dd'),
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -846,9 +850,10 @@ class _OccurrenceTile extends StatelessWidget {
                 Text(
                   occurrence.plots?.number != null
                       ? '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plots!.number}'
-                      : (occurrence.plotId != null && occurrence.plotId!.length == 36
-                          ? '${occurrence.type.name.toUpperCase()} — Local não definido'
-                          : '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plotId ?? ''}'),
+                      : (occurrence.plotId != null &&
+                                occurrence.plotId!.length == 36
+                            ? '${occurrence.type.name.toUpperCase()} — Local não definido'
+                            : '${occurrence.type.name.toUpperCase()} — Canteiro ${occurrence.plotId ?? ''}'),
                   style: Theme.of(
                     context,
                   ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),

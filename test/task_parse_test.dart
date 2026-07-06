@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horta_app/data/models/task.dart';
 
@@ -13,8 +12,8 @@ void main() {
       "users": {
         "id": "123e4567-e89b-12d3-a456-426614174002",
         "name": "John Doe",
-        "email": "john@example.com"
-      }
+        "email": "john@example.com",
+      },
     };
     final task = SharedTask.fromJson(json);
     expect(task.title, "Planting carrots");

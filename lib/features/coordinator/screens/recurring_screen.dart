@@ -305,9 +305,11 @@ class _CoordinatorRecurringScreenState
                             return usersAsync.when(
                               data: (users) {
                                 return DropdownButtonFormField<String>(
-                                  value: _volunteer.isEmpty 
-                                      ? '' 
-                                      : (users.any((u) => u.id == _volunteer) ? _volunteer : ''),
+                                  initialValue: _volunteer.isEmpty
+                                      ? ''
+                                      : (users.any((u) => u.id == _volunteer)
+                                            ? _volunteer
+                                            : ''),
                                   decoration: const InputDecoration(
                                     labelText: 'Responsável',
                                     border: OutlineInputBorder(),
@@ -325,13 +327,18 @@ class _CoordinatorRecurringScreenState
                                     }),
                                   ],
                                   onChanged: (value) {
-                                    setStateModal(() => _volunteer = value ?? '');
+                                    setStateModal(
+                                      () => _volunteer = value ?? '',
+                                    );
                                   },
                                   onSaved: (value) => _volunteer = value ?? '',
                                 );
                               },
-                              loading: () => const Center(child: CircularProgressIndicator()),
-                              error: (err, stack) => const Text('Erro ao carregar usuários'),
+                              loading: () => const Center(
+                                child: CircularProgressIndicator(),
+                              ),
+                              error: (err, stack) =>
+                                  const Text('Erro ao carregar usuários'),
                             );
                           },
                         ),
@@ -415,7 +422,9 @@ class _CoordinatorRecurringScreenState
                                 nextOccurrence: _isEditing
                                     ? activity!.nextOccurrence
                                     : null,
-                                lastDone: _isEditing ? activity!.lastDone : null,
+                                lastDone: _isEditing
+                                    ? activity!.lastDone
+                                    : null,
                                 notes: _notes,
                               );
 
@@ -613,7 +622,9 @@ class _CoordinatorRecurringScreenState
                   label: 'Responsável',
                   value: (activity.volunteerName?.isNotEmpty ?? false)
                       ? activity.volunteerName!
-                      : (activity.volunteerId?.isEmpty ?? true) ? '—' : activity.volunteerId!,
+                      : (activity.volunteerId?.isEmpty ?? true)
+                      ? '—'
+                      : activity.volunteerId!,
                 ),
                 const SizedBox(height: 8),
                 DetailRow(
@@ -626,9 +637,15 @@ class _CoordinatorRecurringScreenState
                   value: activity.active ? 'Ativa' : 'Pausada',
                 ),
                 const SizedBox(height: 8),
-                DetailRow(label: 'Próxima vez', value: activity.nextOccurrence?.toShortDate() ?? ''),
+                DetailRow(
+                  label: 'Próxima vez',
+                  value: activity.nextOccurrence?.toShortDate() ?? '',
+                ),
                 const SizedBox(height: 8),
-                DetailRow(label: 'Última vez', value: activity.lastDone?.toShortDate() ?? ''),
+                DetailRow(
+                  label: 'Última vez',
+                  value: activity.lastDone?.toShortDate() ?? '',
+                ),
                 const SizedBox(height: 16),
                 Text(
                   'Dias da semana',
@@ -748,7 +765,12 @@ class _CoordinatorRecurringScreenState
                     final amanhaCount = activities
                         .where(
                           (a) =>
-                              a.active && (a.nextOccurrence?.toRelativeTime().toLowerCase().contains('amanhã') ?? false),
+                              a.active &&
+                              (a.nextOccurrence
+                                      ?.toRelativeTime()
+                                      .toLowerCase()
+                                      .contains('amanhã') ??
+                                  false),
                         )
                         .length;
 
@@ -958,11 +980,16 @@ class _CoordinatorRecurringScreenState
                                                       '${activity.time} · ${activity.duration}',
                                                 ),
                                                 if (activity
-                                                    .volunteerId
-                                                    ?.isNotEmpty ?? false)
+                                                        .volunteerId
+                                                        ?.isNotEmpty ??
+                                                    false)
                                                   IconDetailRow(
                                                     icon: Icons.person,
-                                                    text: activity.volunteerName ?? activity.volunteerId ?? '',
+                                                    text:
+                                                        activity
+                                                            .volunteerName ??
+                                                        activity.volunteerId ??
+                                                        '',
                                                   ),
                                                 if (activity
                                                     .location
