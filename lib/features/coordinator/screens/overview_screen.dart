@@ -9,6 +9,8 @@ import '../../../data/models/occurrence.dart';
 import '../../../data/providers/tasks_provider.dart';
 import '../../../data/providers/occurrences_provider.dart';
 import '../../../data/providers/events_provider.dart';
+import '../../../data/providers/users_provider.dart';
+import '../../../data/models/user_record.dart';
 import '../../../shared/widgets/kpi_card.dart';
 import '../../../shared/widgets/section_card.dart';
 
@@ -480,12 +482,18 @@ class _ActiveOccurrencesList extends ConsumerWidget {
   }
 }
 
-class _ChartsSection extends StatelessWidget {
+class _ChartsSection extends ConsumerWidget {
   const _ChartsSection();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final users = ref.watch(usersProvider).value ?? [];
+    
+    final activeCount = users.where((u) => u.status == UserRecordStatus.active).length;
+    final inactiveCount = users.where((u) => u.status == UserRecordStatus.inactive).length;
+    final pendingCount = users.where((u) => u.status == UserRecordStatus.pending).length;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth > 800) {
@@ -494,7 +502,7 @@ class _ChartsSection extends StatelessWidget {
             children: [
               Expanded(flex: 2, child: _buildProductivityChart(theme)),
               const SizedBox(width: 24),
-              Expanded(flex: 1, child: _buildVolunteerChart(theme)),
+              Expanded(flex: 1, child: _buildVolunteerChart(theme, activeCount, pendingCount, inactiveCount)),
             ],
           );
         }
@@ -503,7 +511,7 @@ class _ChartsSection extends StatelessWidget {
           children: [
             _buildProductivityChart(theme),
             const SizedBox(height: 24),
-            _buildVolunteerChart(theme),
+            _buildVolunteerChart(theme, activeCount, pendingCount, inactiveCount),
           ],
         );
       },
@@ -602,12 +610,16 @@ class _ChartsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildVolunteerChart(ThemeData theme) {
-    final data = [
-      {'name': 'Ativos', 'value': 18.0, 'color': const Color(0xFF4a7c59)},
-      {'name': 'Ocasionais', 'value': 12.0, 'color': const Color(0xFF8b7355)},
-      {'name': 'Inativos', 'value': 5.0, 'color': const Color(0xFFd4cfc7)},
+  Widget _buildVolunteerChart(ThemeData theme, int active, int pending, int inactive) {
+    final List<Map<String, dynamic>> data = [
+      if (active > 0) {'name': 'Ativos', 'value': active.toDouble(), 'color': const Color(0xFF4a7c59)},
+      if (pending > 0) {'name': 'Pendentes', 'value': pending.toDouble(), 'color': const Color(0xFF8b7355)},
+      if (inactive > 0) {'name': 'Inativos', 'value': inactive.toDouble(), 'color': const Color(0xFFd4cfc7)},
     ];
+
+    if (data.isEmpty) {
+      data.add({'name': 'Nenhum', 'value': 1.0, 'color': Colors.grey.shade300});
+    }
 
     return SectionCard(
       title: 'Participação de Voluntários',

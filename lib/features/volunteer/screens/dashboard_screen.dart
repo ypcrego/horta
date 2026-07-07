@@ -65,12 +65,12 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: theme.colorScheme.onPrimary.withValues(alpha: 0.2),
+              color: theme.colorScheme.primaryContainer,
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.grass,
-              color: theme.colorScheme.onPrimary,
+              color: theme.colorScheme.onPrimaryContainer,
               size: 20,
             ),
           ),
@@ -81,13 +81,13 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
               Text(
                 '${_getGreeting()},',
                 style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.onPrimary.withValues(alpha: 0.8),
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
               Text(
                 currentVolunteer,
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.onPrimary,
+                  color: theme.colorScheme.onSurface,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -99,7 +99,7 @@ class _DashboardAppBar extends ConsumerWidget implements PreferredSizeWidget {
   }
 
   String _getGreeting() {
-    const h = 8; // Simulated hour
+    final h = DateTime.now().hour;
     if (h < 12) return 'Bom dia';
     if (h < 18) return 'Boa tarde';
     return 'Boa noite';
@@ -129,35 +129,38 @@ class _SummaryStrip extends ConsumerWidget {
         .where((e) => e.confirmedVolunteers.contains(currentVolunteerId))
         .length;
 
-    return Row(
-      children: [
-        Expanded(
-          child: _buildStatCard(
-            context,
-            pendingTasks.toString(),
-            'Tarefas pendentes',
-            AppColors.lightWarning,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _buildStatCard(
+              context,
+              pendingTasks.toString(),
+              'Tarefas pendentes',
+              AppColors.lightWarning,
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatCard(
-            context,
-            doneTasks.toString(),
-            'Concluídas',
-            AppColors.lightSuccess,
+          const SizedBox(width: 12),
+          Expanded(
+            child: _buildStatCard(
+              context,
+              doneTasks.toString(),
+              'Concluídas',
+              AppColors.lightSuccess,
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildStatCard(
-            context,
-            confirmedEvents.toString(),
-            'Eventos confirmados',
-            Theme.of(context).colorScheme.primary,
+          const SizedBox(width: 12),
+          Expanded(
+            child: _buildStatCard(
+              context,
+              confirmedEvents.toString(),
+              'Eventos confirmados',
+              Theme.of(context).colorScheme.primary,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -171,6 +174,7 @@ class _SummaryStrip extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             value,

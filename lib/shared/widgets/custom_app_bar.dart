@@ -64,15 +64,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: title ?? (titleText != null ? Text(titleText!) : null),
       actions: [
         if (actions != null) ...actions!,
-        if (isShellRoot)
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Sair',
-            onPressed: () async {
-              await Supabase.instance.client.auth.signOut();
-              if (context.mounted) context.go('/login');
-            },
-          ),
       ],
       bottom: bottom,
     );
