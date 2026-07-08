@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
@@ -62,9 +61,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               },
             ),
       title: title ?? (titleText != null ? Text(titleText!) : null),
-      actions: [
-        if (actions != null) ...actions!,
-      ],
+      actions: [if (actions != null) ...actions!],
       bottom: bottom,
     );
   }
