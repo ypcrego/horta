@@ -36,10 +36,49 @@ Besides the fundamental features, the application explores other functionalities
 
 ## Environment Setup
 
-1. **Run the App:**
-   - **VS Code**: The provided `.vscode/launch.json` will automatically use this file. Just press F5.
-   - **Android Studio / IntelliJ**: The provided run configuration will automatically use this file. Just run `main.dart`.
-   - **CLI**: If running from the command line, use:
+### 1. Backend (Supabase)
+
+> **Note:** The Supabase project originally used by this app may have been decommissioned. You do not need access to it: the complete database schema and demo data are versioned in [`supabase/`](supabase/), so you can provision a brand-new Supabase project. This creates a fresh database; data that existed only in the old project is not part of this repository.
+
+1. **Create a Supabase project** in the [Supabase dashboard](https://supabase.com/dashboard). The free tier is sufficient.
+2. **Get the API credentials** from *Project Settings → API*:
+   - **Project URL** — `https://<project-ref>.supabase.co`
+   - **Publishable key** — starts with `sb_publishable_`
+
+   Use the publishable key in the app. Never put the `service_role`/secret key in the Flutter client or commit it to the repository.
+3. **Create the schema and demo data.** Pick one of the options below:
+   - **SQL Editor (no local tooling):** in the dashboard, open *SQL Editor* and run every file in `supabase/migrations/` **in filename order** (oldest first). Then run `supabase/seed.sql`.
+   - **Supabase CLI** ([installation guide](https://supabase.com/docs/guides/cli)):
      ```bash
-     flutter run --dart-define-from-file=.env.dev.json
+     supabase login
+     supabase init                    # generates the local CLI config
+     supabase link --project-ref <project-ref>
+     supabase db push                 # applies supabase/migrations/*
      ```
+     `db push` does not run the seed file. Run `supabase/seed.sql` afterwards in the *SQL Editor*.
+
+   The migrations also create the `plot_images` and `forum_attachments` storage buckets and their access policies, so no manual Storage configuration is required.
+4. **Configure the app credentials.** Copy `.env.example.json` to `.env.dev.json` (or edit the existing `.env.dev.json`, which still points to the old project) and fill in the values from your new project:
+   ```json
+   {
+     "SUPABASE_URL": "https://<project-ref>.supabase.co",
+     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_..."
+   }
+   ```
+   These values are read at build time through `--dart-define-from-file`, so restart the app after changing them.
+5. **Log in with a demo account** created by the seed:
+   - Coordinator: `coordenador@horta.org` / `123456`
+   - Volunteer: `voluntario@horta.org` / `123456`
+
+   The seed also creates the demo garden and the memberships for these users. The app has no self-registration screen; if you add a new user in *Authentication → Users*, also add a row for them in `public.garden_members` so they can access a garden.
+
+> `supabase/seed.sql` contains demo users and sample data. Skip it for a production deployment.
+
+### 2. Run the app
+
+- **VS Code**: The provided `.vscode/launch.json` will automatically use `.env.dev.json`. Just press F5.
+- **Android Studio / IntelliJ**: The provided run configuration will automatically use `.env.dev.json`. Just run `main.dart`.
+- **CLI**:
+  ```bash
+  flutter run --dart-define-from-file=.env.dev.json
+  ```
