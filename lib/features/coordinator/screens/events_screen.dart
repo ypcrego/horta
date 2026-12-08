@@ -23,8 +23,8 @@ class CoordinatorEventsScreen extends ConsumerStatefulWidget {
 
 class _CoordinatorEventsScreenState
     extends ConsumerState<CoordinatorEventsScreen> {
-  // We use June 2026 as the mock "today" to match React data
-  final DateTime _today = DateTime(2026, 6, 10);
+  // Início do dia atual (meia-noite local), usado como "hoje" no calendário.
+  final DateTime _today = DateUtils.dateOnly(DateTime.now());
   late DateTime _viewDate;
   SharedEvent? _selectedEvent;
 
@@ -742,7 +742,7 @@ class _EventFormModalState extends ConsumerState<_EventFormModal> {
     } else if (widget.initialDate != null) {
       _date = widget.initialDate!;
     } else {
-      _date = DateTime(2026, 6, 10);
+      _date = DateUtils.dateOnly(DateTime.now());
     }
 
     if (ev != null) {

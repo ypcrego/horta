@@ -556,7 +556,7 @@ class _UpcomingEvents extends ConsumerWidget {
     final currentVolunteerId = user?.id;
     final events = ref.watch(eventsProvider).value ?? [];
 
-    final today = DateTime(2026, 6, 10);
+    final today = DateUtils.dateOnly(DateTime.now());
     final upcomingEvents =
         events.where((e) {
           try {

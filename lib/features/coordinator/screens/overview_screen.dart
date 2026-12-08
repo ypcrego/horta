@@ -126,7 +126,7 @@ class _KpiGrid1 extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final events = ref.watch(eventsProvider).value ?? [];
 
-    final now = DateTime(2026, 6, 10);
+    final now = DateUtils.dateOnly(DateTime.now());
     final upcomingEvents = events
         .where((e) => e.startTime.isAfter(now))
         .toList();
@@ -208,7 +208,7 @@ class _KpiGrid2 extends ConsumerWidget {
         )
         .toList();
 
-    final now = DateTime(2026, 6, 10);
+    final now = DateUtils.dateOnly(DateTime.now());
     final upcomingEvents =
         events.where((e) => e.startTime.isAfter(now)).toList()
           ..sort((a, b) => a.startTime.compareTo(b.startTime));
