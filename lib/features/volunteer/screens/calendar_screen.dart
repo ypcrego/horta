@@ -16,9 +16,8 @@ class CalendarScreen extends ConsumerStatefulWidget {
 }
 
 class _CalendarScreenState extends ConsumerState<CalendarScreen> {
-  // Using 2026-06-10 as "today" to match the mock data, or DateTime.now() if preferred.
-  // The React prototype used 2026-06-10.
-  final DateTime _today = DateTime(2026, 6, 10);
+  // Início do dia atual (meia-noite local), usado como "hoje" no calendário.
+  final DateTime _today = DateUtils.dateOnly(DateTime.now());
   late DateTime _focusedDay;
   DateTime? _selectedDay;
   SharedEvent? _selectedEvent;
