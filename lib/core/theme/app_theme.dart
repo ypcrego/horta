@@ -103,6 +103,8 @@ class AppTheme {
         outlineVariant: AppColors.lightBorder,
       ),
       scaffoldBackgroundColor: AppColors.lightBackground,
+      appBarTheme: _appBarTheme(AppColors.lightCard, AppColors.lightForeground, AppColors.lightBorder),
+      navigationBarTheme: _navigationBarTheme(AppColors.lightCard),
       textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme),
       extensions: const [
         AppColorsExtension(
@@ -140,6 +142,8 @@ class AppTheme {
         outlineVariant: AppColors.darkBorder,
       ),
       scaffoldBackgroundColor: AppColors.darkBackground,
+      appBarTheme: _appBarTheme(AppColors.darkCard, AppColors.darkForeground, AppColors.darkBorder),
+      navigationBarTheme: _navigationBarTheme(AppColors.darkCard),
       textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
       extensions: const [
         AppColorsExtension(
@@ -157,6 +161,31 @@ class AppTheme {
           chart5: AppColors.chart5,
         ),
       ],
+    );
+  }
+
+  /// Barra superior destacada do fundo: cor de cartão, borda inferior e
+  /// sombra leve, mantida ao rolar o conteúdo.
+  static AppBarTheme _appBarTheme(Color background, Color foreground, Color border) {
+    return AppBarTheme(
+      backgroundColor: background,
+      foregroundColor: foreground,
+      surfaceTintColor: Colors.transparent,
+      elevation: 1,
+      scrolledUnderElevation: 2,
+      shadowColor: Colors.black26,
+      shape: Border(bottom: BorderSide(color: border)),
+    );
+  }
+
+  /// Barra de navegação inferior na cor de cartão, sem o tom aplicado pelo
+  /// Material 3, com sombra leve. A borda superior fica em [AppBottomNavBar].
+  static NavigationBarThemeData _navigationBarTheme(Color background) {
+    return NavigationBarThemeData(
+      backgroundColor: background,
+      surfaceTintColor: Colors.transparent,
+      elevation: 3,
+      shadowColor: Colors.black26,
     );
   }
 }

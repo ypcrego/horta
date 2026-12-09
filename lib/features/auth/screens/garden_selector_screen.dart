@@ -91,6 +91,8 @@ class _GardenSelectorScreenState extends ConsumerState<GardenSelectorScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        shape: const Border(),
         actions: [
           TextButton.icon(
             onPressed: () => Supabase.instance.client.auth.signOut(),
