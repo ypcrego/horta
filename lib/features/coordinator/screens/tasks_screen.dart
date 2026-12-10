@@ -11,6 +11,7 @@ import '../../../data/providers/users_provider.dart';
 import '../../../data/providers/plots_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import 'package:uuid/uuid.dart';
+import '../widgets/task_kanban_board.dart';
 import '../../../shared/extensions/string_extensions.dart';
 
 class CoordinatorTasksScreen extends ConsumerStatefulWidget {
@@ -33,7 +34,7 @@ class _CoordinatorTasksScreenState
     final users = usersAsync.value ?? [];
 
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: CustomAppBar(
           title: const Text('Gestão de Tarefas'),
@@ -112,6 +113,7 @@ class _CoordinatorTasksScreenState
                     Tab(text: 'A Fazer'),
                     Tab(text: 'Andamento'),
                     Tab(text: 'Concluídas'),
+                    Tab(text: 'Quadro'),
                   ],
                 ),
               ],
@@ -158,6 +160,7 @@ class _CoordinatorTasksScreenState
                 _TaskListTab(tasks: todoTasks),
                 _TaskListTab(tasks: inProgressTasks),
                 _TaskListTab(tasks: doneTasks),
+                TaskKanbanBoard(tasks: filteredTasks),
               ],
             );
           },

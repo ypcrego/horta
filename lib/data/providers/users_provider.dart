@@ -23,8 +23,22 @@ class Users extends _$Users {
     }).toList();
   }
 
-  Future<void> addUser(UserRecord user) async {
-    throw UnimplementedError('Cannot create users directly without Supabase Auth. Users must sign up.');
+  /// Cadastra/convida uma pessoa pelo e-mail (R3). Retorna 'added' se a pessoa
+  /// já tinha conta e entrou no jardim, ou 'invited' se o convite ficou
+  /// guardado até ela criar a conta com esse e-mail.
+  Future<String> addUser(UserRecord user) async {
+    final gardenId = ref.read(activeGardenProvider);
+    if (gardenId == null) throw StateError('Nenhum jardim selecionado.');
+
+    final supabase = ref.read(supabaseClientProvider);
+    final result = await supabase.rpc('invite_member', params: {
+      '_garden_id': gardenId,
+      '_email': user.email,
+      '_role': user.role.name,
+    });
+
+    ref.invalidateSelf();
+    return result as String;
   }
 
   Future<void> updateUserRole(String id, UserRecordRole role) async {
