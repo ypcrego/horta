@@ -25,6 +25,7 @@ class ProfileScreen extends StatelessWidget {
       appBar: const CustomAppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        shape: Border(),
       ),
       body: const SingleChildScrollView(
         child: Column(

@@ -10,6 +10,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? foregroundColor;
   final bool? centerTitle;
   final double? elevation;
+  final ShapeBorder? shape;
   final bool hideBackButton;
 
   const CustomAppBar({
@@ -22,6 +23,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.foregroundColor,
     this.centerTitle,
     this.elevation,
+    this.shape,
     this.hideBackButton = false,
   });
 
@@ -47,6 +49,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       foregroundColor: foregroundColor,
       centerTitle: centerTitle,
       elevation: elevation,
+      shape: shape,
       automaticallyImplyLeading: !shouldHideBack,
       leading: shouldHideBack
           ? null

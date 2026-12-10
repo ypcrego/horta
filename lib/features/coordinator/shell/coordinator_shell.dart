@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:horta_app/shared/widgets/app_bottom_nav_bar.dart';
 import 'package:horta_app/shared/widgets/more_menu_sheet.dart';
 
 class CoordinatorShell extends StatelessWidget {
@@ -98,7 +99,7 @@ class CoordinatorShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: AppBottomNavBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => _onTap(context, index),
         destinations: const [
