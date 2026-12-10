@@ -82,3 +82,91 @@ Besides the fundamental features, the application explores other functionalities
   ```bash
   flutter run --dart-define-from-file=.env.dev.json
   ```
+
+---
+
+## Running locally with Docker (step by step)
+
+This is the setup used to run the project end to end on Windows 11 with a **local** Supabase stack, without access to the original cloud project. It works the same on macOS/Linux; only the paths change.
+
+### Prerequisites
+
+| Tool | Version used | Notes |
+|---|---|---|
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | 29.x | Must be running. Supabase runs its services as containers. |
+| [Supabase CLI](https://supabase.com/docs/guides/cli) | 3.5.0 | A single binary is enough (download the `supabase_windows_amd64` release and add it to your `PATH`). |
+| [Flutter SDK](https://docs.flutter.dev/release/archive) | **3.41.9** (Dart 3.11.5) | Use a **3.41.x** release. Newer Flutter versions (e.g. 3.50) fail on `flutter pub get`: `riverpod_generator` 3.x conflicts with the `test` package their `flutter_test` requires. |
+| Chrome or Edge | any recent | To open the web build. |
+
+If you already have a newer Flutter installed as a git checkout, you can switch it with `git -C <flutter-dir> checkout 3.41.9` and then run `flutter --version` to download the matching engine.
+
+### 1. Start the local Supabase stack
+
+From the repository root:
+
+```bash
+supabase start -x edge-runtime,logflare,vector,imgproxy,supavisor
+```
+
+- The first run downloads the Docker images and takes several minutes.
+- It applies every file in `supabase/migrations/` in order and then `supabase/seed.sql` (demo garden, users and sample data), using the versioned `supabase/config.jsonc`.
+- The `-x` flag skips services this app does not use, so it starts faster and uses less memory. Remove it if you need them.
+- To reset the database to a clean state with the seed applied again: `supabase db reset`.
+
+### 2. Point the app to the local backend
+
+Run `supabase status` and copy the **API URL** (`http://127.0.0.1:54321`) and the **Publishable key** (`sb_publishable_...`). Create `.env.local.json` in the repository root:
+
+```json
+{
+  "SUPABASE_URL": "http://127.0.0.1:54321",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_..."
+}
+```
+
+`.env.local.json` is git-ignored. Use only the publishable key here, never the secret / `service_role` key.
+
+### 3. Install dependencies and check the project
+
+```bash
+flutter pub get
+flutter analyze
+```
+
+`flutter analyze` should report **No issues found**. The generated files (`*.g.dart`, `*.freezed.dart`) are committed, so `build_runner` is only needed if you change models or providers:
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+### 4. Run the app (web)
+
+```bash
+flutter run -d web-server --web-port 8085 --web-hostname localhost --dart-define-from-file=.env.local.json
+```
+
+Open **http://localhost:8085** in the browser. `flutter run -d chrome` / `-d edge` also works when Flutter can launch the browser by itself; `web-server` avoids the *"Failed to launch browser"* error and works with any browser.
+
+Log in with a seed account:
+
+| Profile | E-mail | Password |
+|---|---|---|
+| Coordinator | `coordenador@horta.org` | `123456` |
+| Volunteer | `voluntario@horta.org` | `123456` |
+
+The seed events are dated June 2026, so lists of *upcoming* events may be empty depending on the current date.
+
+### 5. Stop everything
+
+- App: press `q` in the terminal running `flutter run`.
+- Supabase: `supabase stop` (the data is kept for the next `supabase start`; add `--no-backup` to discard it).
+
+### Known issues
+
+| Symptom | Cause / fix |
+|---|---|
+| `flutter pub get` fails with a long `version solving failed` message | Flutter is newer than 3.41.x. Switch to a 3.41.x release. |
+| `supabase start` fails with `duplicate key value violates unique constraint "schema_migrations_pkey"` | Two migrations share the same timestamp. Every file in `supabase/migrations/` must have a unique version prefix. |
+| `Failed to launch browser after 3 tries` | Use `-d web-server` as shown above. |
+| `Please enable Developer Mode` on Windows | Only required for Windows desktop builds (plugin symlinks). Web builds work without it. |
+| `flutter test`: provider tests and `widget_test.dart` fail with *"You must initialize the supabase instance"* | The tests call providers without initializing Supabase. They need to be updated to mock the client; it does not affect running the app. |
