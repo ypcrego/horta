@@ -236,10 +236,27 @@ class _CoordinatorUsersScreenState
                     if (_showForm) ...[
                       _CreateUserForm(
                         onClose: () => setState(() => _showForm = false),
-                        onSubmit: (UserRecord newUser) {
-                          ref.read(usersProvider.notifier).addUser(newUser);
-                          setState(() => _showForm = false);
-                          _showSuccessMessage('Usuário criado com sucesso!');
+                        onSubmit: (UserRecord newUser) async {
+                          try {
+                            final result = await ref
+                                .read(usersProvider.notifier)
+                                .addUser(newUser);
+                            if (!mounted) return;
+                            setState(() => _showForm = false);
+                            _showSuccessMessage(
+                              result == 'added'
+                                  ? 'Pessoa adicionada ao jardim.'
+                                  : 'Convite registrado. A pessoa entra ao criar a conta com este e-mail.',
+                            );
+                          } catch (e) {
+                            if (!mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('Não foi possível convidar: $e'),
+                                backgroundColor: Colors.red.shade600,
+                              ),
+                            );
+                          }
                         },
                       ),
                       const SizedBox(height: 16),

@@ -11,6 +11,8 @@ import '../../../data/providers/inventory_requests_provider.dart';
 import '../../../data/providers/active_garden_provider.dart';
 import '../../../shared/widgets/status_badge.dart';
 import '../../../shared/widgets/confirm_dialog.dart';
+import '../../../data/providers/stock_alerts_provider.dart';
+import '../widgets/stock_alerts_tab.dart';
 
 class CoordinatorInventoryScreen extends ConsumerStatefulWidget {
   const CoordinatorInventoryScreen({super.key});
@@ -30,21 +32,27 @@ class _CoordinatorInventoryScreenState
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
-        appBar: const CustomAppBar(
-          title: Text('Estoque e Materiais'),
+        appBar: CustomAppBar(
+          title: const Text('Estoque e Materiais'),
           bottom: TabBar(
             tabs: [
-              Tab(text: 'Estoque'),
-              Tab(text: 'Solicitações'),
-              Tab(text: 'Histórico'),
+              const Tab(text: 'Estoque'),
+              Tab(
+                text: ref.watch(stockAlertCountProvider) > 0
+                    ? 'Alertas (${ref.watch(stockAlertCountProvider)})'
+                    : 'Alertas',
+              ),
+              const Tab(text: 'Solicitações'),
+              const Tab(text: 'Histórico'),
             ],
           ),
         ),
         body: TabBarView(
           children: [
             _buildStockTab(context),
+            const StockAlertsTab(),
             _buildRequestsTab(context),
             _buildHistoryTab(context),
           ],
